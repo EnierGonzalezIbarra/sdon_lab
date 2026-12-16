@@ -1,0 +1,1170 @@
+===PHASE4-run-start-BEGIN===
+{
+  "image": "unknown",
+  "slot_plan": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  },
+  "source_sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7",
+  "topology_id": "diamond-v1",
+  "ts": "2026-12-16T18:02:16+0000"
+}
+===PHASE4-run-start-END===
+ASSERT PASS: canonical-verify :: expected-graph match (nodes + optical links)
+===PHASE4-baseline-topology-BEGIN===
+{
+  "links": [
+    {
+      "endpoints": [
+        [
+          "H-R1",
+          0
+        ],
+        [
+          "T-R1",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R2",
+          0
+        ],
+        [
+          "T-R2",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R3",
+          0
+        ],
+        [
+          "T-R3",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R4",
+          0
+        ],
+        [
+          "T-R4",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          1
+        ],
+        [
+          "R2",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R1-R2-A-R1-R2",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        },
+        {
+          "direction": "R2->R1",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R1-A-R1-R2",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          2
+        ],
+        [
+          "R3",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R1-R3-A-R1-R3",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        },
+        {
+          "direction": "R3->R1",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R1-A-R1-R3",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          3
+        ],
+        [
+          "T-R1",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->T-R1",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R1->R1",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          3
+        ],
+        [
+          "R3",
+          3
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R3-A-R2-R3",
+                "target_gain_db": 8.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 40000.0
+            }
+          ]
+        },
+        {
+          "direction": "R3->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R2-A-R2-R3",
+                "target_gain_db": 8.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 40000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          2
+        ],
+        [
+          "R4",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->R4",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R4-A-R2-R4",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        },
+        {
+          "direction": "R4->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R4-R2-A-R2-R4",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          4
+        ],
+        [
+          "T-R2",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->T-R2",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R2->R2",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R3",
+          2
+        ],
+        [
+          "R4",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R3->R4",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R4-A-R3-R4",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        },
+        {
+          "direction": "R4->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R4-R3-A-R3-R4",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R3",
+          4
+        ],
+        [
+          "T-R3",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R3->T-R3",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R3->R3",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R4",
+          3
+        ],
+        [
+          "T-R4",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R4->T-R4",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R4->R4",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    }
+  ],
+  "nodes": [
+    {
+      "class": "Host",
+      "name": "H-R1",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R2",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R3",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R4",
+      "ports": {}
+    },
+    {
+      "class": "ROADM",
+      "name": "R1",
+      "ports": {
+        "1": "R1-wdm1",
+        "2": "R1-wdm2",
+        "3": "R1-wdm3"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R2",
+      "ports": {
+        "1": "R2-wdm1",
+        "2": "R2-wdm2",
+        "3": "R2-wdm3",
+        "4": "R2-wdm4"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R3",
+      "ports": {
+        "1": "R3-wdm1",
+        "2": "R3-wdm2",
+        "3": "R3-wdm3",
+        "4": "R3-wdm4"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R4",
+      "ports": {
+        "1": "R4-wdm1",
+        "2": "R4-wdm2",
+        "3": "R4-wdm3"
+      }
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R1",
+      "ports": {
+        "1": "T-R1-eth1",
+        "2": "T-R1-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R1-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R2",
+      "ports": {
+        "1": "T-R2-eth1",
+        "2": "T-R2-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R2-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R3",
+      "ports": {
+        "1": "T-R3-eth1",
+        "2": "T-R3-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R3-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R4",
+      "ports": {
+        "1": "T-R4-eth1",
+        "2": "T-R4-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R4-1",
+          "power_w": 0.001
+        }
+      ]
+    }
+  ],
+  "source_sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7",
+  "topology_id": "diamond-v1"
+}
+===PHASE4-baseline-topology-END===
+===PHASE4-baseline-ports-BEGIN===
+{
+  "nodes": {
+    "H-R1": {},
+    "H-R2": {},
+    "H-R3": {},
+    "H-R4": {},
+    "R1": {
+      "1": "R1-wdm1",
+      "2": "R1-wdm2",
+      "3": "R1-wdm3"
+    },
+    "R2": {
+      "1": "R2-wdm1",
+      "2": "R2-wdm2",
+      "3": "R2-wdm3",
+      "4": "R2-wdm4"
+    },
+    "R3": {
+      "1": "R3-wdm1",
+      "2": "R3-wdm2",
+      "3": "R3-wdm3",
+      "4": "R3-wdm4"
+    },
+    "R4": {
+      "1": "R4-wdm1",
+      "2": "R4-wdm2",
+      "3": "R4-wdm3"
+    },
+    "T-R1": {
+      "1": "T-R1-eth1",
+      "2": "T-R1-wdm2"
+    },
+    "T-R2": {
+      "1": "T-R2-eth1",
+      "2": "T-R2-wdm2"
+    },
+    "T-R3": {
+      "1": "T-R3-eth1",
+      "2": "T-R3-wdm2"
+    },
+    "T-R4": {
+      "1": "T-R4-eth1",
+      "2": "T-R4-wdm2"
+    }
+  }
+}
+===PHASE4-baseline-ports-END===
+===PHASE4-baseline-monitors-BEGIN===
+{
+  "label": "baseline (no lightpath)",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {}
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "ts": "2026-12-16T18:02:16+0000"
+}
+===PHASE4-baseline-monitors-END===
+ASSERT PASS: baseline-no-rules :: {'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}
+*** R1.install_switch_rule: [3, [1]]: 1
+*** R1.install_switch_rule: [1, [1]]: 3
+*** R2.install_switch_rule: [1, [1]]: 2
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R4.install_switch_rule: [1, [1]]: 3
+*** R4.install_switch_rule: [3, [1]]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===PHASE4-lifecycle-during-BEGIN===
+{
+  "label": "during (slot 1 live)",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {
+      "ch1": {
+        "freq_hz": 191350000000000.0,
+        "gosnr_db": 26.799,
+        "osnr_db": 27.526,
+        "power_db": -32.451
+      }
+    }
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "ts": "2026-12-16T18:02:18+0000"
+}
+===PHASE4-lifecycle-during-END===
+ASSERT PASS: create.signal_received :: T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}, failedChannels=[]
+ASSERT PASS: create.rules_installed :: {'R1': {'(1, 1)': '3', '(3, 1)': '1'}, 'R2': {'(1, 1)': '2', '(2, 1)': '1'}, 'R3': {}, 'R4': {'(1, 1)': '3', '(3, 1)': '1'}}
+ASSERT PASS: create.no_block_flow :: T-R4 drop-flow absent while signal live
+ASSERT PASS: monitor.ping_ok :: RC=0
+===PHASE4-lifecycle-monitor-BEGIN===
+{
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "snapshot": {
+    "label": "monitor",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-16T18:02:20+0000"
+  }
+}
+===PHASE4-lifecycle-monitor-END===
+*** T-R4 removing: <ch1:191.35THz>
+R4 Unable to find switch rule for signal: <ch1:191.35THz>
+*** <R2-R4-A-R2-R4 16.0dB> removing: <ch1:191.35THz>
+*** R4 removing: <ch1:191.35THz>
+R2 Unable to find switch rule for signal: <ch1:191.35THz>
+*** <R1-R2-A-R1-R2 16.0dB> removing: <ch1:191.35THz>
+*** R2 removing: <ch1:191.35THz>
+R1 Unable to find switch rule for signal: <ch1:191.35THz>
+===PHASE4-lifecycle-released-BEGIN===
+{
+  "label": "after release",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {}
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "ts": "2026-12-16T18:02:23+0000"
+}
+===PHASE4-lifecycle-released-END===
+ASSERT PASS: release.rules_gone :: {'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}
+ASSERT PASS: release.terminals_released :: txChannel/failedChannels/rx-tx channels/transceivers all cleared
+*** R1.install_switch_rule: [3, [1]]: 1
+*** R1.install_switch_rule: [1, [1]]: 3
+*** R2.install_switch_rule: [1, [1]]: 2
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R4.install_switch_rule: [1, [1]]: 3
+*** R4.install_switch_rule: [3, [1]]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===PHASE4-lifecycle-recreated-BEGIN===
+{
+  "label": "after recreate (same slot)",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {
+      "ch1": {
+        "freq_hz": 191350000000000.0,
+        "gosnr_db": 26.799,
+        "osnr_db": 27.526,
+        "power_db": -32.451
+      }
+    }
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "ts": "2026-12-16T18:02:25+0000"
+}
+===PHASE4-lifecycle-recreated-END===
+ASSERT PASS: recreate.signal_received :: T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}
+ASSERT PASS: recreate.gosnr_stable :: before=26.799 after=26.799
+ASSERT PASS: recreate.ping_ok :: RC=0
+===PHASE4-lifecycle-result-BEGIN===
+{
+  "results": [
+    {
+      "assert": "monitor.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "release.rules_gone",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "release.terminals_released",
+      "detail": "txChannel/failedChannels/rx-tx channels/transceivers all cleared",
+      "pass": true
+    },
+    {
+      "assert": "recreate.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "recreate.gosnr_stable",
+      "detail": "before=26.799 after=26.799",
+      "pass": true
+    },
+    {
+      "assert": "recreate.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    }
+  ],
+  "slot": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  }
+}
+===PHASE4-lifecycle-result-END===
+===PHASE4-fault-linkdown-BEGIN===
+{
+  "interfaces": "R1-wdm1/R2-wdm1",
+  "ping": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "snapshot": {
+    "label": "L-R1-R2 down",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-16T18:02:29+0000"
+  }
+}
+===PHASE4-fault-linkdown-END===
+ASSERT PASS: linkdown.ping_fails :: RC=1
+ASSERT PASS: linkdown.optical_layer_decoupled :: receiver kept last state (failedChannels=[]), monitor ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}
+===PHASE4-fault-linkup-BEGIN===
+{
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "snapshot": {
+    "label": "L-R1-R2 up",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-16T18:02:41+0000"
+  }
+}
+===PHASE4-fault-linkup-END===
+ASSERT PASS: linkup.ping_recovers :: RC=0
+ASSERT PASS: linkup.receiver_recovers :: failedChannels=[]
+ASSERT PASS: impairment_gain_baseline :: amp R1-R2-A-R1-R2 target_gain=16.0 dB
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 24.540560 dB OSNR: 24.826286 dB
+===PHASE4-fault-impairment-BEGIN===
+{
+  "after": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 24.541,
+      "osnr_db": 24.826,
+      "power_db": -36.451
+    }
+  },
+  "before": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 26.799,
+      "osnr_db": 27.526,
+      "power_db": -32.451
+    }
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 16.0dB> -> <R1-R2-A-R1-R2 12.0dB>"
+}
+===PHASE4-fault-impairment-END===
+ASSERT PASS: impairmentobservable :: power before=-32.451 after=-36.451 dB (expected ~4 dB drop)
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===PHASE4-fault-impairment-restored-BEGIN===
+{
+  "restored": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 26.799,
+      "osnr_db": 27.526,
+      "power_db": -32.451
+    }
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 12.0dB> -> <R1-R2-A-R1-R2 16.0dB>"
+}
+===PHASE4-fault-impairment-restored-END===
+ASSERT PASS: impairment_reversible :: power restored=-32.451 baseline=-32.451
+ASSERT PASS: impairment_recovery_ping :: RC=0
+===PHASE4-packet-iperf-BEGIN===
+{
+  "command": "iperf -c 10.0.0.4 -t 3 -i 1",
+  "output": "------------------------------------------------------------\r\nClient connecting to 10.0.0.4, TCP port 5001\r\nTCP window size: 85.3 KByte (default)\r\n------------------------------------------------------------\r\n[  1] local 10.0.0.1 port 50574 connected with 10.0.0.4 port 5001 (icwnd/mss/irtt=14/1448/99)\r\n[ ID] Interval       Transfer     Bandwidth\r\n[  1] 0.0000-1.0000 sec  1.62 GBytes  13.9 Gbits/sec\r\n[  1] 1.0000-2.0000 sec  1.31 GBytes  11.2 Gbits/sec\r\n[  1] 2.0000-3.0000 sec  1.21 GBytes  10.4 Gbits/sec\r\n[  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec\r\n"
+}
+===PHASE4-packet-iperf-END===
+ASSERT PASS: iperf_throughput :: [  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec
+===PHASE4-final-state-BEGIN===
+{
+  "label": "final (lightpath live)",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {
+      "ch1": {
+        "freq_hz": 191350000000000.0,
+        "gosnr_db": 26.799,
+        "osnr_db": 27.526,
+        "power_db": -32.451
+      }
+    }
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "ts": "2026-12-16T18:02:51+0000"
+}
+===PHASE4-final-state-END===
+ASSERT PASS: final-lightpath_live :: {'failedChannels': [], 'block_flow_present': False}
+===PHASE4-pre-teardown-surface-BEGIN===
+{
+  "netns": [],
+  "ovs_bridges": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "T-R1",
+    "T-R2",
+    "T-R3",
+    "T-R4"
+  ],
+  "veth": []
+}
+===PHASE4-pre-teardown-surface-END===
+===PHASE4-veth-cleanup-BEGIN===
+{
+  "deleted": []
+}
+===PHASE4-veth-cleanup-END===
+===PHASE4-post-teardown-surface-BEGIN===
+{
+  "netns": [],
+  "ovs_bridges": [],
+  "veth": []
+}
+===PHASE4-post-teardown-surface-END===
+===PHASE4-summary-BEGIN===
+{
+  "fail": 0,
+  "pass": 21,
+  "results": [
+    {
+      "assert": "canonical-verify",
+      "detail": "expected-graph match (nodes + optical links)",
+      "pass": true
+    },
+    {
+      "assert": "baseline-no-rules",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "create.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}, failedChannels=[]",
+      "pass": true
+    },
+    {
+      "assert": "create.rules_installed",
+      "detail": "{'R1': {'(1, 1)': '3', '(3, 1)': '1'}, 'R2': {'(1, 1)': '2', '(2, 1)': '1'}, 'R3': {}, 'R4': {'(1, 1)': '3', '(3, 1)': '1'}}",
+      "pass": true
+    },
+    {
+      "assert": "create.no_block_flow",
+      "detail": "T-R4 drop-flow absent while signal live",
+      "pass": true
+    },
+    {
+      "assert": "monitor.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "release.rules_gone",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "release.terminals_released",
+      "detail": "txChannel/failedChannels/rx-tx channels/transceivers all cleared",
+      "pass": true
+    },
+    {
+      "assert": "recreate.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "recreate.gosnr_stable",
+      "detail": "before=26.799 after=26.799",
+      "pass": true
+    },
+    {
+      "assert": "recreate.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "linkdown.ping_fails",
+      "detail": "RC=1",
+      "pass": true
+    },
+    {
+      "assert": "linkdown.optical_layer_decoupled",
+      "detail": "receiver kept last state (failedChannels=[]), monitor ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "linkup.ping_recovers",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "linkup.receiver_recovers",
+      "detail": "failedChannels=[]",
+      "pass": true
+    },
+    {
+      "assert": "impairment_gain_baseline",
+      "detail": "amp R1-R2-A-R1-R2 target_gain=16.0 dB",
+      "pass": true
+    },
+    {
+      "assert": "impairmentobservable",
+      "detail": "power before=-32.451 after=-36.451 dB (expected ~4 dB drop)",
+      "pass": true
+    },
+    {
+      "assert": "impairment_reversible",
+      "detail": "power restored=-32.451 baseline=-32.451",
+      "pass": true
+    },
+    {
+      "assert": "impairment_recovery_ping",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "iperf_throughput",
+      "detail": "[  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec",
+      "pass": true
+    },
+    {
+      "assert": "final-lightpath_live",
+      "detail": "{'failedChannels': [], 'block_flow_present': False}",
+      "pass": true
+    }
+  ],
+  "total": 21
+}
+===PHASE4-summary-END===
+PHASE4 RESULT: PASS (21/21 asserts)
+RUNTIME_EXIT=0
