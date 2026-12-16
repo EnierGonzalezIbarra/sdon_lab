@@ -1,0 +1,55 @@
+[2026-12-16T14:42:17Z] == labctl doctor: reusing scripts/preflight-ubuntu.sh (not a reimplementation) ==
+[2026-12-16T14:42:17Z] SDON Ubuntu preflight v1.0.2
+[2026-12-16T14:42:17Z] Report: /workspaces/sdon_lab-wt/phase2-a1/runtime/preflight/preflight-20261216T144217Z.txt
+[2026-12-16T14:42:17Z] ONOS image: onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 | GNPy: 3.0.1 | Mininet-Optical ref: master
+[2026-12-16T14:42:17Z] OS: Ubuntu 24.04.5 LTS
+[2026-12-16T14:42:17Z] PASS: Ubuntu host - Ubuntu 24.04.5 LTS
+[2026-12-16T14:42:17Z] Architecture: amd64 | Kernel: 6.8.0-1073-azure
+[2026-12-16T14:42:17Z] PASS: Architecture - amd64
+[2026-12-16T14:42:17Z] PASS: Host command: bash - /usr/bin/bash
+[2026-12-16T14:42:17Z] PASS: Host command: curl - /usr/bin/curl
+[2026-12-16T14:42:17Z] PASS: Host command: git - /usr/local/bin/git
+[2026-12-16T14:42:17Z] PASS: Host command: python3 - /usr/bin/python3
+[2026-12-16T14:42:17Z] PASS: Host command: ip - /usr/sbin/ip
+[2026-12-16T14:42:17Z] PASS: Host command: lsmod - /usr/sbin/lsmod
+[2026-12-16T14:42:17Z] PASS: Host command: modprobe - /usr/sbin/modprobe
+[2026-12-16T14:42:17Z] PASS: Docker Engine - daemon reachable
+Docker server: 29.10.2-1
+[2026-12-16T14:42:17Z] PASS: Docker Compose - 2.40.3
+[2026-12-16T14:42:18Z] PASS: Disposable Docker container - hello-world ran successfully
+[2026-12-16T14:42:18Z] PASS: sudo authorization - privilege available for temporary network checks
+[2026-12-16T14:42:18Z] PASS: Linux network namespace + veth - temporary namespace and veth pair created
+[2026-12-16T14:42:18Z] PASS: Open vSwitch tools - ovs-vsctl (Open vSwitch) 3.3.9
+[2026-12-16T14:42:18Z] FAIL: OVS kernel module - not loaded/present; script will not load it
+[2026-12-16T14:42:18Z] FAIL: OVS daemon/database - ovs-vsctl exists but cannot contact OVSDB
+[2026-12-16T14:42:18Z] Installing GNPy in a disposable Python container (may take several minutes)
+/usr/local/lib/python3.11/site-packages/gnpy/__init__.py
+[2026-12-16T14:42:48Z] PASS: GNPy isolated install/import - gnpy==3.0.1 installed and imported in Python 3.11
+[2026-12-16T14:42:48Z] Pulling and starting disposable ONOS container; first startup can take several minutes
+docker.io/onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2: Pulling from onosproject/onos
+Digest: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+Status: Image is up to date for onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+docker.io/onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+[2026-12-16T14:43:07Z] PASS: ONOS isolated startup + REST - authenticated /onos/v1/applications responded
+ONOS image ID: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+[2026-12-16T14:43:07Z] SKIP: Mininet-Optical isolated source install - --quick requested; full preflight required before suitability decision
+[2026-12-16T14:43:07Z] Resources: CPUs=4 RAM_GiB=15.6 free_disk_GiB=19
+[2026-12-16T14:43:07Z] PASS: RAM recommendation - 15.6 GiB (>=8 GiB baseline)
+[2026-12-16T14:43:07Z] Summary: status=NOT_QUALIFIED failures=2 skips=1 warnings=0
+[2026-12-16T14:43:08Z] Text report: /workspaces/sdon_lab-wt/phase2-a1/runtime/preflight/preflight-20261216T144217Z.txt
+[2026-12-16T14:43:08Z] JSON report: /workspaces/sdon_lab-wt/phase2-a1/runtime/preflight/preflight-20261216T144217Z.json
+[2026-12-16T14:43:08Z] RESULT: host is not qualified. Resolve FAIL/SKIP results and rerun the full script.
+[2026-12-16T14:43:09Z] preflight exit status: 1 (0 = host qualified)
+[2026-12-16T14:43:09Z] == labctl doctor: foundation-specific additions ==
+PASS: port 8181 - free
+PASS: port 8101 - free
+PASS: port 8080 - free
+PASS: port 8077 - free
+PASS: port 9090 - free
+PASS: port 3000 - free
+FAIL: OVS kernel module - NOT loaded — run scripts/host/load-ovs-kernel-modules.sh (idempotent; required after every Codespace VM restart; 'labctl up' calls it automatically)
+PASS: KVM - /dev/kvm present — informational only; this lab does NOT require KVM
+PASS: docker socket - daemon reachable (29.10.2-1)
+PASS: compose version - 2.40.3
+[2026-12-16T14:43:09Z] DOCTOR RESULT: FAIL (preflight=1, foundation_failures=1)
+DOCTOR_QUICK_EXIT=1

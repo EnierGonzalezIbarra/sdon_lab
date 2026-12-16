@@ -1,0 +1,34 @@
+[2026-12-16T04:33:39Z] running 'mn -c' inside the emulator container (proven mn state cleaner)
+pkill -9 -f .ssh/mn
+rm -f ~/.ssh/mn/*
+*** Cleanup complete.
+ Container sdon-lab-onos-1  Stopping
+ Container sdon-lab-gnpy-1  Stopping
+ Container sdon-lab-optical-emulator-1  Stopping
+ Container sdon-lab-grafana-1  Stopping
+ Container sdon-lab-prometheus-1  Stopping
+ Container sdon-lab-prometheus-1  Stopped
+ Container sdon-lab-prometheus-1  Removing
+ Container sdon-lab-prometheus-1  Removed
+ Container sdon-lab-grafana-1  Stopped
+ Container sdon-lab-grafana-1  Removing
+ Container sdon-lab-grafana-1  Removed
+ Container sdon-lab-optical-emulator-1  Stopped
+ Container sdon-lab-optical-emulator-1  Removing
+ Container sdon-lab-optical-emulator-1  Removed
+ Container sdon-lab-gnpy-1  Stopped
+ Container sdon-lab-gnpy-1  Removing
+ Container sdon-lab-onos-1  Stopped
+ Container sdon-lab-onos-1  Removing
+ Container sdon-lab-gnpy-1  Removed
+ Container sdon-lab-onos-1  Removed
+ Volume sdon-lab_onos_state  Removing
+ Network sdon-lab_control  Removing
+ Network sdon-lab_control  Removed
+ Volume sdon-lab_onos_state  Removed
+[2026-12-16T04:33:50Z] == reset verification ==
+containers (sdon-lab-*): <none>
+volumes (sdon-lab_*):   <none>
+netns:            <empty>
+ovs bridges:      <none>
+RESET RESULT: VERIFIED CLEAN

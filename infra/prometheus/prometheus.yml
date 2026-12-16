@@ -1,0 +1,9 @@
+# infra/prometheus/prometheus.yml — minimal foundation config (TASK-A1-001).
+#
+# Deliberately contains NO scrape targets: wiring scrape jobs lands with the
+# telemetry phase (plan Phase 6+). "No fabricated scrape targets" — an empty
+# job list is the honest foundation state. Prometheus starts and serves its
+# own health endpoint regardless.
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s

@@ -1,0 +1,21 @@
+PASS: V1 ONOS REST authenticated (HTTP 200, 169 applications)
+PASS: V2 installed opticalemulator-roadm.oar via POST /onos/v1/applications (ACTIVE)
+PASS: V2 installed emulatorConfig-app-1.0-SNAPSHOT.oar via POST /onos/v1/applications (ACTIVE)
+PASS: V2 cascade: driver + emulatorConfig + restsb + optical-model + drivers.optical all ACTIVE
+[2026-12-16T03:54:06Z] app ids (recorded for the runbook):
+  org.onosproject.drivers.optical id=45 state=ACTIVE version=2.7.0
+  org.onosproject.optical-model id=12 state=ACTIVE version=2.7.0
+  org.onosproject.drivers.opticalemulator.roadm id=174 state=ACTIVE version=2.7.0
+  org.onosproject.emulatorConfig.app id=175 state=ACTIVE version=1.0.SNAPSHOT
+  org.onosproject.restsb id=4 state=ACTIVE version=2.7.0
+PASS: V2b negative control: 1.x /applications/install?url= returns HTTP 405 (removed in 2.7, as documented)
+PASS: V3 gnpy worker serving (malformed POST -> HTTP 400)
+mnoptical: /usr/local/lib/python3.12/dist-packages/mnoptical/__init__.py
+PASS: V4 emulator: import mnoptical OK
+PASS: V4 emulator: mn present (2.3.1b4)
+PASS: V4 emulator: ovs-vsctl present (ovs-vsctl (Open vSwitch) 3.3.9)
+PASS: V4 emulator: host OVSDB reachable via mounted /var/run/openvswitch
+PASS: V5a emulator->ONOS REST over shared netns (HTTP 200, authenticated)
+PASS: V5b shared netns proven: identical listen sockets in onos + emulator containers (24 listeners incl. ONOS 8181/8101/6653)
+[2026-12-16T03:54:07Z] VALIDATE RESULT: PASS
+VALIDATE_EXIT=0

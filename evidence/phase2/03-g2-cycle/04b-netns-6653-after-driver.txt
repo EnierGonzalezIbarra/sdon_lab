@@ -1,0 +1,5 @@
+# Supplementary capture (post-validate: optical driver ACTIVE -> OpenFlow listener state)
+# Command: docker exec sdon-lab-optical-emulator-1 ss -ltn | grep -E ':6653|:8181|:8101'
+# Date: 2026-12-16T03:54:17Z
+LISTEN 0      50                      *:8101             *:*          
+LISTEN 0      50                      *:8181             *:*          

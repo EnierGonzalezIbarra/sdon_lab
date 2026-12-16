@@ -1,0 +1,65 @@
+# Healthy-state snapshot BEFORE graceful-stop experiment
+# Captured: 2026-12-16T04:26:29Z
+
+## REST app states:
+org.onosproject.restsb state=ACTIVE
+org.onosproject.drivers.opticalemulator.roadm state=ACTIVE
+org.onosproject.optical-model state=ACTIVE
+org.onosproject.emulatorConfig.app state=ACTIVE
+org.onosproject.drivers.optical state=ACTIVE
+
+## data/ tree (depth 2):
+/root/onos/apache-karaf-4.2.9/data
+/root/onos/apache-karaf-4.2.9/data/cache
+/root/onos/apache-karaf-4.2.9/data/cache/bundle140
+/root/onos/apache-karaf-4.2.9/data/cache/bundle86
+/root/onos/apache-karaf-4.2.9/data/cache/bundle16
+/root/onos/apache-karaf-4.2.9/data/cache/bundle119
+/root/onos/apache-karaf-4.2.9/data/cache/bundle204
+/root/onos/apache-karaf-4.2.9/data/cache/bundle60
+/root/onos/apache-karaf-4.2.9/data/cache/bundle213
+/root/onos/apache-karaf-4.2.9/data/cache/bundle66
+/root/onos/apache-karaf-4.2.9/data/cache/bundle76
+/root/onos/apache-karaf-4.2.9/data/cache/bundle53
+/root/onos/apache-karaf-4.2.9/data/cache/bundle85
+/root/onos/apache-karaf-4.2.9/data/cache/bundle178
+/root/onos/apache-karaf-4.2.9/data/cache/bundle211
+/root/onos/apache-karaf-4.2.9/data/cache/bundle24
+/root/onos/apache-karaf-4.2.9/data/cache/bundle90
+/root/onos/apache-karaf-4.2.9/data/cache/bundle30
+/root/onos/apache-karaf-4.2.9/data/cache/bundle141
+/root/onos/apache-karaf-4.2.9/data/cache/bundle142
+/root/onos/apache-karaf-4.2.9/data/cache/bundle181
+/root/onos/apache-karaf-4.2.9/data/cache/bundle130
+/root/onos/apache-karaf-4.2.9/data/cache/bundle42
+/root/onos/apache-karaf-4.2.9/data/cache/bundle162
+/root/onos/apache-karaf-4.2.9/data/cache/bundle108
+/root/onos/apache-karaf-4.2.9/data/cache/bundle124
+/root/onos/apache-karaf-4.2.9/data/cache/bundle69
+/root/onos/apache-karaf-4.2.9/data/cache/bundle209
+/root/onos/apache-karaf-4.2.9/data/cache/bundle106
+/root/onos/apache-karaf-4.2.9/data/cache/bundle71
+/root/onos/apache-karaf-4.2.9/data/cache/bundle95
+/root/onos/apache-karaf-4.2.9/data/cache/bundle35
+/root/onos/apache-karaf-4.2.9/data/cache/bundle20
+/root/onos/apache-karaf-4.2.9/data/cache/bundle112
+/root/onos/apache-karaf-4.2.9/data/cache/bundle97
+/root/onos/apache-karaf-4.2.9/data/cache/bundle21
+/root/onos/apache-karaf-4.2.9/data/cache/bundle159
+/root/onos/apache-karaf-4.2.9/data/cache/bundle179
+/root/onos/apache-karaf-4.2.9/data/cache/bundle43
+/root/onos/apache-karaf-4.2.9/data/cache/bundle0
+
+## GRACEFUL STOP (time docker stop -t 120):
+sdon-lab-onos-1
+
+real	2m0.240s
+user	0m0.025s
+sys	0m0.016s
+
+## container removed:
+sdon-lab-onos-1
+
+## volume still present:
+DRIVER    VOLUME NAME
+local     sdon-lab_onos_state
