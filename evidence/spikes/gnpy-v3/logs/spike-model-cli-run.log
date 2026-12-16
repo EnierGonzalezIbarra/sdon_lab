@@ -1,0 +1,38 @@
+WARNING:gnpy.tools.json_io:
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+[1;34;40mList of disjunctions[0m
+[]
+[1;34;40mThe following services have been requested:[0m
+[PathRequest spike-001
+	source: 	trx Lorient_KMA
+	destination:	trx Vannes_KBE
+	trx type:	sdon-lab-trx
+	trx mode:	QPSK-32GBd-RX
+	baud_rate:	32.0 Gbaud
+	bit_rate:	64.0 Gb/s
+	spacing:	50.0 GHz
+	power:  	0.0 dBm
+	tx_power_dbm:  	0.0 dBm
+	nb channels: 	1
+	path_bandwidth: 	50.0 Gbit/s
+	nodes-list:	['roadm Lorient_KMA', 'roadm Vannes_KBE']
+	loose-list:	['STRICT', 'STRICT']
+]
+[1;34;40mResult summary[0m
++-----------+------------------------------------+------------------+--------------+------------------+--------------+------------+---------------+----------+-------------+-------------------+
+|  req id   |               demand               |  GSNR@bandwidth  |  GSNR@0.1nm  |  OSNR@bandwidth  |  OSNR@0.1nm  |  Receiver  |     mode      |  Gbit/s  |   nb of     |      N,M or       |
+|           |                                    |    A-Z (Z-A)     |  A-Z (Z-A)   |    A-Z (Z-A)     |  A-Z (Z-A)   |  minOSNR   |               |          |  tsp pairs  |  blocking reason  |
+|-----------+------------------------------------+------------------+--------------+------------------+--------------+------------+---------------+----------+-------------+-------------------|
+| spike-001 | trx Lorient_KMA to trx Vannes_KBE: |      24.82       |     28.9     |      24.82       |     28.9     |     13     | QPSK-32GBd-RX |    50    |      1      |   ([-284],[4])    |
++-----------+------------------------------------+------------------+--------------+------------------+--------------+------------+---------------+----------+-------------+-------------------+
+Result summary shows mean GSNR and OSNR (average over all channels)
+Saved JSON to evidence/spikes/gnpy-v3/outputs/spike-model-path-request.json
+Saved CSV to evidence/spikes/gnpy-v3/outputs/spike-model-path-request.csv
+Preparing path array to be saved in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_PATH.xlsx
+Saving path array in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_PATH.xlsx
+Preparing summary to be saved in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_oms.csv
+Preparing summary to be saved in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_spectrumgraph.csv
+Preparing oms + spectrum summary to be saved in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_oms_spectrumgraph.xlsx
+Saved oms + spectrum summary in: evidence/spikes/gnpy-v3/outputs/spike-model-path-request_oms_spectrumgraph.xlsx

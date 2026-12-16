@@ -1,0 +1,32 @@
+{
+  "study": "TASK-A4-001 determinism (brief step 8)",
+  "request": {
+    "request_id": "det-check",
+    "source": "trx Lorient_KMA",
+    "destination": "trx Vannes_KBE",
+    "candidate_path": [
+      "roadm Lorient_KMA",
+      "roadm Vannes_KBE"
+    ],
+    "spectrum": {
+      "center_frequency_hz": 193100000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "transceiver": {
+      "trx_type": "sdon-lab-trx",
+      "trx_mode": "QPSK-32GBd-RX"
+    },
+    "tx_power_dbm": 0.0
+  },
+  "worker_intra_process": {
+    "contracts_identical": true,
+    "raw_files_byte_identical": true
+  },
+  "worker_inter_process": {
+    "raw_files_byte_identical": true
+  },
+  "cli": {
+    "json_outputs_byte_identical": true
+  },
+  "all_deterministic": true
+}

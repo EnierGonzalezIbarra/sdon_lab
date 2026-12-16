@@ -1,0 +1,74 @@
+{
+  "study": "TASK-A4-001 integration comparison (brief step 7)",
+  "request": {
+    "request_id": "bench-single-path",
+    "source": "trx Lorient_KMA",
+    "destination": "trx Vannes_KBE",
+    "candidate_path": [
+      "roadm Lorient_KMA",
+      "roadm Vannes_KBE"
+    ],
+    "spectrum": {
+      "center_frequency_hz": 193100000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "transceiver": {
+      "trx_type": "sdon-lab-trx",
+      "trx_mode": "QPSK-32GBd-RX"
+    },
+    "tx_power_dbm": 0.0
+  },
+  "iterations": 10,
+  "a_direct_api": {
+    "cold_start_ms": 175.0,
+    "per_request": {
+      "n": 10,
+      "mean_ms": 2.43,
+      "median_ms": 2.28,
+      "min_ms": 2.17,
+      "max_ms": 3.5
+    },
+    "robustness_invalid_mode": "raised QoTInputError: transceiver mode sdon-lab-trx/NOPE not usable: Could not find transponder \"sdon-"
+  },
+  "b_cli_subprocess": {
+    "per_request": {
+      "n": 10,
+      "mean_ms": 2812.76,
+      "median_ms": 2479.19,
+      "min_ms": 2135.22,
+      "max_ms": 3973.21
+    },
+    "parsed_cli_metrics": {
+      "SNR-bandwidth": "24.82",
+      "SNR-0.1nm": "28.9",
+      "OSNR-bandwidth": "24.82",
+      "OSNR-0.1nm": "28.9",
+      "lowest_SNR-0.1nm": "28.9",
+      "biggest_SNR-0.1nm": "28.9",
+      "PDL_penalty": [
+        null
+      ],
+      "CD_penalty": [
+        null
+      ],
+      "PMD_penalty": [
+        null
+      ],
+      "reference_power": "0.001",
+      "path_bandwidth": "50000000000.0"
+    },
+    "robustness_malformed_service": "exit=1; stderr_tail=\tdefault value is type_variety = default",
+    "contract_gap": "CLI JSON carries SNR/OSNR metrics only; NO pre_fec_ber, q_margin_db or received_power_dbm -> option (b) cannot fill the plan 6.3 contract without recomputation. Also: N/M:null places the channel at the trx band edge, not an arbitrary centre frequency (see COMMANDS.md 6a)."
+  },
+  "c_http_worker": {
+    "cold_start_ms": 1411.7,
+    "per_request": {
+      "n": 10,
+      "mean_ms": 4.13,
+      "median_ms": 4.11,
+      "min_ms": 3.25,
+      "max_ms": 5.32
+    },
+    "robustness_malformed_body": "malformed body -> HTTP 400 malformed JSON body: Expecting property name enclosed in dou"
+  }
+}

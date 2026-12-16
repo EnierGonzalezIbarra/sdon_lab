@@ -1,0 +1,7 @@
+oms_id,free_slots,occupied_slots,nb of channels,remaining 5OG channels,remaining 75G channels,remaining 100G channels,ABP,useable capacity (Gbit/s), spectrum efficiency,carried services
+roadm Lannion_CAS - roadm Lorient_KMA,777,0,0,97.0,64.0,48.0,0.0,0.0,,[]
+roadm Lannion_CAS - roadm Rennes_STA,777,0,0,97.0,64.0,48.0,0.0,0.0,,[]
+roadm Lannion_CAS - roadm Brest_KLA,777,0,0,97.0,64.0,48.0,0.0,0.0,,[]
+roadm Lorient_KMA - roadm Vannes_KBE,769,8,1,95.0,63.0,47.0,0.0,64.0,1.28,['spike-001']
+roadm Lorient_KMA - roadm Brest_KLA,777,0,0,97.0,64.0,48.0,0.0,0.0,,[]
+roadm Vannes_KBE - roadm Rennes_STA,777,0,0,97.0,64.0,48.0,0.0,0.0,,[]

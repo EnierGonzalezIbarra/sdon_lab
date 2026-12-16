@@ -1,0 +1,52 @@
+{
+  "active_carrier_report": [],
+  "candidate_index": 0,
+  "design_log": "",
+  "gnpy_version": "3.0.1",
+  "model_sha256": "059c126bcfc1c133ddbbba1b04b9bc6ed0c9bafd6faa6822961b139f2f2e4007",
+  "path_elements": [
+    "trx Lorient_KMA",
+    "roadm Lorient_KMA",
+    "east edfa in Lorient_KMA to Vannes_KBE",
+    "fiber (Lorient_KMA -> Vannes_KBE)-F055",
+    "west edfa in Vannes_KBE to Lorient_KMA",
+    "roadm Vannes_KBE",
+    "trx Vannes_KBE"
+  ],
+  "propagated_spectrum": [
+    {
+      "frequency_hz": 193100000000000.0,
+      "gsnr_db_0p1nm": 28.872265352549004,
+      "gsnr_db_signal_bw": 24.789865699430507,
+      "index": 0,
+      "label": "candidate",
+      "osnr_ase_db_0p1nm": 28.872269594504473,
+      "osnr_ase_db_signal_bw": 24.789869941385973,
+      "osnr_nli_db": 84.89204989401067,
+      "q_margin_db": NaN,
+      "received_power_dbm": -20.0,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    }
+  ],
+  "propagation_log": "",
+  "request": {
+    "candidate_path": [
+      "roadm Lorient_KMA",
+      "roadm Vannes_KBE"
+    ],
+    "destination": "trx Vannes_KBE",
+    "request_id": "spike-001",
+    "source": "trx Lorient_KMA",
+    "spectrum": {
+      "center_frequency_hz": 193100000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "transceiver": {
+      "trx_mode": "QPSK-32GBd-RX",
+      "trx_type": "sdon-lab-trx"
+    },
+    "tx_power_dbm": 0.0
+  },
+  "topology_sha256": "2f0fe7d6f89563153aa1412a1037724eeba664aedf3fd4be5f95b4bbfdfe1274"
+}
