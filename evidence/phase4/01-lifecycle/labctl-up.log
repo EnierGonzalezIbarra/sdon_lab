@@ -1,0 +1,2 @@
+[2026-12-16T18:02:01Z] emulation: started sdon-lab-emulation (REST http://127.0.0.1:8080/nodes in-container; shared netns)
+[2026-12-16T18:02:06Z] emulation: REST ready after ~10s

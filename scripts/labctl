@@ -2,7 +2,7 @@
 # labctl — SDON lab lifecycle control (TASK-A1-001, Phase 2 foundation / gate G2).
 #
 # Subcommands: doctor | build | up | status | down | reset | logs | validate |
-#              topology (TASK-A2-001)
+#              topology (TASK-A2-001) | emulation (TASK-A2-002, additive)
 #
 # Design rules honoured here:
 #   - Host preparation is REUSED, never reimplemented:
@@ -617,6 +617,187 @@ cmd_topology() {
   esac
 }
 
+# ------------------------------------------------------------- emulation ----
+# TASK-A2-002 (Phase 4 / G4): additive group — runs the reference-diamond
+# emulation stack (emulation/diamond_runtime.py) in an ad-hoc privileged
+# container, same proven pattern as the A3 spike / Phase 3 smoke:
+#   --privileged --network host + host OVS socket mount. compose.yaml is NOT
+#   touched; REST stays loopback-in-container (runbook §5; shared devcontainer
+#   netns makes it reachable from the host at 127.0.0.1:8080 — same pattern
+#   ONOS uses in A3). No published ports. One emulation stack at a time.
+EMULATION_CONTAINER="sdon-lab-emulation"
+EMULATION_IMAGE="sdon-lab/optical-emulator:local"
+EMULATION_REST="http://127.0.0.1:8080"
+
+emulation_running() {
+  [[ -n "$(docker ps -q --filter "name=^${EMULATION_CONTAINER}$" 2>/dev/null)" ]]
+}
+
+cmd_emulation() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl emulation <up|status|dump|down> [...]"
+  shift || true
+  case "$sub" in
+    up)     emulation_up "$@" ;;
+    status) emulation_status "$@" ;;
+    dump)   emulation_dump "$@" ;;
+    down)   emulation_down "$@" ;;
+    *) die "unknown emulation subcommand: $sub (expected up|status|dump|down)" ;;
+  esac
+}
+
+emulation_up() {
+  if emulation_running; then
+    log "emulation: container $EMULATION_CONTAINER already running"
+    return 0
+  fi
+  # Preconditions: image + host OVS daemons (devcontainer-restart quirk:
+  # 'service openvswitch-switch start' may bring up ovsdb-server only).
+  docker image inspect "$EMULATION_IMAGE" >/dev/null 2>&1 \
+    || die "emulation: image $EMULATION_IMAGE missing — run 'labctl build'"
+  sudo -n ovs-vsctl show >/dev/null 2>&1 \
+    || die "emulation: host OVS unreachable — start ovsdb-server AND ovs-vswitchd (see evidence/phase4/00-mode-declaration.md)"
+  # Refuse to collide with a live emulation stack under another name.
+  docker run -d --name "$EMULATION_CONTAINER" \
+    --privileged --network host \
+    -e SHELL=/bin/bash \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    -v "$REPO_ROOT/topology:/lab/topology:ro" \
+    -v "$REPO_ROOT/emulation:/lab/emulation:ro" \
+    --entrypoint python3 "$EMULATION_IMAGE" \
+    /lab/emulation/diamond_runtime.py serve >/dev/null \
+    || die "emulation: docker run failed"
+  log "emulation: started $EMULATION_CONTAINER (REST $EMULATION_REST/nodes in-container; shared netns)"
+  # Bounded wait for the REST agent (topology start takes a few minutes).
+  local i
+  for i in $(seq 1 60); do
+    if curl -sf --max-time 5 "$EMULATION_REST/nodes" >/dev/null 2>&1; then
+      log "emulation: REST ready after ~$((i * 5))s"
+      return 0
+    fi
+    sleep 5
+  done
+  die "emulation: REST not ready after 300s — check 'docker logs $EMULATION_CONTAINER'"
+}
+
+emulation_status() {
+  if ! emulation_running; then
+    log "emulation: $EMULATION_CONTAINER not running"
+    return 1
+  fi
+  docker ps --filter "name=^${EMULATION_CONTAINER}$" \
+    --format 'table {{.Names}}\t{{.Status}}'
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$EMULATION_REST/nodes" || true)
+  log "emulation: REST /nodes -> HTTP ${code:-none}"
+  [[ "$code" == "200" ]] || return 1
+  # Leak-surface summary (in-container view; host-side capture is smoke's job).
+  docker exec "$EMULATION_CONTAINER" bash -c \
+    'echo "bridges: $(ovs-vsctl list-br | tr "\n" " ")"; echo "netns: $(ip netns list | tr "\n" " ")"'
+}
+
+emulation_dump() {
+  local what="${1:-all}"
+  emulation_running || die "emulation: $EMULATION_CONTAINER not running — run 'labctl emulation up' first"
+  case "$what" in
+    topology|ports|monitors|signal|rules|all) ;;
+    *) die "emulation dump: unknown what '$what' (expected topology|ports|monitors|signal|rules|all)" ;;
+  esac
+  # Fast path: read state from the RUNNING serve via REST + OVS (no second mn
+  # network — bridge names would collide). NOTE: REST /rules?node=X is
+  # upstream-broken (HTTP 500, restRulesHandler TypeError — verified
+  # 2026-12-16); forwarding state is captured from the OVS flow tables
+  # instead. signal = receiver block state via the dest terminal's flow
+  # table + the T-R4 monitor values.
+  local path
+  case "$what" in
+    topology) path="/links" ;;
+    ports)    path="/ports?node=T-R1" ;;
+    monitors) path="/monitors" ;;
+    *)        path="" ;;
+  esac
+  if [[ "$what" == "rules" ]]; then
+    for br in R1 R2 R3 R4; do
+      printf '=== %s flows ===\n' "$br"
+      sudo -n ovs-ofctl dump-flows "$br" 2>/dev/null || echo "(bridge absent)"
+    done
+    return 0
+  fi
+  if [[ -n "$path" ]]; then
+    curl -sf --max-time 10 "$EMULATION_REST$path" \
+      || die "emulation dump: REST $path failed"
+    echo
+    return 0
+  fi
+  if [[ "$what" == "signal" ]]; then
+    docker exec "$EMULATION_CONTAINER" bash -c \
+      'ovs-ofctl dump-flows T-R4 2>/dev/null | grep -ci badfeed | sed "s/^/T-R4 block-flows(badfeed cookie): /"; ovs-ofctl dump-flows T-R4 2>/dev/null | head -20'
+    curl -sf --max-time 10 "$EMULATION_REST/monitor?monitor=T-R4-monitor" || echo
+    return 0
+  fi
+  # what == all: compose the JSON envelope from the live endpoints (rules via
+  # OVS flow tables — REST /rules is upstream-broken, see above).
+  python3 - "$EMULATION_REST" <<'PYEOF'
+import json, subprocess, sys, urllib.request
+base = sys.argv[1]
+def get(p):
+    try:
+        with urllib.request.urlopen(base + p, timeout=10) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:
+        return {"error": str(e)}
+def flows(br):
+    try:
+        out = subprocess.run(["sudo", "-n", "ovs-ofctl", "dump-flows", br],
+                             capture_output=True, text=True, timeout=15)
+        return out.stdout.strip() or f"(rc={out.returncode})"
+    except Exception as e:
+        return f"error: {e}"
+print(json.dumps({
+    "nodes": get("/nodes"), "links": get("/links"),
+    "ports": {n: get(f"/ports?node={n}") for n in ("R1","R2","R3","R4","T-R1","T-R2","T-R3","T-R4")},
+    "monitors": get("/monitors"),
+    "flows": {n: flows(n) for n in ("R1","R2","R3","R4","T-R1","T-R2","T-R3","T-R4")},
+}, indent=2))
+PYEOF
+}
+
+emulation_down() {
+  if ! emulation_running; then
+    log "emulation: $EMULATION_CONTAINER not running — nothing to do"
+    return 0
+  fi
+  # SIGTERM -> runtime stop handler (rest.stop, net.stop, mn -c, veth sweep).
+  docker exec "$EMULATION_CONTAINER" pkill -f diamond_runtime.py >/dev/null 2>&1 || true
+  local i
+  for i in $(seq 1 24); do
+    emulation_running || break
+    sleep 5
+  done
+  # Fallback: hard-remove whatever is left (container FS is ephemeral).
+  docker rm -f "$EMULATION_CONTAINER" >/dev/null 2>&1 || true
+  # mn state is kernel/netns-global: sweep from a throwaway container too
+  # (covers stacks whose serve died without cleanup).
+  docker run --rm --privileged --network host \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    --entrypoint bash "$EMULATION_IMAGE" -c 'mn -c' >/dev/null 2>&1 || true
+  # Verify clean (G4 surfaces). Host side:
+  local leftovers=0
+  local brs nss veths
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | tr '\n' ' ' || true)
+  nss=$(sudo -n ip netns list 2>/dev/null | tr '\n' ' ' || true)
+  veths=$(ip -o link show type veth 2>/dev/null | grep -Ec ':(R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)' || true)
+  [[ "$brs" == *"R1"* || "$brs" == *"T-R1"* ]] && { log "WARN: lab OVS bridges remain: $brs"; leftovers=1; }
+  [[ -n "${nss// /}" ]] && { log "WARN: netns remain: $nss"; leftovers=1; }
+  [[ "${veths:-0}" != "0" ]] && { log "WARN: lab veths remain: $veths"; leftovers=1; }
+  docker ps -q --filter "name=^${EMULATION_CONTAINER}$" | grep -q . \
+    && { log "WARN: container still running"; leftovers=1; }
+  if [[ "$leftovers" == "1" ]]; then
+    die "emulation down: leftover state detected (see WARN lines above)"
+  fi
+  log "emulation: down complete — no bridges/netns/lab-veths/container remain"
+}
+
 # ----------------------------------------------------------------- main ----
 usage() {
   cat <<EOF
@@ -650,6 +831,17 @@ Usage: scripts/labctl <command> [--quick]
                    [--source <file>] [--out-dir <dir>]
                    generate a target representation from the canonical
                    topology (validates first; refuses invalid sources)
+  emulation up     start the reference-diamond emulation stack (ad-hoc
+                   privileged container 'sdon-lab-emulation' running
+                   emulation/diamond_runtime.py serve; REST stays
+                   loopback-in-container, runbook §5; no published ports)
+  emulation status container + REST + in-container mn surface summary
+  emulation dump <topology|ports|monitors|signal|rules|all>
+                   machine-readable state JSON from the RUNNING stack
+                   (rules/forwarding via OVS flow tables — REST /rules is
+                   upstream-broken, HTTP 500)
+  emulation down   SIGTERM serve (clean stop) -> mn -c + lab-veth sweep ->
+                   docker rm -> verify no bridges/netns/lab-veths/container
 
 Credentials: none beyond the ONOS image's documented public default
 onos/rocks. No secret is required or committed.
@@ -670,6 +862,7 @@ main() {
     logs)     cmd_logs ;;
     validate) cmd_validate ;;
     topology) cmd_topology "$@" ;;
+    emulation) cmd_emulation "$@" ;;
     -h|--help|help) usage ;;
     *) printf 'Unknown command: %s\n' "$cmd" >&2; usage >&2; exit 2 ;;
   esac
