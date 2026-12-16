@@ -1,0 +1,11 @@
+{
+  "restored": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 26.799,
+      "osnr_db": 27.526,
+      "power_db": -32.451
+    }
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 12.0dB> -> <R1-R2-A-R1-R2 16.0dB>"
+}

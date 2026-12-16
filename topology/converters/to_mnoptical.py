@@ -180,7 +180,12 @@ class DiamondTopo(Topo):
         for n in exp["nodes"]:
             if n["class"] != "ROADM":
                 raise ValueError(f"unexpected node class {n['class']!r} in expected graph")
-            self.addSwitch(n["name"], cls=ROADM)
+            # insertion_loss_dB=0.0: the canonical fixture is silent on ROADM
+            # insertion loss (plan §3.2 schema gap, reported to A0); the mnoptical
+            # default (17 dB) would put the reference lightpath out of budget
+            # (gOSNR ~10.5 dB < 20 dB rx threshold). 0 dB keeps it in budget
+            # under the canonical design rule (amp target_gain = span loss).
+            self.addSwitch(n["name"], cls=ROADM, insertion_loss_dB=0.0)
         for t in exp["terminals"]:
             txs = [(tr["name"], tr["power_dbm"] * dBm, tr["band"])
                    for tr in t["transceivers"]]

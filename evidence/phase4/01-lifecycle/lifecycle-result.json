@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "assert": "monitor.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "release.rules_gone",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "release.terminals_released",
+      "detail": "txChannel/failedChannels/rx-tx channels/transceivers all cleared",
+      "pass": true
+    },
+    {
+      "assert": "recreate.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "recreate.gosnr_stable",
+      "detail": "before=26.799 after=26.799",
+      "pass": true
+    },
+    {
+      "assert": "recreate.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    }
+  ],
+  "slot": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  }
+}
