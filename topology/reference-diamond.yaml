@@ -1,0 +1,549 @@
+# topology/reference-diamond.yaml — canonical topology fixture (schema_version 1).
+# TASK-A2-001 (Phase 3 / gate G3). Source of truth for all three target models.
+# Schema: topology/SCHEMA.md. Validation: ./scripts/labctl topology validate <this file>.
+#
+# SYNTHETIC EXPERIMENT INPUTS: node/site structure, span lengths and the fixed-grid
+# slot count are synthetic study inputs per plan §3.1 (not a claim about a real
+# operator network). Physical equipment parameters follow the pinned GNPy 3.0.1
+# example-data baseline (hashes in topology/provenance-baseline.json, mirroring
+# evidence/spikes/gnpy-v3/inputs/SHA256SUMS.txt) plus A4's labelled model set
+# (models/gnpy/eqpt_config_spike.json). Every parameter's provenance record is at
+# the bottom of this file (§3.3 format). No k1/k2/receiver-OSNR/FEC-threshold/BER
+# values are invented here: receiver data lives only in A4's model set (see
+# models/gnpy/README.md; sensitivity-study pointer: evidence/spikes/gnpy-v3/sensitivity/).
+
+schema_version: 1
+topology_id: diamond-v1
+kind: roadm-diamond-with-chord
+description: >
+  Four ROADM sites (R1-R4) with one terminal/transceiver per site, five fiber spans
+  (R1-R2 80 km, R2-R4 80 km, R1-R3 100 km, R3-R4 100 km, R2-R3 40 km chord). The two
+  principal R1->R4 routes (R1-R2-R4 and R1-R3-R4) are intentionally different so
+  impairment-aware routing can choose between alternatives. Fixed-grid spectrum:
+  eight 50 GHz slots in the declared C-band window, single slot per lightpath.
+
+nodes:
+  - id: R1
+    type: roadm
+    site_label: site-r1
+    ports:
+      degrees:
+        - {link: L-R1-R2, port: 1}
+        - {link: L-R1-R3, port: 2}
+      add_drop:
+        - {terminal: T-R1, port: 3}
+  - id: R2
+    type: roadm
+    site_label: site-r2
+    ports:
+      degrees:
+        - {link: L-R1-R2, port: 1}
+        - {link: L-R2-R4, port: 2}
+        - {link: L-R2-R3, port: 3}
+      add_drop:
+        - {terminal: T-R2, port: 4}
+  - id: R3
+    type: roadm
+    site_label: site-r3
+    ports:
+      degrees:
+        - {link: L-R1-R3, port: 1}
+        - {link: L-R3-R4, port: 2}
+        - {link: L-R2-R3, port: 3}
+      add_drop:
+        - {terminal: T-R3, port: 4}
+  - id: R4
+    type: roadm
+    site_label: site-r4
+    ports:
+      degrees:
+        - {link: L-R2-R4, port: 1}
+        - {link: L-R3-R4, port: 2}
+      add_drop:
+        - {terminal: T-R4, port: 3}
+
+terminals:
+  - id: T-R1
+    node: R1
+    wdm_port: 2            # mn convention: eth/packet port = 1 (unused at Phase 3 smoke level)
+    transceivers:
+      - id: XPN-R1-1
+        equipment_profile: sdon-lab-trx
+        supported_modes: [QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd]
+        default_mode: QPSK-32GBd
+        tx_power_dbm: 0.0
+  - id: T-R2
+    node: R2
+    wdm_port: 2
+    transceivers:
+      - id: XPN-R2-1
+        equipment_profile: sdon-lab-trx
+        supported_modes: [QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd]
+        default_mode: QPSK-32GBd
+        tx_power_dbm: 0.0
+  - id: T-R3
+    node: R3
+    wdm_port: 2
+    transceivers:
+      - id: XPN-R3-1
+        equipment_profile: sdon-lab-trx
+        supported_modes: [QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd]
+        default_mode: QPSK-32GBd
+        tx_power_dbm: 0.0
+  - id: T-R4
+    node: R4
+    wdm_port: 2
+    transceivers:
+      - id: XPN-R4-1
+        equipment_profile: sdon-lab-trx
+        supported_modes: [QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd]
+        default_mode: QPSK-32GBd
+        tx_power_dbm: 0.0
+
+links:
+  - id: L-R1-R2
+    directionality: bidirectional
+    endpoints:
+      - {node: R1, port: 1}
+      - {node: R2, port: 1}
+    fiber:
+      fiber_type: SSMF
+      length_km: 80.0
+      loss_db_per_km: 0.2
+      dispersion_ps_nm_km: 16.7
+      dispersion_slope_ps_nm2_km: 0.0
+      effective_area_m2: 8.3e-11
+      pmd_coef: 1.265e-15
+      connector_loss_in_db: 0.0
+      connector_loss_out_db: 0.0
+    amplifier:
+      id: A-R1-R2
+      type: edfa
+      edfa_variety: std_medium_gain
+      gain_db: 16.0
+      gain_range_db: [15.0, 26.0]
+      noise_figure_model: "variable_gain: nf_min 6.0 dB / nf_max 10.0 dB (pinned baseline Edfa.std_medium_gain)"
+      operating_band: C
+  - id: L-R2-R4
+    directionality: bidirectional
+    endpoints:
+      - {node: R2, port: 2}
+      - {node: R4, port: 1}
+    fiber:
+      fiber_type: SSMF
+      length_km: 80.0
+      loss_db_per_km: 0.2
+      dispersion_ps_nm_km: 16.7
+      dispersion_slope_ps_nm2_km: 0.0
+      effective_area_m2: 8.3e-11
+      pmd_coef: 1.265e-15
+      connector_loss_in_db: 0.0
+      connector_loss_out_db: 0.0
+    amplifier:
+      id: A-R2-R4
+      type: edfa
+      edfa_variety: std_medium_gain
+      gain_db: 16.0
+      gain_range_db: [15.0, 26.0]
+      noise_figure_model: "variable_gain: nf_min 6.0 dB / nf_max 10.0 dB (pinned baseline Edfa.std_medium_gain)"
+      operating_band: C
+  - id: L-R1-R3
+    directionality: bidirectional
+    endpoints:
+      - {node: R1, port: 2}
+      - {node: R3, port: 1}
+    fiber:
+      fiber_type: SSMF
+      length_km: 100.0
+      loss_db_per_km: 0.2
+      dispersion_ps_nm_km: 16.7
+      dispersion_slope_ps_nm2_km: 0.0
+      effective_area_m2: 8.3e-11
+      pmd_coef: 1.265e-15
+      connector_loss_in_db: 0.0
+      connector_loss_out_db: 0.0
+    amplifier:
+      id: A-R1-R3
+      type: edfa
+      edfa_variety: std_medium_gain
+      gain_db: 20.0
+      gain_range_db: [15.0, 26.0]
+      noise_figure_model: "variable_gain: nf_min 6.0 dB / nf_max 10.0 dB (pinned baseline Edfa.std_medium_gain)"
+      operating_band: C
+  - id: L-R3-R4
+    directionality: bidirectional
+    endpoints:
+      - {node: R3, port: 2}
+      - {node: R4, port: 2}
+    fiber:
+      fiber_type: SSMF
+      length_km: 100.0
+      loss_db_per_km: 0.2
+      dispersion_ps_nm_km: 16.7
+      dispersion_slope_ps_nm2_km: 0.0
+      effective_area_m2: 8.3e-11
+      pmd_coef: 1.265e-15
+      connector_loss_in_db: 0.0
+      connector_loss_out_db: 0.0
+    amplifier:
+      id: A-R3-R4
+      type: edfa
+      edfa_variety: std_medium_gain
+      gain_db: 20.0
+      gain_range_db: [15.0, 26.0]
+      noise_figure_model: "variable_gain: nf_min 6.0 dB / nf_max 10.0 dB (pinned baseline Edfa.std_medium_gain)"
+      operating_band: C
+  - id: L-R2-R3
+    directionality: bidirectional
+    endpoints:
+      - {node: R2, port: 3}
+      - {node: R3, port: 3}
+    fiber:
+      fiber_type: SSMF
+      length_km: 40.0
+      loss_db_per_km: 0.2
+      dispersion_ps_nm_km: 16.7
+      dispersion_slope_ps_nm2_km: 0.0
+      effective_area_m2: 8.3e-11
+      pmd_coef: 1.265e-15
+      connector_loss_in_db: 0.0
+      connector_loss_out_db: 0.0
+    amplifier:
+      id: A-R2-R3
+      type: edfa
+      edfa_variety: std_low_gain
+      gain_db: 8.0
+      gain_range_db: [8.0, 16.0]
+      noise_figure_model: "variable_gain: nf_min 6.5 dB / nf_max 11.0 dB (pinned baseline Edfa.std_low_gain)"
+      operating_band: C
+
+roadm_model:
+  insertion_loss_db: 0.0     # SYNTHETIC smoke-level assumption (see provenance)
+  equalization: none         # SYNTHETIC: no equalization modelled at this level
+
+spectrum:
+  grid: fixed
+  band: C
+  band_range_hz: [191350000000000, 195100000000000]   # declared C-band window = pinned baseline SI f_min/f_max
+  slot_width_hz: 50000000000
+  channel_spacing_hz: 50000000000
+  slot_count: 8
+  start_frequency_hz: 191350000000000   # center of first slot
+  last_frequency_hz: 191700000000000    # center of eighth slot = start + (slot_count-1)*spacing
+  baud_rate_hz: 32000000000
+  roll_off: 0.15
+  slots_per_lightpath: 1
+  guard_band_policy: >
+    SYNTHETIC fixed-raster policy: slots are contiguous 50 GHz raster positions;
+    no additional guard band is inserted between adjacent slots beyond the raster
+    spacing itself. Occupied bandwidth per lightpath = baud_rate_hz * (1 + roll_off)
+    = 36.8 GHz, which fits inside one 50 GHz slot (validator enforces this).
+    Single slot per lightpath (slots_per_lightpath: 1); flex-grid multi-slot
+    allocation is deferred until fixed-grid RWA is correct (plan §3.1).
+
+traffic:
+  endpoints: [XPN-R1-1, XPN-R2-1, XPN-R3-1, XPN-R4-1]
+  service_rates_bps:
+    QPSK-32GBd: 64000000000
+    QPSK-32GBd-RX: 64000000000
+    QPSK-32GBd-RX-HS: 64000000000
+    QAM16-32GBd: 128000000000
+
+# ---------------------------------------------------------------------------
+# Provenance (plan §3.3). Baseline citation + one record per required physical
+# parameter. Validator-enforced coverage list: topology/converters/canonical.py
+# (REQUIRED_PROVENANCE). source_type enum: gnpy_example | datasheet | standard |
+# paper | synthetic. Synthetic records are study assumptions, NOT vendor data.
+# ---------------------------------------------------------------------------
+provenance:
+  baseline:
+    gnpy_revision: "GNPy v3.0.1 (tag v3.0.1, commit fd32bf544310ac76172224bf2c2054a7d4e6d87a)"
+    hash_manifest: evidence/spikes/gnpy-v3/inputs/SHA256SUMS.txt
+    note: >
+      Baseline hashes (SHA256SUMS.txt): eqpt_config.json fba37c8c...,
+      meshTopologyExampleV2.json 2f0fe7d6..., edfa_example_network.json 1bb9df06...,
+      initial_spectrum1.json 33f6d97d..., meshTopologyExampleV2_services.json ef2bf777...
+      Full record: topology/provenance-baseline.json.
+  records:
+    - parameter: topology.structure
+      scope: all
+      value: "4 ROADM sites R1-R4, 1 terminal per site, 5 spans R1-R2/R2-R4/R1-R3/R3-R4/R2-R3"
+      unit: n/a
+      source_type: synthetic
+      source_url: sdon_ai_agent_handoff_plan.md (Phase 3, §3.1)
+      source_revision: plan at merge 957ee6d
+      uncertainty: >
+        SYNTHETIC experiment inputs per plan §3.1: node structure, span lengths
+        (80/80/100/100/40 km) and the chord are study assumptions, not a claim
+        about a real operator network.
+    - parameter: fiber.length_km
+      scope: all links
+      value: "R1-R2: 80.0, R2-R4: 80.0, R1-R3: 100.0, R3-R4: 100.0, R2-R3: 40.0"
+      unit: km
+      source_type: synthetic
+      source_url: sdon_ai_agent_handoff_plan.md (Phase 3, §3.1 suggested fixture lengths)
+      source_revision: plan at merge 957ee6d
+      uncertainty: >
+        SYNTHETIC experiment inputs (plan §3.1 suggests exactly these lengths).
+        Each link has a distinct length except the two 80 km and two 100 km pairs,
+        which are distinct per plan requirement of two different R1->R4 routes.
+    - parameter: fiber.loss_db_per_km
+      scope: all links
+      value: 0.2
+      unit: dB/km
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/edfa_example_network.json (Span1 loss_coef) and evidence/spikes/gnpy-v3/inputs/meshTopologyExampleV2.json (all fiber params)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hashes 1bb9df06... / 2f0fe7d6..."
+      uncertainty: >
+        Standard SSMF attenuation value used throughout the pinned GNPy example
+        data; no vendor-specific uncertainty model claimed.
+    - parameter: fiber.fiber_type
+      scope: all links
+      value: SSMF
+      unit: n/a
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Fiber section, type_variety SSMF)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Standard single-mode fiber variety of the pinned baseline.
+    - parameter: fiber.dispersion_ps_nm_km
+      scope: all links
+      value: 16.7
+      unit: ps/(nm·km)
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Fiber.SSMF dispersion = 1.67e-05)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: >
+        Unit conversion recorded: GNPy stores dispersion 1.67e-05 s/m^2;
+        1 ps/(nm·km) = 1e-6 s/m^2, so 1.67e-05 s/m^2 = 16.7 ps/(nm·km).
+        Value is the baseline SSMF default, not a measured fiber.
+    - parameter: fiber.dispersion_slope_ps_nm2_km
+      scope: all links
+      value: 0.0
+      unit: ps/(nm^2·km)
+      source_type: synthetic
+      source_url: models/gnpy/README.md + pinned GNPy Fiber model (no slope term)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a)"
+      uncertainty: >
+        MODEL LIMITATION, labelled: the pinned GNPy SSMF fiber model carries no
+        dispersion-slope parameter, so the slope is recorded as 0.0. This is a
+        declared limitation of the baseline model, not a measured value.
+    - parameter: fiber.effective_area_m2
+      scope: all links
+      value: 8.3e-11
+      unit: m^2
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Fiber.SSMF effective_area)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: >
+        Baseline SSMF default (= 83 um^2). The nonlinear coefficient is NOT an
+        independent parameter here: GNPy derives it from effective_area using its
+        fixed n2 = 2.6e-20 m^2/W (gnpy/core/parameters.py, pinned release), so no
+        k-coefficient or gamma value is invented in this project.
+    - parameter: fiber.pmd_coef
+      scope: all links
+      value: 1.265e-15
+      unit: "GNPy internal units as shipped by the baseline (value copied verbatim)"
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Fiber.SSMF pmd_coef)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Baseline SSMF default, verbatim; no independent PMD measurement claimed.
+    - parameter: fiber.connector_loss_db
+      scope: all links
+      value: "in: 0.0, out: 0.0"
+      unit: dB
+      source_type: gnpy_example
+      source_url: "evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Span defaults con_in: 0, con_out: 0)"
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: >
+        Connector/splice margins set to the pinned baseline Span defaults (0.0 dB
+        each end). The edfa example network uses 0.5 dB each end; 0.0 is chosen to
+        match the design defaults the SI reference design runs against.
+    - parameter: amplifier.edfa_variety
+      scope: all links
+      value: "std_medium_gain (80/100 km spans), std_low_gain (40 km span)"
+      unit: n/a
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Edfa section, allowed_for_design varieties)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: >
+        Selection rule (synthetic, recorded): per span choose the baseline
+        allowed_for_design Edfa variety whose [gain_min, gain_flatmax] contains the
+        design gain (span loss). std_medium_gain [15, 26] dB covers 16/20 dB;
+        std_low_gain [8, 16] dB covers 8 dB.
+    - parameter: amplifier.gain_db
+      scope: all links
+      value: "length_km * loss_db_per_km (16.0 / 16.0 / 20.0 / 20.0 / 8.0)"
+      unit: dB
+      source_type: synthetic
+      source_url: derived design rule of this project (single line-compensating EDFA per span)
+      source_revision: n/a
+      uncertainty: >
+        SYNTHETIC design rule: gain equals total span loss so the received power
+        approximates the launch power at the far end. Gains stay inside the cited
+        baseline variety ranges (validator enforces both the rule and the ranges).
+    - parameter: amplifier.gain_range_db
+      scope: all links
+      value: "std_medium_gain [15.0, 26.0]; std_low_gain [8.0, 16.0]"
+      unit: dB
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Edfa gain_min / gain_flatmax)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Baseline variety ranges, verbatim.
+    - parameter: amplifier.noise_figure_db
+      scope: all links
+      value: "std_medium_gain nf_min 6.0 / nf_max 10.0; std_low_gain nf_min 6.5 / nf_max 11.0"
+      unit: dB
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (Edfa nf_min / nf_max of the variable_gain varieties)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: >
+        Baseline variable_gain NF range model (NF interpolated by GNPy across the
+        range); values verbatim from the pinned config.
+    - parameter: amplifier.operating_band
+      scope: all links
+      value: C
+      unit: n/a
+      source_type: synthetic
+      source_url: declared in this fixture; consistent with the baseline SI window 191.35-195.1 THz
+      source_revision: n/a
+      uncertainty: >
+        Band declaration is a study choice (SYNTHETIC label) consistent with the
+        pinned baseline SI f_min/f_max window; schema v1 supports C only.
+    - parameter: roadm_model.insertion_loss_db
+      scope: all
+      value: 0.0
+      unit: dB
+      source_type: synthetic
+      source_url: this fixture (emulation-level assumption)
+      source_revision: n/a
+      uncertainty: >
+        SYNTHETIC smoke-level assumption: the mn-optical ROADM model applies no
+        express-path insertion loss at this level. The GNPy target does NOT apply
+        this value — GNPy ROADMs use the pinned baseline Roadm config defaults
+        (target_pch_out_db -20, add_drop_osnr 38, eqpt_config.json Roadm section).
+        Phase 4 may revise with a cited ROADM model.
+    - parameter: roadm_model.equalization
+      scope: all
+      value: none
+      unit: n/a
+      source_type: synthetic
+      source_url: this fixture (emulation-level assumption)
+      source_revision: n/a
+      uncertainty: "SYNTHETIC: no equalization modelled at Phase 3 level."
+    - parameter: spectrum.band_range_hz
+      scope: all
+      value: "[191350000000000, 195100000000000]"
+      unit: Hz
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI f_min / f_max)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Declared C-band window = pinned baseline SI window, verbatim.
+    - parameter: spectrum.slot_width_hz
+      scope: all
+      value: 50000000000
+      unit: Hz
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI spacing 50 GHz; plan §3.1 example)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: 50 GHz fixed raster per plan §3.1 example; baseline SI spacing.
+    - parameter: spectrum.channel_spacing_hz
+      scope: all
+      value: 50000000000
+      unit: Hz
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI spacing)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Equals slot width in the fixed grid (validator enforces).
+    - parameter: spectrum.start_frequency_hz
+      scope: all
+      value: 191350000000000
+      unit: Hz
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI f_min)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: First slot center = baseline SI f_min; grid extends upward from there.
+    - parameter: spectrum.slot_count
+      scope: all
+      value: 8
+      unit: slots
+      source_type: synthetic
+      source_url: plan §3.1 ("eight 50 GHz slots in a declared C-band frequency range")
+      source_revision: plan at merge 957ee6d
+      uncertainty: SYNTHETIC experiment input (plan §3.1 example count).
+    - parameter: spectrum.baud_rate_hz
+      scope: all
+      value: 32000000000
+      unit: Hz (baud/symbol rate)
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI baud_rate) + models/gnpy/eqpt_config_spike.json (sdon-lab-trx modes)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); A4 model set sha256 df18f400..."
+      uncertainty: Baseline SI baud rate; all sdon-lab-trx modes run at 32 GBd.
+    - parameter: spectrum.roll_off
+      scope: all
+      value: 0.15
+      unit: dimensionless
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI roll_off; sdon-lab-trx modes)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Baseline roll-off value, verbatim.
+    - parameter: spectrum.slots_per_lightpath
+      scope: all
+      value: 1
+      unit: slots
+      source_type: synthetic
+      source_url: plan §3.1 ("Use a single slot per lightpath initially")
+      source_revision: plan at merge 957ee6d
+      uncertainty: SYNTHETIC policy per plan §3.1; flex-grid deferred.
+    - parameter: spectrum.guard_band_policy
+      scope: all
+      value: "contiguous 50 GHz raster; no extra guard band; occupied BW 36.8 GHz fits one slot"
+      unit: n/a
+      source_type: synthetic
+      source_url: this fixture (declared policy)
+      source_revision: n/a
+      uncertainty: >
+        SYNTHETIC declared policy. Occupied bandwidth = baud_rate_hz*(1+roll_off)
+        = 36.8 GHz <= 50 GHz slot width (validator-enforced). Real-system guard-band
+        planning is out of scope at this level.
+    - parameter: terminals.tx_power_dbm
+      scope: all terminals
+      value: 0.0
+      unit: dBm
+      source_type: gnpy_example
+      source_url: evidence/spikes/gnpy-v3/inputs/eqpt_config.json (SI power_dbm 0 / tx_power_dbm 0)
+      source_revision: "GNPy v3.0.1 (fd32bf544310ac76172224bf2c2054a7d4e6d87a); SHA256SUMS.txt hash fba37c8c..."
+      uncertainty: Baseline SI launch power per channel; matches mn example convention (0 dBm).
+    - parameter: transceivers.equipment_profile
+      scope: all transceivers
+      value: sdon-lab-trx
+      unit: n/a
+      source_type: gnpy_example
+      source_url: models/gnpy/eqpt_config_spike.json (Transceiver type_variety sdon-lab-trx, added by A4 make_eqpt_spike.py on the pinned baseline)
+      source_revision: "A4 model set sha256 df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4; base eqpt_config.json fba37c8c..."
+      uncertainty: >
+        Project transceiver profile of the A4 pinned model set. Its detailed_rx
+        constants (k1/k2/BER-threshold/SNR refs) come from the pinned GNPy v3.0.1
+        release test fixture or are labelled SYNTHETIC -HS variants — see
+        models/gnpy/README.md. NO receiver parameters are invented in this fixture.
+        Sensitivity study: evidence/spikes/gnpy-v3/sensitivity/ (A4).
+    - parameter: transceivers.supported_modes
+      scope: all transceivers
+      value: "[QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd]"
+      unit: n/a
+      source_type: gnpy_example
+      source_url: models/gnpy/eqpt_config_spike.json (sdon-lab-trx mode list)
+      source_revision: "A4 model set sha256 df18f400...; base eqpt_config.json fba37c8c..."
+      uncertainty: >
+        Mode names copied from the A4 model set. The -RX modes carry the pinned
+        v3.0.1 fixture detailed_rx values; -RX-HS is A4's labelled SYNTHETIC
+        high-sensitivity variant (see models/gnpy/README.md). Pre-FEC BER threshold
+        0.068 (linear) names its source there: the pinned v3.0.1 release test
+        fixture — not an invented value.
+    - parameter: traffic.service_rates_bps
+      scope: all traffic
+      value: "QPSK modes 64000000000 bit/s; QAM16-32GBd 128000000000 bit/s"
+      unit: bit/s
+      source_type: gnpy_example
+      source_url: models/gnpy/eqpt_config_spike.json (sdon-lab-trx mode bit_rate values)
+      source_revision: "A4 model set sha256 df18f400...; base eqpt_config.json fba37c8c..."
+      uncertainty: Copied from the cited equipment profile mode bit_rate values (no independent rate claims).

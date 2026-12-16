@@ -1,0 +1,28 @@
+# TASK-A2-001 cleanup verification: 2026-12-16T15:08:49Z
+
+$ docker ps -a --format "{{.Names}} {{.Image}} {{.Status}}"
+(empty above = no leftover containers; a2-mn-probe/probe2/smoke all ran --rm)
+
+$ ip netns list
+(empty above = no leftover network namespaces)
+
+$ ovs-vsctl list-br
+ovs-vsctl: unix:/var/run/openvswitch/db.sock: database connection failed (Permission denied)
+(expected: only pre-existing lab OVS bridges, if any)
+
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+cf93cd2de713   bridge    bridge    local
+620d445001f7   host      host      local
+21b1338a5a3c   none      null      local
+
+## ovs-vsctl with sudo (socket is root-owned):
+$ sudo ovs-vsctl list-br
+(expected: none / no lab bridges leaked by the smoke run)
+
+$ ls /var/run/openvswitch/
+db.sock
+ovs-vswitchd.21075.ctl
+ovs-vswitchd.pid
+ovsdb-server.21061.ctl
+ovsdb-server.pid
