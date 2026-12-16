@@ -218,7 +218,10 @@ links:
       operating_band: C
 
 roadm_model:
-  insertion_loss_db: 0.0     # SYNTHETIC smoke-level assumption (see provenance)
+  # Explicit ROADM assumptions per plan §3.2 / A0 ruling TASK-A2-003: the
+  # mn-optical generator READS insertion_loss_db from here (no hidden
+  # generator default); v1 declares one uniform value for all ROADM sites.
+  insertion_loss_db: 0.0     # SYNTHETIC lab assumption (provenance record below)
   equalization: none         # SYNTHETIC: no equalization modelled at this level
 
 spectrum:
@@ -414,14 +417,23 @@ provenance:
       value: 0.0
       unit: dB
       source_type: synthetic
-      source_url: this fixture (emulation-level assumption)
-      source_revision: n/a
+      source_url: evidence/phase4/00-mode-declaration.md (finding 5) + sdon_ai_agent_handoff_plan.md §3.2
+      source_revision: "A0 ruling TASK-A2-003 (Phase 4 follow-up); mn-optical pin 7ba048f Roadm default insertion_loss_dB=17"
       uncertainty: >
-        SYNTHETIC smoke-level assumption: the mn-optical ROADM model applies no
-        express-path insertion loss at this level. The GNPy target does NOT apply
-        this value — GNPy ROADMs use the pinned baseline Roadm config defaults
-        (target_pch_out_db -20, add_drop_osnr 38, eqpt_config.json Roadm section).
-        Phase 4 may revise with a cited ROADM model.
+        SYNTHETIC lab assumption, made explicit per A0 ruling TASK-A2-003
+        (plan §3.2 requires the schema to carry ROADM insertion-loss
+        assumptions). Rationale: the mn-optical Roadm default (17 dB
+        insertion loss, pin 7ba048f) puts the reference lightpath OUT of
+        power budget (measured gOSNR ~10.5 dB < 20 dB receiver threshold,
+        receiver blocks); 0.0 dB keeps it in budget under the canonical
+        design rule (amp target_gain = span loss) — measured gOSNR 26.799 dB
+        (evidence/phase4/01-lifecycle/summary.json). Declared here so the
+        value is a fixture parameter the generators READ, not a hidden
+        generator default. The GNPy target does NOT apply this value — GNPy
+        ROADMs use the pinned baseline Roadm config defaults (target_pch_out_db
+        -20, add_drop_osnr 38, eqpt_config.json Roadm section). A cited
+        vendor/datasheet ROADM loss model, if ever required, replaces this
+        record (schema change; A0-gated).
     - parameter: roadm_model.equalization
       scope: all
       value: none

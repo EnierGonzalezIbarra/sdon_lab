@@ -180,12 +180,16 @@ class DiamondTopo(Topo):
         for n in exp["nodes"]:
             if n["class"] != "ROADM":
                 raise ValueError(f"unexpected node class {n['class']!r} in expected graph")
-            # insertion_loss_dB=0.0: the canonical fixture is silent on ROADM
-            # insertion loss (plan §3.2 schema gap, reported to A0); the mnoptical
-            # default (17 dB) would put the reference lightpath out of budget
-            # (gOSNR ~10.5 dB < 20 dB rx threshold). 0 dB keeps it in budget
-            # under the canonical design rule (amp target_gain = span loss).
-            self.addSwitch(n["name"], cls=ROADM, insertion_loss_dB=0.0)
+            # insertion_loss_dB comes from the FIXTURE (roadm_model.
+            # insertion_loss_db, read at generation time — TASK-A2-003: no
+            # hidden generator default). The declared value 0.0 dB is a
+            # SYNTHETIC lab assumption with a §3.3 provenance record: the
+            # mnoptical default (17 dB, pin 7ba048f) puts the reference
+            # lightpath out of budget (gOSNR ~10.5 < 20 dB rx threshold);
+            # 0 dB keeps it in budget under the canonical design rule
+            # (amp target_gain = span loss). See
+            # evidence/phase4/00-mode-declaration.md (finding 5).
+            self.addSwitch(n["name"], cls=ROADM, insertion_loss_dB=@@ROADM_IL@@)
         for t in exp["terminals"]:
             txs = [(tr["name"], tr["power_dbm"] * dBm, tr["band"])
                    for tr in t["transceivers"]]
@@ -401,6 +405,9 @@ def render_script(doc: dict, source_path: str | Path) -> str:
         .replace("@@SOURCE_SV@@", str(doc["schema_version"]))
         .replace("@@SOURCE_SHA@@", sha256_file(source_path))
         .replace("@@MN_PIN@@", "7ba048f4b91413baf1e0e916fa4d2bc3d963bea7")
+        # TASK-A2-003: ROADM insertion loss is a FIXTURE field (roadm_model),
+        # not a generator constant — repr() keeps a valid Python float literal.
+        .replace("@@ROADM_IL@@", repr(float(doc["roadm_model"]["insertion_loss_db"])))
         .replace("@@EMBEDDED@@", embedded)
     )
 

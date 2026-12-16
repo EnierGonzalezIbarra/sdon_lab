@@ -161,6 +161,19 @@ def test_missing_provenance_bad_source_type(mutated):
     assert "missing_provenance" in classes_of(errors)
 
 
+def test_missing_roadm_insertion_loss_provenance(mutated):
+    # TASK-A2-003: roadm_model.insertion_loss_db is an explicit field with a
+    # REQUIRED provenance record — deleting the record must fail validation.
+    mutated["provenance"]["records"] = [
+        r
+        for r in mutated["provenance"]["records"]
+        if r["parameter"] != "roadm_model.insertion_loss_db"
+    ]
+    errors = validate_topology(mutated)
+    assert "missing_provenance" in classes_of(errors)
+    assert any("roadm_model.insertion_loss_db" in e for e in errors)
+
+
 def test_unrepresentable_target_name(mutated):
     mutated["nodes"][0]["id"] = "R1 site!"  # space + punctuation: not mn/GNPy/ONOS-safe
     errors = validate_topology(mutated)

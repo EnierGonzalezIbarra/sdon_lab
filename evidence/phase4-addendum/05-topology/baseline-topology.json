@@ -1,0 +1,532 @@
+{
+  "links": [
+    {
+      "endpoints": [
+        [
+          "H-R1",
+          0
+        ],
+        [
+          "T-R1",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R2",
+          0
+        ],
+        [
+          "T-R2",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R3",
+          0
+        ],
+        [
+          "T-R3",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "endpoints": [
+        [
+          "H-R4",
+          0
+        ],
+        [
+          "T-R4",
+          1
+        ]
+      ],
+      "type": "Link"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          1
+        ],
+        [
+          "R2",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R1-R2-A-R1-R2",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        },
+        {
+          "direction": "R2->R1",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R1-A-R1-R2",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          2
+        ],
+        [
+          "R3",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R1-R3-A-R1-R3",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        },
+        {
+          "direction": "R3->R1",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R1-A-R1-R3",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R1",
+          3
+        ],
+        [
+          "T-R1",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R1->T-R1",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R1->R1",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          3
+        ],
+        [
+          "R3",
+          3
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R3-A-R2-R3",
+                "target_gain_db": 8.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 40000.0
+            }
+          ]
+        },
+        {
+          "direction": "R3->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R2-A-R2-R3",
+                "target_gain_db": 8.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 40000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          2
+        ],
+        [
+          "R4",
+          1
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->R4",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R2-R4-A-R2-R4",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        },
+        {
+          "direction": "R4->R2",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R4-R2-A-R2-R4",
+                "target_gain_db": 16.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 80000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R2",
+          4
+        ],
+        [
+          "T-R2",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R2->T-R2",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R2->R2",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R3",
+          2
+        ],
+        [
+          "R4",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R3->R4",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R3-R4-A-R3-R4",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        },
+        {
+          "direction": "R4->R3",
+          "segments": [
+            {
+              "amplifier": {
+                "name": "R4-R3-A-R3-R4",
+                "target_gain_db": 20.0
+              },
+              "fibre_type": "SMF",
+              "length_m": 100000.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R3",
+          4
+        ],
+        [
+          "T-R3",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R3->T-R3",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R3->R3",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    },
+    {
+      "bidirectional": true,
+      "endpoints": [
+        [
+          "R4",
+          3
+        ],
+        [
+          "T-R4",
+          2
+        ]
+      ],
+      "spans": [
+        {
+          "direction": "R4->T-R4",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        },
+        {
+          "direction": "T-R4->R4",
+          "segments": [
+            {
+              "amplifier": null,
+              "fibre_type": "SMF",
+              "length_m": 1.0
+            }
+          ]
+        }
+      ],
+      "type": "OpticalLink"
+    }
+  ],
+  "nodes": [
+    {
+      "class": "Host",
+      "name": "H-R1",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R2",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R3",
+      "ports": {}
+    },
+    {
+      "class": "Host",
+      "name": "H-R4",
+      "ports": {}
+    },
+    {
+      "class": "ROADM",
+      "name": "R1",
+      "ports": {
+        "1": "R1-wdm1",
+        "2": "R1-wdm2",
+        "3": "R1-wdm3"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R2",
+      "ports": {
+        "1": "R2-wdm1",
+        "2": "R2-wdm2",
+        "3": "R2-wdm3",
+        "4": "R2-wdm4"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R3",
+      "ports": {
+        "1": "R3-wdm1",
+        "2": "R3-wdm2",
+        "3": "R3-wdm3",
+        "4": "R3-wdm4"
+      }
+    },
+    {
+      "class": "ROADM",
+      "name": "R4",
+      "ports": {
+        "1": "R4-wdm1",
+        "2": "R4-wdm2",
+        "3": "R4-wdm3"
+      }
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R1",
+      "ports": {
+        "1": "T-R1-eth1",
+        "2": "T-R1-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R1-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R2",
+      "ports": {
+        "1": "T-R2-eth1",
+        "2": "T-R2-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R2-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R3",
+      "ports": {
+        "1": "T-R3-eth1",
+        "2": "T-R3-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R3-1",
+          "power_w": 0.001
+        }
+      ]
+    },
+    {
+      "class": "Terminal",
+      "name": "T-R4",
+      "ports": {
+        "1": "T-R4-eth1",
+        "2": "T-R4-wdm2"
+      },
+      "transceivers": [
+        {
+          "id": 0,
+          "name": "XPN-R4-1",
+          "power_w": 0.001
+        }
+      ]
+    }
+  ],
+  "source_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+  "topology_id": "diamond-v1"
+}
