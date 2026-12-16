@@ -1,0 +1,10 @@
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+libyang[0]: Node "source_topology" not found as a child of "topology" node. (path: Data location "/gnpy-network-topology:topology", line number 1.)
+CONTROL OK: unmodified network JSON loads: 28 elements
+CONFIRMED REJECTION: mutated network JSON rejected by libyang validation:
+  (ErrorWithCode("Can't parse data: LY_EVALID"), [ErrorMessage(what='Node "source_topology" not found as a child of "topology" node.', where='Data location "/gnpy-network-topology:topology", line number 1.')])
+  => source topology identity lives in the sidecar provenance file (SCHEMA.md §4.1)
+PROBE_EXIT=0

@@ -1,0 +1,14 @@
+# TASK-A2-001 host tooling note (2026-12-16T15:10:11Z)
+
+Host prerequisites for the topology test suite (recorded per runbook §7 convention):
+
+- Repaired a stale interrupted dpkg state FIRST: `sudo dpkg --configure -a`
+  (verified scripts/preflight-ubuntu.sh does NOT run host apt/dpkg — only
+   inside disposable containers — so this repair cannot affect host qualification)
+
+- Installed via apt (no pip, no venv):
+ii  python3-pytest 7.4.4-1       all          Simple, powerful testing in Python3
+ii  python3-yaml   6.0.1-2build2 amd64        YAML parser and emitter for Python3
+yaml 6.0.1 | pytest 7.4.4
+
+- Nothing was installed for the converters themselves beyond the stdlib + PyYAML.

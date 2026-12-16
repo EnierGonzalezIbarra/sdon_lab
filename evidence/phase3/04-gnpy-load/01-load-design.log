@@ -1,0 +1,9 @@
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+STEP 1 OK: equipment loaded from /lab/repo/models/gnpy/eqpt_config_spike.json
+STEP 2 OK: network loaded from /lab/repo/topology/generated/gnpy/reference-diamond.network.json: 28 elements {'Edfa': 10, 'Fiber': 10, 'Roadm': 4, 'Transceiver': 4}, 38 connections
+STEP 3 OK: designed_network (SI-reference design) completed
+GNPY LOAD RESULT: PASS
+GNPY_EXIT=0
