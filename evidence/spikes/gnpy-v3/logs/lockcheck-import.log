@@ -1,0 +1,6 @@
+# lock verification: fresh venv at /tmp/opencode/lockcheck-venv,
+# all packages installed from qot/requirements.lock.txt (hash-verified),
+# then v3-correct import check against the LOCKED env:
+2026-12-16T02:58:13Z
+lock import OK; gnpy 3.0.1
+exit=0

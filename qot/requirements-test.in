@@ -1,0 +1,4 @@
+# Test-only dependencies for the QoT validation suite (plan 6.5).
+# Deliberately NOT part of qot/requirements.lock.txt (runtime lock stays minimal).
+# Install: uv pip install -r qot/requirements-test.lock.txt
+pytest>=8.0
