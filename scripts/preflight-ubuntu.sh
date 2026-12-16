@@ -178,10 +178,12 @@ if [[ $QUICK -eq 1 ]]; then
   skip "Mininet-Optical isolated source install" "--quick requested; full preflight required before suitability decision"
 elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   log "Building/testing Mininet-Optical in disposable privileged Ubuntu container"
-  # sudo: upstream makefile invokes sudo; PIP_BREAK_SYSTEM_PACKAGES: Ubuntu 24.04
-  # marks the system Python externally managed (PEP 668); a container-local system
-  # Python is the intended install target here.
-  MN_CMD="set -e; export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq git make sudo python3 python3-pip python3-dev build-essential iproute2 iputils-ping openvswitch-switch; export PIP_BREAK_SYSTEM_PACKAGES=1; git clone --depth 1 --branch '$MININET_OPTICAL_REF' '$MININET_OPTICAL_REPO' /opt/mininet-optical; cd /opt/mininet-optical; make depend; make install; python3 -c 'import mnoptical; print(mnoptical.__file__)'"
+  # sudo: upstream makefile invokes sudo (absent in bare ubuntu:24.04).
+  # PEP 668: Ubuntu 24.04 marks system Python externally managed; the makefile
+  # calls `sudo pip`, which strips PIP_BREAK_SYSTEM_PACKAGES env vars, so the
+  # EXTERNALLY-MANAGED marker itself is removed (standard container practice;
+  # the container-local system Python is the intended install target here).
+  MN_CMD="set -e; export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq git make sudo python3 python3-pip python3-dev build-essential iproute2 iputils-ping openvswitch-switch; rm -f /usr/lib/python3.*/EXTERNALLY-MANAGED; git clone --depth 1 --branch '$MININET_OPTICAL_REF' '$MININET_OPTICAL_REPO' /opt/mininet-optical; cd /opt/mininet-optical; make depend; make install; python3 -c 'import mnoptical; print(mnoptical.__file__)'"
   if docker run --rm --privileged --network host ubuntu:24.04 bash -lc "$MN_CMD"; then
     pass "Mininet-Optical isolated source install" "make depend/install and import mnoptical succeeded"
   else
