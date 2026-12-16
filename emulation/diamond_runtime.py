@@ -61,12 +61,19 @@ ARTIFACT = os.environ.get(
 )
 
 TOPOLOGY_ID = "diamond-v1"
-# Fixture identity, pinned for evidence output. TASK-A2-003 note: this
-# hardcode went stale on the first fixture change (ROADM insertion-loss
-# schema fix) — A0 ruling required updating it here; the durable fix is to
-# derive it from the loaded artifact (artifact carries SOURCE_SHA256), which
-# is proposed as a follow-up. Until then, keep in sync on fixture changes.
-SOURCE_SHA256 = "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+
+# Canonical fixture — the live source of truth for source identity. Override
+# for host-side tooling (mirrors PHASE4_MN_ARTIFACT).
+FIXTURE = os.environ.get(
+    "PHASE4_FIXTURE",
+    "/lab/topology/reference-diamond.yaml",
+)
+
+# Derived at load_artifact() time (TASK-A2-004): the live fixture's SHA-256,
+# verified equal to the hash embedded in the generated artifact. NO hardcoded
+# fixture hash lives here — a pinned constant went stale on the TASK-A2-003
+# fixture change; A0 ruling: derive, don't hardcode.
+SOURCE_SHA256 = None
 
 # Phase 4 packet-side scaffolding (NOT canonical topology — documented):
 # one host per terminal site, explicit IPs, attached at terminal eth port 1.
@@ -163,9 +170,64 @@ def cleanup_lab_veths():
 # --------------------------------------------------------------------------
 
 
+def verify_source_identity(fixture_path=None, artifact_path=None):
+    """TASK-A2-004 derived source-identity check (replaces a hardcoded hash).
+
+    Computes the SHA-256 of the LIVE canonical fixture and asserts the
+    generated mn artifact embeds that SAME hash (the artifact's
+    SOURCE_SHA256 constant). Meaningful direction: artifact-embedded ==
+    live fixture — comparing the artifact against itself would be vacuous.
+
+    Returns the live fixture hash; raises RuntimeError with a clear message
+    on drift or a missing/unreadable identity.
+    """
+    import hashlib
+    import re
+
+    fixture_path = fixture_path or FIXTURE
+    artifact_path = artifact_path or ARTIFACT
+    try:
+        with open(fixture_path, "rb") as f:
+            live = hashlib.sha256(f.read()).hexdigest()
+    except OSError as e:
+        raise RuntimeError(
+            f"source-identity check: fixture not readable: {fixture_path} ({e})"
+        )
+    try:
+        with open(artifact_path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError as e:
+        raise RuntimeError(
+            f"source-identity check: artifact not readable: {artifact_path} ({e})"
+        )
+    m = re.search(r'^SOURCE_SHA256 = "([0-9a-f]{64})"', text, re.M)
+    if not m:
+        raise RuntimeError(
+            f"source-identity check: artifact {artifact_path} embeds no "
+            "SOURCE_SHA256 constant — regenerate the artifacts"
+        )
+    embedded = m.group(1)
+    if embedded != live:
+        raise RuntimeError(
+            f"source-identity drift: live fixture {fixture_path} sha256 "
+            f"{live} != artifact-embedded {embedded} ({artifact_path}) — "
+            "regenerate: ./scripts/labctl topology generate --target "
+            "mininet-optical"
+        )
+    return live
+
+
 def load_artifact():
     if not os.path.exists(ARTIFACT):
         print(f"FATAL: generated mn artifact not found: {ARTIFACT}", flush=True)
+        sys.exit(2)
+    # TASK-A2-004: derived source-identity check BEFORE the (slow) artifact
+    # import — the live fixture hash must equal the artifact-embedded hash.
+    global SOURCE_SHA256
+    try:
+        SOURCE_SHA256 = verify_source_identity()
+    except RuntimeError as e:
+        print(f"FATAL: {e}", flush=True)
         sys.exit(2)
     spec = importlib.util.spec_from_file_location("phase4_mn_artifact", ARTIFACT)
     mod = importlib.util.module_from_spec(spec)
