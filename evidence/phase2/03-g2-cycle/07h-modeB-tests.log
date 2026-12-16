@@ -1,0 +1,119 @@
+# Mode B discriminating test 1: plain restart of the broken container (warm cache, same volume)
+# Captured: 2026-12-16T05:12:00Z
+
+sdon-lab-onos-1
+REST NOT ready after restart (last: 404)
+
+## WebAppPublisher errors this boot:
+2
+
+# Mode B test E1: purge data/cache (felix cache + state.json), keep db/log/etc
+# Captured: 2026-12-16T05:14:21Z
+
+## cache dir BEFORE purge:
+bundle0
+bundle1
+bundle10
+bundle100
+bundle101
+bundle102
+bundle103
+bundle104
+bundle105
+bundle106
+109M	/var/lib/docker/volumes/sdon-lab_onos_state/_data/cache
+
+## bundle213 (emulatorConfig jar) still cached?:
+absent
+
+stopped
+cache purged
+REST READY after cache purge: HTTP 200 (poll 8)
+
+# Mode B mechanism: karaf.log boot-segment diff (last broken boot 05:12 vs healthy boot 05:14+)
+# Captured: 2026-12-16T05:16:02Z
+
+## LoginService / JAAS lines, healthy boot (since 05:14):
+java.lang.IllegalStateException: No LoginService for org.eclipse.jetty.security.authentication.BasicAuthenticator@48c2a75e in ConstraintSecurityHandler@7d5edda{STARTING}
+	at org.eclipse.jetty.security.authentication.LoginAuthenticator.setConfiguration(LoginAuthenticator.java:92) ~[?:?]
+java.lang.IllegalStateException: No LoginService for org.eclipse.jetty.security.authentication.FormAuthenticator@3627deec in ConstraintSecurityHandler@1c58550c{STARTING}
+	at org.eclipse.jetty.security.authentication.LoginAuthenticator.setConfiguration(LoginAuthenticator.java:92) ~[?:?]
+2026-12-16T05:03:57,043 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Unregistering commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:04:01,810 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Registering commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:04:01,815 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Updating commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:04:01,819 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Updating commands for bundle org.apache.karaf.jaas.command/4.2.9
+(above = healthy boot)
+
+## same lines, broken boot window 05:12:0x-05:13:5x:
+2026-12-16T05:12:04,035 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Unregistering commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:12:08,901 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Registering commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:12:08,905 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Updating commands for bundle org.apache.karaf.jaas.command/4.2.9
+2026-12-16T05:12:08,910 | INFO  | FelixStartLevel  | CommandExtension                 | 50 - org.apache.karaf.shell.core - 4.2.9 | Updating commands for bundle org.apache.karaf.jaas.command/4.2.9
+
+## healthy boot: WebAppPublisher / deploying lines:
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.unregister(WebAppPublisher.java:257) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.removedService(WebAppPublisher.java:215) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.removedService(WebAppPublisher.java:129) [!/:?]
+2026-12-16T05:14:31,582 | INFO  | paxweb-config-2-thread-1 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context DefaultHttpContext [bundle=org.apache.karaf.webconsole.console [54], contextID=custom], with context-name: 
+2026-12-16T05:14:35,571 | INFO  | paxweb-extender-1-thread-1 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context WebAppHttpContext{org.onosproject.onos-rest - 197}, with context-name: onos/v1
+2026-12-16T05:14:51,279 | INFO  | paxweb-extender-1-thread-1 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context WebAppHttpContext{org.onosproject._onos-gui2-base-jar - 199}, with context-name: onos/ui
+
+## broken boot 05:12-05:13: same:
+2026-12-16T05:12:11,254 | INFO  | paxweb-config-2-thread-1 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context DefaultHttpContext [bundle=org.apache.karaf.webconsole.console [54], contextID=custom], with context-name: 
+2026-12-16T05:12:25,558 | INFO  | paxweb-extender-1-thread-1 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context WebAppHttpContext{org.onosproject.onos-rest - 197}, with context-name: onos/v1
+2026-12-16T05:12:26,050 | INFO  | paxweb-extender-1-thread-2 | HttpServiceContext               | 105 - org.ops4j.pax.web.pax-web-jetty - 7.2.16 | registering context WebAppHttpContext{org.onosproject._onos-gui2-base-jar - 198}, with context-name: onos/ui
+2026-12-16T05:12:26,341 | ERROR | paxweb-extender-1-thread-1 | WebAppPublisher                  | 103 - org.ops4j.pax.web.pax-web-extender-war - 7.2.16 | Error deploying web application
+2026-12-16T05:12:26,339 | ERROR | paxweb-extender-1-thread-2 | WebAppPublisher                  | 103 - org.ops4j.pax.web.pax-web-extender-war - 7.2.16 | Error deploying web application
+
+# Mode B format-hypothesis retest — step A: reinstall OARs, labctl down, capture karaf-written state
+# Captured: 2026-12-16T05:17:00Z
+
+cp roadm OK
+cp emulatorConfig OK
+roadm state: ACTIVE
+emulatorConfig state: ACTIVE
+
+## state.json format check (original karaf-written):
+{"bootDone":true,"checksums":{"146":48571107,"203":1003239025},"features":{"root":["feature:kar/[4.2.9,4.2.9]","feature:config/[4.2.9,4.2.9]","feature:framework/[4.2.9,4.2.9]","feature:onos-drivers-op
+mvn:org.onosproject.emulatorConfig/emulatorConfig-app/1.0-SNAPSHOT/xml/features
+mvn:org.onosproject/onos-drivers-opticalemulator-roadm/2.7.0/xml/features
+
+## labctl down (uninstall-on-down):
+[2026-12-16T05:17:05Z] down: uninstalled org.onosproject.emulatorConfig.app (HTTP 204)
+[2026-12-16T05:17:05Z] down: uninstalled org.onosproject.drivers.opticalemulator.roadm (HTTP 204)
+[2026-12-16T05:17:05Z] down: store verified clean of lab-app records (next boot will not re-resolve them)
+[2026-12-16T05:17:16Z] down complete (named volumes kept — use 'labctl reset' for a clean state; lab-app records removed so the next 'up' boots clean and re-installs the OARs)
+DOWN_EXIT=0
+
+## state.json AFTER down (lab entries present?):
+1
+
+## labctl up (expect Mode A failure):
+UP_REPRO_EXIT=1
+ Container sdon-lab-prometheus-1  Healthy
+ Container sdon-lab-grafana-1  Healthy
+container sdon-lab-onos-1 is unhealthy
+
+# Mode B format-hypothesis retest — step B: confirm Mode A signature, then COMPACT-format surgical edit
+# Captured: 2026-12-16T05:27:02Z
+
+## failure signature (expect Mode A feature-resolution errors):
+Error resolving artifact org.onosproject.emulatorConfig:emulatorConfig-app
+Error resolving artifact org.onosproject:onos-drivers-opticalemulator-roadm
+
+## graceful stop:
+sdon-lab-onos-1
+
+real	0m3.399s
+user	0m0.019s
+sys	0m0.015s
+
+## compact edit (separators=(',',':') — karaf's own format):
+removing: ['mvn:org.onosproject.emulatorConfig/emulatorConfig-app/1.0-SNAPSHOT/xml/features', 'mvn:org.onosproject/onos-drivers-opticalemulator-roadm/2.7.0/xml/features']
+repositories: 174 | bytes: 16624 | compact check (no ", "): True
+
+## start + poll REST (max 150s):
+REST NOT ready after compact edit (last: 404) -> Mode B is GENUINE cache poison, not a spacing artifact
+
+## LoginService errors this boot:
+2

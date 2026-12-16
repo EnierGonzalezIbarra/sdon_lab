@@ -1,0 +1,20 @@
+# §8 Final clean-state verification (independent checks, NOT labctl self-verification)
+# Captured: 2026-12-16T14:43:30Z
+
+## 1. docker ps -a --filter name=sdon-lab (expect: no containers):
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+## 2. docker volume ls --filter name=sdon-lab (expect: no volumes):
+DRIVER    VOLUME NAME
+
+## 3. ovs bridges (expect: no lab-* bridges):
+(exit=0)
+
+## 4. netns (expect: no lab netns):
+
+## 5. published-port listeners (expect: none on 8181/8101/8080/8077/9090/3000):
+NO LISTENERS on lab ports
+
+## 6. leftover lab images? (local build images are DELIVERABLES, kept):
+sdon-lab/gnpy:local
+sdon-lab/optical-emulator:local

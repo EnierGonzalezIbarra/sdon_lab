@@ -1,0 +1,58 @@
+# DECISIVE TEST: does removing the emulatorConfig entry from karaf state.json fix the boot?
+# Captured: 2026-12-16T05:01:01Z
+
+## 1. Graceful stop (daemon mode, java=PID1):
+sdon-lab-onos-1
+
+real	0m3.366s
+user	0m0.023s
+sys	0m0.016s
+
+## 2. Volume mountpoint: /var/lib/docker/volumes/sdon-lab_onos_state/_data
+## 3. emulatorConfig occurrences in state.json:
+grep: /var/lib/docker/volumes/sdon-lab_onos_state/_data/apache-karaf-4.2.9/data/cache/bundle11/data/state.json: Permission denied
+0
+## 3b. repositories array entries mentioning it:
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+PermissionError: [Errno 13] Permission denied: '/var/lib/docker/volumes/sdon-lab_onos_state/_data/apache-karaf-4.2.9/data/cache/bundle11/data/state.json'
+# (cont.) DECISIVE EDIT + BOOT TEST
+## 4. Backup state.json to evidence:
+-rw-r--r-- 1 root root 16782 Dec 16 05:01 evidence/phase2/03-g2-cycle/07h-state.json.before
+
+## 5. Remove the emulatorConfig repository entry:
+repositories: 176 -> 175 (removed 1)
+
+## 6. Start ONOS and poll REST (max 120s):
+sdon-lab-onos-1
+REST NOT ready (last: 404)
+
+## 7. App states (expect: base apps only, lab OARs absent):
+jq: parse error: Invalid numeric literal at line 2, column 0
+(empty = lab OARs absent, as uninstalled)
+app count probe HTTP 404
+# (cont.) roadm entry removal + retest
+## roadm entries in the BEFORE backup:
+mvn:org.onosproject/onos-drivers-opticalemulator-roadm/2.7.0/xml/features
+
+## remove ALL lab-OAR entries from repositories:
+removing: ['mvn:org.onosproject/onos-drivers-opticalemulator-roadm/2.7.0/xml/features']
+repositories now: 174
+
+## graceful restart + poll REST:
+REST NOT ready (last: 404)
+
+## boot errors since restart (expect NONE):
+0
+## current boot (since 05:03:30) webapp activity:
+[90m05:03:54.279[0m [1;32mINFO [m [90m[ContextHandler][0m Stopped HttpServiceContext{httpContext=WebAppHttpContext{org.onosproject._onos-gui2-base-jar - 198}}
+[90m05:03:54.290[0m [1;32mINFO [m [90m[ContextHandler][0m Stopped HttpServiceContext{httpContext=WebAppHttpContext{org.onosproject.onos-rest - 197}}
+[90m05:03:56.954[0m [1;32mINFO [m [90m[HttpServiceFactoryImpl][0m Unbinding bundle: [org.ops4j.pax.web.pax-web-extender-whiteboard [104]]
+[90m05:03:56.983[0m [1;32mINFO [m [90m[Activator][0m Pax Web stopped
+[90m05:04:02.666[0m [1;32mINFO [m [90m[Activator][0m Pax Web started
+[90m05:04:03.447[0m [1;32mINFO [m [90m[HttpServiceFactoryImpl][0m Binding bundle: [org.ops4j.pax.web.pax-web-extender-whiteboard [104]] to http service
+[90m05:04:04.042[0m [1;32mINFO [m [90m[HttpServiceContext][0m registering context DefaultHttpContext [bundle=org.apache.karaf.webconsole.console [54], contextID=custom], with context-name: 
+[90m05:04:19.708[0m [1;32mINFO [m [90m[HttpServiceContext][0m registering context WebAppHttpContext{org.onosproject.onos-rest - 197}, with context-name: onos/v1
+(empty = zero webapp deploy attempts this boot)
+
+## bundle states via karaf SSH:

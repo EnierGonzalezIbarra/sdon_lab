@@ -1,0 +1,14 @@
+[2026-12-16T14:43:17Z] loaded nf_conncount (BTF-stripped copy of /lib/modules/6.8.0-1073-azure/kernel/net/netfilter/nf_conncount.ko.zst)
+[2026-12-16T14:43:17Z] loaded nsh (BTF-stripped copy of /lib/modules/6.8.0-1073-azure/kernel/net/nsh/nsh.ko.zst)
+[2026-12-16T14:43:17Z] loaded openvswitch (BTF-stripped copy of /lib/modules/6.8.0-1073-azure/kernel/net/openvswitch/openvswitch.ko.zst)
+openvswitch           217088  0
+nsh                    12288  1 openvswitch
+nf_conncount           24576  1 openvswitch
+[2026-12-16T14:43:18Z] starting OVS daemons
+ * Starting ovsdb-server
+ * system ID not configured, please use --system-id
+ * Configuring Open vSwitch system IDs
+ * Starting ovs-vswitchd
+ * Enabling remote OVSDB managers
+[2026-12-16T14:43:20Z] OK: openvswitch kernel module loaded, OVS daemons responsive, dataplane probe passed
+RELOAD_EXIT=0

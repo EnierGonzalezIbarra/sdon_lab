@@ -1,0 +1,28 @@
+# Mechanism test: docker restart (same container, SAME persisted state) vs recreate
+# up-c failed: recreation + persisted state -> WebAppPublisher 'No LoginService' -> REST 404
+# Question: is the persisted STATE bootable at all (restart), or is recreation the killer?
+
+## before: Up 10 minutes (unhealthy)
+sdon-lab-onos-1
+REST NOT ready after restart (last: 404)
+
+## container FS changes vs image (docker diff, non-data paths):
+C /root
+C /root/onos
+C /root/onos/apps
+C /root/onos/apps/org.onosproject.drivers
+C /root/onos/apps/org.onosproject.drivers/active
+C /root/onos/apps/org.onosproject.drivers/app.xml
+C /root/onos/apps/org.onosproject.gui2
+A /root/onos/apps/org.onosproject.gui2/active
+C /root/onos/apps/org.onosproject.gui2/app.xml
+C /root/onos/apache-karaf-4.2.9
+A /root/onos/apache-karaf-4.2.9/lock
+C /root/onos/apache-karaf-4.2.9/etc
+C /root/onos/apache-karaf-4.2.9/etc/config.properties
+A /root/onos/apache-karaf-4.2.9/instances
+A /root/onos/apache-karaf-4.2.9/instances/instance.properties
+A /root/onos/apache-karaf-4.2.9/karaf.pid
+C /tmp
+A /tmp/hsperfdata_root
+A /tmp/hsperfdata_root/66

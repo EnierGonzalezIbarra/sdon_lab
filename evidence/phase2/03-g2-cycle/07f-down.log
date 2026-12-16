@@ -1,0 +1,52 @@
+# Timed graceful-stop test (post-fix: command=daemon, stop_grace_period=60s)
+# Start: 2026-12-16T04:34:58Z
+ Container sdon-lab-prometheus-1  Stopping
+ Container sdon-lab-grafana-1  Stopping
+ Container sdon-lab-onos-1  Stopping
+ Container sdon-lab-optical-emulator-1  Stopping
+ Container sdon-lab-gnpy-1  Stopping
+ Container sdon-lab-prometheus-1  Stopped
+ Container sdon-lab-prometheus-1  Removing
+ Container sdon-lab-prometheus-1  Removed
+ Container sdon-lab-grafana-1  Stopped
+ Container sdon-lab-grafana-1  Removing
+ Container sdon-lab-grafana-1  Removed
+ Container sdon-lab-onos-1  Stopped
+ Container sdon-lab-onos-1  Removing
+ Container sdon-lab-onos-1  Removed
+ Container sdon-lab-optical-emulator-1  Stopped
+ Container sdon-lab-optical-emulator-1  Removing
+ Container sdon-lab-optical-emulator-1  Removed
+ Container sdon-lab-gnpy-1  Stopped
+ Container sdon-lab-gnpy-1  Removing
+ Container sdon-lab-gnpy-1  Removed
+ Network sdon-lab_control  Removing
+ Network sdon-lab_control  Removed
+[2026-12-16T04:35:09Z] down complete (named volumes kept — use 'labctl reset' for a clean state)
+DOWN_EXIT=0
+DOWN_DURATION=11s
+# End: 2026-12-16T04:35:09Z
+
+## Volume karaf.log — shutdown traces (proof JVM ran shutdown hooks):
+477:2026-12-16T04:34:17,176 | INFO  | features-3-thread-1 | FeaturesServiceImpl              | 11 - org.apache.karaf.features.core - 4.2.9 | Stopping bundles:
+666:2026-12-16T04:34:19,186 | INFO  | features-3-thread-1 | FeaturesServiceImpl              | 11 - org.apache.karaf.features.core - 4.2.9 | Stopping bundles:
+1331:2026-12-16T04:34:58,901 | INFO  | FelixStartLevel  | DriverRegistryManager            | 193 - org.onosproject.onos-core-net - 2.7.0 | Stopping driver subsystem
+1341:2026-12-16T04:34:58,955 | INFO  | FelixStartLevel  | Activator                        | 103 - org.ops4j.pax.web.pax-web-extender-war - 7.2.16 | Destroying extension for bundle org.onosproject._on
+1379:	at org.ops4j.pax.web.extender.war.internal.WebObserver$1.doDestroy(WebObserver.java:186) [!/:?]
+1380:	at org.ops4j.pax.web.extender.war.internal.extender.SimpleExtension.destroy(SimpleExtension.java:71) [!/:?]
+1381:	at org.ops4j.pax.web.extender.war.internal.extender.AbstractExtender.lambda$destroyExtension$1(AbstractExtender.java:300) [!/:?]
+1384:	at org.ops4j.pax.web.extender.war.internal.extender.AbstractExtender.destroyExtension(AbstractExtender.java:325) [!/:?]
+1403:2026-12-16T04:34:59,238 | INFO  | FelixStartLevel  | Activator                        | 103 - org.ops4j.pax.web.pax-web-extender-war - 7.2.16 | Destroying extension for bundle org.onosproject.ono
+1414:2026-12-16T04:34:59,361 | INFO  | FelixStartLevel  | PiPipeconfWatchdogManager        | 193 - org.onosproject.onos-core-net - 2.7.0 | Stopping pipeline probe thread...
+1497:2026-12-16T04:35:02,055 | INFO  | FelixStartLevel  | CoreEventDispatcher              | 193 - org.onosproject.onos-core-net - 2.7.0 | Stopping watchdog task for dispatcher topology
+1499:2026-12-16T04:35:02,056 | INFO  | FelixStartLevel  | CoreEventDispatcher              | 193 - org.onosproject.onos-core-net - 2.7.0 | Stopping watchdog task for dispatcher programming
+1500:2026-12-16T04:35:02,056 | INFO  | FelixStartLevel  | CoreEventDispatcher              | 193 - org.onosproject.onos-core-net - 2.7.0 | Stopping watchdog task for dispatcher default
+1552:2026-12-16T04:35:02,287 | WARN  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Task rejected for JMX Notification dispatch of event [org.osgi.fra
+1553:2026-12-16T04:35:02,324 | INFO  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Stopping JMX OSGi agent
+
+## karaf.log last 5 lines:
+2026-12-16T04:35:02,287 | INFO  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Unregistering org.osgi.jmx.framework.FrameworkMBean to MBeanServer org.
+2026-12-16T04:35:02,287 | INFO  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Unregistering org.osgi.jmx.framework.wiring.BundleWiringStateMBean to M
+2026-12-16T04:35:02,287 | WARN  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Task rejected for JMX Notification dispatch of event [org.osgi.framewor
+2026-12-16T04:35:02,324 | INFO  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Stopping JMX OSGi agent
+2026-12-16T04:35:02,325 | INFO  | FelixStartLevel  | core                             | 18 - org.apache.aries.jmx.core - 1.1.8 | Unregistering MBean with ObjectName [osgi.compendium:service=cm,version

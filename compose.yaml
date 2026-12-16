@@ -1,0 +1,166 @@
+# compose.yaml — SDON lab reference deployment (TASK-A1-001, Phase 2, gate G2).
+#
+# NETWORK PATTERN (A0 ruling; plan skeleton reconciled — see docs/runbook.md
+# §Network-pattern reconciliation):
+#   - onos + optical-emulator share the devcontainer/netns host network
+#     (`network_mode: host`). This is the A3-PROVEN pattern: the
+#     Mininet-Optical REST agent binds 'localhost':8080 ONLY inside its
+#     container (mnoptical/rest.py RestServer.start), so ONOS can reach it
+#     only via the shared netns; a bridge network gives connection refused
+#     (A3 evidence 03-connectivity/test3-onos-to-emulator-bridge.txt).
+#     In docker-in-docker, `host` = the devcontainer netns, and
+#     host-gateway would map to the INNER docker bridge gateway, NOT the
+#     devcontainer loopback — the shared-netns pattern is the only one that
+#     works here.
+#   - gnpy, prometheus, grafana stay on the `control` bridge network.
+#
+# PORTS (full table in docs/runbook.md):
+#   - 6653 is NOT published (A0 ruling: optical topologies run controller=[];
+#     in shared-netns mode mn switches reach localhost:6653 in-netns anyway).
+#   - Published ports are loopback-only: 8181/8101 are netns-internal (host
+#     networking), 8077/9090/3000 are loopback-published. Nothing binds a
+#     management interface on all host interfaces beyond the netns itself.
+#
+# NO orchestrator service yet (Phase 5 creates ./orchestrator).
+# NO Docker socket is mounted anywhere.
+
+name: sdon-lab
+
+services:
+  onos:
+    image: ${ONOS_IMAGE:?set ONOS_IMAGE in .env (digest-pinned; see .env.example)}
+    # G2 fix (2026-12-16): the image's default CMD runs `onos-service server`,
+    # whose karaf script WAITS for java as a child (JVM-restart loop) instead
+    # of exec'ing it — so java is never PID 1, Docker's SIGTERM hits a plain
+    # `sh` PID 1 (kernel drops it: no handler for PID 1), the JVM never runs
+    # its shutdown hooks, and every `docker stop` ends in SIGKILL — corrupting
+    # the persisted karaf/atomix state in onos_state so the NEXT boot fails
+    # (REST 404 / "Could not obtain lock"; evidence 07-*). Karaf's `daemon`
+    # mode is identical to `server` except KARAF_EXEC=exec — java becomes
+    # PID 1 and SIGTERM works natively. stop_grace_period gives the JVM
+    # shutdown hooks room (measured graceful-stop time in evidence).
+    command: daemon
+    stop_grace_period: 60s
+    # Proven shared-netns pattern (A0 ruling). `ports:` is intentionally
+    # absent: with network_mode: host the compose ports directive is ignored;
+    # ONOS REST/Karaf are reachable at 127.0.0.1:8181 / :8101 inside the
+    # netns (bind addresses captured in evidence/phase2/03-g2-cycle/).
+    network_mode: host
+    volumes:
+      # Persistent ONOS state: the karaf data dir inside the image (verified
+      # layout: /root/onos/apache-karaf-4.2.9/data; container runs as root).
+      # Docker initializes a fresh named volume from the image contents.
+      - onos_state:/root/onos/apache-karaf-4.2.9/data
+    healthcheck:
+      # Authenticated REST (onos/rocks = the image's documented PUBLIC
+      # default). Unauthenticated /onos/v1/applications returns 401, so the
+      # plan skeleton's unauthenticated curl healthcheck would never pass.
+      test: ["CMD-SHELL", "curl -fsS -u onos:rocks http://127.0.0.1:8181/onos/v1/applications >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+  optical-emulator:
+    build:
+      context: ./infra/mininet-optical
+      args:
+        BASE_IMAGE: ${UBUNTU_BASE_IMAGE:?set UBUNTU_BASE_IMAGE in .env}
+        MININET_COMMIT: ${MININET_COMMIT:?set MININET_COMMIT in .env}
+        MININET_OPTICAL_COMMIT: ${MININET_OPTICAL_COMMIT:?set MININET_OPTICAL_COMMIT in .env}
+    image: sdon-lab/optical-emulator:local  # built image; digest recorded post-build (runbook §Image pins)
+    privileged: true            # full emulation: netns/veth + kernel datapath (devcontainer is privileged)
+    network_mode: host          # shared-netns pattern (see header)
+    volumes:
+      # A3 proven: host OVS socket. ovs-vsctl/mn inside the container talk to
+      # the devcontainer's ovsdb-server (single ovs-vswitchd per kernel
+      # datapath; do NOT start an in-container vswitchd).
+      - /var/run/openvswitch:/var/run/openvswitch
+      # Lab paths under /lab/ (plan skeleton). topology/ is empty at
+      # foundation level (Phase 3 populates it); runtime/ is gitignored.
+      - ./topology:/lab/topology:ro
+      - ./evidence:/lab/evidence
+      - ./runtime/emulator:/lab/runtime
+    healthcheck:
+      # Proves the OVS socket mount + host OVSDB reachability (the actual
+      # integration point), not just image integrity.
+      test: ["CMD", "ovs-vsctl", "show"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+  gnpy:
+    build:
+      context: .                 # repo root: qot/ is copied verbatim from there
+      dockerfile: infra/gnpy/Dockerfile
+      args:
+        BASE_IMAGE: ${PYTHON_BASE_IMAGE:?set PYTHON_BASE_IMAGE in .env}
+    image: sdon-lab/gnpy:local   # built image; digest recorded post-build (runbook §Image pins)
+    # qot/worker_http.py as-is; model data mounted read-only (not baked in).
+    command:
+      - python
+      - -m
+      - qot.worker_http
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8077"
+      - --eqpt
+      - /lab/models/gnpy/eqpt_config_spike.json
+      - --topology
+      - /lab/gnpy-inputs/meshTopologyExampleV2.json
+    volumes:
+      - ./models/gnpy:/lab/models/gnpy:ro
+      - ./evidence/spikes/gnpy-v3/inputs:/lab/gnpy-inputs:ro
+    networks: [control]
+    ports:
+      - "127.0.0.1:8077:8077"    # loopback only; bridge peers use gnpy:8077 internally
+    healthcheck:
+      # Any HTTP response from the worker proves liveness (GET / answers
+      # 501 from BaseHTTPRequestHandler; the service itself is POST /evaluate).
+      test: ["CMD", "python", "-c", "import http.client; c=http.client.HTTPConnection('127.0.0.1', 8077, timeout=3); c.request('GET', '/'); r=c.getresponse(); r.read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s          # GNPy designs the network once at start
+
+  prometheus:
+    image: ${PROMETHEUS_IMAGE:?set PROMETHEUS_IMAGE in .env}
+    networks: [control]
+    ports:
+      - "127.0.0.1:9090:9090"    # loopback only
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    # NO scrape targets configured (foundation state; wiring lands with the
+    # telemetry phase — see infra/prometheus/prometheus.yml). No TSDB volume:
+    # nothing is scraped yet; monitoring volumes are deferred (runbook).
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  grafana:
+    image: ${GRAFANA_IMAGE:?set GRAFANA_IMAGE in .env}
+    networks: [control]
+    ports:
+      - "127.0.0.1:3000:3000"    # loopback only
+    # No datasource/dashboard provisioning at foundation level (none exist
+    # yet); default admin/admin public default, change forced at first login
+    # (docs/runbook.md §Credentials). No data volume: dashboards land with
+    # the telemetry phase (runbook §Deferrals).
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  control:
+    driver: bridge
+
+volumes:
+  onos_state:

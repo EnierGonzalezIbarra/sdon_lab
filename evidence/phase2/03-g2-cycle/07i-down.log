@@ -1,0 +1,34 @@
+[2026-12-16T14:39:02Z] down: uninstalled org.onosproject.emulatorConfig.app (HTTP 204)
+[2026-12-16T14:39:02Z] down: uninstalled org.onosproject.drivers.opticalemulator.roadm (HTTP 204)
+[2026-12-16T14:39:02Z] down: store verified clean of lab-app records (next boot will not re-resolve them)
+ Container sdon-lab-optical-emulator-1  Stopping
+ Container sdon-lab-gnpy-1  Stopping
+ Container sdon-lab-onos-1  Stopping
+ Container sdon-lab-grafana-1  Stopping
+ Container sdon-lab-prometheus-1  Stopping
+ Container sdon-lab-prometheus-1  Stopped
+ Container sdon-lab-prometheus-1  Removing
+ Container sdon-lab-prometheus-1  Removed
+ Container sdon-lab-grafana-1  Stopped
+ Container sdon-lab-grafana-1  Removing
+ Container sdon-lab-grafana-1  Removed
+ Container sdon-lab-onos-1  Stopped
+ Container sdon-lab-onos-1  Removing
+ Container sdon-lab-onos-1  Removed
+ Container sdon-lab-optical-emulator-1  Stopped
+ Container sdon-lab-optical-emulator-1  Removing
+ Container sdon-lab-optical-emulator-1  Removed
+ Container sdon-lab-gnpy-1  Stopped
+ Container sdon-lab-gnpy-1  Removing
+ Container sdon-lab-gnpy-1  Removed
+ Network sdon-lab_control  Removing
+ Network sdon-lab_control  Removed
+[2026-12-16T14:39:12Z] down: purging sdon-lab_onos_state:/data/cache (regenerable karaf state only; log/db/tmp/... survive — see function comment)
+db
+generated-bundles
+kar
+log
+port
+tmp
+[2026-12-16T14:39:13Z] down complete (volume kept: lab-app records removed + regenerable karaf cache purged; 'up' boots clean and re-installs the OARs; 'reset' for the full clean state)
+DOWN_EXIT=0
