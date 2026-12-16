@@ -1,0 +1,19 @@
+{
+  "name": "Docker + Full VM QEMU",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
+  "runArgs": [
+    "--privileged",
+    "--init",
+    "--device=/dev/net/tun"
+  ],
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils && curl -fsSL https://mise.run | sh && echo 'eval \"$($HOME/.local/bin/mise activate bash)\"' >> ~/.bashrc && ~/.local/bin/mise use --global node neovim opencode"
+}
