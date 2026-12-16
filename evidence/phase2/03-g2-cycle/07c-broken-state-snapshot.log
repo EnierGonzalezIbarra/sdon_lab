@@ -1,0 +1,85 @@
+# Data-dir snapshot of BROKEN persisted state (post 07c-up failure + failed restart)
+# Captured: 2026-12-16T04:25:06Z
+
+## data/ tree (depth 2):
+/root/onos/apache-karaf-4.2.9/data
+/root/onos/apache-karaf-4.2.9/data/cache
+/root/onos/apache-karaf-4.2.9/data/cache/bundle140
+/root/onos/apache-karaf-4.2.9/data/cache/bundle86
+/root/onos/apache-karaf-4.2.9/data/cache/bundle16
+/root/onos/apache-karaf-4.2.9/data/cache/bundle119
+/root/onos/apache-karaf-4.2.9/data/cache/bundle60
+/root/onos/apache-karaf-4.2.9/data/cache/bundle66
+/root/onos/apache-karaf-4.2.9/data/cache/bundle76
+/root/onos/apache-karaf-4.2.9/data/cache/bundle53
+/root/onos/apache-karaf-4.2.9/data/cache/bundle85
+/root/onos/apache-karaf-4.2.9/data/cache/bundle178
+/root/onos/apache-karaf-4.2.9/data/cache/bundle24
+/root/onos/apache-karaf-4.2.9/data/cache/bundle90
+/root/onos/apache-karaf-4.2.9/data/cache/bundle30
+/root/onos/apache-karaf-4.2.9/data/cache/bundle141
+/root/onos/apache-karaf-4.2.9/data/cache/bundle142
+/root/onos/apache-karaf-4.2.9/data/cache/bundle181
+/root/onos/apache-karaf-4.2.9/data/cache/bundle130
+/root/onos/apache-karaf-4.2.9/data/cache/bundle42
+/root/onos/apache-karaf-4.2.9/data/cache/bundle162
+/root/onos/apache-karaf-4.2.9/data/cache/bundle108
+/root/onos/apache-karaf-4.2.9/data/cache/bundle124
+/root/onos/apache-karaf-4.2.9/data/cache/bundle69
+/root/onos/apache-karaf-4.2.9/data/cache/bundle106
+/root/onos/apache-karaf-4.2.9/data/cache/bundle71
+/root/onos/apache-karaf-4.2.9/data/cache/bundle95
+/root/onos/apache-karaf-4.2.9/data/cache/bundle35
+/root/onos/apache-karaf-4.2.9/data/cache/bundle20
+/root/onos/apache-karaf-4.2.9/data/cache/bundle112
+/root/onos/apache-karaf-4.2.9/data/cache/bundle97
+/root/onos/apache-karaf-4.2.9/data/cache/bundle21
+/root/onos/apache-karaf-4.2.9/data/cache/bundle159
+/root/onos/apache-karaf-4.2.9/data/cache/bundle179
+/root/onos/apache-karaf-4.2.9/data/cache/bundle43
+/root/onos/apache-karaf-4.2.9/data/cache/bundle0
+/root/onos/apache-karaf-4.2.9/data/cache/bundle11
+/root/onos/apache-karaf-4.2.9/data/cache/bundle1
+/root/onos/apache-karaf-4.2.9/data/cache/bundle59
+/root/onos/apache-karaf-4.2.9/data/cache/bundle167
+
+## db/ contents (atomix embedded storage?):
+total 16
+drwxr-xr-x 4 root root 4096 Dec 16 04:07 .
+drwxrwxrwx 8 root root 4096 Dec 16 04:07 ..
+drwxr-xr-x 2 root root 4096 Dec 16 04:07 local
+drwxr-xr-x 4 root root 4096 Dec 16 04:07 partitions
+/root/onos/apache-karaf-4.2.9/data/db/partitions/system/partitions/1/.system-partition-1.lock
+/root/onos/apache-karaf-4.2.9/data/db/partitions/data/partitions/1/.raft-partition-1.lock
+
+## karaf.log tail (errors):
+	at org.osgi.util.tracker.ServiceTracker.open(ServiceTracker.java:261) [osgi.core-6.0.0.jar:?]
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher.publish(WebAppPublisher.java:98) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.WebObserver.deploy(WebObserver.java:217) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.WebObserver$1.doStart(WebObserver.java:172) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.extender.SimpleExtension.start(SimpleExtension.java:59) [!/:?]
+	at org.ops4j.pax.web.extender.war.internal.extender.AbstractExtender.lambda$createExtension$0(AbstractExtender.java:277) [!/:?]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:515) [?:?]
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264) [?:?]
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128) [?:?]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628) [?:?]
+	at java.lang.Thread.run(Thread.java:834) [?:?]
+2026-12-16T04:20:01,959 | INFO  | SCR Component Actor | ResourceRegistrar                | 193 - org.onosproject.onos-core-net - 2.7.0 | Started
+2026-12-16T04:20:02,095 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.intent.impl.IntentCleanup) | IntentCleanup                    | 193 - org.onosproject.onos-core-net - 2.7.0 | Settin
+2026-12-16T04:20:02,105 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.flow.impl.FlowRuleManager) | FlowRuleManager                  | 193 - org.onosproject.onos-core-net - 2.7.0 | Config
+2026-12-16T04:20:02,106 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.flow.impl.FlowRuleManager) | FlowRuleManager                  | 193 - org.onosproject.onos-core-net - 2.7.0 | Config
+2026-12-16T04:20:02,106 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.flow.impl.FlowRuleManager) | FlowRuleManager                  | 193 - org.onosproject.onos-core-net - 2.7.0 | Config
+2026-12-16T04:20:02,106 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.flow.impl.FlowRuleManager) | FlowRuleManager                  | 193 - org.onosproject.onos-core-net - 2.7.0 | Config
+2026-12-16T04:20:02,111 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.neighbour.impl.NeighbourResolutionManager) | NeighbourResolutionManager       | 193 - org.onosproject.onos-core-net 
+2026-12-16T04:20:02,113 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.neighbour.impl.NeighbourResolutionManager) | NeighbourResolutionManager       | 193 - org.onosproject.onos-core-net 
+2026-12-16T04:20:02,113 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.neighbour.impl.NeighbourResolutionManager) | NeighbourResolutionManager       | 193 - org.onosproject.onos-core-net 
+2026-12-16T04:20:02,122 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.ui.impl.UiExtensionManager) | UiExtensionManager               | 198 - org.onosproject._onos-gui2-base-jar - 2.7.0 | Set
+2026-12-16T04:20:02,132 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.group.impl.GroupManager) | GroupManager                     | 193 - org.onosproject.onos-core-net - 2.7.0 | Configur
+2026-12-16T04:20:02,140 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.host.impl.HostManager) | HostManager                      | 193 - org.onosproject.onos-core-net - 2.7.0 | Configured
+2026-12-16T04:20:02,141 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.host.impl.HostManager) | HostManager                      | 193 - org.onosproject.onos-core-net - 2.7.0 | Configured
+2026-12-16T04:20:02,142 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.host.impl.HostManager) | HostManager                      | 193 - org.onosproject.onos-core-net - 2.7.0 | Removal of
+2026-12-16T04:20:02,142 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.host.impl.HostManager) | HostManager                      | 193 - org.onosproject.onos-core-net - 2.7.0 | Configured
+2026-12-16T04:20:02,142 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.host.impl.HostManager) | HostManager                      | 193 - org.onosproject.onos-core-net - 2.7.0 | Configured
+2026-12-16T04:20:02,151 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.meter.impl.MeterManager) | MeterManager                     | 193 - org.onosproject.onos-core-net - 2.7.0 | Configur
+2026-12-16T04:20:02,153 | INFO  | CM Event Dispatcher (Fire ConfigurationEvent: pid=org.onosproject.net.meter.impl.MeterManager) | MeterManager                     | 193 - org.onosproject.onos-core-net - 2.7.0 | UserDefi

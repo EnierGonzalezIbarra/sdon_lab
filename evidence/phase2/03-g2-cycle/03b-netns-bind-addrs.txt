@@ -1,0 +1,28 @@
+# Supplementary capture (port table claim: ONOS bind addresses, netns-internal)
+# Command: docker exec sdon-lab-optical-emulator-1 ss -ltn  (emulator shares the netns with ONOS)
+# Date: 2026-12-16T03:54:03Z
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:9090       0.0.0.0:*          
+LISTEN 0      512             127.0.0.1:49374      0.0.0.0:*          
+LISTEN 0      512             127.0.0.1:16636      0.0.0.0:*          
+LISTEN 0      512             127.0.0.1:16634      0.0.0.0:*          
+LISTEN 0      512             127.0.0.1:16635      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:3000       0.0.0.0:*          
+LISTEN 0      128               0.0.0.0:2222       0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:13005      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:12563      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:45423      0.0.0.0:*          
+LISTEN 0      4096            127.0.0.1:8077       0.0.0.0:*          
+LISTEN 0      128               0.0.0.0:2000       0.0.0.0:*          
+LISTEN 0      1      [::ffff:127.0.0.1]:33513            *:*          
+LISTEN 0      50                      *:40691            *:*          
+LISTEN 0      50                      *:8101             *:*          
+LISTEN 0      50                      *:8181             *:*          
+LISTEN 0      128                  [::]:2222          [::]:*          
+LISTEN 0      512                 [::1]:16635         [::]:*          
+LISTEN 0      512                 [::1]:16634         [::]:*          
+LISTEN 0      512                 [::1]:16636         [::]:*          
+LISTEN 0      50                      *:1099             *:*          
+LISTEN 0      128                     *:9876             *:*          
+LISTEN 0      128                  [::]:2000          [::]:*          

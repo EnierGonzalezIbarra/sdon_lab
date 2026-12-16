@@ -1,0 +1,104 @@
+[2026-12-16T03:52:30Z] == building optical-emulator (sequential: 1/2) ==
+#1 [internal] load local bake definitions
+#1 reading from stdin 893B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 4.21kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#5 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] RUN apt-get update -qq  && apt-get install -y -qq       git make sudo python3 python3-pip python3-dev build-essential       iproute2 iputils-ping openvswitch-switch curl
+#6 CACHED
+
+#7 [3/6] RUN rm -f /usr/lib/python3.*/EXTERNALLY-MANAGED  && ! find /usr/lib -name EXTERNALLY-MANAGED | grep -q .
+#7 CACHED
+
+#8 [4/6] RUN git clone https://github.com/mininet/mininet /opt/mininet  && cd /opt/mininet  && git checkout "6eb8973c0bfd13c25c244a3871130c5e36b5fbd7"  && test "$(git rev-parse HEAD)" = "6eb8973c0bfd13c25c244a3871130c5e36b5fbd7"  && sed -i 's/^        pep8=pep8$/        pep8=python3-pep8/' util/install.sh  && ./util/install.sh -nv
+#8 CACHED
+
+#9 [5/6] RUN git clone https://github.com/mininet-optical/mininet-optical /opt/mininet-optical  && cd /opt/mininet-optical  && git checkout "7ba048f4b91413baf1e0e916fa4d2bc3d963bea7"  && test "$(git rev-parse HEAD)" = "7ba048f4b91413baf1e0e916fa4d2bc3d963bea7"  && make depend  && make install
+#9 CACHED
+
+#10 [6/6] RUN python3 -c 'import mnoptical; print("mnoptical import OK:", mnoptical.__file__)'  && mn --version  && ovs-vsctl --version
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:2d7690da83b6c84c2d7a3d90ca3424eba503bf8774d423719b95d127ac3066e5 done
+#11 exporting config sha256:701e061d5850f767ced7eb28ef7415a17d91a5e6ab3d29127eb7710282b6b4fd done
+#11 exporting attestation manifest sha256:c1a40e18eda16121f5721fe7ca25769d119a5bee0bcb5420d925c824353066d1 0.0s done
+#11 exporting manifest list sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc done
+#11 naming to docker.io/sdon-lab/optical-emulator:local
+#11 naming to docker.io/sdon-lab/optical-emulator:local done
+#11 unpacking to docker.io/sdon-lab/optical-emulator:local done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ sdon-lab/optical-emulator:local  Built
+[2026-12-16T03:52:31Z] optical-emulator build took 1s
+[2026-12-16T03:52:31Z] == building gnpy (sequential: 2/2) ==
+#1 [internal] load local bake definitions
+#1 reading from stdin 668B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.60kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 635B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY qot/requirements.lock.txt ./requirements.lock.txt
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir --require-hashes -r requirements.lock.txt
+#9 CACHED
+
+#10 [5/5] COPY qot/ ./qot/
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:8892b5448a93997c5bc65c24c87e5dfa6481ce130a5866fcffe48cccff2e7061 done
+#11 exporting config sha256:ceb0a504e297a9b7c17bc24a6d97ff7f0bb729c6f7866d9073a03b49ac1cdb72 done
+#11 exporting attestation manifest sha256:ed23e305acb211ccdd50dc44a4dce3f988f9feb1eda2a463ec708c5c34776df5 0.0s done
+#11 exporting manifest list sha256:0f250892ff4479383397f0dc12ec1a3ab7aae93d720323fa0add077f6222fcc8 0.0s done
+#11 naming to docker.io/sdon-lab/gnpy:local done
+#11 unpacking to docker.io/sdon-lab/gnpy:local done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ sdon-lab/gnpy:local  Built
+[2026-12-16T03:52:31Z] gnpy build took 0s
+[2026-12-16T03:52:31Z] == built image identities (recorded in docs/runbook.md §Image pins) ==
+[sdon-lab/optical-emulator:local] ID=sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc
+[sdon-lab/gnpy:local] ID=sha256:0f250892ff4479383397f0dc12ec1a3ab7aae93d720323fa0add077f6222fcc8
+BUILD_EXIT=0

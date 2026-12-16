@@ -1,0 +1,20 @@
+NAME                          IMAGE                                                                                      COMMAND                  SERVICE            CREATED         STATUS                   PORTS
+sdon-lab-gnpy-1               sdon-lab/gnpy:local                                                                        "python -m qot.worke…"   gnpy               2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8077->8077/tcp
+sdon-lab-grafana-1            grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2    "/run.sh"                grafana            2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:3000->3000/tcp
+sdon-lab-onos-1               onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2   "./bin/onos-service …"   onos               2 minutes ago   Up 2 minutes (healthy)   
+sdon-lab-optical-emulator-1   sdon-lab/optical-emulator:local                                                            "sleep infinity"         optical-emulator   2 minutes ago   Up 2 minutes (healthy)   
+sdon-lab-prometheus-1         prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c    "/bin/prometheus --c…"   prometheus         2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:9090->9090/tcp
+
+SERVICE            CONTAINER                    IMAGE                                  IMAGE_ID             HEALTH     STATE   
+onos               sdon-lab-onos-1              onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 bc844aaafd64         healthy    running 
+optical-emulator   sdon-lab-optical-emulator-1  sdon-lab/optical-emulator:local        98a09763fdf1         healthy    running 
+gnpy               sdon-lab-gnpy-1              sdon-lab/gnpy:local                    0f250892ff44         healthy    running 
+prometheus         sdon-lab-prometheus-1        prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c a6f2ddb4d32d         healthy    running 
+grafana            sdon-lab-grafana-1           grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 0dcf4655bb13         healthy    running 
+
+PROBE onos-rest:      OK (171 applications)
+PROBE gnpy-worker:    OK (malformed POST -> HTTP 400)
+PROBE emulator-rest:  INFO no topology running (expected at foundation level)
+HOST ovs bridges:   
+HEALTH: OK (all services healthy)
+STATUS_EXIT=0

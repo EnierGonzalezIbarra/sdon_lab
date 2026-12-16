@@ -1,0 +1,25 @@
+# ONOS 2.7 uninstall API empirical test (serves labctl down-time uninstall)
+# Stack: 07g-up, healthy, both OARs ACTIVE. Captured: 2026-12-16T04:48:02Z
+
+## BEFORE:
+org.onosproject.drivers.opticalemulator.roadm state=ACTIVE
+org.onosproject.emulatorConfig.app state=ACTIVE
+
+## DELETE emulatorConfig.app:
+
+HTTP 204
+
+## DELETE opticalemulator.roadm:
+
+HTTP 204
+
+## AFTER (lab apps):
+(empty = both gone)
+
+## base apps intact?:
+org.onosproject.restsb state=ACTIVE
+org.onosproject.optical-model state=ACTIVE
+org.onosproject.drivers.optical state=ACTIVE
+
+## total app count:
+169

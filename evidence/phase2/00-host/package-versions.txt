@@ -1,0 +1,38 @@
+# Host package versions — TASK-A1-001 step 2 (captured 2026-12-16T03:34:29Z)
+
+## Installed this task (were absent):
+chrony 4.5-1ubuntu4.2
+ethtool 1:6.7-1build1
+iperf3 3.16-1build2
+sysstat 12.6.1-2
+tcpdump 4.99.4-3ubuntu4.24.04.1
+
+## Tool self-reports:
+ethtool: ethtool version 6.7
+tcpdump: tcpdump version 4.99.4
+sar: sysstat version 12.6.1
+iperf3: iperf 3.16 (cJSON 1.7.15)
+chronyd: chronyd (chrony) version 4.5 (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+
+## Pre-existing (NOT reinstalled; qualified earlier):
+curl 8.5.0-2ubuntu10.16
+gcc 4:13.2.0-7ubuntu1
+git 1:2.43.0-1ubuntu7.4
+iproute2 6.1.0-1ubuntu6.4
+jq 1.7.1-3ubuntu0.24.04.3
+kmod 31+20240202-2ubuntu7.2
+lsof 4.95.0-1build3
+make 4.3-4.1build2
+openvswitch-switch 3.3.9-0ubuntu0.24.04.1
+psmisc 23.7-1build1
+python3 3.12.3-0ubuntu2.1
+
+## chrony decision:
+timedatectl binary present? /usr/bin/timedatectl — but it CANNOT operate:
+"System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down" (no systemd in the devcontainer).
+chronyc tracking: 506 Cannot talk to daemon (chronyd not running - by choice).
+Decision: chrony INSTALLED (reference-host completeness) but daemon NOT started;
+Codespace VM layer manages time and cannot be queried from inside the
+devcontainer. A container-local chronyd could fight the platform clock.
+Re-evaluate with 'timedatectl'/'chronyc tracking' on a physical host.

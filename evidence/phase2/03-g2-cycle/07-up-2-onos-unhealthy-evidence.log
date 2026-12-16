@@ -1,0 +1,78 @@
+# FAILURE EVIDENCE — G2 cycle second up: ONOS unhealthy (UP2_EXIT=1, see 07-up-2.log)
+# Captured: 2026-12-16T04:06:40Z
+
+## Container state:
+sdon-lab-onos-1 | Up 10 minutes (unhealthy)
+
+## REST probe (healthcheck endpoint):
+HTTP 404
+
+## Root-cause ERROR lines from ONOS log:
+[90m03:56:14.172[0m [1;33mWARN [m [90m[AetherBasedResolver][0m Error resolving artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT: [Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in system.repository (file:/
+java.io.IOException: Error resolving artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT: [Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in system.repository (file:/root/onos/apache-karaf-4.2.9/system/), Could not
+	Suppressed: shaded.org.eclipse.aether.transfer.ArtifactNotFoundException: Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in system.repository (file:/root/onos/apache-karaf-4.2.9/system/)
+	Suppressed: shaded.org.eclipse.aether.transfer.ArtifactNotFoundException: Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in apache (http://repository.apache.org/content/groups/snapshots-group/)
+	Suppressed: shaded.org.eclipse.aether.transfer.ArtifactNotFoundException: Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in sonatype.snapshots.deploy (https://oss.sonatype.org/content/repositories/snapshots/)
+	Suppressed: shaded.org.eclipse.aether.transfer.ArtifactNotFoundException: Could not find artifact org.onosproject.emulatorConfig:emulatorConfig-app:xml:features:1.0-SNAPSHOT in ops4j.sonatype.snapshots.deploy (https://oss.sonatype.org/content/repositories/ops4j-snapshots/)
+
+## Full ONOS log tail (last 60 lines):
+	at org.eclipse.jetty.server.session.SessionHandler.doStart(SessionHandler.java:504)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:72)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.start(ContainerLifeCycle.java:169)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStart(ContainerLifeCycle.java:110)
+	at org.eclipse.jetty.server.handler.AbstractHandler.doStart(AbstractHandler.java:97)
+	at org.eclipse.jetty.server.handler.ScopedHandler.doStart(ScopedHandler.java:120)
+	at org.eclipse.jetty.server.handler.ContextHandler.startContext(ContextHandler.java:898)
+	at org.eclipse.jetty.servlet.ServletContextHandler.startContext(ServletContextHandler.java:356)
+	at org.ops4j.pax.web.service.jetty.internal.HttpServiceContext.startContext(HttpServiceContext.java:396)
+	at org.eclipse.jetty.server.handler.ContextHandler.doStart(ContextHandler.java:838)
+	at org.eclipse.jetty.servlet.ServletContextHandler.doStart(ServletContextHandler.java:275)
+	at org.ops4j.pax.web.service.jetty.internal.HttpServiceContext.doStart(HttpServiceContext.java:272)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.start(AbstractLifeCycle.java:72)
+	at org.ops4j.pax.web.service.jetty.internal.JettyServerImpl$1.start(JettyServerImpl.java:329)
+	at org.ops4j.pax.web.service.internal.HttpServiceStarted.end(HttpServiceStarted.java:1264)
+	at org.ops4j.pax.web.service.internal.HttpServiceProxy.end(HttpServiceProxy.java:456)
+	at org.ops4j.pax.web.extender.war.internal.RegisterWebAppVisitorWC.end(RegisterWebAppVisitorWC.java:405)
+	at org.ops4j.pax.web.extender.war.internal.model.WebApp.accept(WebApp.java:658)
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.register(WebAppPublisher.java:228)
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.addingService(WebAppPublisher.java:173)
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher$WebAppDependencyListener.addingService(WebAppPublisher.java:129)
+	at org.osgi.util.tracker.ServiceTracker$Tracked.customizerAdding(ServiceTracker.java:941)
+	at org.osgi.util.tracker.ServiceTracker$Tracked.customizerAdding(ServiceTracker.java:870)
+	at org.osgi.util.tracker.AbstractTracked.trackAdding(AbstractTracked.java:256)
+	at org.osgi.util.tracker.AbstractTracked.trackInitial(AbstractTracked.java:183)
+	at org.osgi.util.tracker.ServiceTracker.open(ServiceTracker.java:318)
+	at org.osgi.util.tracker.ServiceTracker.open(ServiceTracker.java:261)
+	at org.ops4j.pax.web.extender.war.internal.WebAppPublisher.publish(WebAppPublisher.java:98)
+	at org.ops4j.pax.web.extender.war.internal.WebObserver.deploy(WebObserver.java:217)
+	at org.ops4j.pax.web.extender.war.internal.WebObserver$1.doStart(WebObserver.java:172)
+	at org.ops4j.pax.web.extender.war.internal.extender.SimpleExtension.start(SimpleExtension.java:59)
+	at org.ops4j.pax.web.extender.war.internal.extender.AbstractExtender.lambda$createExtension$0(AbstractExtender.java:277)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:515)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+[90m03:56:49.037[0m [1;32mINFO [m [90m[MeterManager][0m Configured. PurgeOnDisconnection is disabled
+[90m03:56:49.040[0m [1;32mINFO [m [90m[MeterManager][0m UserDefinedIndex is disabled
+[90m03:56:49.042[0m [1;32mINFO [m [90m[MeterManager][0m Started
+[90m03:56:49.214[0m [1;32mINFO [m [90m[RestDeviceProvider][0m Configured. Poll frequency = 30 seconds, reply timeout = 5 seconds 
+[90m03:56:49.216[0m [1;32mINFO [m [90m[IntentCleanup][0m Settings: enabled=true, period=5, retryThreshold=5
+[90m03:56:49.218[0m [1;32mINFO [m [90m[FlowRuleManager][0m Configured. AllowExtraneousRules is disabled
+[90m03:56:49.219[0m [1;32mINFO [m [90m[FlowRuleManager][0m Configured. importExtraneousRules is disabled
+[90m03:56:49.219[0m [1;32mINFO [m [90m[FlowRuleManager][0m Configured. PurgeOnDisconnection is disabled
+[90m03:56:49.219[0m [1;32mINFO [m [90m[FlowRuleManager][0m Configured. FallbackFlowPollFrequency is 30 seconds
+[90m03:56:49.223[0m [1;32mINFO [m [90m[NeighbourResolutionManager][0m IPv6 neighbor discovery is disabled
+[90m03:56:49.223[0m [1;32mINFO [m [90m[NeighbourResolutionManager][0m Address resolution protocol is enabled
+[90m03:56:49.224[0m [1;32mINFO [m [90m[NeighbourResolutionManager][0m Configured. Request intercepts is enabled
+[90m03:56:49.237[0m [1;32mINFO [m [90m[UiExtensionManager][0m Settings: trafficRefresh=5000
+[90m03:56:49.245[0m [1;32mINFO [m [90m[GroupManager][0m Configured. PurgeOnDisconnection is disabled
+[90m03:56:49.247[0m [1;32mINFO [m [90m[HostManager][0m Configured. monitorHosts disabled
+[90m03:56:49.248[0m [1;32mINFO [m [90m[HostManager][0m Configured. probeRate 30000
+[90m03:56:49.248[0m [1;32mINFO [m [90m[HostManager][0m Removal of duplicate ip address is disabled
+[90m03:56:49.248[0m [1;32mINFO [m [90m[HostManager][0m Configured. greedyLearningIpv6 disabled
+[90m03:56:49.248[0m [1;32mINFO [m [90m[HostManager][0m Configured. hostMoveTrackerEnabled disabled
+[90m03:56:49.255[0m [1;32mINFO [m [90m[MeterManager][0m Configured. PurgeOnDisconnection is disabled
+[90m03:56:49.256[0m [1;32mINFO [m [90m[MeterManager][0m UserDefinedIndex is disabled
+[90m03:56:50.348[0m [1;32mINFO [m [90m[AtomixClusterStore][0m Updated node 10.0.4.238 state to READY
