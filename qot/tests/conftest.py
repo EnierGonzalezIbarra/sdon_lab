@@ -1,4 +1,10 @@
-"""Shared fixtures for the QoT validation suite (TASK-A4-001, plan section 6.5)."""
+"""Shared fixtures for the QoT validation suite (TASK-A4-002 production, plan 6.5).
+
+Runs against the PRODUCTION model set on the FINAL canonical topology:
+  eqpt:     models/gnpy/eqpt_config.json
+  topology: topology/generated/gnpy/reference-diamond.network.json
+            (generated from topology/reference-diamond.yaml, sha256 f639873f...)
+"""
 
 from __future__ import annotations
 
@@ -14,38 +20,60 @@ REPO = TESTS_DIR.parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-EQPT = REPO / "models" / "gnpy" / "eqpt_config_spike.json"
-TOPO = (
-    REPO / "evidence" / "spikes" / "gnpy-v3" / "inputs" / "meshTopologyExampleV2.json"
-)
+from qot.contract import snapshot_sha256  # noqa: E402
+from qot.worker import sha256_file  # noqa: E402
 
-# Reference request: 10 km single span, margin-rich, detailed_rx mode.
+EQPT = REPO / "models" / "gnpy" / "eqpt_config.json"
+TOPO = REPO / "topology" / "generated" / "gnpy" / "reference-diamond.network.json"
+TOPO_ID = "diamond-v1"
+
+# Reference request: primary route R1->R2->R4 (160 km), first fixture grid slot
+# (191.35 THz — see models/gnpy/spectrum_definitions.json), cited-fixture RX mode.
 BASE_REQUEST = {
+    "schema_version": 1,
     "request_id": "test-ref",
-    "source": "trx Lorient_KMA",
-    "destination": "trx Vannes_KBE",
-    "candidate_path": ["roadm Lorient_KMA", "roadm Vannes_KBE"],
-    "spectrum": {"center_frequency_hz": 193.1e12, "slot_width_hz": 50e9},
-    "transceiver": {"trx_type": "sdon-lab-trx", "trx_mode": "QPSK-32GBd-RX"},
+    "topology_id": TOPO_ID,
+    "topology_sha256": sha256_file(TOPO),
+    "active_services_snapshot_sha256": snapshot_sha256([]),
+    "source": "trx R1",
+    "destination": "trx R4",
+    "candidate_path": ["roadm R1", "roadm R2", "roadm R4"],
+    "spectrum": {"center_frequency_hz": 191350000000000.0, "slot_width_hz": 50e9},
+    "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX",
+    "directionality": "unidirectional",
     "tx_power_dbm": 0.0,
+    "active_spectrum": [],
 }
 
-# Multi-span reference (125 km) used for sensitivity-direction tests.
-MULTI_REQUEST = {
-    "request_id": "test-multi",
-    "source": "trx Lannion_CAS",
-    "destination": "trx Rennes_STA",
-    "candidate_path": ["roadm Lannion_CAS", "roadm Rennes_STA"],
-    "spectrum": {"center_frequency_hz": 193.1e12, "slot_width_hz": 50e9},
-    "transceiver": {"trx_type": "sdon-lab-trx", "trx_mode": "QPSK-32GBd-RX-HS"},
-    "tx_power_dbm": 0.0,
+# Long alternative route R1->R3->R4 (200 km), HS mode (line impairments visible
+# in q_margin) — used by the controlled-impairment direction tests.
+LONG_REQUEST = {
+    **BASE_REQUEST,
+    "request_id": "test-long",
+    "candidate_path": ["roadm R1", "roadm R3", "roadm R4"],
+    "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX-HS",
 }
 
 
 def make_request(**overrides) -> dict:
+    """Build a BASE_REQUEST copy with overrides; keeps the snapshot hash
+    consistent with whatever active_spectrum is supplied."""
     req = copy.deepcopy(BASE_REQUEST)
     for k, v in overrides.items():
         req[k] = copy.deepcopy(v)
+    req["active_services_snapshot_sha256"] = snapshot_sha256(
+        req.get("active_spectrum") or []
+    )
+    return req
+
+
+def long_request(**overrides) -> dict:
+    req = copy.deepcopy(LONG_REQUEST)
+    for k, v in overrides.items():
+        req[k] = copy.deepcopy(v)
+    req["active_services_snapshot_sha256"] = snapshot_sha256(
+        req.get("active_spectrum") or []
+    )
     return req
 
 
@@ -70,20 +98,19 @@ def sdon_mode(cfg: dict, mode_format: str) -> dict:
     raise KeyError(f"no sdon-lab-trx mode {mode_format!r}")
 
 
-def set_mode_detailed_rx(cfg: dict, mode_format: str, detailed_rx: dict | None) -> dict:
-    """Return a copy of cfg with the named sdon-lab-trx mode's detailed_rx replaced."""
+def add_sdon_mode(cfg: dict, mode: dict) -> dict:
+    """Return cfg with an extra sdon-lab-trx mode appended (test-only variants)."""
     cfg = copy.deepcopy(cfg)
-    m = sdon_mode(cfg, mode_format)
-    if detailed_rx is None:
-        m.pop("detailed_rx", None)
-    else:
-        m["detailed_rx"] = detailed_rx
-    return cfg
+    for trx in cfg["Transceiver"]:
+        if trx.get("type_variety") == "sdon-lab-trx":
+            trx["mode"] = [*trx["mode"], mode]
+            return cfg
+    raise KeyError("no sdon-lab-trx transceiver in eqpt dict")
 
 
 @pytest.fixture(scope="session")
 def evaluator():
-    """Session-scoped warm evaluator (network designed once) for read-only tests."""
+    """Session-scoped warm evaluator (production model set, designed once)."""
     from qot.worker import QoTEvaluator
 
     return QoTEvaluator(EQPT, TOPO)
@@ -91,7 +118,7 @@ def evaluator():
 
 @pytest.fixture
 def fresh_evaluator():
-    """Factory for a fresh evaluator (for tests that mutate model/topology files)."""
+    """Factory for a fresh evaluator (tests that mutate model/topology files)."""
     from qot.worker import QoTEvaluator
 
     def _make(eqpt: Path = EQPT, topo: Path = TOPO):
