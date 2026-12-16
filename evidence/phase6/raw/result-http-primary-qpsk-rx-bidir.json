@@ -1,0 +1,114 @@
+{
+  "directionality": "bidirectional",
+  "forward": {
+    "active_carrier_report": [],
+    "candidate_index": 0,
+    "candidate_path": [
+      "roadm R1",
+      "roadm R2",
+      "roadm R4"
+    ],
+    "design_log": "",
+    "destination": "trx R4",
+    "direction": "forward",
+    "path_elements": [
+      "trx R1",
+      "roadm R1",
+      "edfa A-R1-R2 (R1->R2)",
+      "fiber L-R1-R2 (R1->R2)",
+      "Edfa_preamp_roadm R2_from_fiber L-R1-R2 (R1->R2)",
+      "roadm R2",
+      "edfa A-R2-R4 (R2->R4)",
+      "fiber L-R2-R4 (R2->R4)",
+      "Edfa_preamp_roadm R4_from_fiber L-R2-R4 (R2->R4)",
+      "roadm R4",
+      "trx R4"
+    ],
+    "propagated_spectrum": [
+      {
+        "frequency_hz": 191350000000000.0,
+        "gsnr_db_0p1nm": 25.806718049909666,
+        "gsnr_db_signal_bw": 21.72431839679117,
+        "index": 0,
+        "label": "candidate",
+        "osnr_ase_db_0p1nm": 25.987962825423647,
+        "osnr_ase_db_signal_bw": 21.90556317230515,
+        "osnr_nli_db": 35.609813772646504,
+        "q_margin_db": 3.86422521907568,
+        "received_power_dbm": -20.0,
+        "remaining_margin_db": null,
+        "total_penalty_db": 0.0
+      }
+    ],
+    "propagation_log": "",
+    "source": "trx R1"
+  },
+  "gnpy_version": "3.0.1",
+  "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+  "request": {
+    "active_services_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "active_spectrum": [],
+    "candidate_path": [
+      "roadm R1",
+      "roadm R2",
+      "roadm R4"
+    ],
+    "destination": "trx R4",
+    "directionality": "bidirectional",
+    "request_id": "http-primary-qpsk-rx-bidir",
+    "schema_version": 1,
+    "source": "trx R1",
+    "spectrum": {
+      "center_frequency_hz": 191350000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "topology_id": "diamond-v1",
+    "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+    "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX",
+    "tx_power_dbm": 0.0
+  },
+  "reverse": {
+    "active_carrier_report": [],
+    "candidate_index": 0,
+    "candidate_path": [
+      "roadm R4",
+      "roadm R2",
+      "roadm R1"
+    ],
+    "design_log": "",
+    "destination": "trx R1",
+    "direction": "reverse",
+    "path_elements": [
+      "trx R4",
+      "roadm R4",
+      "edfa A-R2-R4 (R4->R2)",
+      "fiber L-R2-R4 (R4->R2)",
+      "Edfa_preamp_roadm R2_from_fiber L-R2-R4 (R4->R2)",
+      "roadm R2",
+      "edfa A-R1-R2 (R2->R1)",
+      "fiber L-R1-R2 (R2->R1)",
+      "Edfa_preamp_roadm R1_from_fiber L-R1-R2 (R2->R1)",
+      "roadm R1",
+      "trx R1"
+    ],
+    "propagated_spectrum": [
+      {
+        "frequency_hz": 191350000000000.0,
+        "gsnr_db_0p1nm": 25.806718049909666,
+        "gsnr_db_signal_bw": 21.72431839679117,
+        "index": 0,
+        "label": "candidate",
+        "osnr_ase_db_0p1nm": 25.987962825423647,
+        "osnr_ase_db_signal_bw": 21.90556317230515,
+        "osnr_nli_db": 35.609813772646504,
+        "q_margin_db": 3.86422521907568,
+        "received_power_dbm": -20.0,
+        "remaining_margin_db": null,
+        "total_penalty_db": 0.0
+      }
+    ],
+    "propagation_log": "",
+    "source": "trx R4"
+  },
+  "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+}

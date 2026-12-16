@@ -1,0 +1,20 @@
+== Phase A: HTTP end-to-end (production service, real subprocess) ==
+health: {"gnpy_version": "3.0.1", "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217", "status": "ok", "topology_id": "diamond-v1", "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"}
+http-primary-qpsk-rx             HTTP 200 feasible=True osnr=21.90556317230515 gsnr=21.72431839679117 ber=0.010004065133007996 qm=3.86422521907568 reasons=[] -> http-primary-qpsk-rx-response.json
+http-primary-qam16-rx            HTTP 200 feasible=True osnr=21.90556317230515 gsnr=21.72431839679117 ber=6.565567698922028e-05 qm=8.181627417451889 reasons=[] -> http-primary-qam16-rx-response.json
+http-alt-qpsk-rx                 HTTP 200 feasible=True osnr=20.937226342076617 gsnr=20.7016645324235 ber=0.010159260384087872 qm=3.8426090260298778 reasons=[] -> http-alt-qpsk-rx-response.json
+http-alt-qam16-rx                HTTP 200 feasible=True osnr=20.937226342076617 gsnr=20.7016645324235 ber=7.375484600093742e-05 qm=8.116051740499966 reasons=[] -> http-alt-qam16-rx-response.json
+http-primary-qpsk-rx-bidir       HTTP 200 feasible=True osnr=21.90556317230515 gsnr=21.72431839679117 ber=0.010004065133007996 qm=3.86422521907568 reasons=[] -> http-primary-qpsk-rx-bidir-response.json
+http-loaded-qpsk-rx              HTTP 200 feasible=True osnr=21.905295745660265 gsnr=21.6158626636112 ber=0.010018780973394044 qm=3.862165348845514 reasons=[] -> http-loaded-qpsk-rx-response.json
+http-osnr-only                   HTTP 200 feasible=True osnr=21.90556317230515 ber=None qm=None null-semantics=OK
+Phase A: all requests satisfied the contract (feasible where expected; nulls semantic in OSNR-only mode)
+
+== Phase B: snapshot stability across two fresh OS processes (plan 6.4) ==
+request: snapshot_sha256=20ed80c41b558c27dbeccbfb203f2000966239ece53c09a72eafc0c0ee093624 (2 active carriers)
+process a: raw sha256=0c92974ee6d31f4f8876179a48a146d33e74f57ab5ead0f236f2b553b87e5c49
+process b: raw sha256=0c92974ee6d31f4f8876179a48a146d33e74f57ab5ead0f236f2b553b87e5c49
+raw outputs byte-identical: True
+contracts identical (minus output path): True
+Phase B: same active-service snapshot -> same result, hash-proven across fresh processes
+
+EVIDENCE RUN COMPLETE
