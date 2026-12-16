@@ -1,0 +1,11 @@
+### TEST 3: ONOS container (default bridge) -> emulator REST
+gateway: 172.17.0.1 (default docker bridge; /proc/net/route shows 010011AC byte-reversed)
+$ curl -sv --max-time 5 http://172.17.0.1:8080/nodes   (from inside a3-onos-spike)
+* TCP_NODELAY set
+* connect to 172.17.0.1 port 8080 failed: Connection refused
+* Failed to connect to 172.17.0.1 port 8080: Connection refused
+* Closing connection 0
+
+Result: FAIL (expected). mnoptical RestServer binds 'localhost' only (network-facts.txt);
+a loopback-bound server is unreachable from another netns via the bridge gateway.
+Listener check inside emulator netns: 127.0.0.1:8080 only; no TCP 6653 listener (controller=[] worked).

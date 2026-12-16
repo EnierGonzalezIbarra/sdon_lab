@@ -1,0 +1,37 @@
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+    currently loading: drivers/opticalemulator/roadm
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (1 packages loaded, 0 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (48 packages loaded, 12 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (111 packages loaded, 59 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (151 packages loaded, 2665 targets configured)
+INFO: Analyzed target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (151 packages loaded, 2801 targets configured).
+INFO: Found 1 target...
+[1 / 10] [Prepa] BazelWorkspaceStatusAction stable-status.txt
+ERROR: /work/onos-src/drivers/opticalemulator/roadm/BUILD:28:9: Generating app.xml descriptor for app: onos-drivers-opticalemulator-roadm-app-xml failed (Exit 1): onos_app_tools failed: error executing command bazel-out/host/bin/tools/build/bazel/onos_app_tools -n mvn:org.onosproject:onos-drivers-opticalemulator-roadm:2.7.0 -a org.onosproject.drivers.opticalemulator.roadm -o 'ONOS Community' -c Drivers -u ... (remaining 20 argument(s) skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox onos_app_tools failed: error executing command bazel-out/host/bin/tools/build/bazel/onos_app_tools -n mvn:org.onosproject:onos-drivers-opticalemulator-roadm:2.7.0 -a org.onosproject.drivers.opticalemulator.roadm -o 'ONOS Community' -c Drivers -u ... (remaining 20 argument(s) skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox
+Error occurred while attempting to use the default Python toolchain (@rules_python//python:autodetecting_toolchain).
+According to '/usr/bin/python -V', version is 'Python 3.12.3', but we need version 2. PATH is:
+
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+Please ensure an interpreter with version 2 is available on this platform as 'python2' or 'python', or else register an appropriate Python toolchain as per the documentation for py_runtime_pair (https://github.com/bazelbuild/rules_python/blob/master/docs/python.md#py_runtime_pair).
+
+Note that prior to Bazel 0.27, there was no check to ensure that the interpreter's version matched the version declared by the target (#4815). If your build worked prior to Bazel 0.27, and you're sure your targets do not require Python 2, you can opt out of this version check by using the non-strict autodetecting toolchain instead of the standard autodetecting toolchain. This can be done by passing the flag `--extra_toolchains=@rules_python//python:autodetecting_toolchain_nonstrict` on the command line or adding it to your bazelrc.
+----------------
+Note: The failure of target //tools/build/bazel:onos_app_tools (with exit code 1) may have been caused by the fact that it is running under Python 2 instead of Python 3. Examine the error to determine if that appears to be the problem. Since this target is built in the host configuration, the only way to change its version is to set --host_force_python=PY3, which affects the entire build.
+
+If this error started occurring in Bazel 0.27 and later, it may be because the Python toolchain now enforces that targets analyzed as PY2 and PY3 run under a Python 2 and Python 3 interpreter, respectively. See https://github.com/bazelbuild/bazel/issues/7899 for more information.
+----------------
+Target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 8.454s, Critical Path: 0.15s
+INFO: 6 processes: 6 internal.
+FAILED: Build did NOT complete successfully
+FAILED: Build did NOT complete successfully
+BAZEL_EXIT=1

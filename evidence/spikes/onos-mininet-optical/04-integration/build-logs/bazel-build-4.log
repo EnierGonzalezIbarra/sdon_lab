@@ -1,0 +1,39 @@
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+    currently loading: drivers/opticalemulator/roadm
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (1 packages loaded, 0 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (47 packages loaded, 12 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (68 packages loaded, 33 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (127 packages loaded, 70 targets configured)
+INFO: Analyzed target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (152 packages loaded, 2805 targets configured).
+
+INFO: Found 1 target...
+[0 / 8] [Prepa] BazelWorkspaceStatusAction stable-status.txt
+[11 / 45] [Prepa] Action external/bazel_tools/tools/jdk/platformclasspath_classes/DumpPlatformClassPath.class [for host]
+[12 / 46] Action external/bazel_tools/tools/jdk/platformclasspath_classes/DumpPlatformClassPath.class; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[13 / 46] Action external/bazel_tools/tools/jdk/platformclasspath.jar [for host]; 1s processwrapper-sandbox ... (2 actions running)
+[16 / 73] [Prepa] Building tools/build/cfgdef/cfgdef_generator.jar (1 source file) [for host]
+[16 / 73] Building utils/osgiwrap/osgi-jar.jar (2 source files) [for host]; 3s worker ... (2 actions running)
+[19 / 73] Running cfgdef generator on: onos-api_cfgdef_jar; 1s processwrapper-sandbox ... (2 actions running)
+[24 / 73] Running cfgdef generator on: onos-cli_cfgdef_jar; 0s processwrapper-sandbox ... (2 actions running)
+[29 / 76] Compiling Java headers utils/misc/libonlab-misc-native-hjar.jar (206 source files); 2s processwrapper-sandbox ... (2 actions running)
+[32 / 76] Building utils/misc/libonlab-misc-native-class.jar (206 source files); 5s worker ... (2 actions running)
+INFO: From Building utils/misc/libonlab-misc-native-class.jar (206 source files):
+utils/misc/src/main/java/org/onlab/util/RichComparable.java:25: warning: [ComparableType] Type of Comparable (T) is not the same as implementing class (RichComparable<T>).
+public interface RichComparable<T> extends Comparable<T> {
+       ^
+    (see https://errorprone.info/bugpattern/ComparableType)
+[39 / 76] Building core/api/libonos-api-native-class.jar (1210 source files); 2s worker ... (2 actions, 1 running)
+[44 / 76] Building core/api/libonos-api-native-class.jar (1210 source files); 9s worker ... (2 actions, 1 running)
+[51 / 76] Compiling Java headers apps/optical-model/libonos-apps-optical-model-native-hjar.jar (53 source files); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[66 / 83] Running bnd wrapper on: onlab-rest; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[83 / 92] Running bnd wrapper on: onos-cli; 0s processwrapper-sandbox ... (2 actions, 1 running)
+Target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar up-to-date:
+  bazel-bin/drivers/opticalemulator/roadm/onos-drivers-opticalemulator-roadm-oar.oar
+INFO: Elapsed time: 76.771s, Critical Path: 34.90s
+INFO: 90 processes: 12 internal, 62 processwrapper-sandbox, 16 worker.
+INFO: Build completed successfully, 90 total actions
+INFO: Build completed successfully, 90 total actions
+BAZEL_EXIT=0

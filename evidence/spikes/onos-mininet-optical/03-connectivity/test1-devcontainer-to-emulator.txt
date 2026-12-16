@@ -1,0 +1,7 @@
+### TEST 1: devcontainer -> emulator REST (host-net shared netns, localhost:8080)
+$ curl -s localhost:8080/nodes
+{"nodes": {"h1": "Host", "h2": "Host", "t1": "Terminal", "t2": "Terminal", "t1-monitor": "Monitor", "t2-monitor": "Monitor"}}
+$ curl -s localhost:8080/links
+{"links": [{"h1": 0, "t1": 1}, {"h2": 0, "t2": 1}, {"t1": 2, "t2": 2}]}
+$ curl -s "localhost:8080/ports?node=t1"
+{"0": "lo", "1": "t1-eth1", "2": "t1-wdm2"}

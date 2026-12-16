@@ -1,0 +1,5 @@
+### TEST 2: emulator container -> ONOS published ports (host-net netns = devcontainer netns)
+$ curl -s -u onos:rocks http://127.0.0.1:18181/onos/v1/applications | (count apps)
+171 apps
+$ curl -s -u onos:rocks http://127.0.0.1:18101/ (karaf console port, expect ssh banner-ish HTTP err or empty)
+000
