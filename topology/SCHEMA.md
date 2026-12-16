@@ -101,12 +101,14 @@ span; recorded as a synthetic design rule in provenance).
 
 | Field | Meaning |
 |---|---|
-| `insertion_loss_db` | express-path insertion loss assumed for emulation (smoke-level: 0.0) |
-| `equalization` | equalization assumption (`none` at this level) |
+| `insertion_loss_db` | express-path insertion loss assumed for emulation (dB). **Explicit required field** (plan §3.2; A0 ruling TASK-A2-003): schema v1 declares ONE uniform value applied to all ROADM sites — per-site/per-device granularity is deferred until a fixture needs it. The mn-optical generator READS this field at generation time (no hidden generator default); the value carries a §3.3 provenance record (currently 0.0 dB, SYNTHETIC lab assumption — the mn-optical `Roadm` default of 17 dB puts the reference lightpath out of budget; rationale: `evidence/phase4/00-mode-declaration.md` finding 5). |
+| `equalization` | equalization assumption (`none`, `fixed` or `adaptive`). Equalization is ALSO an explicit field — `none` means, stated explicitly: no equalization is modelled at this level (no per-span equalization tilt, no VOA target tuning beyond the insertion-loss model). |
 
-These are emulation-level assumptions, clearly labelled SYNTHETIC in provenance. The
-GNPy target does NOT apply them as overrides — GNPy ROADMs use the pinned baseline
-defaults (`Roadm` config section), which is the cited baseline behaviour.
+Both fields are required (validator: number >= 0 / enum) and both carry
+provenance records (`REQUIRED_PROVENANCE`). These are emulation-level
+assumptions, clearly labelled SYNTHETIC in provenance. The GNPy target does
+NOT apply them as overrides — GNPy ROADMs use the pinned baseline defaults
+(`Roadm` config section), which is the cited baseline behaviour.
 
 ### 2.6 `spectrum:` — fixed grid
 
