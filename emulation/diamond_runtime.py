@@ -61,7 +61,12 @@ ARTIFACT = os.environ.get(
 )
 
 TOPOLOGY_ID = "diamond-v1"
-SOURCE_SHA256 = "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7"
+# Fixture identity, pinned for evidence output. TASK-A2-003 note: this
+# hardcode went stale on the first fixture change (ROADM insertion-loss
+# schema fix) — A0 ruling required updating it here; the durable fix is to
+# derive it from the loaded artifact (artifact carries SOURCE_SHA256), which
+# is proposed as a follow-up. Until then, keep in sync on fixture changes.
+SOURCE_SHA256 = "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
 
 # Phase 4 packet-side scaffolding (NOT canonical topology — documented):
 # one host per terminal site, explicit IPs, attached at terminal eth port 1.

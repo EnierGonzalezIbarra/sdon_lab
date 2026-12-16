@@ -3,7 +3,7 @@
   "source_topology": {
     "topology_id": "diamond-v1",
     "schema_version": 1,
-    "sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7"
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
   },
   "onos_target": {
     "onos_version": "2.7.0",
