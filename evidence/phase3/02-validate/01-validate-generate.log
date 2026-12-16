@@ -1,0 +1,30 @@
+# TASK-A2-001 capture: 2026-12-16T15:07:16Z on codespaces-1d303f
+# branch: a2-topology @ 957ee6d
+
+$ ./scripts/labctl topology validate topology/reference-diamond.yaml
+canonical topology validation: topology/reference-diamond.yaml
+  sha256: 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7
+  schema_version: 1  topology_id: diamond-v1
+  rule classes checked: duplicate_id, dangling_endpoint, invalid_port_map,
+    asymmetric_directional_link, unsupported_spectrum, amplifier_placement,
+    invalid_units_ranges, missing_provenance, unrepresentable_target_name
+VALIDATE RESULT: PASS (0 errors)
+EXIT=0
+
+$ ./scripts/labctl topology generate --target gnpy
+generated target=gnpy from /workspaces/sdon_lab-wt/phase3-a2/topology/reference-diamond.yaml (sha256 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7)
+  topology/generated/gnpy/reference-diamond.network.json  sha256 29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278
+  topology/generated/gnpy/reference-diamond.network.provenance.json  sha256 c32fe51845e7c02ae684492d0410147d582376bc18187eac486b0ef0828d52fe
+EXIT=0
+
+$ ./scripts/labctl topology generate --target mininet-optical
+generated target=mininet-optical from /workspaces/sdon_lab-wt/phase3-a2/topology/reference-diamond.yaml (sha256 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7)
+  topology/generated/mininet-optical/reference-diamond-mn.py  sha256 ee3a41964f18176243af6dd907bbe8795f926ba1f3881dcb82672a0e00b71ea3
+  topology/generated/mininet-optical/reference-diamond-graph.json  sha256 c37e4763410e9f9d4235162b5bc4021a51bce3ffc04824a7f5d81d3a310eb5a4
+EXIT=0
+
+$ ./scripts/labctl topology generate --target onos
+generated target=onos from /workspaces/sdon_lab-wt/phase3-a2/topology/reference-diamond.yaml (sha256 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7)
+  topology/generated/onos/reference-diamond-inventory.json  sha256 900ae81ca6512321515f5e65ad842c61e86a63298c48a8c9902e239b1c60d939
+EXIT=0
+

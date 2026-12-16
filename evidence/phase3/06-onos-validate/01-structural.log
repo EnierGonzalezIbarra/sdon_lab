@@ -1,0 +1,5 @@
+ONOS inventory structural validation: topology/generated/onos/reference-diamond-inventory.json
+  canonical fixture: topology/reference-diamond.yaml sha256 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7
+  devices: 8 (ROADM+TERMINAL), links: 5, ports/transceivers/annotations consistent with canonical model
+ONOS INVENTORY RESULT: PASS
+ONOS_EXIT=0

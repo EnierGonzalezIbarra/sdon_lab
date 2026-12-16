@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspaces/sdon_lab-wt/phase3-a2
+collecting ... collected 33 items
+
+topology-tests/test_equivalence.py::test_gnpy_element_ids_match_canonical PASSED [  3%]
+topology-tests/test_equivalence.py::test_mn_graph_matches_canonical PASSED [  6%]
+topology-tests/test_equivalence.py::test_onos_inventory_matches_canonical PASSED [  9%]
+topology-tests/test_equivalence.py::test_all_artifacts_embed_same_source_sha256 PASSED [ 12%]
+topology-tests/test_equivalence.py::test_gnpy_network_json_keeps_only_schema_keys PASSED [ 15%]
+topology-tests/test_regeneration.py::test_regeneration_is_byte_identical_to_tracked_artifacts PASSED [ 18%]
+topology-tests/test_regeneration.py::test_generation_is_deterministic_across_runs PASSED [ 21%]
+topology-tests/test_regeneration.py::test_stale_artifact_drift_is_detected PASSED [ 24%]
+topology-tests/test_validation.py::test_positive_control_fixture_is_valid PASSED [ 27%]
+topology-tests/test_validation.py::test_duplicate_ids PASSED             [ 30%]
+topology-tests/test_validation.py::test_duplicate_link_ids PASSED        [ 33%]
+topology-tests/test_validation.py::test_dangling_endpoint_undeclared_node PASSED [ 36%]
+topology-tests/test_validation.py::test_dangling_endpoint_unknown_link_in_degree_map PASSED [ 39%]
+topology-tests/test_validation.py::test_invalid_port_map_non_positive PASSED [ 42%]
+topology-tests/test_validation.py::test_invalid_port_map_duplicate_on_node PASSED [ 45%]
+topology-tests/test_validation.py::test_invalid_port_map_link_disagrees_with_node_map PASSED [ 48%]
+topology-tests/test_validation.py::test_asymmetric_directional_link PASSED [ 51%]
+topology-tests/test_validation.py::test_unsupported_spectrum_slot_outside_band PASSED [ 54%]
+topology-tests/test_validation.py::test_unsupported_spectrum_width_ne_spacing PASSED [ 57%]
+topology-tests/test_validation.py::test_unsupported_spectrum_multi_slot PASSED [ 60%]
+topology-tests/test_validation.py::test_unsupported_spectrum_roll_off_out_of_range PASSED [ 63%]
+topology-tests/test_validation.py::test_amplifier_placement_missing PASSED [ 66%]
+topology-tests/test_validation.py::test_amplifier_placement_gain_outside_variety_range PASSED [ 69%]
+topology-tests/test_validation.py::test_amplifier_placement_design_rule_violation PASSED [ 72%]
+topology-tests/test_validation.py::test_amplifier_placement_unknown_variety PASSED [ 75%]
+topology-tests/test_validation.py::test_invalid_units_ranges_length PASSED [ 78%]
+topology-tests/test_validation.py::test_invalid_units_ranges_negative_length PASSED [ 81%]
+topology-tests/test_validation.py::test_invalid_units_ranges_unknown_fiber_type PASSED [ 84%]
+topology-tests/test_validation.py::test_missing_provenance_record_removed PASSED [ 87%]
+topology-tests/test_validation.py::test_missing_provenance_field PASSED  [ 90%]
+topology-tests/test_validation.py::test_missing_provenance_bad_source_type PASSED [ 93%]
+topology-tests/test_validation.py::test_unrepresentable_target_name PASSED [ 96%]
+topology-tests/test_validation.py::test_unrepresentable_terminal_name PASSED [100%]
+
+============================== 33 passed in 0.28s ==============================
