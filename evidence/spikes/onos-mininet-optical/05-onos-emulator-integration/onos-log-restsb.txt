@@ -1,0 +1,30 @@
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.connectDevice(RestDeviceProvider.java:522) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider$InternalNetworkConfigListener.lambda$event$1(RestDeviceProvider.java:621) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$exceptionSafe$10(RestDeviceProvider.java:594) [!/:?]
+Caused by: javax.ws.rs.ProcessingException: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+2026-12-16T03:05:04,516 | WARN  | onos-shared-onos-single-executor | RestDeviceProvider               | 208 - org.onosproject.onos-providers-rest-device - 2.7.0 | Connection to device rest:127.0.0.1:9004 had an execution exception.
+java.util.concurrent.ExecutionException: javax.ws.rs.ProcessingException: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.testDeviceConnection(RestDeviceProvider.java:572) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.connectDevice(RestDeviceProvider.java:522) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider$InternalNetworkConfigListener.lambda$event$1(RestDeviceProvider.java:621) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$exceptionSafe$10(RestDeviceProvider.java:594) [!/:?]
+Caused by: javax.ws.rs.ProcessingException: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+2026-12-16T03:05:04,535 | WARN  | onos-shared-onos-single-executor | RestDeviceProvider               | 208 - org.onosproject.onos-providers-rest-device - 2.7.0 | Connection to device rest:127.0.0.1:9005 had an execution exception.
+java.util.concurrent.ExecutionException: javax.ws.rs.ProcessingException: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.testDeviceConnection(RestDeviceProvider.java:572) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.connectDevice(RestDeviceProvider.java:522) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider$InternalNetworkConfigListener.lambda$event$1(RestDeviceProvider.java:621) [!/:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$exceptionSafe$10(RestDeviceProvider.java:594) [!/:?]
+Caused by: javax.ws.rs.ProcessingException: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+Caused by: java.net.ConnectException: Connection refused (Connection refused)
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.lambda$testDeviceConnection$9(RestDeviceProvider.java:567) ~[?:?]
+2026-12-16T03:05:26,432 | ERROR | onos-shared-scheduled-onos-pool-executor-1 | SharedScheduledExecutorService   | 186 - org.onosproject.onlab-misc - 2.7.0 | Uncaught exception on RestDeviceProvider$$Lambda$1526/0x00000007c0697c40
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.updatePortStatistics(RestDeviceProvider.java:539) ~[?:?]
+	at org.onosproject.provider.rest.device.impl.RestDeviceProvider.executePortStatisticsUpdate(RestDeviceProvider.java:534) ~[?:?]

@@ -1,0 +1,12 @@
+2.7.0
+org.onosproject.drivers.cisco.rest
+org.onosproject.drivers.optical
+org.onosproject.newoptical
+org.onosproject.optical-model
+org.onosproject.optical-rest
+org.onosproject.protocols.restconfserver
+org.onosproject.restconf
+org.onosproject.restsb
+---
+openjdk version "11.0.8" 2020-07-14 LTS
+OpenJDK Runtime Environment Zulu11.41+23-CA (build 11.0.8+10-LTS)

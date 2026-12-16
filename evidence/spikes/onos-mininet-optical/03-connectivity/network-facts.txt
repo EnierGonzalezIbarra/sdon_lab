@@ -1,0 +1,33 @@
+== rest.py bind source (mnoptical/rest.py RestServer.start) ==
+    def start( self ):
+        "Start REST server"
+        app = default_app()
+        handler = QuietHandler if self.quiet else WSGIRequestHandler
+        self.server = make_server(
+            'localhost', 8080, app, handler_class=handler )
+        self.thread = Thread( target=self.server.serve_forever )
+        self.thread.start()
+
+
+== devcontainer listeners (ss -ltn) ==
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:18101      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:18181      0.0.0.0:*          
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      512        127.0.0.1:49374      0.0.0.0:*          
+LISTEN 0      512        127.0.0.1:16636      0.0.0.0:*          
+LISTEN 0      512        127.0.0.1:16634      0.0.0.0:*          
+LISTEN 0      512        127.0.0.1:16635      0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:2222       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:13005      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:12563      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:45423      0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:2000       0.0.0.0:*          
+LISTEN 0      128             [::]:2222          [::]:*          
+LISTEN 0      512            [::1]:16635         [::]:*          
+
+== ONOS container route (bridge netns) ==
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ip": executable file not found in $PATH
+
+== ONOS container tooling ==
+/usr/bin/curl

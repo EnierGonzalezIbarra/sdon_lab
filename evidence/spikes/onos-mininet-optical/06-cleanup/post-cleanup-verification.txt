@@ -1,0 +1,17 @@
+=== FINAL VERIFICATION ===
+
+$ docker ps -a   (expect: no a3-* containers)
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ sudo ip netns list   (expect: empty)
+(end)
+
+$ sudo ovs-vsctl show   (expect: no bridges; devcontainer baseline)
+f32d3d4b-b684-4ac6-9b5b-41a20ee433ba
+    ovs_version: "3.3.9"
+
+$ docker network ls   (default networks only; no lab-created networks)
+NETWORK ID     NAME      DRIVER    SCOPE
+0a94651d76b2   bridge    bridge    local
+620d445001f7   host      host      local
+21b1338a5a3c   none      null      local

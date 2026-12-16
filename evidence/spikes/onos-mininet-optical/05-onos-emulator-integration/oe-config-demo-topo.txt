@@ -1,0 +1,17 @@
+$ oe-config show-ports t1
+Optical Emulator CLI is activated!
+ROADM Ports are Listed!
+0:"lo"
+1:"t1-eth1"
+2:"t1-wdm2"
+
+$ oe-config demo-topo
+Optical Emulator CLI is activated!
+             POP2 -- POP4
+            /  |      |  \ 
+           /   |      |   \ 
+       POP1    |      |    POP6
+           \   |      |   /
+            \  |      |  /
+             POP3 -- POP5
+Demo Topology is Configured!
