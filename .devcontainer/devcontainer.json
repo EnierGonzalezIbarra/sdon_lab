@@ -10,10 +10,11 @@
       "version": "latest"
     }
   },
-  "runArgs": [
-    "--privileged",
-    "--init",
-    "--device=/dev/net/tun"
-  ],
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils && curl -fsSL https://mise.run | sh && echo 'eval \"$($HOME/.local/bin/mise activate bash)\"' >> ~/.bashrc && ~/.local/bin/mise use --global node neovim opencode"
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/mise/shims:/home/vscode/.local/bin:/home/vscode/.cargo/bin:${containerEnv:PATH}"
+  },
+
+  "privileged": true,
+
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y build-essential pkg-config libssl-dev linux-tools-generic && curl -fsSL https://mise.run | sh && echo 'eval \"$($HOME/.local/bin/mise activate bash)\"' >> ~/.bashrc && ~/.local/bin/mise use --global uv node neovim opencode",
 }
