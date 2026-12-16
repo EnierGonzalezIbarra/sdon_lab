@@ -1,0 +1,15 @@
+# Negative case step 1: force OVS kernel modules off (all three)
+# Captured: 2026-12-16T14:42:15Z
+
+## bridges before unload (expect none):
+
+## ovs-ctl stop:
+ * Exiting ovs-vswitchd (7341)
+ * Exiting ovsdb-server (7305)
+OVSCTL_STOP_EXIT=0
+
+## rmmod openvswitch -> nsh -> nf_conncount (unload/dependency order):
+RMMOD_CHAIN_EXIT=0
+
+## verification (expect no matches):
+ALL THREE MODULES GONE (verified)

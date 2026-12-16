@@ -1,0 +1,9 @@
+# docker stats --no-stream (baseline, healthy stack, 07e up)
+# Captured: 2026-12-16T04:33:18Z
+# Host: 4 vCPU / 15.6 GiB (codespace devcontainer)
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
+6b361d7e12ce   sdon-lab-prometheus-1         0.22%     30MiB / 15.62GiB      0.19%     1.48kB / 126B    1.49MB / 24.6kB   9
+438dc9c373f2   sdon-lab-grafana-1            0.78%     262.6MiB / 15.62GiB   1.64%     37.4MB / 191kB   288MB / 148MB     144
+67f90f582289   sdon-lab-gnpy-1               0.01%     69.38MiB / 15.62GiB   0.43%     1.67kB / 126B    44MB / 766kB      7
+60d3c0acb437   sdon-lab-optical-emulator-1   0.00%     484KiB / 15.62GiB     0.00%     0B / 0B          418kB / 0B        1
+57b06eb36e01   sdon-lab-onos-1               0.81%     741.5MiB / 15.62GiB   4.64%     0B / 0B          156MB / 219MB     208

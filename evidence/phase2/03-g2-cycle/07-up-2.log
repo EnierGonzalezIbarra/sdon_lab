@@ -1,0 +1,36 @@
+[2026-12-16T03:56:03Z] == ensuring OVS kernel-module state (idempotent; reuses scripts/host/) ==
+[2026-12-16T03:56:03Z] openvswitch already loaded; nothing to do
+[2026-12-16T03:56:03Z] == docker compose up -d --wait ==
+ Network sdon-lab_control  Creating
+ Network sdon-lab_control  Created
+ Container sdon-lab-prometheus-1  Creating
+ Container sdon-lab-grafana-1  Creating
+ Container sdon-lab-gnpy-1  Creating
+ Container sdon-lab-optical-emulator-1  Creating
+ Container sdon-lab-onos-1  Creating
+ Container sdon-lab-onos-1  Created
+ Container sdon-lab-optical-emulator-1  Created
+ Container sdon-lab-gnpy-1  Created
+ Container sdon-lab-grafana-1  Created
+ Container sdon-lab-prometheus-1  Created
+ Container sdon-lab-prometheus-1  Starting
+ Container sdon-lab-onos-1  Starting
+ Container sdon-lab-optical-emulator-1  Starting
+ Container sdon-lab-grafana-1  Starting
+ Container sdon-lab-gnpy-1  Starting
+ Container sdon-lab-onos-1  Started
+ Container sdon-lab-optical-emulator-1  Started
+ Container sdon-lab-grafana-1  Started
+ Container sdon-lab-gnpy-1  Started
+ Container sdon-lab-prometheus-1  Started
+ Container sdon-lab-gnpy-1  Waiting
+ Container sdon-lab-prometheus-1  Waiting
+ Container sdon-lab-grafana-1  Waiting
+ Container sdon-lab-onos-1  Waiting
+ Container sdon-lab-optical-emulator-1  Waiting
+ Container sdon-lab-optical-emulator-1  Healthy
+ Container sdon-lab-prometheus-1  Healthy
+ Container sdon-lab-gnpy-1  Healthy
+ Container sdon-lab-grafana-1  Healthy
+container sdon-lab-onos-1 is unhealthy
+UP2_EXIT=1

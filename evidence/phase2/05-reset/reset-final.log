@@ -1,0 +1,9 @@
+ Volume sdon-lab_onos_state  Removing
+ Volume sdon-lab_onos_state  Removed
+[2026-12-16T14:43:26Z] == reset verification ==
+containers (sdon-lab-*): <none>
+volumes (sdon-lab_*):   <none>
+netns:            <empty>
+ovs bridges:      <none>
+RESET RESULT: VERIFIED CLEAN
+RESET_FINAL_EXIT=0

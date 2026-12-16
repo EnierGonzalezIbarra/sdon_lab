@@ -1,0 +1,7 @@
+{"request_id": "a1-foundation-smoke",
+ "source": "trx Lorient_KMA",
+ "destination": "trx Vannes_KBE",
+ "candidate_path": ["roadm Lorient_KMA", "roadm Vannes_KBE"],
+ "spectrum": {"center_frequency_hz": 193.1e12, "slot_width_hz": 50e9},
+ "transceiver": {"trx_type": "sdon-lab-trx", "trx_mode": "QPSK-32GBd-RX"},
+ "tx_power_dbm": 0.0}

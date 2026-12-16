@@ -1,0 +1,32 @@
+## lock file contents (hexdump first 64 bytes):
+--- /data/cache/cache.lock:
+-rw-r--r-- 1 root root 0 Dec 16 04:25 /data/cache/cache.lock
+0000000
+--- /data/db/partitions/system/partitions/1/.system-partition-1.lock:
+-rw-r--r-- 1 root root 4096 Dec 16 04:25 /data/db/partitions/system/partitions/1/.system-partition-1.lock
+0000000 001  \0  \n   1   0   .   0   .   4   .   2   3   8  \0  \0  \0
+0000020  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
+*
+0010000
+--- /data/db/partitions/data/partitions/1/.raft-partition-1.lock:
+-rw-r--r-- 1 root root 4096 Dec 16 04:25 /data/db/partitions/data/partitions/1/.raft-partition-1.lock
+0000000 001  \0  \n   1   0   .   0   .   4   .   2   3   8  \0  \0  \0
+0000020  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
+*
+0010000
+
+## db/partitions tree:
+/data/db
+/data/db/partitions
+/data/db/partitions/system
+/data/db/partitions/system/partitions
+/data/db/partitions/system/partitions/1
+/data/db/partitions/data
+/data/db/partitions/data/partitions
+/data/db/partitions/data/partitions/1
+/data/db/local
+/data/db/local/cache
+/data/db/local/cache.p
+/data/db/local/cache.t
+
+## cache bundle dirs: 212
