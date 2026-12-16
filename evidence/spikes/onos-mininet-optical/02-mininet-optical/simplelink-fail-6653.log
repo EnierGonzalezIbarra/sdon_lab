@@ -1,0 +1,29 @@
+*** Creating network
+*** Adding controller
+Traceback (most recent call last):
+  File "/opt/mininet-optical/examples/simplelink.py", line 69, in <module>
+    net = Mininet(topo=topo)
+          ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mininet/net.py", line 178, in __init__
+    self.build()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/net.py", line 508, in build
+    self.buildFromTopo( self.topo )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/net.py", line 475, in buildFromTopo
+    self.addController( 'c%d' % i, cls )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/net.py", line 291, in addController
+    controller_new = controller( name, **params )
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 1613, in DefaultController
+    return controller( name, **kwargs )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 1500, in __init__
+    Controller.__init__( self, name, **kwargs )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 1437, in __init__
+    self.checkListening()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 1453, in checkListening
+    raise Exception( "Please shut down the controller which is"
+Exception: Please shut down the controller which is running on port 6653:
+Active Internet connections (servers and established)
+tcp        0      0 127.0.0.1:6653          0.0.0.0:*               LISTEN      -                   
+tcp        0      0 127.0.0.1:45050         127.0.0.1:6653          TIME_WAIT   -                   
+EXIT=1 (1 expected: reproduced historical failure)

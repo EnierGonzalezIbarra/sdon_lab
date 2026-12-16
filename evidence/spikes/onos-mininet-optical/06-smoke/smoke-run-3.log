@@ -1,0 +1,6 @@
+PASS: emulator stack present (mnoptical importable)
+PASS: ONOS 2.7.0 REST ready
+PASS: both OARs ACTIVE on ONOS 2.7.0 (base optical apps cascaded ACTIVE too)
+FAIL: topology runner did not become ready
+HINT: containers left running for inspection: a3-mnoptical-spike a3-onos-spike
+SMOKE_EXIT=1

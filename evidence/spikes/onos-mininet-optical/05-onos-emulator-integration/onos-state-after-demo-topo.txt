@@ -1,0 +1,47 @@
+$ curl -s -u onos:rocks http://127.0.0.1:8181/onos/v1/network/configuration
+{
+    "devices": {
+        "rest:127.0.0.1:9003": {
+            "rest": {
+                "ip": "127.0.0.1",
+                "port": 9003,
+                "username": "",
+                "password": "",
+                "protocol": "http"
+            },
+            "basic": {
+                "driver": "opticalemulator-roadm-rest"
+            }
+        },
+        "rest:127.0.0.1:9004": {
+            "rest": {
+                "ip": "127.0.0.1",
+                "port": 9004,
+                "username": "",
+                "password": "",
+                "protocol": "http"
+            },
+            "basic": {
+                "driver": "opticalemulator-roadm-rest"
+            }
+        },
+        "rest:127.0.0.1:9001": {
+            "rest": {
+                "ip": "127.0.0.1",
+                "port": 9001,
+                "username": "",
+                "password": "",
+                "protocol": "http"
+            },
+            "basic": {
+                "driver": "opticalemulator-roadm-rest"
+            }
+        },
+        "rest:127.0.0.1:9002": {
+            "rest": {
+
+$ curl -s -u onos:rocks http://127.0.0.1:8181/onos/v1/devices
+devices: 0
+
+$ curl -s -u onos:rocks http://127.0.0.1:8181/onos/v1/topology/links
+links: 0

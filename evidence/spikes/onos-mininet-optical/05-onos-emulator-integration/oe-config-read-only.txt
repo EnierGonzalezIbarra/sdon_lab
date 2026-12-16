@@ -1,0 +1,20 @@
+$ bundle:list | grep -iE "opticalemulator|emulatorConfig"
+211 │ Active │  80 │ 2.7.0              │ onos-drivers-opticalemulator-roadm
+213 │ Active │  80 │ 1.0.0.SNAPSHOT     │ emulatorConfig-app
+
+$ oe-config show-nodes
+Optical Emulator CLI is activated!
+All Nodes are listed as below:
+h1:"Host"
+h2:"Host"
+t1:"Terminal"
+t2:"Terminal"
+t1-monitor:"Monitor"
+t2-monitor:"Monitor"
+
+$ oe-config show-links
+Optical Emulator CLI is activated!
+All Links are listed as below:
+h1/0 <-> t1/1
+h2/0 <-> t2/1
+t1/2 <-> t2/2
