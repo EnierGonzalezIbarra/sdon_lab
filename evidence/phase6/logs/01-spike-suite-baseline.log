@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/sdon_lab-wt/phase6-a4/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/sdon_lab-wt/phase6-a4
+collecting ... collected 10 items
+
+qot/tests/test_qot_validation_suite.py::test_stable_rerun_known_route PASSED [ 10%]
+qot/tests/test_qot_validation_suite.py::test_fiber_attenuation_does_not_improve_qot PASSED [ 20%]
+qot/tests/test_qot_validation_suite.py::test_edfa_nf_does_not_improve_noise_performance PASSED [ 30%]
+qot/tests/test_qot_validation_suite.py::test_higher_order_mode_rejected_before_lower_order PASSED [ 40%]
+qot/tests/test_qot_validation_suite.py::test_rx_power_limit_violation_rejected PASSED [ 50%]
+qot/tests/test_qot_validation_suite.py::test_ber_threshold_direction PASSED [ 60%]
+qot/tests/test_qot_validation_suite.py::test_removed_link_cannot_be_selected PASSED [ 70%]
+qot/tests/test_qot_validation_suite.py::test_invalid_receiver_params_never_fabricates_ber PASSED [ 80%]
+qot/tests/test_qot_validation_suite.py::test_result_validates_against_project_schema PASSED [ 90%]
+qot/tests/test_qot_validation_suite.py::test_model_hash_change_reflected_in_metadata PASSED [100%]
+
+============================== 10 passed in 2.26s ==============================
