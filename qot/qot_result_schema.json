@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SDON-lab QoT result (plan 6.3), schema_version 1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "candidate_path",
+    "mode",
+    "feasible",
+    "osnr_db",
+    "gsnr_db",
+    "pre_fec_ber",
+    "q_margin_db",
+    "received_power_dbm",
+    "rejection_reasons",
+    "gnpy_version",
+    "model_sha256",
+    "raw_result_file"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2
+    },
+    "mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feasible": {
+      "type": "boolean"
+    },
+    "osnr_db": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "gsnr_db": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "pre_fec_ber": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "q_margin_db": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "received_power_dbm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "rejection_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gnpy_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_result_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

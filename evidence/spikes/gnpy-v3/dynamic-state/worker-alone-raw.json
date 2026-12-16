@@ -1,0 +1,55 @@
+{
+  "active_carrier_report": [],
+  "candidate_index": 0,
+  "design_log": "",
+  "gnpy_version": "3.0.1",
+  "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+  "path_elements": [
+    "trx Lannion_CAS",
+    "roadm Lannion_CAS",
+    "east edfa in Lannion_CAS to Stbrieuc",
+    "fiber (Lannion_CAS -> Stbrieuc)-F056",
+    "east edfa in Stbrieuc to Rennes_STA",
+    "fiber (Stbrieuc -> Rennes_STA)-F057",
+    "west edfa in Rennes_STA to Stbrieuc",
+    "roadm Rennes_STA",
+    "trx Rennes_STA"
+  ],
+  "propagated_spectrum": [
+    {
+      "frequency_hz": 193100000000000.0,
+      "gsnr_db_0p1nm": 28.36937676829976,
+      "gsnr_db_signal_bw": 24.286977115181262,
+      "index": 0,
+      "label": "candidate",
+      "osnr_ase_db_0p1nm": 29.238332096953602,
+      "osnr_ase_db_signal_bw": 25.155932443835106,
+      "osnr_nli_db": 31.70208145140071,
+      "q_margin_db": 9.361655916486562,
+      "received_power_dbm": -19.999999999999996,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    }
+  ],
+  "propagation_log": "",
+  "request": {
+    "active_spectrum": [],
+    "candidate_path": [
+      "roadm Lannion_CAS",
+      "roadm Rennes_STA"
+    ],
+    "destination": "trx Rennes_STA",
+    "request_id": "dynamic-alone",
+    "source": "trx Lannion_CAS",
+    "spectrum": {
+      "center_frequency_hz": 193100000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "transceiver": {
+      "trx_mode": "QPSK-32GBd-RX-HS",
+      "trx_type": "sdon-lab-trx"
+    },
+    "tx_power_dbm": 0.0
+  },
+  "topology_sha256": "2f0fe7d6f89563153aa1412a1037724eeba664aedf3fd4be5f95b4bbfdfe1274"
+}

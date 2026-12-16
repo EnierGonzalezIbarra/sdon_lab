@@ -1,0 +1,101 @@
+{
+  "study": "TASK-A4-001 dynamic state (brief step 6)",
+  "scenarios": {
+    "alone": {
+      "active_frequencies_hz": [],
+      "contract": {
+        "schema_version": 1,
+        "request_id": "dynamic-alone",
+        "candidate_path": [
+          "roadm Lannion_CAS",
+          "roadm Rennes_STA"
+        ],
+        "mode": "sdon-lab-trx/QPSK-32GBd-RX-HS",
+        "feasible": true,
+        "osnr_db": 25.155932443835106,
+        "gsnr_db": 24.286977115181262,
+        "pre_fec_ber": 5.9219987665795046e-06,
+        "q_margin_db": 9.361655916486562,
+        "received_power_dbm": -19.999999999999996,
+        "rejection_reasons": [],
+        "gnpy_version": "3.0.1",
+        "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+        "raw_result_file": "/workspaces/sdon_lab-wt/spike-a4/evidence/spikes/gnpy-v3/dynamic-state/worker-alone-raw.json"
+      },
+      "candidate_osnr_nli_db": 31.70208145140071,
+      "active_carrier_report": []
+    },
+    "plus_one_active": {
+      "active_frequencies_hz": [
+        193200000000000.0
+      ],
+      "contract": {
+        "schema_version": 1,
+        "request_id": "dynamic-193.20",
+        "candidate_path": [
+          "roadm Lannion_CAS",
+          "roadm Rennes_STA"
+        ],
+        "mode": "sdon-lab-trx/QPSK-32GBd-RX-HS",
+        "feasible": true,
+        "osnr_db": 25.155840320061298,
+        "gsnr_db": 24.129702960450338,
+        "pre_fec_ber": 6.076713089972839e-06,
+        "q_margin_db": 9.350499742486514,
+        "received_power_dbm": -19.999999999999996,
+        "rejection_reasons": [],
+        "gnpy_version": "3.0.1",
+        "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+        "raw_result_file": "/workspaces/sdon_lab-wt/spike-a4/evidence/spikes/gnpy-v3/dynamic-state/worker-plus_one_active-raw.json"
+      },
+      "candidate_osnr_nli_db": 30.8984622639495,
+      "active_carrier_report": [
+        {
+          "frequency_hz": 193200000000000.0,
+          "margin_db": 9.350499742486514
+        }
+      ]
+    },
+    "plus_three_active": {
+      "active_frequencies_hz": [
+        193000000000000.0,
+        193200000000000.0,
+        193300000000000.0
+      ],
+      "contract": {
+        "schema_version": 1,
+        "request_id": "dynamic-193.00-193.20-193.30",
+        "candidate_path": [
+          "roadm Lannion_CAS",
+          "roadm Rennes_STA"
+        ],
+        "mode": "sdon-lab-trx/QPSK-32GBd-RX-HS",
+        "feasible": true,
+        "osnr_db": 25.155702319855564,
+        "gsnr_db": 23.90426467267055,
+        "pre_fec_ber": 6.312710879958656e-06,
+        "q_margin_db": 9.33396754775029,
+        "received_power_dbm": -19.999999999999996,
+        "rejection_reasons": [],
+        "gnpy_version": "3.0.1",
+        "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+        "raw_result_file": "/workspaces/sdon_lab-wt/spike-a4/evidence/spikes/gnpy-v3/dynamic-state/worker-plus_three_active-raw.json"
+      },
+      "candidate_osnr_nli_db": 29.918719543815342,
+      "active_carrier_report": [
+        {
+          "frequency_hz": 193000000000000.0,
+          "margin_db": 9.341613248514694
+        },
+        {
+          "frequency_hz": 193200000000000.0,
+          "margin_db": 9.33396754775029
+        },
+        {
+          "frequency_hz": 193300000000000.0,
+          "margin_db": 9.333657623554906
+        }
+      ]
+    }
+  }
+}
