@@ -1,0 +1,112 @@
+{
+  "fail": 0,
+  "pass": 21,
+  "results": [
+    {
+      "assert": "canonical-verify",
+      "detail": "expected-graph match (nodes + optical links)",
+      "pass": true
+    },
+    {
+      "assert": "baseline-no-rules",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "create.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}, failedChannels=[]",
+      "pass": true
+    },
+    {
+      "assert": "create.rules_installed",
+      "detail": "{'R1': {'(1, 1)': '3', '(3, 1)': '1'}, 'R2': {'(1, 1)': '2', '(2, 1)': '1'}, 'R3': {}, 'R4': {'(1, 1)': '3', '(3, 1)': '1'}}",
+      "pass": true
+    },
+    {
+      "assert": "create.no_block_flow",
+      "detail": "T-R4 drop-flow absent while signal live",
+      "pass": true
+    },
+    {
+      "assert": "monitor.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "release.rules_gone",
+      "detail": "{'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}",
+      "pass": true
+    },
+    {
+      "assert": "release.terminals_released",
+      "detail": "txChannel/failedChannels/rx-tx channels/transceivers all cleared",
+      "pass": true
+    },
+    {
+      "assert": "recreate.signal_received",
+      "detail": "T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "recreate.gosnr_stable",
+      "detail": "before=26.799 after=26.799",
+      "pass": true
+    },
+    {
+      "assert": "recreate.ping_ok",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "linkdown.ping_fails",
+      "detail": "RC=1",
+      "pass": true
+    },
+    {
+      "assert": "linkdown.optical_layer_decoupled",
+      "detail": "receiver kept last state (failedChannels=[]), monitor ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}",
+      "pass": true
+    },
+    {
+      "assert": "linkup.ping_recovers",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "linkup.receiver_recovers",
+      "detail": "failedChannels=[]",
+      "pass": true
+    },
+    {
+      "assert": "impairment_gain_baseline",
+      "detail": "amp R1-R2-A-R1-R2 target_gain=16.0 dB",
+      "pass": true
+    },
+    {
+      "assert": "impairmentobservable",
+      "detail": "power before=-32.451 after=-36.451 dB (expected ~4 dB drop)",
+      "pass": true
+    },
+    {
+      "assert": "impairment_reversible",
+      "detail": "power restored=-32.451 baseline=-32.451",
+      "pass": true
+    },
+    {
+      "assert": "impairment_recovery_ping",
+      "detail": "RC=0",
+      "pass": true
+    },
+    {
+      "assert": "iperf_throughput",
+      "detail": "[  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec",
+      "pass": true
+    },
+    {
+      "assert": "final-lightpath_live",
+      "detail": "{'failedChannels': [], 'block_flow_present': False}",
+      "pass": true
+    }
+  ],
+  "total": 21
+}

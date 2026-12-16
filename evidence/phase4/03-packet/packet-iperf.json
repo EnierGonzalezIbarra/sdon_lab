@@ -1,0 +1,4 @@
+{
+  "command": "iperf -c 10.0.0.4 -t 3 -i 1",
+  "output": "------------------------------------------------------------\r\nClient connecting to 10.0.0.4, TCP port 5001\r\nTCP window size: 85.3 KByte (default)\r\n------------------------------------------------------------\r\n[  1] local 10.0.0.1 port 50574 connected with 10.0.0.4 port 5001 (icwnd/mss/irtt=14/1448/99)\r\n[ ID] Interval       Transfer     Bandwidth\r\n[  1] 0.0000-1.0000 sec  1.62 GBytes  13.9 Gbits/sec\r\n[  1] 1.0000-2.0000 sec  1.31 GBytes  11.2 Gbits/sec\r\n[  1] 2.0000-3.0000 sec  1.21 GBytes  10.4 Gbits/sec\r\n[  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec\r\n"
+}

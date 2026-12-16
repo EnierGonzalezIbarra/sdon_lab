@@ -1,0 +1,80 @@
+=== SMOKE PHASE 0: preflight ===
+PASS: host OVS reachable
+PASS: emulator image present
+captured /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/04-leak/00-baseline.txt
+PASS: baseline clean (no lab veths/bridges/netns/containers)
+
+=== SMOKE PHASE A: labctl emulation stack + live dumps ===
+[2026-12-16T18:02:01Z] emulation: started sdon-lab-emulation (REST http://127.0.0.1:8080/nodes in-container; shared netns)
+[2026-12-16T18:02:06Z] emulation: REST ready after ~10s
+PASS: labctl emulation up (REST ready)
+NAMES                STATUS
+sdon-lab-emulation   Up 5 seconds
+[2026-12-16T18:02:06Z] emulation: REST /nodes -> HTTP 200
+bridges: R1 R2 R3 R4 T-R1 T-R2 T-R3 T-R4 
+netns: 
+PASS: labctl emulation dump topology
+PASS: labctl emulation dump ports
+PASS: labctl emulation dump monitors
+PASS: labctl emulation dump signal
+PASS: labctl emulation dump rules
+PASS: labctl emulation dump all
+[2026-12-16T18:02:14Z] emulation: down complete — no bridges/netns/lab-veths/container remain
+PASS: labctl emulation down (self-verified clean)
+
+=== SMOKE PHASE B: diamond_runtime.py all (lifecycle+faults+packet) ===
+  ===PHASE4-summary-END===
+  PHASE4 RESULT: PASS (21/21 asserts)
+  RUNTIME_EXIT=0
+PASS: runtime all: PASS (asserts below)
+  ASSERT PASS: canonical-verify :: expected-graph match (nodes + optical links)
+  ASSERT PASS: baseline-no-rules :: {'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}
+  ASSERT PASS: create.signal_received :: T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}, failedChannels=[]
+  ASSERT PASS: create.rules_installed :: {'R1': {'(1, 1)': '3', '(3, 1)': '1'}, 'R2': {'(1, 1)': '2', '(2, 1)': '1'}, 'R3': {}, 'R4': {'(1, 1)': '3', '(3, 1)': '1'}}
+  ASSERT PASS: create.no_block_flow :: T-R4 drop-flow absent while signal live
+  ASSERT PASS: monitor.ping_ok :: RC=0
+  ASSERT PASS: release.rules_gone :: {'R1': {}, 'R2': {}, 'R3': {}, 'R4': {}}
+  ASSERT PASS: release.terminals_released :: txChannel/failedChannels/rx-tx channels/transceivers all cleared
+  ASSERT PASS: recreate.signal_received :: T-R4 ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}
+  ASSERT PASS: recreate.gosnr_stable :: before=26.799 after=26.799
+  ASSERT PASS: recreate.ping_ok :: RC=0
+  ASSERT PASS: linkdown.ping_fails :: RC=1
+  ASSERT PASS: linkdown.optical_layer_decoupled :: receiver kept last state (failedChannels=[]), monitor ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)}
+  ASSERT PASS: linkup.ping_recovers :: RC=0
+  ASSERT PASS: linkup.receiver_recovers :: failedChannels=[]
+  ASSERT PASS: impairment_gain_baseline :: amp R1-R2-A-R1-R2 target_gain=16.0 dB
+  ASSERT PASS: impairmentobservable :: power before=-32.451 after=-36.451 dB (expected ~4 dB drop)
+  ASSERT PASS: impairment_reversible :: power restored=-32.451 baseline=-32.451
+  ASSERT PASS: impairment_recovery_ping :: RC=0
+  ASSERT PASS: iperf_throughput :: [  1] 0.0000-3.0093 sec  4.14 GBytes  11.8 Gbits/sec
+  ASSERT PASS: final-lightpath_live :: {'failedChannels': [], 'block_flow_present': False}
+  extracted run-start -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/run-start.json
+  extracted baseline-topology -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/05-topology/baseline-topology.json
+  extracted baseline-ports -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/05-topology/baseline-ports.json
+  extracted baseline-monitors -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/baseline-monitors.json
+  extracted lifecycle-during -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/lifecycle-during.json
+  extracted lifecycle-monitor -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/lifecycle-monitor.json
+  extracted lifecycle-released -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/lifecycle-released.json
+  extracted lifecycle-recreated -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/lifecycle-recreated.json
+  extracted lifecycle-result -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/lifecycle-result.json
+  extracted fault-linkdown -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/02-faults/fault-linkdown.json
+  extracted fault-linkup -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/02-faults/fault-linkup.json
+  extracted fault-impairment -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/02-faults/fault-impairment.json
+  extracted fault-impairment-restored -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/02-faults/fault-impairment-restored.json
+  extracted packet-iperf -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/03-packet/packet-iperf.json
+  extracted final-state -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/final-state.json
+  extracted pre-teardown-surface -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/04-leak/pre-teardown-surface.json
+  extracted veth-cleanup -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/04-leak/veth-cleanup.json
+  extracted post-teardown-surface -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/04-leak/post-teardown-surface.json
+  extracted summary -> /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/01-lifecycle/summary.json
+
+=== SMOKE PHASE C: post-run leak verification ===
+captured /workspaces/sdon_lab-wt/phase3-a2/evidence/phase4/04-leak/10-after-runtime-stop.txt
+PASS: no lab veths after runtime stop
+PASS: no lab OVS bridges after runtime stop
+PASS: no lab netns after runtime stop
+PASS: no emulation containers after runtime stop
+NOTE: no .env — skipping labctl down (emulation-only verification)
+
+=== SMOKE SUMMARY: 16 PASS / 0 FAIL ===
+SMOKE RESULT: PASS
