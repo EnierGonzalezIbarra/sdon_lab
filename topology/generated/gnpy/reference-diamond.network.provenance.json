@@ -3,7 +3,7 @@
   "source_topology": {
     "topology_id": "diamond-v1",
     "schema_version": 1,
-    "sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7"
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
   },
   "generator": "topology/converters/to_gnpy.py (TASK-A2-001)",
   "gnpy_target_pin": "GNPy v3.0.1 (tag v3.0.1, commit fd32bf544310ac76172224bf2c2054a7d4e6d87a)",

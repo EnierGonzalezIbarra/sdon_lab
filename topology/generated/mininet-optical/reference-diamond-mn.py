@@ -3,7 +3,7 @@
 
 Generator: topology/converters/to_mnoptical.py (TASK-A2-001). Regenerate with:
     ./scripts/labctl topology generate --target mininet-optical
-Source topology: diamond-v1 (schema 1, sha256 99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7).
+Source topology: diamond-v1 (schema 1, sha256 f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae).
 Target runtime: mininet-optical 7ba048f4b91413baf1e0e916fa4d2bc3d963bea7 inside sdon-lab/optical-emulator:local.
 
 Run inside the emulator container (host OVS socket + /lab/topology:ro mounted,
@@ -46,7 +46,7 @@ from mininet.log import setLogLevel, error
 from mininet.clean import cleanup
 
 SOURCE_TOPOLOGY_ID = "diamond-v1"
-SOURCE_SHA256 = "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7"
+SOURCE_SHA256 = "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
 
 EMBEDDED_JSON = '''{
   "topology_id": "diamond-v1",
@@ -254,11 +254,15 @@ class DiamondTopo(Topo):
         for n in exp["nodes"]:
             if n["class"] != "ROADM":
                 raise ValueError(f"unexpected node class {n['class']!r} in expected graph")
-            # insertion_loss_dB=0.0: the canonical fixture is silent on ROADM
-            # insertion loss (plan §3.2 schema gap, reported to A0); the mnoptical
-            # default (17 dB) would put the reference lightpath out of budget
-            # (gOSNR ~10.5 dB < 20 dB rx threshold). 0 dB keeps it in budget
-            # under the canonical design rule (amp target_gain = span loss).
+            # insertion_loss_dB comes from the FIXTURE (roadm_model.
+            # insertion_loss_db, read at generation time — TASK-A2-003: no
+            # hidden generator default). The declared value 0.0 dB is a
+            # SYNTHETIC lab assumption with a §3.3 provenance record: the
+            # mnoptical default (17 dB, pin 7ba048f) puts the reference
+            # lightpath out of budget (gOSNR ~10.5 < 20 dB rx threshold);
+            # 0 dB keeps it in budget under the canonical design rule
+            # (amp target_gain = span loss). See
+            # evidence/phase4/00-mode-declaration.md (finding 5).
             self.addSwitch(n["name"], cls=ROADM, insertion_loss_dB=0.0)
         for t in exp["terminals"]:
             txs = [(tr["name"], tr["power_dbm"] * dBm, tr["band"])

@@ -1,0 +1,5 @@
+# leak capture: 10-after-runtime-stop.txt (2026-12-16T18:09:57Z)
+## sudo ip netns list
+## ip -o link show type veth (lab-named)
+## sudo ovs-vsctl list-br
+## docker ps -a (lab containers)
