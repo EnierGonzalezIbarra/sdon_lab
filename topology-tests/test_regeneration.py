@@ -12,7 +12,7 @@ from pathlib import Path
 from conftest import REPO_ROOT
 from canonical import load_topology, validate_topology
 
-from cli import TARGETS  # noqa: E402  (topology/converters on sys.path via conftest)
+from cli import TARGETS, main as cli_main  # noqa: E402  (topology/converters on sys.path via conftest)
 
 TRACKED = {
     "gnpy": REPO_ROOT / "topology" / "generated" / "gnpy",
@@ -66,6 +66,26 @@ def test_generation_is_deterministic_across_runs():
                 assert filecmp.cmp(pa, pb, shallow=False), (
                     f"non-deterministic output for {target}"
                 )
+
+
+def test_cli_generate_outside_repo_exits_zero():
+    """Regression: `labctl topology generate --out-dir <outside repo>` must
+    succeed — the print step used to crash with ValueError on relative_to()
+    (A0 review, 2026-12-16)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rc = cli_main(
+            [
+                "generate",
+                "--target",
+                "onos",
+                "--source",
+                str(REPO_ROOT / "topology" / "reference-diamond.yaml"),
+                "--out-dir",
+                tmp,
+            ]
+        )
+        assert rc == 0
+        assert (Path(tmp) / "reference-diamond-inventory.json").exists()
 
 
 def test_stale_artifact_drift_is_detected():

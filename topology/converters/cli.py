@@ -79,7 +79,11 @@ def cmd_generate(target: str, source: Path, out_dir: Path | None) -> int:
     src_sha = sha256_file(source)
     print(f"generated target={target} from {source} (sha256 {src_sha})")
     for p in paths:
-        print(f"  {p.relative_to(REPO_ROOT)}  sha256 {sha256_file(p)}")
+        try:
+            shown = p.relative_to(REPO_ROOT)
+        except ValueError:
+            shown = p  # --out-dir outside the repo: print the absolute path
+        print(f"  {shown}  sha256 {sha256_file(p)}")
     return 0
 
 
