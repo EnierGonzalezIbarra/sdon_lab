@@ -1,0 +1,10 @@
+== baseline env check 2026-12-16T18:16:26Z ==
+python 3.12.3
+gnpy 3.0.1
+json_io import OK
+science_utils import OK
+== CLI ==
+usage: gnpy-path-request [-h] [-v] [-e FILE.json] [--sim-params FILE.json]
+                         [--save-network FILE.json]
+                         [--save-network-before-autodesign FILE.json]
+pytest 9.2.0
