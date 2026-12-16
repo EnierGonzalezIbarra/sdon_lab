@@ -1,0 +1,11 @@
+PASS: emulator stack present (mnoptical importable)
+PASS: ONOS 2.7.0 REST ready
+PASS: both OARs ACTIVE on ONOS 2.7.0 (base optical apps cascaded ACTIVE too)
+PASS: simplelink topology running (REST on localhost:8080)
+PASS: emulator REST /nodes returns live topology
+PASS: ONOS 2.7.0 oe-config reads live Mininet-Optical state (shared-netns pattern)
+INFO: ONOS /v1/devices count = 0 (expected 0: restsb cannot poll the emulator's
+      REST dialect -> see ADR-001 / COMMANDS.md 7e; not treated as smoke failure)
+cleanup done (emulator container kept for re-runs)
+SMOKE RESULT: 6 passed, 0 failed
+SMOKE_EXIT=0

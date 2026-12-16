@@ -1,0 +1,25 @@
+=== STEP 5d: ONOS container restart resilience (same container, docker restart) ===
+$ docker restart a3-onos-spike
+a3-onos-spike
+REST ready after restart (6 polls)
+
+$ curl -s -u onos:rocks .../applications | filter
+org.onosproject.drivers.optical -> ACTIVE
+org.onosproject.optical-model -> ACTIVE
+org.onosproject.restsb -> ACTIVE
+org.onosproject.emulatorConfig.app -> ACTIVE
+org.onosproject.drivers.opticalemulator.roadm -> ACTIVE
+
+$ oe-config show-nodes   (after restart)
+Optical Emulator CLI is activated!
+All Nodes are listed as below:
+h1:"Host"
+h2:"Host"
+t1:"Terminal"
+t2:"Terminal"
+t1-monitor:"Monitor"
+t2-monitor:"Monitor"
+
+NOTE: this tests 'docker restart' (same container, filesystem preserved). A full
+docker rm -f + recreate loses installed OARs; re-run the install steps (smoke.sh
+does exactly that) — verified by smoke.sh run 4 (06-smoke/smoke-run-4.log).

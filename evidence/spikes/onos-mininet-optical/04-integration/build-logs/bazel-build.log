@@ -1,0 +1,58 @@
+Extracting Bazel installation...
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (1 packages loaded, 0 targets configured)
+INFO: Repository local_config_cc instantiated at:
+  /DEFAULT.WORKSPACE.SUFFIX:375:13: in <toplevel>
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/cc_configure.bzl:179:16: in cc_configure
+Repository rule cc_autoconf defined at:
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/cc_configure.bzl:143:30: in <toplevel>
+ERROR: An error occurred during the fetch of repository 'local_config_cc':
+   Traceback (most recent call last):
+	File "/root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/cc_configure.bzl", line 125, column 33, in cc_autoconf_impl
+		configure_unix_toolchain(repository_ctx, cpu_value, overriden_tools)
+	File "/root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/unix_cc_configure.bzl", line 352, column 23, in configure_unix_toolchain
+		cc = _find_generic(repository_ctx, "gcc", "CC", overriden_tools)
+	File "/root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/unix_cc_configure.bzl", line 322, column 32, in _find_generic
+		auto_configure_fail(msg)
+	File "/root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/cpp/lib_cc_configure.bzl", line 112, column 9, in auto_configure_fail
+		fail("\n%sAuto-Configuration Error:%s %s\n" % (red, no_color, msg))
+Error in fail: 
+Auto-Configuration Error: Cannot find gcc or CC; either correct your path or set the CC environment variable
+INFO: Repository org_apache_felix_scr_bnd instantiated at:
+  /work/onos-src/WORKSPACE:57:21: in <toplevel>
+  /work/onos-src/tools/build/bazel/generate_workspace.bzl:878:29: in generated_maven_jars
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/java.bzl:174:24: in java_import_external
+Repository rule jvm_import_external defined at:
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/jvm.bzl:217:38: in <toplevel>
+INFO: Repository bndlib instantiated at:
+  /work/onos-src/WORKSPACE:57:21: in <toplevel>
+  /work/onos-src/tools/build/bazel/generate_workspace.bzl:1028:29: in generated_maven_jars
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/java.bzl:174:24: in java_import_external
+Repository rule jvm_import_external defined at:
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/jvm.bzl:217:38: in <toplevel>
+INFO: Repository remotejdk11_linux instantiated at:
+  /DEFAULT.WORKSPACE.SUFFIX:131:6: in <toplevel>
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/utils.bzl:201:18: in maybe
+Repository rule http_archive defined at:
+  /root/.cache/bazel/_bazel_root/753e6bf029fc23c26e86cbeddcced002/external/bazel_tools/tools/build_defs/repo/http.bzl:336:31: in <toplevel>
+ERROR: /work/onos-src/tools/build/bazel/BUILD:8:10: //tools/build/bazel:onos_app_tools depends on @local_config_cc//:cc-compiler-k8 in repository @local_config_cc which failed to fetch. no such package '@local_config_cc//': 
+Auto-Configuration Error: Cannot find gcc or CC; either correct your path or set the CC environment variable
+ERROR: Analysis of target '//drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar' failed; build aborted: Analysis failed
+INFO: Elapsed time: 103.712s
+INFO: 0 processes.
+FAILED: Build did NOT complete successfully (137 packages loaded, 355 targets configured)
+FAILED: Build did NOT complete successfully (137 packages loaded, 355 targets configured)
+BAZEL_EXIT=1
