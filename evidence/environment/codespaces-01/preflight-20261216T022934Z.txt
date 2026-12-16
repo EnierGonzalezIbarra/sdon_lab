@@ -1,0 +1,68 @@
+[2026-12-16T02:29:34Z] SDON Ubuntu preflight v1.0.0
+[2026-12-16T02:29:34Z] Report: evidence/environment/codespaces-01/preflight-20261216T022934Z.txt
+[2026-12-16T02:29:34Z] ONOS image: onosproject/onos:2.7.0 | GNPy: 3.0.0 | Mininet-Optical ref: master
+[2026-12-16T02:29:34Z] OS: Ubuntu 24.04.5 LTS
+[2026-12-16T02:29:34Z] PASS: Ubuntu host - Ubuntu 24.04.5 LTS
+[2026-12-16T02:29:34Z] Architecture: amd64 | Kernel: 6.8.0-1073-azure
+[2026-12-16T02:29:34Z] PASS: Architecture - amd64
+[2026-12-16T02:29:34Z] PASS: Host command: bash - /usr/bin/bash
+[2026-12-16T02:29:34Z] PASS: Host command: curl - /usr/bin/curl
+[2026-12-16T02:29:34Z] PASS: Host command: git - /usr/local/bin/git
+[2026-12-16T02:29:34Z] FAIL: Host command: python3 - not installed
+[2026-12-16T02:29:34Z] PASS: Host command: ip - /usr/sbin/ip
+[2026-12-16T02:29:34Z] FAIL: Host command: lsmod - not installed
+[2026-12-16T02:29:34Z] FAIL: Host command: modprobe - not installed
+[2026-12-16T02:29:35Z] PASS: Docker Engine - daemon reachable
+Docker server: 29.10.2-1
+[2026-12-16T02:29:35Z] PASS: Docker Compose - 2.40.3
+[2026-12-16T02:29:35Z] PASS: Disposable Docker container - hello-world ran successfully
+[2026-12-16T02:29:35Z] PASS: sudo authorization - privilege available for temporary network checks
+[2026-12-16T02:29:35Z] PASS: Linux network namespace + veth - temporary namespace and veth pair created
+[2026-12-16T02:29:35Z] FAIL: Open vSwitch tools - ovs-vsctl missing; install/configure OVS before lab build
+[2026-12-16T02:29:35Z] Installing GNPy in a disposable Python container (may take several minutes)
+Unable to find image 'python:3.11-slim' locally
+3.11-slim: Pulling from library/python
+7cb68d39cd28: Pulling fs layer
+ac4f3e55c849: Pulling fs layer
+03bf319e97a9: Pulling fs layer
+40748add9f4f: Pulling fs layer
+7cb68d39cd28: Download complete
+ac4f3e55c849: Download complete
+03bf319e97a9: Download complete
+40748add9f4f: Download complete
+f6984b1a9430: Download complete
+e4c916ade7df: Download complete
+40748add9f4f: Pull complete
+ac4f3e55c849: Pull complete
+7cb68d39cd28: Pull complete
+03bf319e97a9: Pull complete
+Digest: sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+Status: Downloaded newer image for python:3.11-slim
+/usr/local/lib/python3.11/site-packages/gnpy/__init__.py
+[2026-12-16T02:30:14Z] PASS: GNPy isolated install/import - gnpy==3.0.0 installed and imported in Python 3.11
+[2026-12-16T02:30:14Z] Pulling and starting disposable ONOS container; first startup can take several minutes
+2.7.0: Pulling from onosproject/onos
+70799171ddba: Pulling fs layer
+a3caae5bc1ad: Pulling fs layer
+7595c8c21622: Pulling fs layer
+d13af8ca898f: Pulling fs layer
+ce1773b9f958: Pulling fs layer
+1f74a437590f: Pulling fs layer
+b6c12202c5ef: Pulling fs layer
+70799171ddba: Download complete
+b6c12202c5ef: Download complete
+7595c8c21622: Download complete
+d13af8ca898f: Download complete
+ce1773b9f958: Download complete
+1f74a437590f: Download complete
+a3caae5bc1ad: Download complete
+7595c8c21622: Pull complete
+d13af8ca898f: Pull complete
+70799171ddba: Pull complete
+b6c12202c5ef: Pull complete
+a3caae5bc1ad: Pull complete
+ce1773b9f958: Pull complete
+1f74a437590f: Pull complete
+Digest: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+Status: Downloaded newer image for onosproject/onos:2.7.0
+docker.io/onosproject/onos:2.7.0

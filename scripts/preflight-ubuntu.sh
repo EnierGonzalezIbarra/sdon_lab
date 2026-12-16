@@ -4,7 +4,7 @@
 # Does not install host packages or modify persistent host configuration.
 set -Eeuo pipefail
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.0.1"
 ONOS_IMAGE="${ONOS_IMAGE:-onosproject/onos:2.7.0}"
 GNPY_VERSION="${GNPY_VERSION:-3.0.0}"
 MININET_OPTICAL_REPO="${MININET_OPTICAL_REPO:-https://github.com/mininet-optical/mininet-optical.git}"
@@ -139,7 +139,11 @@ if command -v ovs-vsctl >/dev/null 2>&1; then
   if lsmod 2>/dev/null | grep -q '^openvswitch'; then pass "OVS kernel module" "loaded";
   elif [[ -d /sys/module/openvswitch ]]; then pass "OVS kernel module" "present in /sys/module";
   else fail "OVS kernel module" "not loaded/present; script will not load it"; fi
-  if ovs-vsctl show >/dev/null 2>&1; then pass "OVS daemon/database" "ovs-vsctl show succeeded"; else fail "OVS daemon/database" "ovs-vsctl exists but cannot contact OVSDB"; fi
+  # The OVSDB socket is root-owned on standard installs; use the same
+  # non-interactive privilege pattern as the namespace check.
+  OVS_AUTH=""
+  if [[ $EUID -ne 0 ]] && command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then OVS_AUTH="sudo -n"; fi
+  if $OVS_AUTH ovs-vsctl show >/dev/null 2>&1; then pass "OVS daemon/database" "ovs-vsctl show succeeded"; else fail "OVS daemon/database" "ovs-vsctl exists but cannot contact OVSDB"; fi
 else fail "Open vSwitch tools" "ovs-vsctl missing; install/configure OVS before lab build"; fi
 
 # GNPy: clean Python container, independent of ONOS and emulator.
