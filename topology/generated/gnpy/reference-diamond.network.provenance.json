@@ -1,0 +1,15 @@
+{
+  "artifact": "reference-diamond.network.json",
+  "source_topology": {
+    "topology_id": "diamond-v1",
+    "schema_version": 1,
+    "sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7"
+  },
+  "generator": "topology/converters/to_gnpy.py (TASK-A2-001)",
+  "gnpy_target_pin": "GNPy v3.0.1 (tag v3.0.1, commit fd32bf544310ac76172224bf2c2054a7d4e6d87a)",
+  "notes": [
+    "GNPy's loader (gnpy.tools.json_io.load_network) validates the network JSON against the gnpy-network-topology YANG model and rejects unknown top-level keys (libyang LY_EVALID; verified 2026-12-16), so source identity is embedded here instead of inside the network JSON.",
+    "Element metadata locations are placeholders (latitude/longitude 0.0) \u2014 not physical site claims.",
+    "Bidirectional canonical links are modelled as two directed fiber+EDFA chains, following the pinned example-network convention (meshTopologyExampleV2.json: 24 fibers = 12 physical pairs x 2 directions)."
+  ]
+}

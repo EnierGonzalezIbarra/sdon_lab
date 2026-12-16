@@ -1,0 +1,18 @@
+{
+  "description": "Machine-readable citation of the pinned GNPy 3.0.1 example-data baseline and the A4 project model set. Mirrors evidence/spikes/gnpy-v3/inputs/SHA256SUMS.txt (A4 spike, read-only reference). The canonical fixture's provenance records cite these hashes.",
+  "gnpy_revision": "v3.0.1",
+  "gnpy_commit": "fd32bf544310ac76172224bf2c2054a7d4e6d87a",
+  "hash_manifest": "evidence/spikes/gnpy-v3/inputs/SHA256SUMS.txt",
+  "hash_manifest_sha256": "7f9f4279b72caf137992836f63d335f716f4a83cdc13ed586a838fba54af1250",
+  "baseline_files": {
+    "edfa_example_network.json": "1bb9df06ed3c742fba03604697d0f893e87ae324062f2941172159ac55bec41b",
+    "eqpt_config.json": "fba37c8cf1f70347934d6404767fadeba6ee8bff4fe4bf15b60f52c3c76e5734",
+    "initial_spectrum1.json": "33f6d97d1017a364540c6b859862c74ac8917187d38ba1b9e309aa17bb6ec9fd",
+    "meshTopologyExampleV2.json": "2f0fe7d6f89563153aa1412a1037724eeba664aedf3fd4be5f95b4bbfdfe1274",
+    "meshTopologyExampleV2_services.json": "ef2bf777c417fa834ff83c489e70845bc853a481acaff32894993daca2d65621"
+  },
+  "project_model_files": {
+    "models/gnpy/eqpt_config_spike.json": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+    "models/gnpy/README.md": "provenance narrative for the A4 model set (synthetic -HS variant, BER-threshold source)"
+  }
+}

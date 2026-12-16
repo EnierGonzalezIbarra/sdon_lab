@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # labctl — SDON lab lifecycle control (TASK-A1-001, Phase 2 foundation / gate G2).
 #
-# Subcommands: doctor | build | up | status | down | reset | logs | validate
+# Subcommands: doctor | build | up | status | down | reset | logs | validate |
+#              topology (TASK-A2-001)
 #
 # Design rules honoured here:
 #   - Host preparation is REUSED, never reimplemented:
@@ -601,6 +602,21 @@ print(1 if all(a.get(n) == 'ACTIVE' for n in need) else 0)")
   return $rc
 }
 
+# ------------------------------------------------------------- topology ----
+# TASK-A2-001 (Phase 3 / G3): canonical topology validate/generate. Additive
+# only — delegates to topology/converters/cli.py; no .env/docker needed.
+cmd_topology() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl topology <validate|generate> [...]"
+  shift || true
+  case "$sub" in
+    validate|generate)
+      exec python3 "$REPO_ROOT/topology/converters/cli.py" "$sub" "$@" ;;
+    *)
+      die "unknown topology subcommand: $sub (expected validate|generate)" ;;
+  esac
+}
+
 # ----------------------------------------------------------------- main ----
 usage() {
   cat <<EOF
@@ -628,6 +644,12 @@ Usage: scripts/labctl <command> [--quick]
   logs              capture compose logs (timestamped) to runtime/logs/
   validate          foundation probes: ONOS REST auth, both OARs installable
                     via the 2.7 JSON API, gnpy worker, emulator functional
+  topology validate <canonical.yaml>   validate a canonical topology file
+                   (TASK-A2-001; schema topology/SCHEMA.md)
+  topology generate --target {gnpy|mininet-optical|onos}
+                   [--source <file>] [--out-dir <dir>]
+                   generate a target representation from the canonical
+                   topology (validates first; refuses invalid sources)
 
 Credentials: none beyond the ONOS image's documented public default
 onos/rocks. No secret is required or committed.
@@ -647,6 +669,7 @@ main() {
     reset)    cmd_reset ;;
     logs)     cmd_logs ;;
     validate) cmd_validate ;;
+    topology) cmd_topology "$@" ;;
     -h|--help|help) usage ;;
     *) printf 'Unknown command: %s\n' "$cmd" >&2; usage >&2; exit 2 ;;
   esac
