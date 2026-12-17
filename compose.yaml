@@ -107,12 +107,12 @@ services:
       - --port
       - "8077"
       - --eqpt
-      - /lab/models/gnpy/eqpt_config_spike.json
+      - /lab/models/gnpy/eqpt_config.json
       - --topology
-      - /lab/gnpy-inputs/meshTopologyExampleV2.json
+      - /lab/topology-generated/reference-diamond.network.json
     volumes:
       - ./models/gnpy:/lab/models/gnpy:ro
-      - ./evidence/spikes/gnpy-v3/inputs:/lab/gnpy-inputs:ro
+      - ./topology/generated/gnpy:/lab/topology-generated:ro
     networks: [control]
     ports:
       - "127.0.0.1:8077:8077"    # loopback only; bridge peers use gnpy:8077 internally
