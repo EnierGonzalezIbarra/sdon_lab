@@ -1,0 +1,1692 @@
+===P8-RUN-START-BEGIN===
+{
+  "artifact": "/lab/topology/generated/mininet-optical/reference-diamond-mn.py",
+  "image": "sdon-lab/optical-emulator:local 98a09763fdf1",
+  "sequencing": "adapter must be DOWN (bridge namespace + mn -c wipes all bridges)",
+  "slot": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  },
+  "source_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+  "topology_id": "diamond-v1",
+  "ts": {
+    "mono_ns": 3852219359449,
+    "utc": "2026-12-17T02:37:45Z"
+  }
+}
+===P8-RUN-START-END===
+===P8-CANONICAL-VERIFY-BEGIN===
+{
+  "failures": "expected-graph match",
+  "pass": true
+}
+===P8-CANONICAL-VERIFY-END===
+*** R1.install_switch_rule: [3, [1]]: 1
+*** R1.install_switch_rule: [1, [1]]: 3
+*** R2.install_switch_rule: [1, [1]]: 2
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R4.install_switch_rule: [1, [1]]: 3
+*** R4.install_switch_rule: [3, [1]]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===P8-TYPE1-00-BASELINE-BEGIN===
+{
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type1 baseline",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:37:48+0000"
+  },
+  "ts": {
+    "mono_ns": 3854840829554,
+    "utc": "2026-12-17T02:37:48Z"
+  }
+}
+===P8-TYPE1-00-BASELINE-END===
+*** <R2-R4-A-R2-R4 16.0dB> removing: <ch1:191.35THz>
+*** R4 removing: <ch1:191.35THz>
+*** T-R4 removing: <ch1:191.35THz>
+R2 Unable to find switch rule for signal: <ch1:191.35THz>
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+R2 Unable to find switch rule for signal: <ch1:191.35THz>
+===P8-TYPE1-01-INJECT-BEGIN===
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1], action='remove')  # remove WSS cross-connect carrying L-R2-R4 forward direction; REST-equivalent on a live emulator: GET /connect?node=R2&port1=1&port2=2&channels=1&action=remove",
+    "net['T-R1'].turn_on()  # re-propagate from the source terminal so optical monitors and the receiver observe the break (monitor values are per-propagation state)"
+  ],
+  "correlation_id": "p8-F-P8-001-20261217T023748Z",
+  "fault_id": "F-P8-001",
+  "surface": "in_process_mn",
+  "ts": {
+    "mono_ns": 3855441601059,
+    "utc": "2026-12-17T02:37:48Z"
+  }
+}
+===P8-TYPE1-01-INJECT-END===
+===P8-TYPE1-02-DURING-BEGIN===
+{
+  "monitor_gone": true,
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type1 during fault",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:37:48+0000"
+  },
+  "ts": {
+    "mono_ns": 3855454255994,
+    "utc": "2026-12-17T02:37:48Z"
+  }
+}
+===P8-TYPE1-02-DURING-END===
+*** R2.install_switch_rule: [1, [1]]: 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R2.check_switch_rule: removing switch rule (2, 1): 1
+*** R2.remove_switch_rule: [2, 1]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===P8-TYPE1-03-CLEAR-AFTER-BEGIN===
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall cross-connect (mirror rule auto-installed by connect()); REST-equivalent: GET /connect?node=R2&port1=1&port2=2&channels=1",
+    "net['T-R1'].turn_on()  # re-propagate end to end"
+  ],
+  "monitor_reacquired": true,
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3855841624108,
+      "first_loss_utc": "2026-12-17T02:37:49Z",
+      "interruption_duration_ms": 10022.661,
+      "last_loss_mono_ns": 3864862109076,
+      "last_loss_utc": "2026-12-17T02:37:58Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 3865864285578,
+      "recovery_utc": "2026-12-17T02:37:59Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": true,
+        "rtt_ms": 1.12,
+        "seq": 0,
+        "t_mono_ns": 3854841438798,
+        "t_utc": "2026-12-17T02:37:48Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.062,
+        "seq": 1,
+        "t_mono_ns": 3855341532909,
+        "t_utc": "2026-12-17T02:37:48Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 3855841624108,
+        "t_utc": "2026-12-17T02:37:49Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 3856844170815,
+        "t_utc": "2026-12-17T02:37:50Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 3857846485789,
+        "t_utc": "2026-12-17T02:37:51Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 3858848623543,
+        "t_utc": "2026-12-17T02:37:52Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 3859850792385,
+        "t_utc": "2026-12-17T02:37:53Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 3860853078857,
+        "t_utc": "2026-12-17T02:37:54Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 3861855307008,
+        "t_utc": "2026-12-17T02:37:55Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 3862857553902,
+        "t_utc": "2026-12-17T02:37:56Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 3863859833975,
+        "t_utc": "2026-12-17T02:37:57Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 3864862109076,
+        "t_utc": "2026-12-17T02:37:58Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.997,
+        "seq": 12,
+        "t_mono_ns": 3865864285578,
+        "t_utc": "2026-12-17T02:37:59Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.071,
+        "seq": 13,
+        "t_mono_ns": 3866364373595,
+        "t_utc": "2026-12-17T02:37:59Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.073,
+        "seq": 14,
+        "t_mono_ns": 3866864461277,
+        "t_utc": "2026-12-17T02:38:00Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.073,
+        "seq": 15,
+        "t_mono_ns": 3867364544570,
+        "t_utc": "2026-12-17T02:38:00Z"
+      }
+    ]
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type1 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:01+0000"
+  },
+  "ts": {
+    "mono_ns": 3865459607946,
+    "utc": "2026-12-17T02:37:58Z"
+  }
+}
+===P8-TYPE1-03-CLEAR-AFTER-END===
+===P8-TYPE1-04-MEASUREMENT-BEGIN===
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-001-20261217T023748Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": 10022.661,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-001",
+  "fault_type": "span_cut",
+  "notes": "Injection-only run (restoration_enabled=false). t_fault_detected..t_service_restored are A5 fields. Optical detection point: T-R4-monitor ch1 polling.",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "monitor ch1 during fault: {}",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "probe losses during window: {'service_up_at_start': True, 'first_loss_mono_ns': 3855841624108, 'first_loss_utc': '2026-12-17T02:37:49Z', 'last_loss_mono_ns': 3864862109076, 'last_loss_utc': '2026-12-17T02:37:58Z', 'recovery_mono_ns': 3865864285578, 'recovery_utc': '2026-12-17T02:37:59Z', 'lost_probes': 10, 'total_probes': 16, 'interruption_duration_ms': 10022.661}",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "identical",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "rules equal baseline: True",
+        "id": "PF-4",
+        "pass": true
+      },
+      {
+        "detail": "RC=0",
+        "id": "PF-5",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent); optical_gone=True",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3855454255994,
+      "utc": "2026-12-17T02:37:48Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3855841624108,
+      "first_loss_utc": "2026-12-17T02:37:49Z",
+      "interruption_duration_ms": 10022.661,
+      "last_loss_mono_ns": 3864862109076,
+      "last_loss_utc": "2026-12-17T02:37:58Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 3865864285578,
+      "recovery_utc": "2026-12-17T02:37:59Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Reference lightpath (slot 1, 191.35 THz). Packet path fails during the fault (dpRemove deletes the OVS flows); optical monitors go silent (no ch1 signal).",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3865459607946,
+      "utc": "2026-12-17T02:37:58Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3855441601059,
+      "utc": "2026-12-17T02:37:48Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}
+===P8-TYPE1-04-MEASUREMENT-END===
+===P8-TYPE2-00-BASELINE-BEGIN===
+{
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type2 baseline",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:03+0000"
+  },
+  "ts": {
+    "mono_ns": 3869939246417,
+    "utc": "2026-12-17T02:38:03Z"
+  }
+}
+===P8-TYPE2-00-BASELINE-END===
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 24.540560 dB OSNR: 24.826286 dB
+===P8-TYPE2-02-DURING-BEGIN===
+{
+  "commands_executed": [
+    "orig_gain = get_span_gain(net, 'R1-R2-A-R1-R2')  # read the LIVE gain (never hardcode; Amplifier.propagate rebalances system_gain around target_gain)",
+    "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain - 4.0)  # spanamp.mock_amp_gain_adjust(orig_gain - 4.0) \u2014 the A2-proven working mechanism; sets target_gain + system_gain",
+    "net['T-R1'].turn_on()  # reset signals to launch state and re-propagate end to end so the new gain reaches every downstream monitor and the receiver callbacks"
+  ],
+  "gain_during_db": 12.0,
+  "monitor": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 24.541,
+      "osnr_db": 24.826,
+      "power_db": -36.451
+    }
+  },
+  "orig_gain_db": 16.0,
+  "ping_during": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe_during": {
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "interruption_duration_ms": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "lost_probes": 0,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "service_up_at_start": true,
+    "total_probes": 5
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 16.0dB> -> <R1-R2-A-R1-R2 12.0dB>",
+  "ts": {
+    "mono_ns": 3870939977176,
+    "utc": "2026-12-17T02:38:04Z"
+  }
+}
+===P8-TYPE2-02-DURING-END===
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===P8-TYPE2-03-CLEAR-AFTER-BEGIN===
+{
+  "commands_executed": [
+    "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain)  # restore the LIVE-read original gain (A2: restore-to-original is what makes the signal return to baseline)",
+    "net['T-R1'].turn_on()"
+  ],
+  "gain_after_db": 16.0,
+  "monitor": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 26.799,
+      "osnr_db": 27.526,
+      "power_db": -32.451
+    }
+  },
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 12.0dB> -> <R1-R2-A-R1-R2 16.0dB>",
+  "ts": {
+    "mono_ns": 3884001650598,
+    "utc": "2026-12-17T02:38:17Z"
+  }
+}
+===P8-TYPE2-03-CLEAR-AFTER-END===
+===P8-TYPE2-04-MEASUREMENT-BEGIN===
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-002-20261217T023803Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-002",
+  "fault_type": "edfa_impairment",
+  "notes": "Impairment semantics: service stays up (probe ran during fault, no interruption). Precedent: evidence/phase4/02-faults/fault-impairment.json (-32.451 -> -36.451 dB).",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "power drop during fault: 4.0 dB (before=-32.451 during=-36.451)",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "restored power=-32.451 (baseline -32.451), gain 16.0 == 16.0",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "ping during=True after=True (impairment != cut)",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "gOSNR drop: 2.257999999999999 dB (before=26.799 during=24.541; phase4 precedent -2.258)",
+        "id": "PF-4",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor power shift at T-R4-monitor ch1",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3870939977176,
+      "utc": "2026-12-17T02:38:04Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": null,
+      "first_loss_utc": null,
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": null,
+      "last_loss_utc": null,
+      "lost_probes": 0,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": true,
+      "total_probes": 5
+    },
+    "params": {
+      "count": 5,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.2,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service DEGRADES but does NOT cut: optical power and gOSNR drop ~4 dB / ~2.3 dB; the packet path stays up (no rule/flow change). This is the impairment semantics \u2014 distinct from span_cut (F-P8-001).",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3884001650598,
+      "utc": "2026-12-17T02:38:17Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3869939500341,
+      "utc": "2026-12-17T02:38:03Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}
+===P8-TYPE2-04-MEASUREMENT-END===
+===P8-TYPE3R-00-BASELINE-BEGIN===
+{
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3r baseline",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:20+0000"
+  },
+  "ts": {
+    "mono_ns": 3887090651613,
+    "utc": "2026-12-17T02:38:20Z"
+  }
+}
+===P8-TYPE3R-00-BASELINE-END===
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+R2 Unable to find switch rule for signal: <ch1:191.35THz>
+===P8-TYPE3ROADM-01-INJECT-BEGIN===
+{
+  "commands_executed": [
+    "net['R2'].reset()  # ROADM reset = dpReset + phyReset (SwitchBase.reset); same code path as REST GET /reset?node=R2 on a live emulator",
+    "net['T-R1'].turn_on()  # re-propagate so monitors/receiver observe the loss"
+  ],
+  "correlation_id": "p8-F-P8-003-20261217T023820Z",
+  "ts": {
+    "mono_ns": 3887691209830,
+    "utc": "2026-12-17T02:38:21Z"
+  }
+}
+===P8-TYPE3ROADM-01-INJECT-END===
+===P8-TYPE3ROADM-02-DURING-BEGIN===
+{
+  "monitor_gone": true,
+  "note": "CASCADE ARTIFACT: R2 reset clears R4's switch_table AND T-R4's rx association (model.rx_to_channel -> {}; receiver rx_state recorded above). Recovery must reinstall downstream rules AND re-associate the receiver (diagnosed 2026-12-17; rules-only recovery leaves the dataplane down).",
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "snapshot": {
+    "label": "type3 during fault (R2 reset)",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {},
+      "R3": {},
+      "R4": {}
+    },
+    "ts": "2026-12-17T02:38:21+0000"
+  },
+  "ts": {
+    "mono_ns": 3887703459418,
+    "utc": "2026-12-17T02:38:21Z"
+  }
+}
+===P8-TYPE3ROADM-02-DURING-END===
+*** R2.install_switch_rule: [1, [1]]: 2
+R4 Unable to find switch rule for signal: <ch1:191.35THz>
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R4.install_switch_rule: [1, [1]]: 3
+*** T-R4 blocking port 2 channel 1
+*** T-R4.receiver rx_to_channel: {}
+warning: @T-R4, input port: 2 not configured correctly for optical signal: <ch1:191.35THz> in LineTerminal.
+You can configure it with T-R4.assoc_rx_to_channel() before launching transmission.
+*** R4.install_switch_rule: [3, [1]]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+*** T-R4 unblocking port 2 channel 1
+===P8-TYPE3ROADM-03-CLEAR-AFTER-BEGIN===
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall R2 cross-connect (mirror auto-installed)",
+    "net['R4'].connect(1, 3, channels=[1])  # reinstall R4 cross-connect (cascade artifact: R4's table was cleared too)",
+    "net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)  # RE-ASSOCIATE the receiver (cascade artifact: R2 reset also cleared T-R4's rx_to_channel; without this the receiver stays unconfigured -> blocked -> dataplane down)",
+    "net['T-R1'].turn_on()"
+  ],
+  "monitor_reacquired": true,
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3888091241379,
+      "first_loss_utc": "2026-12-17T02:38:21Z",
+      "interruption_duration_ms": 10022.171,
+      "last_loss_mono_ns": 3897111257711,
+      "last_loss_utc": "2026-12-17T02:38:30Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 3898113412234,
+      "recovery_utc": "2026-12-17T02:38:31Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": true,
+        "rtt_ms": 0.055,
+        "seq": 0,
+        "t_mono_ns": 3887091065599,
+        "t_utc": "2026-12-17T02:38:20Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.055,
+        "seq": 1,
+        "t_mono_ns": 3887591152569,
+        "t_utc": "2026-12-17T02:38:21Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 3888091241379,
+        "t_utc": "2026-12-17T02:38:21Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 3889093768286,
+        "t_utc": "2026-12-17T02:38:22Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 3890096085785,
+        "t_utc": "2026-12-17T02:38:23Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 3891098376044,
+        "t_utc": "2026-12-17T02:38:24Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 3892100521825,
+        "t_utc": "2026-12-17T02:38:25Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 3893102671892,
+        "t_utc": "2026-12-17T02:38:26Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 3894104807212,
+        "t_utc": "2026-12-17T02:38:27Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 3895106910529,
+        "t_utc": "2026-12-17T02:38:28Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 3896109082084,
+        "t_utc": "2026-12-17T02:38:29Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 3897111257711,
+        "t_utc": "2026-12-17T02:38:30Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.596,
+        "seq": 12,
+        "t_mono_ns": 3898113412234,
+        "t_utc": "2026-12-17T02:38:31Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.066,
+        "seq": 13,
+        "t_mono_ns": 3898613496389,
+        "t_utc": "2026-12-17T02:38:32Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.068,
+        "seq": 14,
+        "t_mono_ns": 3899113579103,
+        "t_utc": "2026-12-17T02:38:32Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.076,
+        "seq": 15,
+        "t_mono_ns": 3899613669890,
+        "t_utc": "2026-12-17T02:38:33Z"
+      }
+    ]
+  },
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "recovery_path": "rules_reinstall_plus_rx_reassociation",
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:33+0000"
+  },
+  "ts": {
+    "mono_ns": 3897712635553,
+    "utc": "2026-12-17T02:38:31Z"
+  }
+}
+===P8-TYPE3ROADM-03-CLEAR-AFTER-END===
+===P8-TYPE3ROADM-04-MEASUREMENT-BEGIN===
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-003-20261217T023820Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": 10022.171,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-003",
+  "fault_type": "node_unavailable",
+  "notes": "Injection-only run. Type-3 support finding: ROADM unavailability IS simulatable via reset (with the documented downstream-cascade artifact).",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "monitor ch1 during fault gone: True",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "R2 rules cleared: {}",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "cascade artifact recorded (R2+R4 cleared): R2={} R4={}",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "monitor==baseline:True rules==baseline:True failedChannels=[] ping=True",
+        "id": "PF-4",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent) + rules snapshot",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3887703459418,
+      "utc": "2026-12-17T02:38:21Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3888091241379,
+      "first_loss_utc": "2026-12-17T02:38:21Z",
+      "interruption_duration_ms": 10022.171,
+      "last_loss_mono_ns": 3897111257711,
+      "last_loss_utc": "2026-12-17T02:38:30Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 3898113412234,
+      "recovery_utc": "2026-12-17T02:38:31Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service cut: the lightpath traverses R2. Cascade artifact additionally clears R4's cross-connects (pin behavior), so recovery reinstalls both.",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3897712635553,
+      "utc": "2026-12-17T02:38:31Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3887691209830,
+      "utc": "2026-12-17T02:38:21Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}
+===P8-TYPE3ROADM-04-MEASUREMENT-END===
+===P8-TYPE3T-00-BASELINE-BEGIN===
+{
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3t baseline",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:35+0000"
+  },
+  "ts": {
+    "mono_ns": 3902195148853,
+    "utc": "2026-12-17T02:38:35Z"
+  }
+}
+===P8-TYPE3T-00-BASELINE-END===
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 blocking port 2 channel 1
+*** T-R4.receiver rx_to_channel: {}
+warning: @T-R4, input port: 2 not configured correctly for optical signal: <ch1:191.35THz> in LineTerminal.
+You can configure it with T-R4.assoc_rx_to_channel() before launching transmission.
+===P8-TYPE3TERM-02-DURING-BEGIN===
+{
+  "commands_executed": [
+    "net['T-R4'].reset()  # terminal reset; same code path as REST GET /reset?node=T-R4",
+    "net['T-R1'].turn_on()  # re-propagate; the reset destination terminal no longer receives"
+  ],
+  "note": "Raw observation: receiver state recorded as-is (no fabrication if it keeps its last propagated state).",
+  "ping_during": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "receiver": {
+    "block_flow_present": true,
+    "failedChannels": [
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3 during fault (T-R4 reset)",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": true,
+      "failedChannels": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:36+0000"
+  },
+  "ts": {
+    "mono_ns": 3903212029735,
+    "utc": "2026-12-17T02:38:36Z"
+  }
+}
+===P8-TYPE3TERM-02-DURING-END===
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+*** T-R4 unblocking port 2 channel 1
+===P8-TYPE3TERM-03-CLEAR-AFTER-BEGIN===
+{
+  "commands_executed": [
+    "net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)  # rx re-association (natural recovery attempt)",
+    "net['T-R1'].turn_on()",
+    "FALLBACK (only if natural recovery does not re-acquire within 10 s): release_lightpath(net) + create_lightpath(net) + turn_on \u2014 full A2-proven release/recreate cycle"
+  ],
+  "monitor_reacquired": true,
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe_after": {
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "interruption_duration_ms": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "lost_probes": 0,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "service_up_at_start": true,
+    "total_probes": 5
+  },
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "recovery_path": "natural",
+  "snapshot": {
+    "label": "type3 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:56+0000"
+  },
+  "ts": {
+    "mono_ns": 3921264343573,
+    "utc": "2026-12-17T02:38:54Z"
+  }
+}
+===P8-TYPE3TERM-03-CLEAR-AFTER-END===
+===P8-TYPE3TERM-04-MEASUREMENT-BEGIN===
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-005-20261217T023835Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-005",
+  "fault_type": "node_unavailable",
+  "notes": "Injection-only run. Recovery path used: natural. Type-3 terminal support finding recorded in this run's evidence.",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "service observably down during fault: monitor_ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)} ping_ok=False",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "recovery (natural): monitor==baseline:True ping=True probe_up=True",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "support finding recorded: terminal reset re-established service via natural",
+        "id": "PF-3",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor + receiver + ping observation at fault time",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3903212029735,
+      "utc": "2026-12-17T02:38:36Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": null,
+      "first_loss_utc": null,
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": null,
+      "last_loss_utc": null,
+      "lost_probes": 0,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": true,
+      "total_probes": 5
+    },
+    "params": {
+      "count": 5,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.2,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service cut at the destination terminal: the signal reaches R4's add/drop port but the terminal cannot receive/convert it.",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3921264343573,
+      "utc": "2026-12-17T02:38:54Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3902195401705,
+      "utc": "2026-12-17T02:38:35Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}
+===P8-TYPE3TERM-04-MEASUREMENT-END===
+===P8-FINAL-STATE-BEGIN===
+{
+  "snapshot": {
+    "label": "final (lightpath live)",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:38:59+0000"
+  },
+  "ts": {
+    "mono_ns": 3926357974896,
+    "utc": "2026-12-17T02:38:59Z"
+  }
+}
+===P8-FINAL-STATE-END===
+===P8-TEARDOWN-BEGIN===
+{
+  "post_teardown_surface": {
+    "netns": [],
+    "ovs_bridges": [],
+    "veth": [
+      "136: veth6d99fe9@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 12:aa:c7:76:e6:61 brd ff:ff:ff:ff:ff:ff link-netnsid 0",
+      "137: vethefc098e@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 56:c5:32:b5:8f:ec brd ff:ff:ff:ff:ff:ff link-netnsid 1",
+      "138: veth0d9bdb5@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 4a:3b:62:89:ea:31 brd ff:ff:ff:ff:ff:ff link-netnsid 2"
+    ]
+  },
+  "pre_teardown_surface": {
+    "netns": [],
+    "ovs_bridges": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "T-R1",
+      "T-R2",
+      "T-R3",
+      "T-R4"
+    ],
+    "veth": [
+      "136: veth6d99fe9@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 12:aa:c7:76:e6:61 brd ff:ff:ff:ff:ff:ff link-netnsid 0",
+      "137: vethefc098e@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 56:c5:32:b5:8f:ec brd ff:ff:ff:ff:ff:ff link-netnsid 1",
+      "138: veth0d9bdb5@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-3b38f62f0184 state UP mode DEFAULT group default \\    link/ether 4a:3b:62:89:ea:31 brd ff:ff:ff:ff:ff:ff link-netnsid 2"
+    ]
+  },
+  "ts": {
+    "mono_ns": 3928070768162,
+    "utc": "2026-12-17T02:39:01Z"
+  },
+  "veths_deleted": []
+}
+===P8-TEARDOWN-END===
+===P8-SUMMARY-BEGIN===
+{
+  "fail": 0,
+  "pass": 4,
+  "results": [
+    {
+      "criteria": [
+        {
+          "detail": "monitor ch1 during fault: {}",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "probe losses during window: {'service_up_at_start': True, 'first_loss_mono_ns': 3855841624108, 'first_loss_utc': '2026-12-17T02:37:49Z', 'last_loss_mono_ns': 3864862109076, 'last_loss_utc': '2026-12-17T02:37:58Z', 'recovery_mono_ns': 3865864285578, 'recovery_utc': '2026-12-17T02:37:59Z', 'lost_probes': 10, 'total_probes': 16, 'interruption_duration_ms': 10022.661}",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "identical",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "rules equal baseline: True",
+          "id": "PF-4",
+          "pass": true
+        },
+        {
+          "detail": "RC=0",
+          "id": "PF-5",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-001",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "power drop during fault: 4.0 dB (before=-32.451 during=-36.451)",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "restored power=-32.451 (baseline -32.451), gain 16.0 == 16.0",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "ping during=True after=True (impairment != cut)",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "gOSNR drop: 2.257999999999999 dB (before=26.799 during=24.541; phase4 precedent -2.258)",
+          "id": "PF-4",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-002",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "monitor ch1 during fault gone: True",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "R2 rules cleared: {}",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "cascade artifact recorded (R2+R4 cleared): R2={} R4={}",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "monitor==baseline:True rules==baseline:True failedChannels=[] ping=True",
+          "id": "PF-4",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-003",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "service observably down during fault: monitor_ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)} ping_ok=False",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "recovery (natural): monitor==baseline:True ping=True probe_up=True",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "support finding recorded: terminal reset re-established service via natural",
+          "id": "PF-3",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-005",
+      "pass": true
+    }
+  ],
+  "ts": {
+    "mono_ns": 3928071042144,
+    "utc": "2026-12-17T02:39:01Z"
+  },
+  "types_run": 4
+}
+===P8-SUMMARY-END===
+PHASE8 HARNESS RESULT: PASS (4/4 type runs)
+HARNESS_EXIT=0

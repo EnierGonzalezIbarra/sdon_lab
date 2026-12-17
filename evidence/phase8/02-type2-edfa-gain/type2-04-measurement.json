@@ -1,0 +1,99 @@
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-002-20261217T023803Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-002",
+  "fault_type": "edfa_impairment",
+  "notes": "Impairment semantics: service stays up (probe ran during fault, no interruption). Precedent: evidence/phase4/02-faults/fault-impairment.json (-32.451 -> -36.451 dB).",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "power drop during fault: 4.0 dB (before=-32.451 during=-36.451)",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "restored power=-32.451 (baseline -32.451), gain 16.0 == 16.0",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "ping during=True after=True (impairment != cut)",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "gOSNR drop: 2.257999999999999 dB (before=26.799 during=24.541; phase4 precedent -2.258)",
+        "id": "PF-4",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor power shift at T-R4-monitor ch1",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3870939977176,
+      "utc": "2026-12-17T02:38:04Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": null,
+      "first_loss_utc": null,
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": null,
+      "last_loss_utc": null,
+      "lost_probes": 0,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": true,
+      "total_probes": 5
+    },
+    "params": {
+      "count": 5,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.2,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service DEGRADES but does NOT cut: optical power and gOSNR drop ~4 dB / ~2.3 dB; the packet path stays up (no rule/flow change). This is the impairment semantics \u2014 distinct from span_cut (F-P8-001).",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3884001650598,
+      "utc": "2026-12-17T02:38:17Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3869939500341,
+      "utc": "2026-12-17T02:38:03Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-004",
+  "fault_type": "control_channel_interruption",
+  "target_resource": {
+    "kind": "adapter_control_channel",
+    "id": "adapter-egress-emulator-rest",
+    "detail": "The adapter's EmulatorClient egress path: base_url http://127.0.0.1:8080 (emulator REST, shared-netns loopback). mode=sb_down rewires base_url to http://127.0.0.1:9 — port 9 (discard), nothing listens -> genuine TCP connection-refused, NOT a simulated sleep (adapters/onos/lab_adapter.py FAULT_REFUSED; A3 built this TEST-ONLY surface exactly for fault type 4)."
+  },
+  "injection_method": {
+    "mechanism": "adapter-fault-mode",
+    "surface": "adapter_nb",
+    "command_sequence": [
+      "curl -sf -X POST -H 'Content-Type: application/json' -d '{\"mode\":\"sb_down\"}' http://127.0.0.1:8090/api/v1/faults"
+    ],
+    "notes": "TEST-ONLY adapter surface (adapters/onos/README.md): modes none|sb_down|timeout|mid_fail. Emits a FAULT_SET row to runtime/emulator/events.jsonl ({ts_utc, correlation_id:'-', event:'FAULT_SET', state:'INFO', reason:'fault mode -> sb_down'}). SEPARATION FROM OPTICAL FAULTS (plan requirement): this rewires ONLY the adapter's egress; the emulator process, mn net and optical propagation are untouched — the direct emulator REST (127.0.0.1:8080) keeps serving monitor data and the lightpath keeps propagating (verified in-run: T-R4-monitor ch1 gOSNR unchanged during sb_down)."
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "hold_duration_s": 10,
+  "clear_method": {
+    "mechanism": "adapter-fault-mode-clear",
+    "command_sequence": [
+      "curl -sf -X POST -H 'Content-Type: application/json' -d '{\"mode\":\"none\"}' http://127.0.0.1:8090/api/v1/faults"
+    ],
+    "verification": "Adapter /state: fault_mode == 'none', emu_rest back to http://127.0.0.1:8080, emulator rules/monitors snapshots clean (no *_error keys); events.jsonl shows the FAULT_SET -> sb_down -> none sequence; emulator monitor unchanged across the whole window."
+  },
+  "expected_affected_services": [],
+  "restoration_enabled": false,
+  "announcement_mode": "announced_immediately",
+  "expected_metrics": [
+    {
+      "metric": "adapter.state.fault_mode",
+      "expectation": "none -> sb_down during fault; none after clear.",
+      "source": "adapter_state"
+    },
+    {
+      "metric": "adapter.state.emulator.rules_error / monitors_error",
+      "expectation": "Present during fault (genuine connection-refused on the adapter egress — the control path is observably broken FROM THE ADAPTER'S OWN STATE DUMP); absent before/after.",
+      "source": "adapter_state"
+    },
+    {
+      "metric": "emulator_monitor.T-R4-monitor.ch1.gosnr_db",
+      "expectation": "UNCHANGED (26.799 dB) during the fault when read via DIRECT emulator REST — the separation proof: optical propagation continues, only the control path is interrupted.",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "adapter_events.FAULT_SET",
+      "expectation": "Two rows across the run: 'fault mode -> sb_down' then 'fault mode -> none' (ts_utc + correlation_id '-' + state INFO).",
+      "source": "adapter_events"
+    }
+  ],
+  "pass_fail_criteria": [
+    {
+      "id": "PF-1",
+      "criterion": "Adapter /state reports fault_mode=sb_down and emu_rest=http://127.0.0.1:9 during the fault.",
+      "source": "adapter_state"
+    },
+    {
+      "id": "PF-2",
+      "criterion": "Adapter emulator snapshot carries rules_error/monitors_error during the fault (egress genuinely broken, not a flag).",
+      "source": "adapter_state"
+    },
+    {
+      "id": "PF-3",
+      "criterion": "Separation: direct emulator REST monitor still reports ch1 gOSNR ~26.799 dB during sb_down (optical propagation continues).",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-4",
+      "criterion": "events.jsonl contains FAULT_SET rows for sb_down and none with ts_utc timestamps.",
+      "source": "adapter_events"
+    },
+    {
+      "id": "PF-5",
+      "criterion": "After clear: fault_mode=none, emulator snapshots clean, monitor unchanged.",
+      "source": "adapter_state+emulator_monitor"
+    }
+  ],
+  "evidence_dir": "evidence/phase8/04-type4-control-channel"
+}

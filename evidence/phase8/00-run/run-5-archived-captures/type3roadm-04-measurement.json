@@ -1,0 +1,99 @@
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-003-20261217T023330Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-003",
+  "fault_type": "node_unavailable",
+  "notes": "Injection-only run. Type-3 support finding: ROADM unavailability IS simulatable via reset (with the documented downstream-cascade artifact).",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "monitor ch1 during fault gone: True",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "R2 rules cleared: {}",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "cascade artifact recorded (R2+R4 cleared): R2={} R4={}",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "monitor==baseline:True rules==baseline:True failedChannels=[(1, 2)] ping=False",
+        "id": "PF-4",
+        "pass": false
+      }
+    ],
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent) + rules snapshot",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3597654825921,
+      "utc": "2026-12-17T02:33:31Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3598042602258,
+      "first_loss_utc": "2026-12-17T02:33:31Z",
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": 3609067726497,
+      "last_loss_utc": "2026-12-17T02:33:42Z",
+      "lost_probes": 12,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": true,
+      "total_probes": 14
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service cut: the lightpath traverses R2. Cascade artifact additionally clears R4's cross-connects (pin behavior), so recovery reinstalls both.",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3607659571381,
+      "utc": "2026-12-17T02:33:41Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3597642733402,
+      "utc": "2026-12-17T02:33:31Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}

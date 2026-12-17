@@ -1,0 +1,78 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-005",
+  "fault_type": "node_unavailable",
+  "target_resource": {
+    "kind": "terminal",
+    "id": "T-R4",
+    "detail": "Terminal T-R4 (wdm port 2, eth port 1, transceiver bank + receiver callbacks). Destination terminal of the reference lightpath. Unavailability simulated as terminal reset (dpReset + phyReset: transceivers/rx associations cleared)."
+  },
+  "injection_method": {
+    "mechanism": "node-reset",
+    "surface": "in_process_mn",
+    "command_sequence": [
+      "net['T-R4'].reset()  # terminal reset; same code path as REST GET /reset?node=T-R4",
+      "net['T-R1'].turn_on()  # re-propagate; the reset destination terminal no longer receives"
+    ],
+    "notes": "Type-3 second variant (terminal instead of ROADM). Support finding recorded with evidence either way (evidence/phase8/03-type3-node-unavailable/). Harness recovery strategy: natural recovery first (rx re-association via Terminal.connect + turn_on); if the monitor does not re-acquire within the settle timeout, fall back to full lightpath release + recreate (guaranteed recovery path, A2-proven) — the run records WHICH path was used."
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "hold_duration_s": 10,
+  "clear_method": {
+    "mechanism": "terminal-rx-reassociate",
+    "command_sequence": [
+      "net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)  # rx re-association (natural recovery attempt)",
+      "net['T-R1'].turn_on()",
+      "FALLBACK (only if natural recovery does not re-acquire within 10 s): release_lightpath(net) + create_lightpath(net) + turn_on — full A2-proven release/recreate cycle"
+    ],
+    "verification": "T-R4-monitor ch1 within 0.001 dB of baseline; T-R4 failedChannels == [], transceivers re-associated (rx_to_channel populated); ICMP probe recovers."
+  },
+  "expected_affected_services": [
+    {
+      "source": "T-R1",
+      "destination": "T-R4",
+      "channel": 1,
+      "route": ["R1", "R2", "R4"],
+      "note": "Service cut at the destination terminal: the signal reaches R4's add/drop port but the terminal cannot receive/convert it."
+    }
+  ],
+  "restoration_enabled": false,
+  "announcement_mode": "announced_immediately",
+  "expected_metrics": [
+    {
+      "metric": "T-R4-monitor.ch1.gosnr_db",
+      "expectation": "During fault: no ch1 signal at the terminal monitor (reset clears the transceiver association the monitor reads). After clear: baseline 26.799 dB within 0.001 dB.",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "T-R4.receiver.failedChannels",
+      "expectation": "Recorded as-observed during the fault (the receiver keeps its last propagated state unless re-propagation marks the channel failed — the harness records what it sees, per the no-fabrication rule).",
+      "source": "in_process"
+    },
+    {
+      "metric": "ping.H-R1.H-R4",
+      "expectation": "Fails during fault (rx association cleared); recovers after clear.",
+      "source": "ping"
+    }
+  ],
+  "pass_fail_criteria": [
+    {
+      "id": "PF-1",
+      "criterion": "During fault the service is observably down: T-R4-monitor reports no ch1 signal OR ping fails (raw captures record both regardless).",
+      "source": "emulator_monitor+ping"
+    },
+    {
+      "id": "PF-2",
+      "criterion": "After clear (natural or fallback path recorded): monitor within 0.001 dB of baseline and ICMP probe recovers.",
+      "source": "emulator_monitor+ping"
+    },
+    {
+      "id": "PF-3",
+      "criterion": "Support finding recorded: terminal unavailability IS simulatable via reset (or NOT, with the reason) — the run evidence answers the Type-3 question for terminals.",
+      "source": "run_record"
+    }
+  ],
+  "evidence_dir": "evidence/phase8/03-type3-node-unavailable"
+}

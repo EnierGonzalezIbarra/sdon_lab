@@ -1,0 +1,35 @@
+{
+  "finding": "mn delLink does NOT cut optical propagation at mnoptical@7ba048f: propagation is rule/reference-driven (the deleted link object remains referenced by port_to_link_out), so monitors keep reporting while the packet side dies (intfs removed). A literal fiber cut is therefore NOT expressible at this pin; the optical-level cut surface that monitors DO observe is the WSS cross-connect (F-P8-001 mechanism). delLink is also irreversible within a network lifetime \u2014 hence this probe runs in its own lifetime.",
+  "links_after": 12,
+  "links_before": 13,
+  "monitor_ch1_after": {
+    "freq_hz": 191350000000000.0,
+    "gosnr_db": 26.799,
+    "osnr_db": 27.526,
+    "power_db": -32.451
+  },
+  "monitor_ch1_before": {
+    "freq_hz": 191350000000000.0,
+    "gosnr_db": 26.799,
+    "osnr_db": 27.526,
+    "power_db": -32.451
+  },
+  "operation": "net.delLink(OpticalLink R2<->R4); net['T-R1'].turn_on()",
+  "optical_still_propagating": true,
+  "ping_after": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "ping_before": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "t_injected": {
+    "mono_ns": 4046119993331,
+    "utc": "2026-12-17T02:40:59Z"
+  },
+  "ts": {
+    "mono_ns": 4056223774622,
+    "utc": "2026-12-17T02:41:09Z"
+  }
+}

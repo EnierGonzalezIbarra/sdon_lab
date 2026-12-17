@@ -1,0 +1,21 @@
+{
+  "artifact": "/lab/topology/generated/mininet-optical/reference-diamond-mn.py",
+  "image": "sdon-lab/optical-emulator:local 98a09763fdf1",
+  "sequencing": "adapter must be DOWN (bridge namespace + mn -c wipes all bridges)",
+  "slot": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  },
+  "source_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+  "topology_id": "diamond-v1",
+  "ts": {
+    "mono_ns": 3852219359449,
+    "utc": "2026-12-17T02:37:45Z"
+  }
+}

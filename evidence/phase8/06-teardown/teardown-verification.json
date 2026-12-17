@@ -1,0 +1,37 @@
+{
+  "harness_teardown": {
+    "note": "Harness ran with the adapter DOWN; post-teardown surface is empty (no bridges, no lab veths) \u2014 leak-free.",
+    "post_teardown_ovs_bridges": [],
+    "source": "00-run/teardown.json (run 6, captured inside the harness finally-block)",
+    "veths_deleted_by_harness": []
+  },
+  "leak_surface_commands": [
+    "sudo ovs-vsctl list-br",
+    "ip -o link | grep -E '(R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)'  (adapter-up state: only the adapter net's own interfaces)"
+  ],
+  "post_restore": {
+    "adapter": "up (labctl adapter up, healthy ~10s)",
+    "baseline_match": "bit-for-bit == 00-environment baseline (gOSNR 26.79895683611416, power 0.0005686675778657097 W)",
+    "bridges_note": "The 8 bridges now are the ADAPTER's own fresh net (expected with adapter up); zero orphaned/duplicate bridges from harness runs.",
+    "monitor_ch1": {
+      "ase": 1.0052452863236427e-06,
+      "freq": 191350000000000.0,
+      "gosnr": 26.79895683611416,
+      "nli": 1.8315510021084664e-07,
+      "osnr": 27.525864226621874,
+      "power": 0.0005686675778657097
+    },
+    "ovs_bridges_now": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "T-R1",
+      "T-R2",
+      "T-R3",
+      "T-R4"
+    ],
+    "reference_lightpath": "p8restore-024200 PROVISIONED (T-R1->T-R4 slot 1)"
+  },
+  "ts_utc": "2026-12-17T02:41:52Z"
+}
