@@ -1,0 +1,2 @@
+$ python3 - runtime/orchestrator/orchestrator.db
+[exit 0]

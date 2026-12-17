@@ -1,0 +1,42 @@
+{
+  "elapsed_s": 1.2,
+  "winner": {
+    "request_id": "it-raceA-444f3c19",
+    "state": "ACTIVE",
+    "slot": 1,
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ]
+  },
+  "loser": {
+    "request_id": "it-raceB-b53fdce3",
+    "state": "BLOCKED_SPECTRUM",
+    "reason": "slot 1 on L-R1-R2 taken (holder=it-raceA-444f3c19; availability check)"
+  },
+  "live_reservations_on_contested_slot": [
+    {
+      "id": 3,
+      "request_id": "it-raceA-444f3c19",
+      "link_id": "L-R1-R2",
+      "slot_index": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "state": "active",
+      "created_utc": "2026-12-17T01:15:02Z",
+      "updated_utc": "2026-12-17T01:15:03Z"
+    },
+    {
+      "id": 4,
+      "request_id": "it-raceA-444f3c19",
+      "link_id": "L-R2-R4",
+      "slot_index": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "state": "active",
+      "created_utc": "2026-12-17T01:15:02Z",
+      "updated_utc": "2026-12-17T01:15:03Z"
+    }
+  ],
+  "note": "barrier synchronised both requests at the reservation step; the UNIQUE(link, slot_index) index is the authoritative guard"
+}

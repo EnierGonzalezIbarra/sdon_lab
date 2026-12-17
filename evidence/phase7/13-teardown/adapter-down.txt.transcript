@@ -1,0 +1,2 @@
+$ ./scripts/labctl adapter down
+[exit 0]
