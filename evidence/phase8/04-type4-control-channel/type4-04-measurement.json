@@ -1,0 +1,85 @@
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-004-20261217T022457Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-004",
+  "fault_type": "control_channel_interruption",
+  "notes": "Control-plane fault: probe ran=false by design (optical propagation and the dataplane are unaffected \u2014 that IS the separation requirement). Adapter FAULT_SET events carry correlation_id '-' (adapter emits without a cid); join via ts_utc proximity + the events tail captured in this run's evidence.",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "during: fault_mode=sb_down emu_rest=http://127.0.0.1:9",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "adapter egress errors during fault: rules_error=None monitors_error=unreachable http://127.0.0.1:9/monitors: <urlopen error [Errno 111] Connection refused>",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "separation: direct monitor gOSNR during sb_down = 26.79895683611416 (optical continues)",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "FAULT_SET rows in events tail: [{'ts_utc': '2026-12-17T02:24:57Z', 'correlation_id': '-', 'event': 'FAULT_SET', 'state': 'INFO', 'reason': 'fault mode -> sb_down'}, {'ts_utc': '2026-12-17T02:25:08Z', 'correlation_id': '-', 'event': 'FAULT_SET', 'state': 'INFO', 'reason': 'fault mode -> none'}]",
+        "id": "PF-4",
+        "pass": true
+      },
+      {
+        "detail": "post: fault_mode=none clean=True",
+        "id": "PF-5",
+        "pass": true
+      }
+    ],
+    "observed_by": "adapter /state fault_mode + emulator snapshot *_error keys",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3095862208959,
+      "utc": "2026-12-17T02:25:09Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": null,
+    "params": null,
+    "per_probe": null,
+    "ran": false
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3094840883798,
+      "utc": "2026-12-17T02:25:08Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3083817264729,
+      "utc": "2026-12-17T02:24:57Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}

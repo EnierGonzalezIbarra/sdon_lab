@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sdon-lab/fault-protocol/1.0",
+  "title": "SDON lab fault protocol instance (Phase 8, plan §Phase 8 'Fault protocol')",
+  "description": "One fault scenario instance. Every field required by the plan's fault protocol list is present: fault ID + type, target resource ID (canonical topology element ids), injection method (named reproducible command sequence), scheduled injection time or event trigger, hold duration, clear/recovery method, expected affected services, restoration enabled, announcement mode, expected metrics + pass/fail criteria. Validated by observability/validate_schemas.py (hand-rolled stdlib subset of draft-07: type/required/properties/items/enum/pattern/minimum/maxMin — no new deps).",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "fault_id",
+    "fault_type",
+    "target_resource",
+    "injection_method",
+    "trigger",
+    "hold_duration_s",
+    "clear_method",
+    "expected_affected_services",
+    "restoration_enabled",
+    "announcement_mode",
+    "expected_metrics",
+    "pass_fail_criteria"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "fault_id": {
+      "type": "string",
+      "pattern": "^F-P8-[0-9]{3}$",
+      "description": "Fault instance ID. Scheme: F-P8-<n>, n = 001..999, reserved per phase (Phase 8). Experiment runs referencing it use EXP-P8-<n> (see experiments/README.md)."
+    },
+    "fault_type": {
+      "type": "string",
+      "enum": [
+        "span_cut",
+        "edfa_impairment",
+        "node_unavailable",
+        "control_channel_interruption"
+      ],
+      "description": "Plan Phase 8 fault types 1-4. control_channel_interruption is the control-plane test kept SEPARATE from optical faults (optical propagation continues)."
+    },
+    "target_resource": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["link", "amplifier", "roadm", "terminal", "adapter_control_channel"]
+        },
+        "id": {
+          "type": "string",
+          "description": "Canonical topology element id (topology/reference-diamond.yaml): links L-<src>-<dst>, amps A-<src>-<dst>, ROADMs R1..R4, terminals T-R1..T-R4. For adapter_control_channel: a stable descriptor of the control path (e.g. adapter-egress-emulator-rest)."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Human-readable target disambiguation: direction, live emulator name (amp names carry direction prefixes: A-R1-R2 -> R1-R2-A-R1-R2), ports, etc."
+        }
+      }
+    },
+    "injection_method": {
+      "type": "object",
+      "required": ["mechanism", "surface", "command_sequence"],
+      "additionalProperties": false,
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "description": "Named mechanism id, stable across instances/runs (e.g. roadm-wss-rule-removal, edfa-gain-declaration, node-reset, adapter-fault-mode)."
+        },
+        "surface": {
+          "type": "string",
+          "enum": ["in_process_mn", "emulator_rest", "adapter_nb"],
+          "description": "in_process_mn: harness-owned mn network (types 1-3; emulator REST binds loopback inside its container — brief known-risks). emulator_rest: equivalent REST sequence against a live emulator REST. adapter_nb: adapter northbound TEST-ONLY surface (type 4)."
+        },
+        "command_sequence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Verbatim, named, reproducible command sequence (exact API calls or curl lines). The harness executes exactly this sequence per instance."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["manual", "scheduled", "event"]
+        },
+        "scheduled_utc": {
+          "type": "string",
+          "description": "RFC3339 UTC — required when kind=scheduled (inject at this wall-clock time; intervals still use monotonic)."
+        },
+        "event": {
+          "type": "string",
+          "description": "Event trigger descriptor — required when kind=event (e.g. 'orchestrator event state=DEGRADED')."
+        }
+      }
+    },
+    "hold_duration_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds the fault is held before the clear method runs (wall-clock; the harness measures actual hold with monotonic)."
+    },
+    "clear_method": {
+      "type": "object",
+      "required": ["mechanism", "command_sequence", "verification"],
+      "additionalProperties": false,
+      "properties": {
+        "mechanism": { "type": "string" },
+        "command_sequence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "verification": {
+          "type": "string",
+          "description": "How baseline recovery is PROVEN (the acceptance criterion 'emulator back to baseline after each'): e.g. monitor values bit-identical to pre-inject capture + ping recovery."
+        }
+      }
+    },
+    "expected_affected_services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "destination", "channel"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "destination": { "type": "string" },
+          "channel": { "type": "integer", "minimum": 1 },
+          "route": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Canonical ROADM ids along the path (e.g. [R1, R2, R4])."
+          },
+          "note": { "type": "string" }
+        }
+      },
+      "description": "Services expected to be affected. Empty array = no active-service impact (e.g. control_channel_interruption: optical propagation continues; only provisioning/monitoring via the affected control path changes)."
+    },
+    "restoration_enabled": {
+      "type": "boolean",
+      "description": "Whether automatic restoration (A5 pipeline, TASK-A5-002) is enabled for this scenario. A6 injection experiments: false (fault is injected and cleared manually); A5 restoration runs set true."
+    },
+    "announcement_mode": {
+      "type": "string",
+      "enum": ["hidden_from_routing", "announced_immediately"],
+      "description": "Whether the fault is hidden from the routing algorithm or announced immediately (plan field). A6 harness declares announced_immediately: emulator state changes are immediately observable (monitors/rules/events) and A5's detection consumes them."
+    },
+    "expected_metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["metric", "expectation"],
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "type": "string",
+            "description": "Observable metric id, e.g. T-R4-monitor.ch1.gosnr_db, T-R4-monitor.ch1.power_db, R2.rules, ping.H-R1.H-R4, adapter.state.fault_mode."
+          },
+          "expectation": {
+            "type": "string",
+            "description": "Declared expected shift with numbers, e.g. 'power_db 0 dB launch -> -4 dB (gain declaration -4 dB on span amp); baseline -32.451 dBm -> expected -36.451 dBm'."
+          },
+          "tolerance": { "type": "number" },
+          "unit": { "type": "string" },
+          "source": {
+            "type": "string",
+            "description": "Where observed: emulator_monitor|rules|ping|adapter_state|adapter_events|onos."
+          }
+        }
+      }
+    },
+    "pass_fail_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "criterion"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^PF-[0-9]+$" },
+          "criterion": {
+            "type": "string",
+            "description": "Machine-checkable criterion (the harness records PASS/FAIL per criterion id in the run evidence)."
+          },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "evidence_dir": {
+      "type": "string",
+      "description": "evidence/phase8/NN-<name>/ directory for this instance's raw captures (relative to repo root)."
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall cross-connect (mirror rule auto-installed by connect()); REST-equivalent: GET /connect?node=R2&port1=1&port2=2&channels=1",
+    "net['T-R1'].turn_on()  # re-propagate end to end"
+  ],
+  "monitor_reacquired": false,
+  "ping": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3295662221969,
+      "first_loss_utc": "2026-12-17T02:28:29Z",
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": 3317705918502,
+      "last_loss_utc": "2026-12-17T02:28:51Z",
+      "lost_probes": 26,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": false,
+      "total_probes": 26
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 0,
+        "t_mono_ns": 3295662221969,
+        "t_utc": "2026-12-17T02:28:29Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 1,
+        "t_mono_ns": 3296664342843,
+        "t_utc": "2026-12-17T02:28:30Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 3297666481890,
+        "t_utc": "2026-12-17T02:28:31Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 3298668665126,
+        "t_utc": "2026-12-17T02:28:32Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 3299168753071,
+        "t_utc": "2026-12-17T02:28:32Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 3300171123457,
+        "t_utc": "2026-12-17T02:28:33Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 3301173318197,
+        "t_utc": "2026-12-17T02:28:34Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 3302175586096,
+        "t_utc": "2026-12-17T02:28:35Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 3302675674422,
+        "t_utc": "2026-12-17T02:28:36Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 3303678320539,
+        "t_utc": "2026-12-17T02:28:37Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 3304680480855,
+        "t_utc": "2026-12-17T02:28:38Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 3305682631455,
+        "t_utc": "2026-12-17T02:28:39Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 12,
+        "t_mono_ns": 3306182721945,
+        "t_utc": "2026-12-17T02:28:39Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 13,
+        "t_mono_ns": 3307185233040,
+        "t_utc": "2026-12-17T02:28:40Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 14,
+        "t_mono_ns": 3308187534239,
+        "t_utc": "2026-12-17T02:28:41Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 15,
+        "t_mono_ns": 3309189654501,
+        "t_utc": "2026-12-17T02:28:42Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 16,
+        "t_mono_ns": 3309689740310,
+        "t_utc": "2026-12-17T02:28:43Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 17,
+        "t_mono_ns": 3310692263404,
+        "t_utc": "2026-12-17T02:28:44Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 18,
+        "t_mono_ns": 3311694425343,
+        "t_utc": "2026-12-17T02:28:45Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 19,
+        "t_mono_ns": 3312696639146,
+        "t_utc": "2026-12-17T02:28:46Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 20,
+        "t_mono_ns": 3313196725816,
+        "t_utc": "2026-12-17T02:28:46Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 21,
+        "t_mono_ns": 3314199089256,
+        "t_utc": "2026-12-17T02:28:47Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 22,
+        "t_mono_ns": 3315201284082,
+        "t_utc": "2026-12-17T02:28:48Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 23,
+        "t_mono_ns": 3316203490709,
+        "t_utc": "2026-12-17T02:28:49Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 24,
+        "t_mono_ns": 3316703576896,
+        "t_utc": "2026-12-17T02:28:50Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 25,
+        "t_mono_ns": 3317705918502,
+        "t_utc": "2026-12-17T02:28:51Z"
+      }
+    ]
+  },
+  "rules": {
+    "R1": {},
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {}
+  },
+  "snapshot": {
+    "label": "type1 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {},
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {}
+    },
+    "ts": "2026-12-17T02:28:52+0000"
+  },
+  "ts": {
+    "mono_ns": 3306284531473,
+    "utc": "2026-12-17T02:28:39Z"
+  }
+}

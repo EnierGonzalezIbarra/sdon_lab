@@ -1,0 +1,223 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sdon-lab/fault-measurement/1.0",
+  "title": "SDON lab fault-restoration measurement record (Phase 8, plan §Phase 8 'Restoration measurements')",
+  "description": "One measurement record per fault scenario run. Carries the plan's seven t_* fields, the derived quantities, and the correlation keys that JOIN it to A5's existing event rows (orchestrator events table: run_id, request_id, correlation_id; adapter runtime/emulator/events.jsonl: ts_utc, correlation_id) — see observability/README.md 'Join to A5 event fields'. TIMESTAMP SEMANTICS (plan requirement): every timestamp is a DUAL pair — mono_ns (time.monotonic_ns() within the recording process: USE FOR ALL INTERVALS, immune to wall-clock steps) and utc (RFC3339 UTC wall clock: USE FOR CROSS-COMPONENT CORRELATION). The orchestrator's events table stores monotonic_timestamp as time.monotonic() REAL seconds — join conversion: orchestrator_seconds * 1e9 == mono_ns (same clock source, same process host). Fields A5 does not populate (e.g. recompute times when restoration_enabled=false) are null, never omitted-with-guessed-values.",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "fault_id",
+    "fault_type",
+    "service",
+    "correlation",
+    "timestamps",
+    "derived",
+    "probe"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "fault_id": {
+      "type": "string",
+      "pattern": "^F-P8-[0-9]{3}$",
+      "description": "Must equal the fault_id of the fault_protocol instance this record measures."
+    },
+    "fault_type": {
+      "type": "string",
+      "enum": [
+        "span_cut",
+        "edfa_impairment",
+        "node_unavailable",
+        "control_channel_interruption"
+      ]
+    },
+    "service": {
+      "type": "object",
+      "required": ["source", "destination", "channel"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "destination": { "type": "string" },
+        "channel": { "type": "integer", "minimum": 1 },
+        "route": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "correlation": {
+      "type": "object",
+      "required": ["correlation_id"],
+      "additionalProperties": false,
+      "properties": {
+        "correlation_id": {
+          "type": "string",
+          "description": "Shared correlation id — the JOIN KEY. Same value appears in: adapter events.jsonl rows (ts_utc/correlation_id/event/state/reason), orchestrator events rows (correlation_id), adapter path submissions (POST /paths correlation_id). A6 harness convention: 'p8-<fault_id>-<runstamp>'. A5 must reuse the id, not fork it."
+        },
+        "request_id": {
+          "type": ["string", "null"],
+          "description": "Orchestrator request id (format it-grid-<8hex>, see orchestrator/store.py requests table) when the restoration ran through the orchestrator; null for A6 injection-only runs."
+        },
+        "run_id": {
+          "type": ["string", "null"],
+          "description": "Orchestrator run id (run-YYYYMMDDHHMMSS-<8hex>) when applicable; null otherwise."
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "required": [
+        "t_fault_injected",
+        "t_fault_detected",
+        "t_recompute_started",
+        "t_recompute_finished",
+        "t_provision_started",
+        "t_service_restored",
+        "t_fault_cleared"
+      ],
+      "additionalProperties": false,
+      "description": "The plan's seven measurement points. t_fault_injected / t_fault_cleared are recorded by the injection harness (A6); t_fault_detected .. t_service_restored are recorded by the restoration pipeline (A5, TASK-A5-002) when restoration_enabled=true — null when the stage did not run (injection-only experiments) or restoration failed (record t_service_restored=null and restore_failed=true instead of fabricating).",
+      "properties": {
+        "t_fault_injected": { "$ref": "#/definitions/ts_or_null", "description": "Emulator/control-path state changed (restoration sequence step 2 done). Harness records immediately before executing injection_method.command_sequence." },
+        "t_fault_detected": { "$ref": "#/definitions/ts_or_null", "description": "Detection mechanism identified the failure (step 3-4). A5: ONOS event or configured detector. A6 injection-only: the harness's optical observation point (first monitor/rules capture showing the fault) — recorded under observation.t_fault_observed, NOT as t_fault_detected." },
+        "t_recompute_started": { "$ref": "#/definitions/ts_or_null", "description": "Candidate path recompute started (step 6). A5." },
+        "t_recompute_finished": { "$ref": "#/definitions/ts_or_null", "description": "QoT-evaluated alternate path ready (step 7). A5." },
+        "t_provision_started": { "$ref": "#/definitions/ts_or_null", "description": "Alternate-path reservation/provisioning via ONOS started (step 8). A5." },
+        "t_service_restored": { "$ref": "#/definitions/ts_or_null", "description": "Alternate path active + service state switched + verification passed (step 8/10, gate G8: not labelled restored until ONOS/emulator state and service verification pass). A5." },
+        "t_fault_cleared": { "$ref": "#/definitions/ts_or_null", "description": "Fault cleared + reversion decision recorded (step 11). Harness records immediately after executing clear_method.command_sequence." }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "required": [
+        "detection_time_ms",
+        "computation_time_ms",
+        "restoration_provisioning_time_ms",
+        "total_restoration_time_ms",
+        "service_interruption_duration_ms"
+      ],
+      "additionalProperties": false,
+      "description": "Plan-derived quantities. All computed from mono_ns pairs (never UTC — wall-clock steps would corrupt intervals); null when an input timestamp is null.",
+      "properties": {
+        "detection_time_ms": {
+          "type": ["number", "null"],
+          "description": "t_fault_detected - t_fault_injected (plan formula)."
+        },
+        "computation_time_ms": {
+          "type": ["number", "null"],
+          "description": "t_recompute_finished - t_recompute_started (plan formula)."
+        },
+        "restoration_provisioning_time_ms": {
+          "type": ["number", "null"],
+          "description": "t_service_restored - t_provision_started (plan formula)."
+        },
+        "total_restoration_time_ms": {
+          "type": ["number", "null"],
+          "description": "t_service_restored - t_fault_injected (plan formula)."
+        },
+        "service_interruption_duration_ms": {
+          "type": ["number", "null"],
+          "description": "Measured by the DEFINED dataplane probe (probe block below), NOT by timestamp arithmetic: first-loss -> recovery of the ICMP echo probe. Null when the probe did not run."
+        }
+      }
+    },
+    "probe": {
+      "type": "object",
+      "required": ["definition", "ran", "measurements"],
+      "additionalProperties": false,
+      "description": "Dataplane probe result (plan: 'service interruption duration, measured using a defined dataplane probe'). DEFINITION (experiments/interruption_probe.py, probe-icmp-echo-v1): ICMP echo from H-R1 (10.0.0.1) to H-R4 (10.0.0.4) across the lightpath dataplane; one probe = one 'ping -c 1' with per-probe mono+UTC send timestamp; interruption starts at the first lost probe after service was up, ends (recovery) at the first successful probe after >= loss_threshold consecutive losses. Chosen over iperf v2 (Phase 4's other tool): per-probe timing without a server process, stdlib-parseable, and the loss/recovery points ARE the interruption boundaries. Full definition + measurement points: experiments/README.md 'Interruption probe'.",
+      "properties": {
+        "definition": {
+          "type": "string",
+          "enum": ["probe-icmp-echo-v1"]
+        },
+        "ran": { "type": "boolean" },
+        "params": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "count": { "type": "integer" },
+            "interval_s": { "type": "number" },
+            "timeout_s": { "type": "number" },
+            "loss_threshold": { "type": "integer" },
+            "src_host": { "type": "string" },
+            "dst_ip": { "type": "string" }
+          }
+        },
+        "measurements": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "service_up_at_start": { "type": ["boolean", "null"] },
+            "first_loss_mono_ns": { "type": ["integer", "null"] },
+            "first_loss_utc": { "type": ["string", "null"] },
+            "last_loss_mono_ns": { "type": ["integer", "null"] },
+            "last_loss_utc": { "type": ["string", "null"] },
+            "recovery_mono_ns": { "type": ["integer", "null"] },
+            "recovery_utc": { "type": ["string", "null"] },
+            "lost_probes": { "type": ["integer", "null"] },
+            "total_probes": { "type": ["integer", "null"] },
+            "interruption_duration_ms": { "type": ["number", "null"] }
+          }
+        },
+        "per_probe": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["seq", "t_mono_ns", "t_utc", "ok"],
+            "additionalProperties": false,
+            "properties": {
+              "seq": { "type": "integer" },
+              "t_mono_ns": { "type": "integer" },
+              "t_utc": { "type": "string" },
+              "ok": { "type": "boolean" },
+              "rtt_ms": { "type": ["number", "null"] }
+            }
+          },
+          "description": "Raw per-probe observations (evidence); omit or null in summary records."
+        }
+      }
+    },
+    "observation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Injection-only (restoration_enabled=false) observations by the A6 harness — deliberately NOT placed in the timestamps block (that is reserved for the restoration sequence):",
+      "properties": {
+        "t_fault_observed": { "$ref": "#/definitions/ts_or_null" },
+        "observed_by": { "type": "string" },
+        "criteria_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "pass"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "pass": { "type": "boolean" },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "restore_failed": { "type": "boolean" }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "definitions": {
+    "ts_or_null": {
+      "type": ["object", "null"],
+      "required": ["mono_ns", "utc"],
+      "description": "Dual timestamp. Semantics (validator rule): null passes (stage did not run); a non-null value MUST be an object with mono_ns (integer, time.monotonic_ns() at the recording process — intervals only) and utc (RFC3339 UTC string — cross-component correlation only).",
+      "additionalProperties": false,
+      "properties": {
+        "mono_ns": {
+          "type": "integer",
+          "description": "time.monotonic_ns() at the recording process. Intervals ONLY."
+        },
+        "utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "RFC3339 UTC wall clock. Cross-component correlation ONLY."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# Phase 8 environment metadata (captured 2026-12-17T02:16:04Z)
+
+## docker / image
+Docker version 29.10.2-1, build 57d3ebd50e85d419aea23dcbab0d012e0863e930
+sdon-lab/gnpy:local 0fd483473bbd sha256:0fd483473bbd1a9471e2917ff3777a4c2a7275693cb201daba6baf6fa745350c
+sdon-lab/optical-emulator:local 98a09763fdf1 sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc
+onosproject/onos:2.7.0 bc844aaafd64 sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+
+## OVS
+ovs-vsctl (Open vSwitch) 3.3.9
+ovsdb-server (Open vSwitch) 3.3.9
+R1 R2 R3 R4 T-R1 T-R2 T-R3 T-R4 
+
+## kernel
+6.8.0-1073-azure
+openvswitch           217088  27
+nsh                    12288  1 openvswitch
+nf_conncount           24576  1 openvswitch
+
+## git
+2b49ba7 docs(tasks): TASK-A6-001 fault protocol + injection + measurement schema (Phase 8 part 1)
+a6-fault-protocol
+
+## containers
+sdon-lab-adapter Up 8 minutes
+sdon-lab-prometheus-1 Up 9 minutes (healthy)
+sdon-lab-grafana-1 Up 9 minutes (healthy)
+sdon-lab-gnpy-1 Up 9 minutes (healthy)
+sdon-lab-optical-emulator-1 Up 9 minutes (healthy)
+sdon-lab-onos-1 Up 9 minutes (healthy)
