@@ -1033,6 +1033,16 @@ def e01_run(entry: dict, seed: int, root) -> int:
                 "live comparison) skipped; layer (a)+(b1) stand alone"
             )
 
+        # --- manifest stage BEFORE reanalysis (pilot precedent p9_pilot.py:
+        # lifecycle create→collect→manifest→reanalyze→finalize; e1_sweep.py
+        # reads algorithms.algorithm_config from manifest.yaml). No DB writes
+        # happen between here and finalize (all submissions done), so the
+        # pre-seal and sealed manifests are identical in every section the
+        # analysis reads.
+        pre_manifest = manifest_mod.build_manifest(REPO, facts)
+        patch_seed(pre_manifest, seed, stochastic=False)
+        rs.write_manifest(pre_manifest)
+
         # --- derived (pre-seal) ---
         rc, out, err = sh(
             [sys.executable, str(ANALYSIS_DIR / "e1_sweep.py"), str(rs.dir)],
