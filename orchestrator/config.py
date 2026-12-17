@@ -16,12 +16,14 @@ table is the adapter's documented table (adapters/onos/README.md).
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Any, Optional
 
 # --------------------------------------------------------------------------- #
 # Algorithm identity (recorded verbatim in every run manifest — plan §7.3)     #
 # --------------------------------------------------------------------------- #
-ALGORITHM_VERSION = "phase7-a5-v1"
+# v2 (TASK-A5-003 build deltas): adds the least_loaded slot policy (BD-1) and
+# the optional admission route preference (BD-2); v1 = Phase 7/8 behaviour.
+ALGORITHM_VERSION = "phase7-a5-v2"
 
 # Routing policies (§7.3). Both implemented; the configured one is selected.
 ROUTING_SHORTEST_PATH = "shortest_path"  # baseline: fewest spans, QoT admission after
@@ -29,10 +31,51 @@ ROUTING_QOT_AWARE_K = "qot_aware_k"  # K candidates + declared cost function
 ROUTING_POLICIES = (ROUTING_SHORTEST_PATH, ROUTING_QOT_AWARE_K)
 DEFAULT_ROUTING_POLICY = ROUTING_QOT_AWARE_K
 
-# Slot policies (§7.3/§7.4). First-Fit is the declared primary slot policy.
+# Slot policies (§7.3/§7.4). First-Fit is the declared DEFAULT slot policy;
+# least_loaded was added by BD-1 (TASK-A5-003, campaign-1 Option B).
 SLOT_FIRST_FIT = "first_fit"
-SLOT_POLICIES = (SLOT_FIRST_FIT,)
+SLOT_LEAST_LOADED = "least_loaded"
+SLOT_POLICIES = (SLOT_FIRST_FIT, SLOT_LEAST_LOADED)
 DEFAULT_SLOT_POLICY = SLOT_FIRST_FIT
+
+# --------------------------------------------------------------------------- #
+# least_loaded slot policy — DECLARED formula (plan §7.3: an algorithm is      #
+# only called "least loaded/congested" with a documented formula).            #
+#                                                                             #
+#   For a candidate path P with links l1..ln (fixture order) and candidate    #
+#   slots s (free on EVERY link of P — spectrum continuity):                 #
+#                                                                             #
+#     run(l, s) = length of the maximal contiguous run of free slots on       #
+#                 link l containing s (s is free on every path link, so       #
+#                 run >= 1 for every candidate s)                             #
+#     score(s)  = min over the path's links of run(l, s)                      #
+#     pick      = argmax score(s)                                             #
+#                                                                             #
+#   Deterministic tie-break (no RNG, no clock — same input, same output):     #
+#   equal score -> the lower slot frequency wins first (first_fit order);     #
+#   the per-link scan runs in fixture link order, so the reported worst link  #
+#   is the first link attaining the minimum. A slot free on every grid        #
+#   position ties at score = the path's worst-link free-run; first_fit wins   #
+#   that tie only because it scans frequencies upward — least_loaded picks    #
+#   the roomiest slot instead of the lowest one.                              #
+# --------------------------------------------------------------------------- #
+
+# --------------------------------------------------------------------------- #
+# BD-2 (TASK-A5-003): declared route preferences for normal admission. The    #
+# reference diamond has exactly two declared candidate routes (the two        #
+# loop-free 2-hop paths); each maps to the adapter's POST /paths `route`      #
+# parameter (adapters/onos/README.md route table + Phase 8b amendment):      #
+#   "via-r2" = the canonical route — the parameter is OMITTED (Phase 7        #
+#              payload unchanged, backward compatible);                      #
+#   "via-r3" = the adapter route variant (the R3 alternate direction).       #
+# A null preference means "no preference": both declared routes are          #
+# evaluated and ranked (existing policy ordering); the selection is made     #
+# by the routing policy over the ranked feasible set.                        #
+# --------------------------------------------------------------------------- #
+ROUTE_PREFERENCES: dict[str, Optional[str]] = {
+    "via-r2": None,  # adapter route parameter (None = canonical, omitted)
+    "via-r3": "via-r3",
+}
 
 # Candidate paths: up to K loop-free routes. K is configurable; the effective
 # count is min(K, available) and is recorded per run (plan §7.2 step 3).
