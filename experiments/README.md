@@ -13,9 +13,15 @@ logic** (that is A5's TASK-A5-002; the Phase 9 pilot REUSES it read-only).
 | `fault_inject.py` | The injection harness (types 1–4; subcommands `all`, `probe`, `type4`, `selfcheck`) |
 | `interruption_probe.py` | `probe-icmp-echo-v1` — the defined dataplane probe for "service interruption duration" |
 | `p9_pilot.py` | The Phase 9 pilot run (gate G9): re-runs A5's phase8b happy restoration THROUGH the evidence subsystem (`observability/run_store.py`), producing one sealed run dir under `evidence/runs/`. Preconditions fail hard (never skip); FAILED runs are preserved with status + reason. |
-| `campaign/PROTOCOL.md` | Phase 10 campaign protocol (TASK-A6-003, **DESIGN ONLY — pending A0 + user approval**): capability baseline (every claim cited), E0-E7 IN/OUT/SIMPLIFIED decisions, per-experiment protocols, workload model, build deltas BD-1..BD-4, G10 reproducibility, risks. |
-| `campaign/CATALOG.yaml` | Machine-readable catalog (authoritative for IDs, levels, seeds, run counts): `EXP-P10-000..007`, workload model, statistics rules, A7-reproduction story. Stdlib-parseable (`observability/yamlmini.py` subset). NO execution under the design task. |
-| `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck; stdlib-only, no lab; non-zero on failure). The Phase 9 suite (`observability/tests.sh`) runs this inside it. |
+| `campaign/PROTOCOL.md` | Phase 10 campaign protocol (TASK-A6-003 design; **REVISION 2 = TASK-A6-004, Option B scope — BUILD COMPLETE, no execution under the build task**): capability baseline (every claim cited), E0-E7 IN/OUT decisions, per-experiment protocols, workload model (E[hold]=15 s measured revision), build deltas BD-1..BD-4, G10 reproducibility, risks. Option A text kept as documented fallback. |
+| `campaign/CATALOG.yaml` | Machine-readable catalog v2 (authoritative for IDs, levels, seeds, run counts): `EXP-P10-000..007`, workload model, statistics rules, A7-reproduction story. Stdlib-parseable (`observability/yamlmini.py` subset); schema-validated by `campaign/validate_catalog.py`. |
+| `campaign/run_campaign.py` | The G10 single-command campaign runner (one run per catalog ID + seed): preconditions (fail hard; BD-1/BD-2 preflight) → RunStore create → collect → derived analysis → manifest (+ traffic facts) → finalize. FAILED runs keep everything + reason. |
+| `campaign/workload.py` | Seeded traffic generator (stdlib `random.Random(seed)`; Poisson arrivals + exponential holding, E[hold]=15 s revision) + the fixed blocking counting rule + run statistics. `--selfcheck`. |
+| `campaign/make_variant_model.py` | Variant topology artifacts for the E1/E2 sweeps (canonical fixture → declared impairment deltas, both direction fibers; delta record + sha256 pair). `--selfcheck`. |
+| `campaign/e1_sweep_executor.py` | In-container offline QoT sweep executor (`docker compose run gnpy`; same `build_evaluator` constructor as the live worker). |
+| `campaign/analysis/` | Versioned deterministic analysis scripts (e0/e1/e2/e3/e4/e6 + `common.py`): CSV/JSON outputs, provenance sidecars, no clock values — sealed-dir-alone reproduction (A7). |
+| `campaign/tests/` | Campaign unit tests (workload determinism + sampler counts, variant artifacts, analysis on synthetic fixtures + byte-identical reanalysis, catalog schema, runner pure helpers). Wired into `tests.sh` step 5. |
+| `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck, campaign unit tests; stdlib-only, no lab; non-zero on failure). The Phase 9 suite (`observability/tests.sh`) runs this inside it. |
 
 ## Fault types → mechanisms (plan §Phase 8)
 
@@ -37,13 +43,15 @@ logic** (that is A5's TASK-A5-002; the Phase 9 pilot REUSES it read-only).
   - `EXP-P8-004` Type-4 control-channel run (`04-type4-control-channel/`)
   - `EXP-P8-005` Type-1 support-finding probe (delLink semantics; writes into `01-type1-span-cut/`)
 - Experiment IDs: `EXP-P10-<nn>`, registered for the Phase 10 campaign
-  (TASK-A6-003, **DESIGN ONLY — pending A0 + user approval; NO execution
-  under the design task**). nn maps 1:1 to plan experiments E0-E7:
+  (TASK-A6-003 design; **REVISION 2 = TASK-A6-004 Option B scope — build
+  complete, NO execution under the build task**; execution is a separate
+  dispatch and preflights the BD-1/BD-2 surfaces). nn maps 1:1 to plan
+  experiments E0-E7:
   - `EXP-P10-000` E0 baseline/repeatability — **IN** (also the A7-reproduction target, seed 1)
-  - `EXP-P10-001` E1 impairment-aware routing — **SIMPLIFIED IN** (offline QoT sweep + live BLOCKED_QOT verification; full policy comparison waits for BD-2)
-  - `EXP-P10-002` E2 modulation adaptation — **SIMPLIFIED IN** (feasibility boundary + mode-choice; blocking leg is E3 scope)
-  - `EXP-P10-003` E3 contention/blocking — **SIMPLIFIED IN (Option A)** (offered-load sweep under declared defaults; full grid waits for BD-1+BD-2; A0 ruling)
-  - `EXP-P10-004` E4 fiber cut/restoration — **SIMPLIFIED IN** (single proven cut, 5 physical runs; expansion = BD-3)
+  - `EXP-P10-001` E1 impairment-aware routing — **IN (Option B: full live policy comparison**; layers a/b1/b2/d; layer c retired; b2/d gated on BD-2)
+  - `EXP-P10-002` E2 modulation adaptation — **IN** (feasibility boundary + mode-choice; blocking leg is E3 scope)
+  - `EXP-P10-003` E3 contention/blocking — **IN (Option B: full routing × spectrum grid**; levels {6, 9} Erlangs; A=6 reference arm + A=9 4-cell grid; E[hold]=15 s revision; gated on BD-1+BD-2)
+  - `EXP-P10-004` E4 fiber cut/restoration — **IN** (single proven cut, 5 physical runs; expansion = BD-3)
   - `EXP-P10-005` E5 amplifier impairment — **OUT** (no end-to-end impairment surface; revisit condition in catalog)
   - `EXP-P10-006` E6 model consistency/sensitivity — **IN** (offline-capable cross-model comparison)
   - `EXP-P10-007` E7 scale-out — **OUT** (fixed fixture behind the identity-hash chain; plan defers)
@@ -162,6 +170,7 @@ aggregate throughput windows — coarser boundaries — and needs a daemon).
 ```
 
 Validator positive (all instances + samples), validator negative (invalid
-instance MUST be rejected), harness selfcheck (no lab), probe logic selfcheck.
+instance MUST be rejected), harness selfcheck (no lab), probe logic selfcheck,
+Phase 10 campaign unit tests (stdlib; tmpdir fixtures; no lab).
 Exit non-zero on any failure. Lab runs are the evidence runs (commands in
 `evidence/phase8/COMMANDS.md`).
