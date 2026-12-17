@@ -35,10 +35,11 @@ preamble() {
     || { log "HALT: OVS kernel module load failed"; exit 1; }
   ./scripts/labctl doctor >>"$LOG" 2>&1 \
     || { log "HALT: labctl doctor failed — host not qualified this window"; exit 1; }
-  ./scripts/labctl up >>"$LOG" 2>&1 \
-    || { log "HALT: labctl up failed"; exit 1; }
-  if ! wait_healthy 300; then
-    log "stack unhealthy after up — documented recovery (labctl DIAG): reset + up"
+  # up failure OR unhealthy-after-up -> documented recovery (labctl DIAG):
+  # reset (fresh ONOS karaf/atomix volume — killed containers corrupt it;
+  # restart does NOT fix, verified twice) then up again.
+  if ! ./scripts/labctl up >>"$LOG" 2>&1 || ! wait_healthy 60; then
+    log "stack unhealthy after up (known post-restart signature: corrupted ONOS volume state) — recovery: reset + up"
     ./scripts/labctl reset >>"$LOG" 2>&1
     docker rm sdon-lab-adapter >/dev/null 2>&1 || true
     ./scripts/labctl up >>"$LOG" 2>&1 || { log "HALT: recovery up failed"; exit 1; }
