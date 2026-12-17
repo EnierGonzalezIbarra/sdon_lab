@@ -1,0 +1,11 @@
+[2026-12-17T01:57:44Z] down: uninstalled org.onosproject.emulatorConfig.app (HTTP 204)
+[2026-12-17T01:57:45Z] down: uninstalled org.onosproject.drivers.opticalemulator.roadm (HTTP 204)
+[2026-12-17T01:57:45Z] down: store verified clean of lab-app records (next boot will not re-resolve them)
+[2026-12-17T01:57:55Z] down: purging sdon-lab_onos_state:/data/cache (regenerable karaf state only; log/db/tmp/... survive — see function comment)
+db
+generated-bundles
+kar
+log
+port
+tmp
+[2026-12-17T01:57:56Z] down complete (volume kept: lab-app records removed + regenerable karaf cache purged; 'up' boots clean and re-installs the OARs; 'reset' for the full clean state)

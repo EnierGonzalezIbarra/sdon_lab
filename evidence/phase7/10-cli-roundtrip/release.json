@@ -1,0 +1,10 @@
+{
+  "request_id": "cli-09-20261217011508",
+  "actions": [
+    {
+      "step": "cancel",
+      "ok": true,
+      "code": 200
+    }
+  ]
+}

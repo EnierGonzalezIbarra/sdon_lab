@@ -1,0 +1,2 @@
+$ ./scripts/labctl orchestrate release --request-id cli-09-20261217011508
+[exit 0]

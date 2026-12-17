@@ -1,0 +1,78 @@
+{
+  "worker_identity_ok": true,
+  "worker_identity": "worker identity verified (gnpy 3.0.1)",
+  "health": {
+    "status": "ok",
+    "gnpy_version": "3.0.1",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+    "topology_id": "diamond-v1"
+  }
+}
+[
+  {
+    "mode": "QPSK-32GBd",
+    "worker_feasible": true,
+    "policy_ok": true,
+    "reasons": [],
+    "metrics": {
+      "osnr_db": 21.90556317230515,
+      "gsnr_db": 21.72431839679117,
+      "pre_fec_ber": null,
+      "q_margin_db": null,
+      "received_power_dbm": -20.0
+    }
+  },
+  {
+    "mode": "QPSK-32GBd-RX",
+    "worker_feasible": true,
+    "policy_ok": true,
+    "reasons": [],
+    "metrics": {
+      "osnr_db": 21.90556317230515,
+      "gsnr_db": 21.72431839679117,
+      "pre_fec_ber": 0.010004065133007996,
+      "q_margin_db": 3.86422521907568,
+      "received_power_dbm": -20.0
+    }
+  },
+  {
+    "mode": "QPSK-32GBd-RX-HS",
+    "worker_feasible": true,
+    "policy_ok": true,
+    "reasons": [],
+    "metrics": {
+      "osnr_db": 21.90556317230515,
+      "gsnr_db": 21.72431839679117,
+      "pre_fec_ber": 9.818790855582804e-06,
+      "q_margin_db": 9.137767811780067,
+      "received_power_dbm": -20.0
+    }
+  },
+  {
+    "mode": "QAM16-32GBd",
+    "worker_feasible": true,
+    "policy_ok": true,
+    "reasons": [],
+    "metrics": {
+      "osnr_db": 21.90556317230515,
+      "gsnr_db": 21.72431839679117,
+      "pre_fec_ber": null,
+      "q_margin_db": null,
+      "received_power_dbm": -20.0
+    }
+  },
+  {
+    "mode": "QAM16-32GBd-RX",
+    "worker_feasible": true,
+    "policy_ok": true,
+    "reasons": [],
+    "metrics": {
+      "osnr_db": 21.90556317230515,
+      "gsnr_db": 21.72431839679117,
+      "pre_fec_ber": 6.565567698922028e-05,
+      "q_margin_db": 8.181627417451889,
+      "received_power_dbm": -20.0
+    }
+  }
+]

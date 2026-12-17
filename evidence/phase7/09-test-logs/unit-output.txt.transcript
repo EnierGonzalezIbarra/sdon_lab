@@ -1,0 +1,2 @@
+$ python3 -m pytest orchestrator/tests/test_unit.py -q
+[exit 0]

@@ -1,0 +1,2 @@
+$ ./scripts/labctl orchestrate status
+[exit 0]

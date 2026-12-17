@@ -1,0 +1,15 @@
+{
+  "released": [
+    {
+      "request_id": "it-raceA-444f3c19",
+      "actions": [
+        {
+          "step": "cancel",
+          "ok": true,
+          "code": 200
+        }
+      ]
+    }
+  ],
+  "note": "winner(s) released after evidence capture"
+}
