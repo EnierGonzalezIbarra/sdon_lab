@@ -1,0 +1,298 @@
+{
+  "events": [
+    {
+      "ts_utc": "2026-12-17T00:32:28Z",
+      "correlation_id": "-",
+      "event": "ADAPTER_START",
+      "state": "INFO",
+      "reason": "topology up; REST http://127.0.0.1:8080; northbound 127.0.0.1:8090"
+    },
+    {
+      "ts_utc": "2026-12-17T00:32:28Z",
+      "correlation_id": "-",
+      "event": "DEVICE_CONFIGS_PUSHED",
+      "state": "INFO",
+      "reason": "{\"pushed\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"errors\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:28Z",
+      "correlation_id": "-",
+      "event": "DEVICE_OBSERVATION",
+      "state": "INFO",
+      "reason": "ONOS devices online: [] (stub driver port model; inventory = real port reference)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "int-03",
+      "event": "PATH_DUPLICATE_IGNORED",
+      "state": "PROVISIONED",
+      "reason": "identical request re-submitted; state untouched"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "int-03",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "int-03",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "int-03",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> timeout"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "to-06",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "to-06",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:44Z",
+      "correlation_id": "to-06",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "unreachable http://192.0.2.1:8080/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error timed out>"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "to-06",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "unreachable http://192.0.2.1:8080/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error timed out>"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "to-06",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"failed: unreachable http://192.0.2.1:8080/connect?node=R4&port1=1&port2=3&channels=1&action=remove: <urlopen error timed out>\", \"remove:R2\": \"failed: unreachable http://192.0.2.1:8080/connect?node=R2&port1=1&port2=2&channels=1&action=remove: <urlopen error timed out>\", \"remove:R1\": \"failed: unreachable http://192.0.2.1:8080/connect?node=R1&port1=3&port2=1&channels=1&action=remove: <urlopen error timed out>\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"failed: unreachable http://192.0.2.1:8080/reset?node=T-R1: <urlopen error timed out>\", \"reset:T-R4\": \"failed: unreachable http://192.0.2.1:8080/reset?node=T-R4: <urlopen error timed out>\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "mf-06",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "mf-06",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "mf-06",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "mf-06",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:34Z",
+      "correlation_id": "mf-06",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> sb_down"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "sbd-07",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "sbd-07",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "sbd-07",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "unreachable http://127.0.0.1:9/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "sbd-07",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "unreachable http://127.0.0.1:9/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:36Z",
+      "correlation_id": "sbd-07",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"failed: unreachable http://127.0.0.1:9/connect?node=R4&port1=1&port2=3&channels=1&action=remove: <urlopen error [Errno 111] Connection refused>\", \"remove:R2\": \"failed: unreachable http://127.0.0.1:9/connect?node=R2&port1=1&port2=2&channels=1&action=remove: <urlopen error [Errno 111] Connection refused>\", \"remove:R1\": \"failed: unreachable http://127.0.0.1:9/connect?node=R1&port1=3&port2=1&channels=1&action=remove: <urlopen error [Errno 111] Connection refused>\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"failed: unreachable http://127.0.0.1:9/reset?node=T-R1: <urlopen error [Errno 111] Connection refused>\", \"reset:T-R4\": \"failed: unreachable http://127.0.0.1:9/reset?node=T-R4: <urlopen error [Errno 111] Connection refused>\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:37Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:37Z",
+      "correlation_id": "rs-08",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:37Z",
+      "correlation_id": "rs-08",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:37Z",
+      "correlation_id": "rs-08",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:37Z",
+      "correlation_id": "rs-08",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T00:34:44Z",
+      "correlation_id": "-",
+      "event": "ONOS_DOWN",
+      "state": "INFO",
+      "reason": "ONOS REST unreachable"
+    },
+    {
+      "ts_utc": "2026-12-17T00:35:04Z",
+      "correlation_id": "-",
+      "event": "ONOS_RECOVERED",
+      "state": "INFO",
+      "reason": "ONOS REST reachable again"
+    },
+    {
+      "ts_utc": "2026-12-17T00:35:04Z",
+      "correlation_id": "-",
+      "event": "ONOS_RECONCILED",
+      "state": "INFO",
+      "reason": "trigger=recovered {\"pushed\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"errors\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:35:06Z",
+      "correlation_id": "rs-08",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T00:35:06Z",
+      "correlation_id": "rs-08",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:35:06Z",
+      "correlation_id": "rs-08",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    }
+  ]
+}

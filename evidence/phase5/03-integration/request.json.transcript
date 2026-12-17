@@ -1,0 +1,2 @@
+$ bash -c curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' -d '{"correlation_id":"int-03","source":"T-R1","destination":"T-R4","slot":1}' 'http://127.0.0.1:8090/api/v1/paths'
+[exit 0]
