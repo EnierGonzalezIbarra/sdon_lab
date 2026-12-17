@@ -138,8 +138,8 @@ fi
 
 # ================================================================ 02-unit tests
 S="$EV/09-test-logs"; mkdir -p "$S"
-log "== unit tests (offline: state machine, grid, routing, store constraints) =="
-capture "$S/unit-output.txt" python3 -m pytest orchestrator/tests/test_unit.py -q
+log "== unit tests (offline: state machine, grid, routing, store constraints, BD-1/BD-2) =="
+capture "$S/unit-output.txt" python3 -m pytest orchestrator/tests/test_unit.py orchestrator/tests/test_build_deltas.py -q
 check "unit tests: all pass" bash -c "tail -1 '$S/unit-output.txt' | grep -qE '[0-9]+ passed'"
 
 # =============================================== 03..08 integration (pytest writes evidence)

@@ -1,0 +1,105 @@
+{
+  "final_state": "ACTIVE",
+  "reason": "active",
+  "selected": {
+    "roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "route_variant": null
+  },
+  "candidates_ranked": [
+    {
+      "roadms": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "slot": 1,
+      "route_variant": null
+    },
+    {
+      "roadms": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "slot": 1,
+      "route_variant": "via-r3"
+    }
+  ],
+  "adapter_submits": [
+    {
+      "cid": "bd2-rank-run",
+      "source": "T-R1",
+      "destination": "T-R4",
+      "slot": 1,
+      "route": null
+    }
+  ],
+  "live_reservations": [
+    {
+      "request_id": "bd2-rank-run",
+      "link_id": "L-R1-R2",
+      "slot_index": 1,
+      "state": "active"
+    },
+    {
+      "request_id": "bd2-rank-run",
+      "link_id": "L-R2-R4",
+      "slot_index": 1,
+      "state": "active"
+    }
+  ],
+  "events": [
+    {
+      "new_state": "RECEIVED",
+      "reason": "request received"
+    },
+    {
+      "new_state": "VALIDATED",
+      "reason": "validation passed (endpoints, modes, directionality, hold time, grid)"
+    },
+    {
+      "new_state": "CANDIDATES_COMPUTED",
+      "reason": "K_config=3 loop_free=4 provisionable=2 K_effective=2"
+    },
+    {
+      "new_state": "QOT_EVALUATED",
+      "reason": "selected ['R1', 'R2', 'R4'] slot=1 mode=sdon-lab-trx/QPSK-32GBd (K_effective=2; ranked=['R1-R2-R4', 'R1-R3-R4'])"
+    },
+    {
+      "new_state": "RESOURCE_RESERVED",
+      "reason": "reserved slot 1 on ['L-R1-R2', 'L-R2-R4'] (committed before ONOS call)"
+    },
+    {
+      "new_state": "PROVISIONING",
+      "reason": "submitting to adapter cid=bd2-rank-run slot=1 (serialized single-lightpath lock)"
+    },
+    {
+      "new_state": "ACTIVE",
+      "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active"
+    }
+  ],
+  "route_preference": null,
+  "routing_policy": "qot_aware_k",
+  "k_semantics_event": "K_config=3 loop_free=4 provisionable=2 K_effective=2",
+  "note": "route=null: BOTH declared routes evaluated + ranked; K_effective=2 (real); clean-ledger decision unchanged (via-r2, adapter route omitted) \u2014 regression-proven by the offline suites.",
+  "_meta": {
+    "generated_by": "orchestrator/experiments/make_phase10_prep_evidence.py",
+    "algorithm_version": "phase7-a5-v2",
+    "stub_declaration": {
+      "qot": "StubQoT: osnr_db 21.9 default (the real diamond figure), 15.0 for via-r3 when declared worse; q_margin/pre_fec_ber null (OSNR-only, nulls-semantic); received_power_dbm -20.0.",
+      "adapter": "StubAdapter: reports PROVISIONED; records submit_path calls including the BD-2 route parameter.",
+      "note": "synthetic constants \u2014 policy-math proof, never lab evidence"
+    },
+    "lab": "NOT REQUIRED (in-process policy math)"
+  }
+}

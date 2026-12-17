@@ -22,14 +22,18 @@ emulator dumps — never intents. A service is never marked ACTIVE on HTTP 200
 alone: ACTIVE requires adapter state PROVISIONED + emulator verification.
 
 Modules:
-  config          declared constants (grid, modes, policy, algorithm version)
+  config          declared constants (grid, modes, policy, algorithm version,
+                  slot-policy allowlist + formulas, route preferences)
   topology_model  reference-diamond graph, candidate paths, grid/slot maths
   store           SQLite schema + transactional reservation (unique constraint)
   statemachine    §7.1 states/transitions + mandated event fields
-  routing         §7.3 routing policies, cost function, first-fit slot policy
+  routing         §7.3 routing policies, cost function, slot policies
+                  (first_fit default; least_loaded — BD-1), route-preference
+                  filtering (BD-2), ranked selection
   qot_client      §6.3 QoT worker client (snapshot-hash semantics)
   adapter_client  adapter northbound client (serialized provisioning)
-  admission       §7.2 twelve-step admission pipeline
+  admission       §7.2 twelve-step admission pipeline (optional route
+                  preference — BD-2)
   reconcile       §7.6 restart reconciliation (DB vs adapter/emulator)
   manifest        run manifests (algorithm version/config)
   cli             entry point (submit / reconcile / status / test / serve)

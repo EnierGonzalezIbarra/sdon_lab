@@ -44,6 +44,7 @@ from typing import Optional
 from . import config, statemachine
 from .adapter_client import AdapterClient, AdapterError
 from .store import Store
+from .topology_model import route_variant_for
 
 # Adapter path states that mean "the world holds this channel".
 _LIVE_ADAPTER_STATES = ("PENDING", "PROVISIONING", "PROVISIONED")
@@ -188,8 +189,22 @@ class Reconciler:
 
         new_cid = f"{cid}-rst-{uuid.uuid4().hex[:8]}"
         try:
+            # BD-2 (TASK-A5-003): re-provision on the SAME route the service was
+            # admitted on. The request row carries the selected ROADM sequence;
+            # a via-r3 selection maps to the adapter route variant, a canonical
+            # selection maps to route=None (payload byte-identical to Phase 7).
+            roadms = (
+                json.loads(req["candidate_path_json"])
+                if req.get("candidate_path_json")
+                else None
+            )
+            route = (
+                route_variant_for(req["source"], req["destination"], roadms)
+                if roadms
+                else None
+            )
             status, payload = self.adapter.submit_path(
-                new_cid, req["source"], req["destination"], svc["slot"]
+                new_cid, req["source"], req["destination"], svc["slot"], route=route
             )
             if status not in (202, 200):
                 raise AdapterError(f"restore submit -> HTTP {status}: {payload}")
