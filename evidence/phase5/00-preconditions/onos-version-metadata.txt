@@ -1,0 +1,9 @@
+# ONOS version/build metadata (captured by suite section 00)
+
+## Pinned image reference (.env):
+ONOS_IMAGE=onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+
+## Resolved image identity:
+Id: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 RepoDigest: onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+
+## Bundle-level proof: see 02-app-inventory/karaf-bundles.txt (org.onosproject.* 2.7.0)

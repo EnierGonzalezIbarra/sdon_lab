@@ -1,0 +1,49 @@
+[2026-12-16T18:16:59Z] SDON Ubuntu preflight v1.0.2
+[2026-12-16T18:16:59Z] Report: /workspaces/sdon_lab-wt/phase5-a3/runtime/preflight/preflight-20261216T181659Z.txt
+[2026-12-16T18:16:59Z] ONOS image: onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 | GNPy: 3.0.1 | Mininet-Optical ref: master
+[2026-12-16T18:16:59Z] OS: Ubuntu 24.04.5 LTS
+[2026-12-16T18:16:59Z] PASS: Ubuntu host - Ubuntu 24.04.5 LTS
+[2026-12-16T18:16:59Z] Architecture: amd64 | Kernel: 6.8.0-1073-azure
+[2026-12-16T18:16:59Z] PASS: Architecture - amd64
+[2026-12-16T18:16:59Z] PASS: Host command: bash - /usr/bin/bash
+[2026-12-16T18:16:59Z] PASS: Host command: curl - /usr/bin/curl
+[2026-12-16T18:16:59Z] PASS: Host command: git - /usr/local/bin/git
+[2026-12-16T18:16:59Z] PASS: Host command: python3 - /usr/bin/python3
+[2026-12-16T18:16:59Z] PASS: Host command: ip - /usr/sbin/ip
+[2026-12-16T18:16:59Z] PASS: Host command: lsmod - /usr/sbin/lsmod
+[2026-12-16T18:16:59Z] PASS: Host command: modprobe - /usr/sbin/modprobe
+[2026-12-16T18:16:59Z] PASS: Docker Engine - daemon reachable
+Docker server: 29.10.2-1
+[2026-12-16T18:16:59Z] PASS: Docker Compose - 2.40.3
+[2026-12-16T18:16:59Z] PASS: Disposable Docker container - hello-world ran successfully
+[2026-12-16T18:16:59Z] PASS: sudo authorization - privilege available for temporary network checks
+[2026-12-16T18:16:59Z] PASS: Linux network namespace + veth - temporary namespace and veth pair created
+[2026-12-16T18:17:00Z] PASS: Open vSwitch tools - ovs-vsctl (Open vSwitch) 3.3.9
+[2026-12-16T18:17:00Z] PASS: OVS kernel module - loaded
+[2026-12-16T18:17:00Z] PASS: OVS daemon/database - ovs-vsctl show succeeded
+[2026-12-16T18:17:00Z] Installing GNPy in a disposable Python container (may take several minutes)
+/usr/local/lib/python3.11/site-packages/gnpy/__init__.py
+[2026-12-16T18:17:34Z] PASS: GNPy isolated install/import - gnpy==3.0.1 installed and imported in Python 3.11
+[2026-12-16T18:17:34Z] Pulling and starting disposable ONOS container; first startup can take several minutes
+docker.io/onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2: Pulling from onosproject/onos
+Digest: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+Status: Image is up to date for onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+docker.io/onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+[2026-12-16T18:18:06Z] PASS: ONOS isolated startup + REST - authenticated /onos/v1/applications responded
+ONOS image ID: sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+[2026-12-16T18:18:06Z] Building/testing Mininet-Optical in disposable privileged Ubuntu container
+E: Failed to fetch http://security.ubuntu.com/ubuntu/dists/noble-security/universe/binary-amd64/Packages.gz  File has unexpected size (1637333 != 1637346). Mirror sync in progress? [IP: 91.189.91.81 80]
+   Hashes of expected file:
+    - Filesize:1637346 [weak]
+    - SHA256:0cc3b7c3f9fc291d39549a7cb65341f0f75588c71f8f23e8c8fedf2a12746aff
+    - SHA1:a610522044aafc0c530afa917a7c9235903884d9 [weak]
+    - MD5Sum:1637afb8b544424f69893be22321786d [weak]
+   Release file created at: Wed, 16 Dec 2026 15:19:06 +0000
+E: Some index files failed to download. They have been ignored, or old ones used instead.
+[2026-12-16T18:20:45Z] FAIL: Mininet-Optical isolated source install - container build/install/import failed; inspect output above
+[2026-12-16T18:20:45Z] Resources: CPUs=4 RAM_GiB=15.6 free_disk_GiB=18
+[2026-12-16T18:20:45Z] PASS: RAM recommendation - 15.6 GiB (>=8 GiB baseline)
+[2026-12-16T18:20:45Z] Summary: status=NOT_QUALIFIED failures=1 skips=0 warnings=0
+[2026-12-16T18:20:45Z] Text report: /workspaces/sdon_lab-wt/phase5-a3/runtime/preflight/preflight-20261216T181659Z.txt
+[2026-12-16T18:20:45Z] JSON report: /workspaces/sdon_lab-wt/phase5-a3/runtime/preflight/preflight-20261216T181659Z.json
+[2026-12-16T18:20:45Z] RESULT: host is not qualified. Resolve FAIL/SKIP results and rerun the full script.

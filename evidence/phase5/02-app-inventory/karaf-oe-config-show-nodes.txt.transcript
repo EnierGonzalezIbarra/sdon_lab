@@ -1,0 +1,2 @@
+$ ./scripts/labctl adapter cli oe-config show-nodes
+[exit 0]
