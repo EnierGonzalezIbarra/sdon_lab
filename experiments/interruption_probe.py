@@ -22,6 +22,15 @@ DEFINITION (declared for A5's restoration tests to invoke):
     (monotonic only; UTC pair recorded for cross-component correlation).
   * No losses observed -> interruption_duration_ms = null (service up),
     service_up_at_start reported.
+  * CADENCE (A0-RATIFIED deviation, recorded): the template defaults below
+    (0.5 s interval / 1.0 s timeout) are the BASELINE cadence. Restoration
+    runs use 0.1 s interval/timeout (A5 TASK-A5-002 driver default,
+    A0-ratified at the TASK-A5-002 handoff): automated restoration recovers
+    in ~1-2 s and a failed ping consumes its full -W timeout per probe — at
+    1.0 s a sub-2 s outage can produce fewer losses than the qualification
+    floor. The probe DEFINITION and the >=3-consecutive-losses qualification
+    are UNCHANGED; every record declares the params actually used
+    (probe.params + the run manifest measurement.probe_cadence_ruling).
 
 WHY PING AND NOT IPERF (Phase 4 used both; the plan says choose one):
   per-probe timing without a server process, stdlib-parseable output, and the

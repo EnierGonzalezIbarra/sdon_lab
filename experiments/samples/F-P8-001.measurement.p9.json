@@ -1,0 +1,111 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-001",
+  "fault_type": "span_cut",
+  "service": {
+    "source": "T-R1",
+    "destination": "T-R4",
+    "channel": 1,
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "note": "Phase 9 sample: measurement record WITH the optional t_provision_completed field (A0-ratified addition, TASK-A6-002). The sibling sample F-P8-001.measurement.json (WITHOUT the field) must keep validating \u2014 that pair is the backward-compatibility proof."
+  },
+  "correlation": {
+    "correlation_id": "p8-F-P8-001-20261217T000000Z",
+    "request_id": "p9p-happy-20261217T000000Z",
+    "run_id": "run-20261217000000-deadbeef"
+  },
+  "timestamps": {
+    "t_fault_injected": {
+      "mono_ns": 100000000000,
+      "utc": "2026-12-17T00:00:00Z"
+    },
+    "t_fault_detected": {
+      "mono_ns": 100500000000,
+      "utc": "2026-12-17T00:00:01Z"
+    },
+    "t_recompute_started": {
+      "mono_ns": 100510000000,
+      "utc": "2026-12-17T00:00:01Z"
+    },
+    "t_recompute_finished": {
+      "mono_ns": 100900000000,
+      "utc": "2026-12-17T00:00:01Z"
+    },
+    "t_provision_started": {
+      "mono_ns": 100910000000,
+      "utc": "2026-12-17T00:00:01Z"
+    },
+    "t_provision_completed": {
+      "mono_ns": 101400000000,
+      "utc": "2026-12-17T00:00:02Z"
+    },
+    "t_service_restored": {
+      "mono_ns": 101600000000,
+      "utc": "2026-12-17T00:00:02Z"
+    },
+    "t_fault_cleared": {
+      "mono_ns": 115000000000,
+      "utc": "2026-12-17T00:00:15Z"
+    }
+  },
+  "derived": {
+    "detection_time_ms": 500.0,
+    "computation_time_ms": 390.0,
+    "restoration_provisioning_time_ms": 690.0,
+    "total_restoration_time_ms": 1600.0,
+    "service_interruption_duration_ms": 714.0
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "ran": true,
+    "params": {
+      "count": 400,
+      "interval_s": 0.1,
+      "timeout_s": 0.1,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "dst_ip": "10.0.0.4"
+    },
+    "measurements": {
+      "service_up_at_start": true,
+      "first_loss_mono_ns": 100600000000,
+      "first_loss_utc": "2026-12-17T00:00:01Z",
+      "recovery_mono_ns": 101314000000,
+      "recovery_utc": "2026-12-17T00:00:02Z",
+      "interruption_duration_ms": 714.0,
+      "lost_probes": 7,
+      "total_probes": 400
+    },
+    "per_probe": null
+  },
+  "observation": {
+    "restore_failed": false,
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent); optical_gone=True",
+    "t_fault_observed": {
+      "mono_ns": 100500000000,
+      "utc": "2026-12-17T00:00:01Z"
+    },
+    "criteria_results": [
+      {
+        "id": "R-1",
+        "pass": true,
+        "detail": "probe service_up_at_start=True"
+      },
+      {
+        "id": "R-2",
+        "pass": true,
+        "detail": "restoration outcome=restored"
+      },
+      {
+        "id": "R-3",
+        "pass": true,
+        "detail": "probe recovery edge present"
+      }
+    ]
+  },
+  "notes": "Phase 9 sample record (t_provision_completed populated). Semantics: t_provision_completed = control-plane provisioning completion (adapter terminal PROVISIONED + verification passed); t_service_restored = window-gated (probe recovery edge confirmed). t_provision_completed <= t_service_restored when both present."
+}

@@ -1,0 +1,90 @@
+{
+  "canonical_event_count": 38,
+  "checksum_verification": {
+    "method": "SHA256SUMS recompute (run_store.verify_dir); pre_seal = no SHA256SUMS at derivation time (finalize() seals after derivation and checksums everything)",
+    "mismatches": [],
+    "ok": true,
+    "state": "verified"
+  },
+  "component_counts": {
+    "adapter": 17,
+    "measurement": 8,
+    "orchestrator": 10,
+    "pilot": 2,
+    "probe": 1
+  },
+  "criteria_results": [
+    {
+      "detail": "probe service_up_at_start=True",
+      "id": "R-1",
+      "pass": true
+    },
+    {
+      "detail": "restoration outcome=restored: RESTORED on ['R1', 'R3', 'R4'] (via-r3); interruption 613.982 ms (probe)",
+      "id": "R-2",
+      "pass": true
+    },
+    {
+      "detail": "probe recovery edge: first_loss=2026-12-17T11:31:48Z recovery=2026-12-17T11:31:48Z interruption=613.982 ms (lost_probes=6/400)",
+      "id": "R-3",
+      "pass": true
+    }
+  ],
+  "data_dictionary": "observability/DATA_DICTIONARY.md (field definitions)",
+  "derived_utc": "2026-12-17T11:33:02Z",
+  "deviations": [
+    "A5 driver probe cadence 0.1 s (A0-ratified; measurement.probe_cadence_ruling)",
+    "ONOS default credential (public per runbook \u00a7Credentials) redacted from all captures by policy (sanitize.py)",
+    "Prometheus: NO scrape targets (A1 foundation state) \u2014 run-window export honestly empty; scrape config + retention recorded (DATA_DICTIONARY.md \u00a73.9)",
+    "adapter events.jsonl accumulates across container runs \u2014 canonical rows sliced from the pre-run line offset; verbatim full file kept (raw/normalization-report.json slice_rule)",
+    "logs/qot-worker: stdout capture substituted for the \u00a79.1 qot-worker.jsonl name (worker has no jsonl audit file)",
+    "logs/qot-worker: the QoT worker emits stdout logs, not a jsonl audit file \u2014 captured as logs/commands NN-compose-logs-gnpy transcript (\u00a79.1 lists qot-worker.jsonl; honest substitution declared)"
+  ],
+  "end_utc": "2026-12-17T11:32:33Z",
+  "excluded_data": [],
+  "experiment_id": "p9-pilot-001 (G9 pilot: re-run of the A5 Phase 8b happy restoration (TASK-A5-002, evidence/phase8b/20261217T031735Z) as a recorded run through the Phase 9 evidence subsystem. Driver: orchestrator/experiments/run_restoration.py (read-only reuse; EVIDENCE_ROOT redirected to runtime/p9-pilot-staging/, output ingested verbatim into raw/a5-driver/).)",
+  "failed_checks": [],
+  "failure_reason": null,
+  "headline_metrics": {
+    "detection_time_ms": 500.29,
+    "probe_lost_probes": 6,
+    "probe_total_probes": 400,
+    "service_interruption_duration_ms": 613.982,
+    "total_restoration_time_ms": 38054.052
+  },
+  "operator_agent": "A6 (TASK-A6-002)",
+  "probe_csv_rows": 400,
+  "requests": [
+    {
+      "adapter_state_first": "PROVISIONING",
+      "computation_time_ms": 0.15,
+      "criteria_passed": 3,
+      "criteria_total": 3,
+      "detection_time_ms": 500.29,
+      "fault_id": "F-P8-001",
+      "fault_type": "span_cut",
+      "final_state": "RESTORED",
+      "probe_first_loss_utc": "2026-12-17T11:31:48Z",
+      "probe_lost_probes": 6,
+      "probe_recovery_utc": "2026-12-17T11:31:48Z",
+      "probe_total_probes": 400,
+      "request_id": "p9p-happy-20261217T113130Z",
+      "restoration_provisioning_time_ms": 37461.893,
+      "restore_failed": false,
+      "run_id": "run-20261217113138-5512a5b7",
+      "service_interruption_duration_ms": 613.982,
+      "t_provision_completed_emitted": false,
+      "total_restoration_time_ms": 38054.052,
+      "trace_id": "p9p-happy-20261217T113130Z"
+    },
+    {
+      "adapter_state_first": "PROVISIONING",
+      "request_id": "p9p-happy-20261217T113130Z-rst-22e4b41d",
+      "run_id": "run-20261217113138-5512a5b7",
+      "trace_id": "p9p-happy-20261217T113130Z-rst-22e4b41d"
+    }
+  ],
+  "run_id": "p9-pilot-20261217T113130Z",
+  "start_utc": "2026-12-17T11:31:30Z",
+  "status": "PASSED"
+}
