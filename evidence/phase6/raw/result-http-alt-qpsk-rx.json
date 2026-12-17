@@ -1,0 +1,72 @@
+{
+  "directionality": "unidirectional",
+  "forward": {
+    "active_carrier_report": [],
+    "candidate_index": 0,
+    "candidate_path": [
+      "roadm R1",
+      "roadm R3",
+      "roadm R4"
+    ],
+    "design_log": "",
+    "destination": "trx R4",
+    "direction": "forward",
+    "path_elements": [
+      "trx R1",
+      "roadm R1",
+      "edfa A-R1-R3 (R1->R3)",
+      "fiber L-R1-R3 (R1->R3)",
+      "Edfa_preamp_roadm R3_from_fiber L-R1-R3 (R1->R3)",
+      "roadm R3",
+      "edfa A-R3-R4 (R3->R4)",
+      "fiber L-R3-R4 (R3->R4)",
+      "Edfa_preamp_roadm R4_from_fiber L-R3-R4 (R3->R4)",
+      "roadm R4",
+      "trx R4"
+    ],
+    "propagated_spectrum": [
+      {
+        "frequency_hz": 191350000000000.0,
+        "gsnr_db_0p1nm": 24.784064185541993,
+        "gsnr_db_signal_bw": 20.7016645324235,
+        "index": 0,
+        "label": "candidate",
+        "osnr_ase_db_0p1nm": 25.019625995195113,
+        "osnr_ase_db_signal_bw": 20.937226342076617,
+        "osnr_nli_db": 33.47570737217869,
+        "q_margin_db": 3.8426090260298778,
+        "received_power_dbm": -20.000000000000004,
+        "remaining_margin_db": null,
+        "total_penalty_db": 0.0
+      }
+    ],
+    "propagation_log": "",
+    "source": "trx R1"
+  },
+  "gnpy_version": "3.0.1",
+  "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+  "request": {
+    "active_services_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "active_spectrum": [],
+    "candidate_path": [
+      "roadm R1",
+      "roadm R3",
+      "roadm R4"
+    ],
+    "destination": "trx R4",
+    "directionality": "unidirectional",
+    "request_id": "http-alt-qpsk-rx",
+    "schema_version": 1,
+    "source": "trx R1",
+    "spectrum": {
+      "center_frequency_hz": 191350000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "topology_id": "diamond-v1",
+    "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+    "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX",
+    "tx_power_dbm": 0.0
+  },
+  "reverse": null,
+  "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+}
