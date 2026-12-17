@@ -1,0 +1,73 @@
+== sanitize demo (synthetic secrets; scratch dir /tmp — repo untouched)
+
+--- before:
+$ curl -u onos:SYNTH-DEMO-42 http://127.0.0.1:8181/onos/v1/applications
+{"token": "SYNTH-TOKEN-99"}
+Authorization: Basic Zm9vOmJhcmpzZWNyZXQ=
+http://admin:hunter2@127.0.0.1:8181/x
+--- --check (read-only, MUST fail):
+{
+  "files_scanned": 1,
+  "files_redacted": 1,
+  "findings": [
+    {
+      "file": "trace.txt",
+      "pattern": "curl-basic-auth",
+      "line": 1
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "secret-field",
+      "line": 2
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "authorization-header",
+      "line": 3
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "url-userinfo",
+      "line": 4
+    }
+  ]
+}
+SANITIZE CHECK: FAIL (4 finding(s))
+rc=1
+
+--- --redact:
+{
+  "files_scanned": 1,
+  "files_redacted": 1,
+  "findings": [
+    {
+      "file": "trace.txt",
+      "pattern": "curl-basic-auth",
+      "line": 1
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "secret-field",
+      "line": 2
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "authorization-header",
+      "line": 3
+    },
+    {
+      "file": "trace.txt",
+      "pattern": "url-userinfo",
+      "line": 4
+    }
+  ]
+}
+rc=0
+--- after:
+$ curl -u <REDACTED:CREDENTIAL> http://127.0.0.1:8181/onos/v1/applications
+{"token": "<REDACTED:CREDENTIAL>"}
+Authorization: Basic <REDACTED:CREDENTIAL>
+http://<REDACTED:CREDENTIAL>@127.0.0.1:8181/x
+--- re-check (MUST pass):
+SANITIZE CHECK: PASS (no credential patterns found)
+rc=0
