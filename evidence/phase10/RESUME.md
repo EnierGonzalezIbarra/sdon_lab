@@ -30,13 +30,17 @@ with a new run id. Duplicates are the only cost.
      post-kill karaf/atomix volume corruption; a plain restart never fixes it
      (verified 2x) → straight to `labctl reset` + `up` (fresh volume).
    - **Cold** — machine rebooted, containers gone: `labctl doctor` (HALT gate)
-     → `labctl up` + ≤300 s healthy wait → same `reset` + `up` fallback if
-     unhealthy.
+     → `labctl up`; any healthcheck failure goes straight to the same
+     `reset` + `up` fallback (a doomed wait-spin only burns window time).
 3. `scripts/labctl adapter up`.
-4. Release stranded ledger state via the runner's tested `reset_live_state()`
-   (release-all through the documented CLI + clear failed-resource marks +
-   verify zero live) — the Phase 9 pilot precedent. (`labctl reset` does NOT
-   touch the ledger DB — append-only evidence survives.)
+4. Ledger cleanup, then a hard gate: documented §7.6 `reconcile` first (the
+   ONLY path for orphan reservations whose request died mid-flight — `cli
+   release` returns rc=1 "no service row" on reservation-only rows; see
+   FINDINGS.md F-10.3), then the runner's tested `reset_live_state()`
+   (release-all + clear failed-resource marks). The preamble HALTs unless
+   ZERO live rows remain — stranded reservations risk spectrum conflicts
+   inside runs. (`labctl reset` does NOT touch the ledger DB — append-only
+   evidence survives.)
 
 ## Resume rule (manifest-authoritative)
 

@@ -21,7 +21,10 @@ log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" | tee -a "$LOG"; }
 wait_healthy() {  # $1 = max seconds; the 5 compose services Up+healthy
   local secs=$1 t=0 n
   while [ "$t" -lt "$secs" ]; do
-    n=$(docker ps --filter "name=sdon-lab-" --format '{{.Status}}' | grep -c "healthy" || true)
+    # -F "(healthy)": plain "healthy" ALSO matches "(unhealthy)" — that
+    # substring bug false-passed this gate with ONOS down (window-3 HALT
+    # root cause; 4 healthy + 1 unhealthy counted as 5).
+    n=$(docker ps --filter "name=sdon-lab-" --format '{{.Status}}' | grep -cF "(healthy)" || true)
     [ "$n" -ge 5 ] && return 0
     sleep 10
     t=$((t + 10))
@@ -66,21 +69,39 @@ preamble() {
     # Cold start (machine rebooted: containers exited/gone, ports free).
     ./scripts/labctl doctor >>"$LOG" 2>&1 \
       || { log "HALT: labctl doctor failed — host not qualified this window"; exit 1; }
-    ./scripts/labctl up >>"$LOG" 2>&1 || true  # wait_healthy below is the gate
-    wait_healthy 300 || recover_reset_up
+    # up failure = healthcheck exhaustion (corrupted volume: ~9 min): straight
+    # to documented recovery — a doomed wait_healthy spin only burns window.
+    if ! ./scripts/labctl up >>"$LOG" 2>&1; then
+      recover_reset_up
+    elif ! wait_healthy 60; then
+      recover_reset_up
+    fi
   fi
   ./scripts/labctl adapter up >>"$LOG" 2>&1 \
     || log "WARN: adapter up failed — run preconditions will catch it"
-  # Release stranded ledger state FIRST (brief §2; Phase 9 pilot precedent):
-  # reuse the runner's tested reset_live_state (release-all via documented
-  # CLI + clear failed-resource marks + verify zero live).
+  # Release stranded ledger state (brief §2; Phase 9 pilot precedent). Two
+  # documented paths, in order:
+  #  1. cli.py reconcile (§7.6 restart reconciliation) — the ONLY path for
+  #     orphan reservations whose request died mid-flight: `cli release`
+  #     returns rc=1 "no service row" on reservation-only rows (observed
+  #     window 3; FINDINGS.md F-10.3). Its netcfg check errors while ONOS is
+  #     down — ledger repair is what matters here.
+  #  2. reset_live_state (runner's tested release-all + clear failed marks +
+  #     verify zero live). HALT unless zero live rows remain — stranded
+  #     reservations risk spectrum conflicts inside runs.
+  log "reconciling ledger (documented §7.6 restart reconciliation)"
+  python3 orchestrator/cli.py reconcile >>"$LOG" 2>&1 \
+    || log "WARN: reconcile reported errors — reset_live_state verifies end state"
   log "releasing stranded ledger state (reset_live_state)"
-  python3 -c "
+  rel=$(python3 -c "
 import json, sys
 sys.path.insert(0, 'experiments/campaign')
 import run_campaign as rc
-print(json.dumps(rc.reset_live_state()))" >>"$LOG" 2>&1 \
-    || log "WARN: reset_live_state failed — first run's own reset will retry"
+print(json.dumps(rc.reset_live_state()))" 2>>"$LOG") \
+    || { log "HALT: reset_live_state failed — cannot verify ledger is clear"; exit 1; }
+  live=$(printf '%s' "$rel" | python3 -c "import sys, json; print(json.load(sys.stdin)['live_remaining'])" 2>/dev/null) \
+    || { log "HALT: cannot parse reset_live_state output"; exit 1; }
+  [ "$live" = "0" ] || { log "HALT: $live stranded reservations remain after release+reconcile — root-cause before runs"; exit 1; }
   log "== preamble done =="
 }
 

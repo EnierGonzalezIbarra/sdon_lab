@@ -1,0 +1,43 @@
+# FINDINGS — Campaign 1 (Phase 10, TASK-A6-005)
+
+Unexpected states recorded as observed, never relabeled (brief §4).
+A0 rules on A5 follow-ups; `orchestrator/` + `adapters/` are READ-ONLY
+under real load — nothing here was patched.
+
+## F-10.1 — E0 setup_latency wall jitter (2026-12-17, seeds 1-3)
+
+E0's three repetitions are identical in every physics field; the only
+cross-seed difference is `setup_latency_s` (wall-clock, ±10 ms jitter).
+Reading: lab-state repeatability holds; setup_latency is timing noise, not
+a system signal. (Recorded at commit dbbda5c; this file is the central
+register going forward.)
+
+## F-10.2 — E1 b2 via-r3 BLOCKED_QOT (2026-12-17, seed 1)
+
+E1 layer b2: via-r3 expected ACTIVE per the protocol's expected-outcome
+table; observed BLOCKED_QOT. Recorded, not relabeled — the run sealed
+PASSED (p10-e001-s1-20261217T141416Z) with the observation inside its
+evidence.
+
+## F-10.3 — release CLI cannot release reservation-only rows (2026-12-17, window 3)
+
+`orchestrator/cli.py release --request-id <rid>` returns rc=1 ("no service
+row") when the request died between reservation creation and service
+creation: a killed run leaves reservation rows (state `reserved`) with NO
+service row, and `cmd_release` bails before touching reservations.
+Observed: 2 stranded reservations (L-R1-R2 / L-R2-R4, slot 1, 191.35 THz)
+from killed run
+`p10-e003-s1010-a6-qot-aware-k-first-fit-20261217T193448Z-a001` (request
+state PROVISIONING at kill time).
+
+Documented repair path (used, verified 2026-12-17T20:04Z): §7.6 restart
+reconciliation `python3 orchestrator/cli.py reconcile` →
+`_reconcile_midflight` releases the orphan (action kind
+`midflight_released`); live reservations 2 → 0. Its `onos_netcfg` check
+reports errors while ONOS is down — ledger repair is independent of that.
+
+The campaign driver preamble now runs reconcile + reset_live_state and
+HALTs unless zero live rows remain (stranded reservations risk spectrum
+conflicts inside runs). A0 ruling on an A5 follow-up (a release path for
+reservation-only rows) is requested; not patched here (READ-ONLY under
+load).
