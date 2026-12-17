@@ -1,0 +1,2 @@
+$ curl -sf --max-time 10 http://127.0.0.1:8077/health
+[exit 0]

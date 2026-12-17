@@ -1,0 +1,100 @@
+{
+  "request_id": "cli-09-20261217011508",
+  "run_id": "run-20261217011508-2a2da257",
+  "final_state": "ACTIVE",
+  "reason": "active",
+  "selected": {
+    "roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "mode": "sdon-lab-trx/QPSK-32GBd"
+  },
+  "cleanup_actions": [],
+  "events": [
+    {
+      "id": 53,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": null,
+      "new_state": "RECEIVED",
+      "reason": "request received",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.823056644,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 54,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "RECEIVED",
+      "new_state": "VALIDATED",
+      "reason": "validation passed (endpoints, modes, directionality, hold time, grid)",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.84710804,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 55,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "VALIDATED",
+      "new_state": "CANDIDATES_COMPUTED",
+      "reason": "K_config=3 loop_free=4 provisionable=1 K_effective=1",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.850597144,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 56,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "CANDIDATES_COMPUTED",
+      "new_state": "QOT_EVALUATED",
+      "reason": "selected ['R1', 'R2', 'R4'] slot=1 mode=sdon-lab-trx/QPSK-32GBd (K_effective=1)",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.905105304,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 57,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "QOT_EVALUATED",
+      "new_state": "RESOURCE_RESERVED",
+      "reason": "reserved slot 1 on ['L-R1-R2', 'L-R2-R4'] (committed before ONOS call)",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.910090397,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 58,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "RESOURCE_RESERVED",
+      "new_state": "PROVISIONING",
+      "reason": "submitting to adapter cid=cli-09-20261217011508 slot=1 (serialized single-lightpath lock)",
+      "utc_timestamp": "2026-12-17T01:15:08Z",
+      "monotonic_timestamp": 6171.913159438,
+      "correlation_id": "cli-09-20261217011508"
+    },
+    {
+      "id": 59,
+      "run_id": "run-20261217011508-2a2da257",
+      "request_id": "cli-09-20261217011508",
+      "previous_state": "PROVISIONING",
+      "new_state": "ACTIVE",
+      "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
+      "utc_timestamp": "2026-12-17T01:15:09Z",
+      "monotonic_timestamp": 6172.94409263,
+      "correlation_id": "cli-09-20261217011508"
+    }
+  ]
+}

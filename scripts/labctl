@@ -3,7 +3,8 @@
 #
 # Subcommands: doctor | build | up | status | down | reset | logs | validate |
 #              topology (TASK-A2-001) | emulation (TASK-A2-002, additive) |
-#              adapter (TASK-A3-002, additive)
+#              adapter (TASK-A3-002, additive) | orchestrate (TASK-A5-001,
+#              additive — Phase 7 QoT-aware orchestrator)
 #
 # Design rules honoured here:
 #   - Host preparation is REUSED, never reimplemented:
@@ -1003,6 +1004,25 @@ cmd_adapter() {
   esac
 }
 
+# ------------------------------------------- orchestrate (Phase 7) -------- #
+# TASK-A5-001 (additive): thin passthrough to the QoT-aware orchestrator
+# (orchestrator/cli.py). The orchestrator runs on the HOST with system python3
+# and talks to the adapter / gnpy worker over HTTP; it never mutates compose.
+cmd_orchestrate() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl orchestrate <submit|release|reconcile|status|probe|test>"
+  shift || true
+  case "$sub" in
+    submit|release|reconcile|status|probe)
+      exec python3 -m orchestrator.cli "$sub" "$@"
+      ;;
+    test)
+      exec "$REPO_ROOT/orchestrator/tests/phase7_suite.sh" "$@"
+      ;;
+    *) die "unknown orchestrate subcommand: $sub" ;;
+  esac
+}
+
 # ----------------------------------------------------------------- main ----
 usage() {
   cat <<EOF
@@ -1069,6 +1089,30 @@ Usage: scripts/labctl <command> [--quick]
    adapter leaks    leak surface: OVS bridges / netns / lab veths / containers
    adapter test     run the Phase 5 integration + robustness suite
                     (adapters/onos/phase5_suite.sh; evidence/phase5/)
+    orchestrate submit [--source T-R1] [--destination T-R4] [--slot N]
+                     [--mode M] [--freq-hz F] [--policy-json JSON] [--k N]
+                     [--request-id ID] [--correlation-id ID]
+                     run the Phase 7 QoT-aware admission pipeline for one
+                     demand (TASK-A5-001): QoT + spectrum checks BEFORE any
+                     ONOS call; ACTIVE only after adapter PROVISIONED +
+                     emulator verification; events + run manifest in the
+                     orchestrator ledger (runtime/orchestrator/orchestrator.db)
+    orchestrate release --request-id ID
+                     release an active service (adapter cancel + reservation
+                     freed + RELEASING -> RELEASED)
+    orchestrate reconcile
+                     §7.6 restart reconciliation: DB vs adapter state vs
+                     emulator dumps vs ONOS netcfg registrations (never
+                     intents); ghosts restored, orphans cancelled, stale
+                     reservations repaired; verdict coherent/reconciled/errors
+    orchestrate status
+                     dump the ledger (requests / services / live reservations
+                     / recent events / run manifests)
+    orchestrate probe
+                     QoT worker identity check + REAL per-mode evaluation
+                     table on the canonical route (no mocks)
+    orchestrate test run the Phase 7 suite (one command;
+                     orchestrator/tests/phase7_suite.sh; evidence/phase7/)
 
 Credentials: none beyond the ONOS image's documented public default
 onos/rocks. No secret is required or committed.
@@ -1091,6 +1135,7 @@ main() {
     topology) cmd_topology "$@" ;;
     emulation) cmd_emulation "$@" ;;
     adapter) cmd_adapter "$@" ;;
+    orchestrate) cmd_orchestrate "$@" ;;
     -h|--help|help) usage ;;
     *) printf 'Unknown command: %s\n' "$cmd" >&2; usage >&2; exit 2 ;;
   esac

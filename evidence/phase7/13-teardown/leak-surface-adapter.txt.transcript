@@ -1,0 +1,2 @@
+$ ./scripts/labctl adapter leaks
+[exit 0]

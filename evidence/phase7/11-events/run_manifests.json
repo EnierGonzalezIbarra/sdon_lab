@@ -1,0 +1,92 @@
+[
+  {
+    "run_id": "__schema__",
+    "algorithm_version": "1",
+    "config_json": "{}",
+    "topology_sha256": null,
+    "model_sha256": null,
+    "inventory_sha256": null,
+    "created_utc": "2026-12-17T01:15:00Z"
+  },
+  {
+    "run_id": "run-20261217011500-7d18f5ac",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:00Z"
+  },
+  {
+    "run_id": "run-20261217011500-d2cf29ba",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 999.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": {\"min_osnr_db\": 999.0}, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:00Z"
+  },
+  {
+    "run_id": "run-20261217011501-51517bb8",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 25.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": {\"min_osnr_db\": 25.0}, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:01Z"
+  },
+  {
+    "run_id": "run-20261217011501-a5c6623d",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:01Z"
+  },
+  {
+    "run_id": "run-20261217011502-b7d32760",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:02Z"
+  },
+  {
+    "run_id": "run-20261217011502-a1b4fbb7",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:02Z"
+  },
+  {
+    "run_id": "run-20261217011503-32ebde0e",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:03Z"
+  },
+  {
+    "run_id": "run-20261217011504-d7e4545b",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:04Z"
+  },
+  {
+    "run_id": "run-20261217011508-2a2da257",
+    "algorithm_version": "phase7-a5-v1",
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+    "created_utc": "2026-12-17T01:15:08Z"
+  }
+]
