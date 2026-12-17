@@ -1,18 +1,19 @@
-# experiments/ — Phase 8 fault protocol + injection harness (TASK-A6-001)
+# experiments/ — Phase 8 fault protocol + injection harness (TASK-A6-001) + Phase 9 pilot (TASK-A6-002)
 
-Owner: A6 (Phase 8 part 1). Everything here is injection + measurement + schema
-only — **no restoration logic** (that is A5's TASK-A5-002, dispatched after this
-merges).
+Owner: A6 (Phase 8 part 1; Phase 9 pilot TASK-A6-002). Everything here is
+injection + measurement + schema + the evidence pilot — **no restoration
+logic** (that is A5's TASK-A5-002; the Phase 9 pilot REUSES it read-only).
 
 ## Contents
 
 | Path | What |
 |---|---|
 | `instances/F-P8-00{1..5}.json` | Fault protocol instances (one per injection), validated against `observability/fault_protocol.schema.json` |
-| `samples/` | Measurement-record samples (validator positive case) |
+| `samples/` | Measurement-record samples (validator positive case): `F-P8-001.measurement.json` (Phase 8 shape, WITHOUT `t_provision_completed`) + `F-P8-001.measurement.p9.json` (Phase 9 shape WITH it — the pair is the backward-compatibility proof). `samples/canonical/` = canonical event samples (validator positive case). |
 | `fault_inject.py` | The injection harness (types 1–4; subcommands `all`, `probe`, `type4`, `selfcheck`) |
 | `interruption_probe.py` | `probe-icmp-echo-v1` — the defined dataplane probe for "service interruption duration" |
-| `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck; stdlib-only, no lab; non-zero on failure) |
+| `p9_pilot.py` | The Phase 9 pilot run (gate G9): re-runs A5's phase8b happy restoration THROUGH the evidence subsystem (`observability/run_store.py`), producing one sealed run dir under `evidence/runs/`. Preconditions fail hard (never skip); FAILED runs are preserved with status + reason. |
+| `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck; stdlib-only, no lab; non-zero on failure). The Phase 9 suite (`observability/tests.sh`) runs this inside it. |
 
 ## Fault types → mechanisms (plan §Phase 8)
 
@@ -33,13 +34,15 @@ merges).
   - `EXP-P8-003` Type-3 node-unavailability runs (`03-type3-node-unavailable/`)
   - `EXP-P8-004` Type-4 control-channel run (`04-type4-control-channel/`)
   - `EXP-P8-005` Type-1 support-finding probe (delLink semantics; writes into `01-type1-span-cut/`)
-- Run-directory convention **stub** (Phase 9, A6-later, owns the full version):
-  each experiment writes its raw captures under `evidence/phase8/NN-<name>/`
-  (NN = type number) as `NN-<capture>.json` + a `COMMANDS.md` at
-  `evidence/phase8/` root recording the verbatim commands. Phase 9 will wrap
-  this in a full run directory keyed by orchestrator `run_id`
-  (`run-YYYYMMDDHHMMSS-<8hex>`) with a manifest; **do not build that now —
-  this is a reservation only** (plan §Phase 9).
+- Run-directory convention — **IMPLEMENTED by Phase 9** (TASK-A6-002):
+  completed runs live under `evidence/runs/<run_id>/` with the full §9.1
+  layout (auto-derived manifest, environment/inputs/snapshots/logs, raw/
+  canonical events, versioned derived/, SHA256SUMS, sealed). API:
+  `observability/run_store.py`; contract: `observability/DATA_DICTIONARY.md`
+  §4. The Phase 8 `evidence/phase8/NN-<name>/` captures stay as-is (history);
+  the Phase 9 pilot ingests A5's driver output into a run dir verbatim.
+  Experiment IDs for the pilot: `p9-pilot-001` (run ids
+  `p9-pilot-<UTC stamp>`).
 
 ## Running the harness (SEQUENCING IS HARD)
 
@@ -96,7 +99,13 @@ aggregate throughput windows — coarser boundaries — and needs a daemon).
 - **One probe** = one `ping -c 1 -W <timeout_s> <dst>`; the send timestamp is
   recorded BEFORE the command as a dual pair (`mono_ns` + `utc`).
 - **Defaults:** `count=20`, `interval_s=0.5`, `timeout_s=1.0`,
-  `loss_threshold=3`.
+  `loss_threshold=3`. **Cadence (A0-ratified deviation):** restoration runs
+  use 0.1 s interval/timeout (A5 driver default, A0-ratified at the
+  TASK-A5-002 handoff) — a failed ping consumes its full `-W` timeout, so
+  at 1.0 s a sub-2 s restoration outage can fall below the ≥3-loss
+  qualification floor. Definition + qualification UNCHANGED; params declared
+  per record (`probe.params`) + per run (manifest `measurement.
+  probe_cadence_ruling`; `DATA_DICTIONARY.md` §3.2).
 - **Measurement points:** per-probe `{seq, t_mono_ns, t_utc, ok, rtt_ms}`.
   Interruption start = first lost probe of the first QUALIFYING episode
   (≥ `loss_threshold` consecutive losses; sub-threshold blips are noise).

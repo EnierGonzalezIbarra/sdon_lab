@@ -1,0 +1,14 @@
+ok   selfcheck: finalize produces sanitize report
+ok   selfcheck: SHA256SUMS verifies
+ok   selfcheck: manifest.yaml exists
+ok   selfcheck: open() on sealed FAILS
+ok   selfcheck: write on read-only handle FAILS
+ok   selfcheck: duplicate create FAILS
+ok   selfcheck: tamper detected by verify
+ok   selfcheck: FAILED status recorded
+ok   selfcheck: failed run verifies
+ok   selfcheck: yamlmini round-trip
+ok   selfcheck: sanitize redacts synthetic secrets
+ok   selfcheck: sanitize findings recorded
+ok   selfcheck: sanitize report carries NO secret values
+RUN_STORE SELFCHECK: PASS

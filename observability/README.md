@@ -1,22 +1,35 @@
-# observability/ — Phase 8 schemas + validator (TASK-A6-001)
+# observability/ — evidence-capture subsystem (Phase 9, TASK-A6-002) + Phase 8 schemas
 
-Owner: A6 (Phase 8 part 1). These schemas are the CONTRACT A5's restoration
-pipeline (TASK-A5-002) must emit against — plan §2.4 dependency rule: "A6
-defines experiment IDs and event schemas before A5/A4 emit events."
+Owners: A6 (Phase 8 schemas TASK-A6-001; Phase 9 subsystem TASK-A6-002). The
+schemas are the CONTRACT A5's restoration pipeline (TASK-A5-002) emits against
+— plan §2.4 dependency rule: "A6 defines experiment IDs and event schemas
+before A5/A4 emit events." Phase 9 added the evidence-capture subsystem
+(plan §9): immutable run directories, automated manifests, canonical events,
+sanitization, versioned reanalysis.
 
 ## Files
 
 | File | What |
 |---|---|
 | `fault_protocol.schema.json` | Fault protocol instance schema — every field of the plan's fault protocol list: fault ID + type, target resource ID (canonical topology ids), injection method (named reproducible command sequence), scheduled injection time or event trigger, hold duration, clear/recovery method, expected affected services, restoration enabled (bool), announcement mode (hidden-from-routing vs announced-immediately), expected metrics + pass/fail criteria. Instances live in `experiments/instances/`. |
-| `measurement_schema.json` | Measurement record schema — the plan's seven `t_*` fields, the derived quantities, dual mono/UTC timestamps, the probe block, and the correlation keys. |
-| `validate_schemas.py` | Hand-rolled stdlib validator (no new deps). Positive suite: every instance + sample. `--negative`: an invalid instance MUST be rejected. `--file F --schema S`: one-off. |
+| `measurement_schema.json` | Measurement record schema — the plan's seven `t_*` fields (+ the OPTIONAL Phase 9 `t_provision_completed`, A0-ratified — see `DATA_DICTIONARY.md` §3.3), the derived quantities, dual mono/UTC timestamps, the probe block, and the correlation keys. |
+| `canonical_event.schema.json` | Canonical event schema (plan §9.3) — one JSON object per line; every §9.3 minimum field required, honest nulls where a source lacks the value. `trace_id` join chain in `$description` + `DATA_DICTIONARY.md` §3.5. |
+| `normalize.py` | Lossless normalizers: orchestrator events (SQLite via `Store.list_events`), adapter `events.jsonl`, measurement records, probe results → canonical rows. Emitters are NEVER modified. Field mapping: `DATA_DICTIONARY.md` §3.6; losslessness tested in `tests.sh`. |
+| `manifest.py` | Automated run-manifest generator (plan §9.2) — EVERY field derived from live systems / repo files at collection time (git, host, image digests, file hashes, GNPy/ONOS identity, orchestrator ledger row, fault citation, deviations). No hand-typed values. |
+| `run_store.py` | The run directory API (`--selfcheck`): `create` (fails on duplicate ids) → `write/write_json/copy_into/record_command` → `finalize` (sanitize scan → manifest merge → SHA256SUMS → verify → `.sealed`; FAILED runs require `failure_reason`) → sealed dirs reject ALL writes; `open_readonly` + `verify_dir` for reanalysis. |
+| `sanitize.py` | Credential sanitization (`--check` read-only / `--redact` in place). Strict policy: NO credential material in any captured artifact — including the documented-public ONOS default. Findings record pattern+file+line, NEVER secret values. Run by `finalize()`. |
+| `yamlmini.py` | Stdlib-only YAML subset (sorted keys, JSON-quoted strings, nested maps + flat lists) — manifest.yaml writer/parser without PyYAML; round-trip tested. |
+| `analysis/reanalyze.py` | VERSIONED reanalysis script (plan §9.4, gate G9): verifies SHA256SUMS first, then derives `derived/request-results.csv` + `derived/run-summary.json` FROM THE RUN DIRECTORY ALONE, with `*.provenance.json` sidecars (script path+hash, raw input checksums). `--derive-to DIR` is sealed-dir safe. Non-zero on checksum failure. |
+| `validate_schemas.py` | Hand-rolled stdlib validator (no new deps). Positive suite: every instance + sample (incl. canonical event samples). `--negative`: invalid instances MUST be rejected. `--file F --schema S`: one-off. |
+| `DATA_DICTIONARY.md` | §9.5 data dictionary — units + definitions for every reported field (OSNR/GSNR/BER/Q-margin/spectrum/latencies/trace_id/canonical schema/manifest/derived), each SOURCED from lab documents. |
+| `tests.sh` | Phase 9 ONE-COMMAND offline suite (no lab): Phase 8 suite, run-store selfcheck, sanitize battery, normalizer losslessness, reanalysis smoke. Non-zero on failure. |
 
 ## Validator subset (documented deviations)
 
 Supported draft-07 keywords: `type` (incl. unions like `["object","null"]`),
 `required`, `properties`, `additionalProperties` (false only), `items` (single
-schema), `enum`, `pattern`, `minimum`, local `$ref` (`#/definitions/...`).
+schema), `enum`, `const`, `pattern`, `minimum`, local `$ref`
+(`#/definitions/...`).
 Two semantic rules the subset cannot express (if/then dropped to keep it
 small) are implemented in code: `trigger.kind == "scheduled"` requires
 `scheduled_utc`; `trigger.kind == "event"` requires `event`.
@@ -53,6 +66,7 @@ reason}` (e.g. `FAULT_SET`).
 | `request_id` | measurement `correlation.request_id` ⇄ orchestrator `requests.request_id` / `events.request_id` | Set when the restoration ran through the orchestrator (format `it-grid-<8hex>`); null for injection-only runs. |
 | `run_id` | measurement `correlation.run_id` ⇄ orchestrator `runs.run_id` | Format `run-YYYYMMDDHHMMSS-<8hex>`; null otherwise. Phase 9 run directories will key on this. |
 | clock conversion | measurement `mono_ns` ⇄ orchestrator `monotonic_timestamp` | Orchestrator stores `time.monotonic()` REAL **seconds**; measurement records store **nanoseconds**: `orchestrator_seconds * 1e9 == mono_ns` (same clock source). |
+| `trace_id` (Phase 9) | canonical event rows (`normalize.py`) | Per-request end-to-end trace grouping (A6-defined, `DATA_DICTIONARY.md` §3.5). Root = `request_id`. Orchestrator rows: `trace_id = request_id`. Adapter rows: `trace_id = correlation_id` EXCEPT cid-`"-"` rows (FAULT_SET/FAULT_CLEARED) → `trace_id = null` + `details.fault_window_join = true` (join via `ts_utc` proximity inside `[t_fault_injected, t_fault_cleared]` — the rule above, kept). Probe/measurement rows: `trace_id = request_id` of the service under test. |
 | state transitions | measurement `timestamps.t_fault_detected .. t_service_restored` ⇄ orchestrator `events.previous_state/new_state` | A5's state machine emits DEGRADED → RESTORING → RESTORED/RESTORE_FAILED transitions; each measurement timestamp corresponds to the event row that recorded it (match on `correlation_id` + `new_state`). |
 
 ## Field ownership (who fills what)
@@ -66,16 +80,29 @@ reason}` (e.g. `FAULT_SET`).
 | `derived.detection_time_ms`, `computation_time_ms`, `restoration_provisioning_time_ms`, `total_restoration_time_ms` | Computed by whoever records the restoration (A5); formulas fixed by the plan |
 | `correlation.request_id` / `run_id` | A5 (orchestrator run context) |
 
-## Running the validator
+## Running the validator + tests
 
 ```bash
-python3 observability/validate_schemas.py             # positive: all instances + samples
-python3 observability/validate_schemas.py --negative  # invalid instance MUST be rejected
+python3 observability/validate_schemas.py             # positive: all instances + samples + canonical events
+python3 observability/validate_schemas.py --negative  # invalid instances MUST be rejected
 python3 observability/validate_schemas.py --file experiments/instances/F-P8-001.json --schema observability/fault_protocol.schema.json
-# one command covering all of the above + harness/probe selfchecks:
+# Phase 8 suite (validator + harness + probe selfchecks):
 ./experiments/tests.sh
+# Phase 9 offline suite (above + run-store selfcheck + sanitize battery +
+# normalizer losslessness + reanalysis smoke; stdlib-only, no lab):
+./observability/tests.sh
 ```
 
 Exit codes: 0 = pass, 1 = fail (validator negative mode: 0 = invalid instance
 correctly rejected, 1 = it was accepted — a validator that accepts garbage is
 broken).
+
+## Run directories (Phase 9)
+
+Completed runs live under `evidence/runs/<run_id>/` (§9.1 layout: manifest,
+environment/, inputs/, logs/, snapshots/, raw/, derived/, plots/, report.md,
+SHA256SUMS, sealed). API + contract: `run_store.py` docstring and
+`DATA_DICTIONARY.md` §4. Reanalysis from a run dir alone:
+`python3 observability/analysis/reanalyze.py evidence/runs/<run_id>`.
+The pilot run that proves the subsystem end-to-end: `experiments/p9_pilot.py`
+(gate G9).
