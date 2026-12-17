@@ -10,6 +10,9 @@ Covers the plan 6.3 trust boundary at the service level:
 
 Run in-process (ThreadingHTTPServer on an ephemeral port) so the suite stays
 inside the modest-footprint budget; the CLI wiring itself is a thin main().
+Exception: test_first_call_osnr_only_fresh_worker_never_500 (TASK-A4-003)
+deliberately spawns a real fresh worker subprocess — the regression IS the
+cold first-call state, which no shared warm evaluator can reproduce.
 """
 
 from __future__ import annotations
@@ -17,7 +20,10 @@ from __future__ import annotations
 import copy
 import json
 import socket
+import subprocess
+import sys
 import threading
+import time
 from http.server import ThreadingHTTPServer
 
 import pytest
@@ -25,7 +31,7 @@ import urllib.error
 import urllib.request
 
 import qot.worker_http as wh
-from conftest import make_request  # noqa: F401
+from conftest import EQPT, REPO, TOPO, make_request
 from qot.contract import validate_result
 
 
@@ -166,3 +172,80 @@ def test_results_dir_rejects_unsafe_request_id(server, tmp_path):
     status, err = _post(base, json.dumps(req).encode())
     assert status == 400
     assert not any(tmp_path.iterdir())
+
+
+def test_first_call_osnr_only_fresh_worker_never_500():
+    """TASK-A4-003 regression: the FIRST request to a FRESH worker process is an
+    OSNR-only (non-detailed_rx) mode, and it must return a valid typed result —
+    never HTTP 500.
+
+    Root cause: GNPy's Transceiver does not initialise ``raw_snr_tot`` (it is
+    only assigned on the receiver-aware / detailed_rx path). The worker used to
+    read it unconditionally, so on a fresh worker — where no detailed evaluation
+    has run yet — the very first OSNR-only call raised
+    ``AttributeError: 'Transceiver' object has no attribute 'raw_snr_tot'`` and
+    the HTTP handler surfaced it as a 500. The fix references the attribute only
+    on the detailed path (and treats absence as "not produced"), so an OSNR-only
+    first call is served.
+
+    This test drives a real fresh subprocess (not the shared warm evaluator) so
+    the first-call state is genuinely cold.
+    """
+    import socket as _socket
+
+    # ephemeral port, then release it for the child to bind
+    probe = _socket.socket()
+    probe.bind(("127.0.0.1", 0))
+    port = probe.getsockname()[1]
+    probe.close()
+
+    proc = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "qot.worker_http",
+            "--port",
+            str(port),
+            "--eqpt",
+            str(EQPT),
+            "--topology",
+            str(TOPO),
+        ],
+        cwd=str(REPO),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    base = f"http://127.0.0.1:{port}"
+    try:
+        # wait for readiness (network design runs once at start)
+        for _ in range(120):
+            try:
+                urllib.request.urlopen(f"{base}/health", timeout=2).read()
+                break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            pytest.fail("fresh worker did not become ready")
+
+        # FIRST request = OSNR-only mode (the exact TASK-A4-003 trigger)
+        req = make_request(
+            request_id="first-call-osnr",
+            transceiver_mode="sdon-lab-trx/QPSK-32GBd",
+        )
+        status, result = _post(base, json.dumps(req).encode())
+        assert status == 200, f"first OSNR-only call returned HTTP {status}: {result}"
+        assert validate_result(result) == []
+        assert result["request_id"] == "first-call-osnr"
+        assert result["feasible"] is True
+        # OSNR-only mode: OSNR produced, BER/Q null (never fabricated)
+        assert result["osnr_db"] is not None
+        assert result["pre_fec_ber"] is None
+        assert result["q_margin_db"] is None
+        assert result["rejection_reasons"] == []
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            proc.kill()
