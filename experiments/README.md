@@ -13,6 +13,8 @@ logic** (that is A5's TASK-A5-002; the Phase 9 pilot REUSES it read-only).
 | `fault_inject.py` | The injection harness (types 1–4; subcommands `all`, `probe`, `type4`, `selfcheck`) |
 | `interruption_probe.py` | `probe-icmp-echo-v1` — the defined dataplane probe for "service interruption duration" |
 | `p9_pilot.py` | The Phase 9 pilot run (gate G9): re-runs A5's phase8b happy restoration THROUGH the evidence subsystem (`observability/run_store.py`), producing one sealed run dir under `evidence/runs/`. Preconditions fail hard (never skip); FAILED runs are preserved with status + reason. |
+| `campaign/PROTOCOL.md` | Phase 10 campaign protocol (TASK-A6-003, **DESIGN ONLY — pending A0 + user approval**): capability baseline (every claim cited), E0-E7 IN/OUT/SIMPLIFIED decisions, per-experiment protocols, workload model, build deltas BD-1..BD-4, G10 reproducibility, risks. |
+| `campaign/CATALOG.yaml` | Machine-readable catalog (authoritative for IDs, levels, seeds, run counts): `EXP-P10-000..007`, workload model, statistics rules, A7-reproduction story. Stdlib-parseable (`observability/yamlmini.py` subset). NO execution under the design task. |
 | `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck; stdlib-only, no lab; non-zero on failure). The Phase 9 suite (`observability/tests.sh`) runs this inside it. |
 
 ## Fault types → mechanisms (plan §Phase 8)
@@ -34,6 +36,19 @@ logic** (that is A5's TASK-A5-002; the Phase 9 pilot REUSES it read-only).
   - `EXP-P8-003` Type-3 node-unavailability runs (`03-type3-node-unavailable/`)
   - `EXP-P8-004` Type-4 control-channel run (`04-type4-control-channel/`)
   - `EXP-P8-005` Type-1 support-finding probe (delLink semantics; writes into `01-type1-span-cut/`)
+- Experiment IDs: `EXP-P10-<nn>`, registered for the Phase 10 campaign
+  (TASK-A6-003, **DESIGN ONLY — pending A0 + user approval; NO execution
+  under the design task**). nn maps 1:1 to plan experiments E0-E7:
+  - `EXP-P10-000` E0 baseline/repeatability — **IN** (also the A7-reproduction target, seed 1)
+  - `EXP-P10-001` E1 impairment-aware routing — **SIMPLIFIED IN** (offline QoT sweep + live BLOCKED_QOT verification; full policy comparison waits for BD-2)
+  - `EXP-P10-002` E2 modulation adaptation — **SIMPLIFIED IN** (feasibility boundary + mode-choice; blocking leg is E3 scope)
+  - `EXP-P10-003` E3 contention/blocking — **SIMPLIFIED IN (Option A)** (offered-load sweep under declared defaults; full grid waits for BD-1+BD-2; A0 ruling)
+  - `EXP-P10-004` E4 fiber cut/restoration — **SIMPLIFIED IN** (single proven cut, 5 physical runs; expansion = BD-3)
+  - `EXP-P10-005` E5 amplifier impairment — **OUT** (no end-to-end impairment surface; revisit condition in catalog)
+  - `EXP-P10-006` E6 model consistency/sensitivity — **IN** (offline-capable cross-model comparison)
+  - `EXP-P10-007` E7 scale-out — **OUT** (fixed fixture behind the identity-hash chain; plan defers)
+  Authoritative definitions: `campaign/CATALOG.yaml`; rationale:
+  `campaign/PROTOCOL.md`. Run-id convention: `p10-e<nn>-s<seed>-<UTC stamp>`.
 - Run-directory convention — **IMPLEMENTED by Phase 9** (TASK-A6-002):
   completed runs live under `evidence/runs/<run_id>/` with the full §9.1
   layout (auto-derived manifest, environment/inputs/snapshots/logs, raw/
