@@ -1,0 +1,49 @@
+== Phase 8 backward-compat suite (experiments/tests.sh) — final re-run
+== 1/4 validator: positive suite (all protocol instances + measurement samples)
+[PASS] experiments/instances/F-P8-001.json
+[PASS] experiments/instances/F-P8-002.json
+[PASS] experiments/instances/F-P8-003.json
+[PASS] experiments/instances/F-P8-004.json
+[PASS] experiments/instances/F-P8-005.json
+[PASS] experiments/samples/F-P8-001.measurement.json (measurement schema)
+[PASS] experiments/samples/F-P8-001.measurement.p9.json (measurement schema)
+[PASS] experiments/samples/canonical/p9-adapter-fault-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-measurement-timestamp-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-orchestrator-event.json (canonical event schema)
+VALIDATOR RESULT: PASS (all valid)
+
+== 2/4 validator: negative case (invalid instance MUST be rejected)
+[PASS-NEGATIVE] invalid protocol instance correctly REJECTED (7 violations):
+       invalid protocol instance: missing required field 'hold_duration_s'
+       invalid protocol instance.fault_id: 'NOT-A-VALID-ID' does not match pattern '^F-P8-[0-9]{3}$'
+       invalid protocol instance.fault_type: 'fiber_cut_whatever' not in enum ['span_cut', 'edfa_impairment', 'node_unavailable', 'control_channel_interruption']
+       invalid protocol instance.target_resource.id: expected type string, got int
+       invalid protocol instance.trigger: kind=scheduled requires scheduled_utc
+       invalid protocol instance.restoration_enabled: expected type boolean, got str
+       invalid protocol instance.announcement_mode: 'sometimes' not in enum ['hidden_from_routing', 'announced_immediately']
+[PASS-NEGATIVE] invalid measurement record correctly REJECTED (2 violations):
+       invalid measurement record.timestamps.t_fault_injected.mono_ns: expected type integer, got str
+       invalid measurement record.timestamps.t_fault_injected.utc: '2026-12-17 02:00' does not match pattern '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+[PASS-NEGATIVE] invalid canonical event correctly REJECTED (6 violations):
+       invalid canonical event: missing required field 'trace_id'
+       invalid canonical event: missing required field 'details'
+       invalid canonical event.schema_version: 2 != const 1
+       invalid canonical event.timestamp_utc: expected type string|null, got int
+       invalid canonical event.monotonic_ns: expected type integer|null, got str
+       invalid canonical event.component: 'wizard' not in enum ['orchestrator', 'adapter', 'probe', 'measurement', 'pilot', 'emulator']
+
+== 3/4 harness self-check (no lab: instances, schemas, measurement shape)
+[PASS] instance F-P8-001
+[PASS] instance F-P8-002
+[PASS] instance F-P8-003
+[PASS] instance F-P8-004
+[PASS] instance F-P8-005
+[PASS] harness measurement shape
+PROBE SELFCHECK: PASS (5 synthetic cases)
+HARNESS SELFCHECK: PASS
+
+== 4/4 interruption probe self-check (pure logic, synthetic probe data)
+PROBE SELFCHECK: PASS (5 synthetic cases)
+
+TESTS: PASS
+RC=0

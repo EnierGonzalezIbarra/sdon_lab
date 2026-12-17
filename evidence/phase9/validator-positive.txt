@@ -1,0 +1,11 @@
+[PASS] experiments/instances/F-P8-001.json
+[PASS] experiments/instances/F-P8-002.json
+[PASS] experiments/instances/F-P8-003.json
+[PASS] experiments/instances/F-P8-004.json
+[PASS] experiments/instances/F-P8-005.json
+[PASS] experiments/samples/F-P8-001.measurement.json (measurement schema)
+[PASS] experiments/samples/F-P8-001.measurement.p9.json (measurement schema)
+[PASS] experiments/samples/canonical/p9-adapter-fault-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-measurement-timestamp-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-orchestrator-event.json (canonical event schema)
+VALIDATOR RESULT: PASS (all valid)

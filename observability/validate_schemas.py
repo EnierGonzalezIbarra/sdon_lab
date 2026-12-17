@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""validate_schemas.py — stdlib-only validator for the Phase 8 schemas
-(observability/fault_protocol.schema.json, observability/measurement_schema.json).
+"""validate_schemas.py — stdlib-only validator for the lab schemas
+(observability/fault_protocol.schema.json, observability/measurement_schema.json,
+observability/canonical_event.schema.json — Phase 9 addition, TASK-A6-002).
 
 TASK-A6-001: "Validate with a small validator (stdlib jsonschema subset or
 hand-rolled — no new deps without justification)." Hand-rolled, stdlib only.
@@ -92,6 +93,9 @@ def validate(value, schema, root, path="$"):
     if "enum" in schema and value not in schema["enum"]:
         errs.append(f"{path}: {value!r} not in enum {schema['enum']}")
 
+    if "const" in schema and value != schema["const"]:
+        errs.append(f"{path}: {value!r} != const {schema['const']!r}")
+
     if isinstance(value, str) and "pattern" in schema:
         if not re.search(schema["pattern"], value):
             errs.append(
@@ -164,6 +168,22 @@ def positive_suite():
             print(f"       {e}")
         if errs:
             failures.append(p)
+
+    # Phase 9 (TASK-A6-002): canonical event samples (plan §9.3).
+    canon_schema = load(os.path.join(HERE, "canonical_event.schema.json"))
+    canon_samples = sorted(
+        glob.glob(os.path.join(ROOT, "experiments/samples/canonical/*.json"))
+    )
+    if not canon_samples:
+        failures.append("no canonical event samples in experiments/samples/canonical/")
+    for p in canon_samples:
+        errs = validate(load(p), canon_schema, canon_schema, path=os.path.basename(p))
+        status = "PASS" if not errs else "FAIL"
+        print(f"[{status}] {os.path.relpath(p, ROOT)} (canonical event schema)")
+        for e in errs:
+            print(f"       {e}")
+        if errs:
+            failures.append(p)
     return failures
 
 
@@ -226,15 +246,37 @@ INVALID_MEASUREMENT = {
 }
 
 
+INVALID_CANONICAL_EVENT = {
+    # Multiple violations in one row (same battery as the instances):
+    #   1. schema_version wrong (const 1)
+    #   2. component not in enum
+    #   3. trace_id missing (required — honest nulls are null, never omitted)
+    #   4. monotonic_ns wrong type (string instead of integer|null)
+    #   5. details missing (required)
+    #   6. timestamp_utc wrong type (number instead of string|null)
+    "schema_version": 2,
+    "timestamp_utc": 1765930000,
+    "monotonic_ns": "not-an-int",
+    "run_id": "run-20261217000000-deadbeef",
+    "request_id": None,
+    "component": "wizard",
+    "event": "",
+    "state": None,
+    "topology_sha256": None,
+}
+
+
 def negative_suite():
-    """The invalid instances MUST be rejected; returns True iff both rejected."""
+    """The invalid instances MUST be rejected; returns True iff all rejected."""
     proto_schema = load(os.path.join(HERE, "fault_protocol.schema.json"))
     meas_schema = load(os.path.join(HERE, "measurement_schema.json"))
+    canon_schema = load(os.path.join(HERE, "canonical_event.schema.json"))
 
     ok = True
     for name, inst, schema in (
         ("invalid protocol instance", INVALID_INSTANCE, proto_schema),
         ("invalid measurement record", INVALID_MEASUREMENT, meas_schema),
+        ("invalid canonical event", INVALID_CANONICAL_EVENT, canon_schema),
     ):
         errs = validate(inst, schema, schema, path=name)
         if errs:

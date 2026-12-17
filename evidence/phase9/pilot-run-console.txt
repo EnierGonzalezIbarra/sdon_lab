@@ -1,0 +1,23 @@
+== pilot run console log (iteration 4, PASSED) — captured verbatim
+PASS: ovs-kernel-modules — rc=0 loader script (idempotent)
+PASS: env-file — .env (pins)
+PASS: onos-rest — ONOS REST authenticated (171 app entries)
+PASS: qot-worker — worker /health: gnpy 3.0.1
+PASS: image:sdon-lab/optical-emulator:local — rc=0
+PASS: image:sdon-lab/gnpy:local — rc=0
+PRECONDITIONS: PASS
+RUN DIR: /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p9-pilot-20261217T113130Z
+A5 DRIVER reset: rc=0
+  | RESET: cleared 1 failed-resource mark(s); live reservations: 0
+A5 DRIVER baseline: rc=0
+  | BASELINE PASS: service ACTIVE (cid=p9p-happy-20261217T113130Z, route=['R1', 'R2', 'R4'], slot=1, mode=sdon-lab-trx/QPSK-32GBd); probe up_at_start=True lost=0/10
+A5 DRIVER run: rc=0
+  | RUN: fault injected at 2026-12-17T11:31:48Z
+  | RUN: fault detected at 2026-12-17T11:31:48Z
+  | RUN: restore outcome=awaiting_probe: alternate ['R1', 'R3', 'R4'] (via-r3) provisioned + emulator verified; awaiting probe recovery edge
+  | RUN: validator PASS
+  | RUN: no-preemption PASS: service=active request=RESTORED adapter cid=p9p-happy-20261217T113130Z-rst-22e4b41d state=PROVISIONED variant='via-r3'
+  | RUN PASS: outcome=restored detection=500.29 ms interruption=613.982 ms total=38054.052 ms
+FINALIZE: status=PASSED sanitize=75 files scanned, 0 redacted; SHA256SUMS verify: OK
+RUN DIR: /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p9-pilot-20261217T113130Z
+PILOT: PASS — run recorded, sealed, checksum-verified
