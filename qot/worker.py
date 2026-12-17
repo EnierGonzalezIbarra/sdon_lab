@@ -481,13 +481,21 @@ class QoTEvaluator:
         rxp_arr = _arr(trx.rx_power_dbm, "rx_power_dbm")
         penalty_arr = _arr(trx.total_penalty, "total_penalty", required=True)
         total_penalty = float(penalty_arr[idx])
-        raw_snr_tot_arr = _arr(trx.raw_snr_tot, "raw_snr_tot")
         detailed = bool(rx)
         # q_margin is only produced by calc_feasibility in the detailed branch;
         # remaining_margin only in the OSNR-only branch. Never read the other.
         q_margin_arr = _arr(trx.q_margin, "q_margin") if detailed else None
         remaining_margin_arr = (
             _arr(trx.remaining_margin, "remaining_margin") if not detailed else None
+        )
+        # raw_snr_tot is produced ONLY on the receiver-aware (detailed_rx) path:
+        # Transceiver.__init__ does not initialise it (pinned gnpy elements.py)
+        # and update_rx_snr assigns it only when detailed_rx is present. An
+        # OSNR-only evaluation must not reference it at all — on a fresh worker
+        # (first call) the attribute does not exist yet (TASK-A4-003). Same
+        # "not produced -> null" philosophy as the stale-state guard above.
+        raw_snr_tot_arr = (
+            _arr(getattr(trx, "raw_snr_tot", None), "raw_snr_tot") if detailed else None
         )
 
         osnr_db = _num(osnr_arr[idx]) if osnr_arr is not None else None
