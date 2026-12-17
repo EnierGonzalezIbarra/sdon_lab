@@ -219,8 +219,12 @@ cmd_up() {
     onos_cid="$($COMPOSE ps -q onos 2>/dev/null || true)"
     if [[ -n "$onos_cid" ]]; then
       hc=$(docker inspect "$onos_cid" --format '{{if .State.Health}}{{.State.Health.Status}}{{end}}' 2>/dev/null || true)
-      if [[ "$hc" == unhealthy ]] && docker logs "$onos_cid" 2>&1 | grep -q 'Could not find artifact org.onosproject.emulatorConfig'; then
-        log "DIAG: ONOS boot broke on a persisted custom-OAR feature record (runbook §9 item 8)."
+      if [[ "$hc" == unhealthy ]]; then
+        if docker logs "$onos_cid" 2>&1 | grep -q 'Could not find artifact org.onosproject.emulatorConfig'; then
+          log "DIAG: ONOS boot broke on a persisted custom-OAR feature record (runbook §9 item 8)."
+        else
+          log "DIAG: ONOS unhealthy after compose up (boot failure; known signature not matched)."
+        fi
         log "DIAG: recovery: './scripts/labctl reset' (fresh volume) then './scripts/labctl up'."
       fi
     fi
