@@ -1,0 +1,15 @@
+{
+  "live_reservations": [],
+  "service": {
+    "request_id": "p8b-rf-20261217T031735Z",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "p8b-rf-20261217T031735Z",
+    "state": "released",
+    "provisioned_utc": "2026-12-17T03:18:49Z",
+    "released_utc": "2026-12-17T03:18:55Z"
+  }
+}

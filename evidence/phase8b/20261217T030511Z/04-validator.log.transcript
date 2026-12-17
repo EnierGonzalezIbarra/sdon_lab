@@ -1,0 +1,2 @@
+$ python3 observability/validate_schemas.py --file evidence/phase8b/20261217T030511Z/run/measurement.json --schema observability/measurement_schema.json
+[exit 0]

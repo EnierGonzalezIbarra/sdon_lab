@@ -1,0 +1,2 @@
+$ python3 orchestrator/experiments/run_restoration.py --runstamp 20261217T030511Z baseline --request-id p8b-rf-20261217T030511Z
+[exit 0]

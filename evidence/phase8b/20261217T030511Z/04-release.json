@@ -1,0 +1,10 @@
+{
+  "request_id": "p8b-happy-20261217T030511Z",
+  "actions": [
+    {
+      "step": "cancel",
+      "ok": true,
+      "note": "no live adapter path"
+    }
+  ]
+}

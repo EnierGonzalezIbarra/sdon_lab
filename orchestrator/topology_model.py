@@ -70,10 +70,16 @@ class CandidatePath:
         ADR-002 §14.1 deviation 2): 'roadm R1', 'roadm R2', …"""
         return [f"roadm {n}" for n in self.roadms]
 
-    def is_provisionable(self) -> bool:
+    def is_provisionable(self, variant: Optional[str] = None) -> bool:
         """True iff the adapter's route table realises this ROADM sequence for
-        this (source, destination) pair (adapters/onos/README.md route table)."""
-        seq = config.ADAPTER_ROUTES.get((self.source, self.destination))
+        this (source, destination) pair (adapters/onos/README.md route table).
+        ``variant`` (Phase 8b): route-variant suffix, e.g. "via-r3"."""
+        key = (
+            (self.source, self.destination, variant)
+            if variant
+            else (self.source, self.destination)
+        )
+        seq = config.ADAPTER_ROUTES.get(key)
         return seq is not None and seq == self.roadms
 
 

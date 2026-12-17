@@ -1,0 +1,2 @@
+$ bash orchestrator/experiments/phase8b_stack.sh down
+[exit 0]

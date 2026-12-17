@@ -1,0 +1,46 @@
+[2026-12-17T03:05:18Z] == 00 preconditions ==
+PASS: precondition: ONOS REST authenticated
+PASS: precondition: org.onosproject.drivers.opticalemulator.roadm ACTIVE
+PASS: precondition: org.onosproject.emulatorConfig.app ACTIVE
+PASS: precondition: adapter healthy
+PASS: precondition: QoT worker topology diamond-v1
+PASS: precondition: QoT worker model hash pinned (7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217)
+[2026-12-17T03:05:18Z] fresh ledger: moving aside any prior DB (preserved as orchestrator.db.prev)
+[2026-12-17T03:05:18Z] == 01 world baselines ==
+PASS: baseline: no ROADM rules installed
+PASS: baseline: T-R4 monitor shows no signal
+PASS: baseline: ONOS netcfg holds 4 registered ROADM subjects (reconciliation targets — never intents)
+[2026-12-17T03:05:18Z] == unit tests (offline: state machine, grid, routing, store constraints) ==
+PASS: unit tests: all pass
+[2026-12-17T03:05:18Z] == integration tests against the live stack (evidence: 02-grid..08-reconcile-coherent) ==
+PASS: integration tests: all pass
+[2026-12-17T03:05:26Z] == 09 CLI roundtrip (labctl orchestrate) ==
+PASS: cli: submit reached ACTIVE (adapter PROVISIONED + emulator verified)
+PASS: cli: adapter record PROVISIONED (never HTTP-200-alone)
+PASS: cli: emulator receiver sees the signal
+PASS: cli: ONOS netcfg devices class stable (registrations, not per-path intents)
+PASS: cli: release -> adapter CANCELLED
+PASS: cli: release -> emulator rules back to baseline
+PASS: cli: release -> receiver signal cleared
+PASS: cli: probe reports worker identity ok
+PASS: cli: reconcile on clean world -> coherent (no-op)
+PASS: cli: status dumps the ledger
+[2026-12-17T03:05:28Z] == 10 ledger event/manifest dumps ==
+events=61 qot_evaluations=48 run_manifests=10 requests=9 services=4 reservations=10
+PASS: events: ledger events carry the mandated fields
+PASS: events: qot_evaluations carry real metrics or recorded errors
+PASS: events: run manifest records the algorithm config
+PASS: events: adapter audit trail cross-references the CLI cid
+[2026-12-17T03:05:28Z] == 11 leak surface (nothing live may remain) ==
+PASS: leak: no live reservations
+PASS: leak: no live/degraded services
+PASS: leak: no non-terminal requests
+PASS: leak: no live adapter paths
+PASS: leak: emulator rules empty
+PASS: leak: receiver shows no signal
+PASS: leak: adapter fault mode is none
+PHASE 7 SUITE SUMMARY — 2026-12-17T03:05:28Z
+PASS: 32
+FAIL: 0
+RESULT: PASS
+[2026-12-17T03:05:28Z] evidence: evidence/phase7/

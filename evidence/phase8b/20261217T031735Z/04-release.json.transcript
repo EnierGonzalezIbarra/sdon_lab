@@ -1,0 +1,2 @@
+$ ./scripts/labctl orchestrate release --request-id p8b-happy-20261217T031735Z
+[exit 0]
