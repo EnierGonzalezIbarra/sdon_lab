@@ -46,7 +46,11 @@ onos_healthy() {  # the real gate: authenticated REST answers
 recover_reset_up() {  # documented recovery (labctl DIAG): fresh ONOS volume
   log "recovery: labctl reset + up (killed containers corrupt the karaf/atomix volume; a plain restart does NOT fix — verified 2x)"
   ./scripts/labctl reset >>"$LOG" 2>&1
-  docker rm sdon-lab-adapter >/dev/null 2>&1 || true
+  # Documented adapter teardown: graceful stop + orphaned bridge/veth sweep.
+  # Raw `docker rm` SIGKILLs the adapter — mininet veths leak into the root
+  # netns and the next `adapter up` collides (RTNETLINK File exists; observed
+  # window 3 after a manual rm -f).
+  ./scripts/labctl adapter down >>"$LOG" 2>&1 || true
   ./scripts/labctl up >>"$LOG" 2>&1 || true  # wait_healthy below is the gate
   wait_healthy 300 || { log "HALT: stack unhealthy after reset+up"; exit 1; }
 }
