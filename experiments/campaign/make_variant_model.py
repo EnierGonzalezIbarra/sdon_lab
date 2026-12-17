@@ -7,7 +7,9 @@ Reads the CANONICAL GNPy fixture (topology/generated/gnpy/reference-diamond
 fiber element(s), and writes:
 
   <out>/network.json        the variant fixture (byte-deterministic: same
-                            inputs -> same bytes; json.dumps sort_keys)
+                            inputs -> same bytes; json.dumps, CANONICAL key
+                            order — sort_keys=True output segfaults gnpy's
+                            libyang loader, verified TASK-A6-005)
   <out>/delta-record.json   what changed (field, before/after, span uid) +
                             sha256 of both fixtures — the provenance pair
                             every sweep result cites (PROTOCOL.md §3.2)
@@ -145,7 +147,11 @@ def make_variant(
                 "spike-fixture-specific (declared limitation, PROTOCOL.md §3.6)"
             )
 
-    net_bytes = json.dumps(variant, sort_keys=True, indent=1).encode() + b"\n"
+    # NO sort_keys here: gnpy's libyang-backed topology loader SEGFAULTS on
+    # key-sorted JSON (verified 2026-12-17, TASK-A6-005: canonical-order
+    # re-serialization loads; sort_keys=True variant crashes the container).
+    # Determinism is preserved — dict insertion order = canonical parse order.
+    net_bytes = json.dumps(variant, indent=1).encode() + b"\n"
     canon_bytes = canonical_path.read_bytes()
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "network.json").write_bytes(net_bytes)
@@ -161,7 +167,7 @@ def make_variant(
         },
         "span_fragment": span_fragment,
         "changes": changes,
-        "determinism": "json.dumps(sort_keys=True, indent=1) — same inputs, same bytes",
+        "determinism": "json.dumps(indent=1), canonical key order (sort_keys segfaults gnpy's loader) — same inputs, same bytes",
     }
     (out_dir / "delta-record.json").write_text(
         json.dumps(record, sort_keys=True, indent=1) + "\n"
