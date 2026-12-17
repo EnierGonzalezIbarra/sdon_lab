@@ -55,6 +55,21 @@ class Terminal:
     node: str
 
 
+def route_variant_for(
+    source: str, destination: str, roadms: list[str]
+) -> Optional[str]:
+    """BD-2 (TASK-A5-003): the adapter route-variant that realises the ROADM
+    sequence ``roadms`` for the (source, destination) pair — the variant suffix
+    of the matching ADAPTER_ROUTES 3-tuple key — or None when the canonical
+    (variant-less) entry realises it. None is ALSO returned when no entry
+    matches at all; combine with CandidatePath.is_provisionable() to tell the
+    two apart (canonical-provisionable vs not-provisionable)."""
+    for key, seq in config.ADAPTER_ROUTES.items():
+        if key[0] == source and key[1] == destination and seq == roadms:
+            return key[2] if len(key) == 3 else None
+    return None
+
+
 @dataclass
 class CandidatePath:
     """One loop-free candidate route between a source and destination terminal."""
@@ -81,6 +96,19 @@ class CandidatePath:
         )
         seq = config.ADAPTER_ROUTES.get(key)
         return seq is not None and seq == self.roadms
+
+    def route_variant(self) -> Optional[str]:
+        """BD-2 (TASK-A5-003): this path's adapter route parameter — the
+        variant suffix realising its ROADM sequence (e.g. "via-r3"), or None
+        for the canonical route. None is also returned for paths no adapter
+        route realises (check is_provisionable() for that)."""
+        return route_variant_for(self.source, self.destination, self.roadms)
+
+    def provisionable_route(self) -> bool:
+        """BD-2: provisionability under ANY declared route variant (canonical
+        OR variant) — the BD-2 selectable-set predicate. Distinct from
+        is_provisionable(), which keeps its Phase 7 canonical semantics."""
+        return self.is_provisionable() or self.route_variant() is not None
 
 
 class TopologyModel:

@@ -14,13 +14,21 @@ Step map (plan §7.2):
   1  validate endpoints / bit rate / directionality / hold time / modes / grid
   2  consistent snapshot (topology + failed resources + active services +
      reservations) inside ONE transaction
-  3  up to K loop-free candidate paths (K configurable, value recorded)
-  4  eligible modes + spectrum slots per candidate
+  3  up to K loop-free candidate paths (K configurable, value recorded);
+     optional route preference (BD-2, TASK-A5-003: via-r2|via-r3|null — null
+     evaluates BOTH declared candidate routes and ranks them; an explicit
+     preference filters the candidate set)
+  4  eligible modes + spectrum slots per candidate (slot policy: first_fit or
+     least_loaded — BD-1, TASK-A5-003; config.DEFAULT_SLOT_POLICY read at call
+     time)
   5  QoT feasibility per (path, mode, slot) with the active-channel snapshot
   6  policy rejection (declared OSNR/Q-margin/BER/RX-power; nulls-semantic)
-  7  route/wavelength policy over the feasible candidates
+  7  route/wavelength policy over the feasible candidates (ranked list; rank 0
+     is selected)
   8  TRANSACTIONAL reservation before any ONOS call (unique constraint + lock)
-  9  submit via the adapter (serialized single-lightpath queue)
+  9  submit via the adapter (serialized single-lightpath queue; the selected
+     candidate's route variant is threaded as the adapter `route` parameter —
+     canonical selections omit it, Phase 7 payload unchanged)
   10 bounded wait for adapter + emulator convergence
   11 verify the optical connection (emulator footprint via /state dump)
   12 ACTIVE only after all checks; on error release after cleanup known
@@ -69,6 +77,14 @@ class ServiceRequest:
     # shows the thresholds ACTUALLY enforced (plan §7.3). Nulls-semantic: a
     # threshold is only applied to a metric the mode can produce.
     policy: Optional[dict] = None
+    # BD-2 (TASK-A5-003): OPTIONAL route preference — "via-r2" (canonical
+    # adapter route), "via-r3" (adapter route variant) or None (no preference:
+    # both declared candidate routes are evaluated and ranked under the
+    # existing policy ordering; null keeps the pre-BD-2 decisions on clean
+    # ledgers — regression-tested). Validated in step 1 against
+    # config.ROUTE_PREFERENCES; threaded to the adapter as the `route` parameter
+    # of the selected candidate's route variant.
+    route: Optional[str] = None
 
     def resolved_request_id(self) -> str:
         return self.request_id or f"req-{uuid.uuid4().hex[:16]}"
@@ -91,6 +107,10 @@ class AdmissionResult:
     selected: Optional[routing.CandidateEntry] = None
     events: list = field(default_factory=list)
     cleanup_actions: list = field(default_factory=list)
+    # BD-2 (TASK-A5-003): the ranked feasible candidate list the routing policy
+    # ordered (rank 0 = selected) — evidence that the dual-route evaluation
+    # actually happened (K_effective becomes real; was degenerate at 1).
+    candidates_ranked: list = field(default_factory=list)
 
 
 class AdmissionPipeline:
@@ -155,16 +175,37 @@ class AdmissionPipeline:
         # candidate count
         if req.k < 1:
             errors.append(f"k {req.k} < 1")
+        # BD-2 (TASK-A5-003): optional route preference must be declared.
+        if req.route is not None and req.route not in config.ROUTE_PREFERENCES:
+            errors.append(
+                f"route {req.route!r} not in declared preferences "
+                f"{sorted(config.ROUTE_PREFERENCES)} (null = no preference)"
+            )
+        # BD-1 (TASK-A5-003): the configured slot policy must be in the
+        # allowlist (read at call time — drivers may vary it per cell).
+        if config.DEFAULT_SLOT_POLICY not in config.SLOT_POLICIES:
+            errors.append(
+                f"slot policy {config.DEFAULT_SLOT_POLICY!r} not in allowlist "
+                f"{config.SLOT_POLICIES}"
+            )
         return errors
 
     def _resolve_slot(self, req: ServiceRequest, path) -> Optional[int]:
         """Slot for a candidate: explicit slot, or grid-derived from an explicit
-        centre frequency, or first-fit."""
+        centre frequency, or the configured slot policy (read AT CALL TIME —
+        campaign drivers vary config.DEFAULT_SLOT_POLICY per cell)."""
         if req.slot is not None:
             return req.slot
         if req.center_frequency_hz is not None:
             return self.topo.slot_from_frequency_hz(req.center_frequency_hz)
-        return routing.first_fit_slot(self.topo, self.store, path)
+        policy = config.DEFAULT_SLOT_POLICY
+        if policy == config.SLOT_FIRST_FIT:
+            return routing.first_fit_slot(self.topo, self.store, path)
+        if policy == config.SLOT_LEAST_LOADED:
+            return routing.least_loaded_slot(self.topo, self.store, path)
+        raise ValueError(
+            f"unknown slot policy {policy!r} (allowlist {config.SLOT_POLICIES})"
+        )
 
     # -- the pipeline -------------------------------------------------------- #
 
@@ -271,25 +312,50 @@ class AdmissionPipeline:
         # ---- step 2: consistent snapshot in ONE transaction.
         active_spectrum, live_reservations = self.store.consistent_snapshot()
         # ---- step 3: candidate paths (K configurable, value recorded).
+        # BD-2: K counts provisionability under ANY declared route variant, so
+        # K_effective becomes real (2 on the diamond: via-r2 + via-r3) instead
+        # of the canonical-only degeneracy (1).
         candidates, k_info = routing.enumerate_candidates(
-            self.topo, req.source, req.destination, req.k
+            self.topo, req.source, req.destination, req.k, include_variants=True
         )
         k_info_detail = (
             f"K_config={req.k} loop_free={k_info['loop_free_available']} "
             f"provisionable={k_info['provisionable_available']} K_effective={k_info['K_effective']}"
         )
+        if req.route is not None:
+            # BD-2: an explicit route preference FILTERS the candidate set to
+            # the declared route it names (ordering rules stay the policy's).
+            candidates = [
+                c
+                for c in candidates
+                if routing.candidate_matches_route_preference(c, req.route)
+            ]
+            k_info_detail += f" route={req.route} after_filter={len(candidates)}"
         if not candidates:
-            go(
-                statemachine.BLOCKED_NO_ROUTE,
-                f"no loop-free candidate path {req.source}->{req.destination}",
+            if req.route is None:
+                # Unchanged pre-BD-2 wording (byte-identical for null route).
+                go(
+                    statemachine.BLOCKED_NO_ROUTE,
+                    f"no loop-free candidate path {req.source}->{req.destination}",
+                )
+                return self._result(
+                    request_id,
+                    run_id,
+                    statemachine.BLOCKED_NO_ROUTE,
+                    "no candidate path",
+                )
+            reason = (
+                f"route preference {req.route!r} realises no candidate path "
+                f"{req.source}->{req.destination}"
             )
+            go(statemachine.BLOCKED_NO_ROUTE, reason)
             return self._result(
-                request_id, run_id, statemachine.BLOCKED_NO_ROUTE, "no candidate path"
+                request_id, run_id, statemachine.BLOCKED_NO_ROUTE, reason
             )
         go(statemachine.CANDIDATES_COMPUTED, k_info_detail)
 
         # ---- steps 4-7: modes x candidates x slots -> QoT -> policy -> select.
-        selected, block_state, block_reason = self._select(
+        selected, ranked, block_state, block_reason = self._select(
             req, request_id, run_id, candidates, active_spectrum
         )
         if selected is None:
@@ -306,7 +372,8 @@ class AdmissionPipeline:
         go(
             statemachine.QOT_EVALUATED,
             f"selected {selected.path.roadms} slot={selected.slot} mode={selected.mode} "
-            f"(K_effective={k_info['K_effective']})",
+            f"(K_effective={k_info['K_effective']}; "
+            f"ranked={['-'.join(e.path.roadms) for e in ranked]})",
         )
 
         # ---- step 8: TRANSACTIONAL reservation BEFORE any ONOS call.
@@ -342,7 +409,14 @@ class AdmissionPipeline:
         try:
             with self.adapter.serialized_provisioning():
                 status, payload = self.adapter.submit_path(
-                    cid, req.source, req.destination, selected.slot
+                    cid,
+                    req.source,
+                    req.destination,
+                    selected.slot,
+                    # BD-2 (TASK-A5-003): thread the selected candidate's route
+                    # variant. None = canonical — the adapter payload is
+                    # byte-identical to Phase 7 (route omitted).
+                    route=selected.route_variant,
                 )
                 if status not in (202, 200):
                     raise ProvisioningFailed(
@@ -376,13 +450,22 @@ class AdmissionPipeline:
             statemachine.ACTIVE,
             "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
         )
-        return self._result(request_id, run_id, statemachine.ACTIVE, "active", selected)
+        return self._result(
+            request_id,
+            run_id,
+            statemachine.ACTIVE,
+            "active",
+            selected,
+            candidates_ranked=ranked,
+        )
 
     # -- steps 4-7 helper ---------------------------------------------------- #
 
     def _select(self, req, request_id, run_id, candidates, active_spectrum):
         """Iterate modes (first-feasible), evaluate QoT per candidate, apply the
-        routing policy. Returns (selected_entry | None, block_state, block_reason)."""
+        routing policy. Returns (selected_entry | None, ranked_list, block_state,
+        block_reason) — ranked_list is the policy-ordered feasible list the
+        selection came from (BD-2 evidence: dual-route ranking made explicit)."""
         from qot.contract import snapshot_sha256
 
         modes = [req.mode] if req.mode else config.MODE_ORDER
@@ -452,7 +535,23 @@ class AdmissionPipeline:
                 )
                 if feasible:
                     any_feasible = True
-                    if cand.is_provisionable():
+                    # BD-2: provisionability under ANY declared route variant
+                    # (canonical OR variant suffix) — a via-r3 candidate is
+                    # adapter-realizable under its variant, so it enters the
+                    # ranked set and K_effective becomes real. DECLARED BOUNDARY:
+                    # shortest_path + no route preference keeps the pre-BD-2
+                    # canonical-only selectable set — its decisions (and block
+                    # reasons) are byte-identical by construction ("semantics
+                    # unchanged"). An explicit route preference (new surface)
+                    # applies under either policy.
+                    prov = cand.provisionable_route()
+                    if (
+                        req.route is None
+                        and config.DEFAULT_ROUTING_POLICY
+                        == config.ROUTING_SHORTEST_PATH
+                    ):
+                        prov = cand.is_provisionable()
+                    if prov:
                         any_provisionable_feasible = True
                     entries.append(
                         routing.CandidateEntry(
@@ -461,15 +560,16 @@ class AdmissionPipeline:
                             slot=slot,
                             center_frequency_hz=center_hz,
                             qot_result=result,
-                            provisionable=cand.is_provisionable(),
+                            provisionable=prov,
+                            route_variant=cand.route_variant(),
                         )
                     )
             if entries:
-                selected = routing.select(
+                ranked = routing.rank(
                     entries, config.DEFAULT_ROUTING_POLICY, self.store
                 )
-                if selected is not None:
-                    return selected, None, None
+                if ranked:
+                    return ranked[0], ranked, None, None
                 # feasible candidates exist but none provisionable for this mode
         if not any_feasible:
             if not any_slot_free:
@@ -477,23 +577,26 @@ class AdmissionPipeline:
                 # spectrum exhaustion, NOT a QoT failure (QoT was never asked).
                 return (
                     None,
+                    [],
                     statemachine.BLOCKED_SPECTRUM,
                     "no candidate path has a free slot (spectrum continuity)",
                 )
             return (
                 None,
+                [],
                 statemachine.BLOCKED_QOT,
                 "no candidate passed QoT + declared policy",
             )
         if not any_provisionable_feasible:
             return (
                 None,
+                [],
                 statemachine.BLOCKED_NO_ROUTE,
                 (
                     "feasible candidates exist but none are realizable by the adapter route table"
                 ),
             )
-        return None, statemachine.BLOCKED_QOT, "no feasible candidate selected"
+        return None, [], statemachine.BLOCKED_QOT, "no feasible candidate selected"
 
     # -- step 12 failure path: rollback + release (§7.6) --------------------- #
 
@@ -569,7 +672,14 @@ class AdmissionPipeline:
     # -- helpers ------------------------------------------------------------- #
 
     def _result(
-        self, request_id, run_id, state, reason, selected=None, cleanup_actions=None
+        self,
+        request_id,
+        run_id,
+        state,
+        reason,
+        selected=None,
+        cleanup_actions=None,
+        candidates_ranked=None,
     ) -> AdmissionResult:
         return AdmissionResult(
             request_id=request_id,
@@ -579,6 +689,7 @@ class AdmissionPipeline:
             selected=selected,
             events=self.store.list_events(request_id=request_id),
             cleanup_actions=cleanup_actions or [],
+            candidates_ranked=candidates_ranked or [],
         )
 
 
