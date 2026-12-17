@@ -41,3 +41,25 @@ HALTs unless zero live rows remain (stranded reservations risk spectrum
 conflicts inside runs). A0 ruling on an A5 follow-up (a release path for
 reservation-only rows) is requested; not patched here (READ-ONLY under
 load).
+
+## F-10.4 — environment-level kills beyond window boundaries (2026-12-17)
+
+Three process-killing events during campaign 1 execution:
+
+1. ~18:21Z — opencode server restart (killed the then-running driver;
+   machine up, containers Exited 255).
+2. ~19:23Z — window-end machine reboot (EXPECTED under the ≤2h power-window
+   constraint; A0 confirmed).
+3. ~20:30Z — Docker daemon stopped/restarted WITHOUT a machine reboot (A0
+   host-state check: boot 19:39Z, continuous uptime 53+ min; all 6 lab
+   containers Exited(255); the nohup'd campaign driver died with them).
+   Anomalous — the first daemon-level kill not explained by a window reboot.
+
+Impact on evidence: none — the resume protocol (manifest-authoritative
+sealed cells; unsealed in-flight dirs preserved and re-run) covers every
+kill signature. Cost per event: one in-flight cell re-run + preamble
+recovery (~15 min cold path).
+
+Action: none taken against the host (environment property, not a campaign
+bug). If daemon flapping recurs, A0 to investigate the host; the campaign
+needs no changes beyond restarting the driver per RESUME.md.
