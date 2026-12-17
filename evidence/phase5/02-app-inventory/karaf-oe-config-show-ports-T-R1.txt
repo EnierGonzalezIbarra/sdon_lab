@@ -1,0 +1,4 @@
+Optical Emulator CLI is activated!
+ROADM Ports are Listed!
+0:"lo"
+2:"T-R1-wdm2"

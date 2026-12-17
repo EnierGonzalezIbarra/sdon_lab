@@ -2,7 +2,8 @@
 # labctl — SDON lab lifecycle control (TASK-A1-001, Phase 2 foundation / gate G2).
 #
 # Subcommands: doctor | build | up | status | down | reset | logs | validate |
-#              topology (TASK-A2-001) | emulation (TASK-A2-002, additive)
+#              topology (TASK-A2-001) | emulation (TASK-A2-002, additive) |
+#              adapter (TASK-A3-002, additive)
 #
 # Design rules honoured here:
 #   - Host preparation is REUSED, never reimplemented:
@@ -798,6 +799,206 @@ emulation_down() {
   log "emulation: down complete — no bridges/netns/lab-veths/container remain"
 }
 
+# -------------------------------------------------------------- adapter ----
+# TASK-A3-002 (Phase 5 / G5): ADDITIVE group — the ONOS<->emulator translation
+# adapter (adapters/onos/lab_adapter.py) in an ad-hoc privileged container,
+# same proven pattern as 'emulation up' (privileged + host net + OVS socket;
+# compose.yaml untouched; REST loopback-in-container, runbook §5; shared netns
+# makes 8080/8090 reachable from the host). One adapter stack at a time.
+ADAPTER_CONTAINER="sdon-lab-adapter"
+ADAPTER_IMAGE="sdon-lab/optical-emulator:local"
+ADAPTER_NB="http://127.0.0.1:8090"
+ADAPTER_EVENTS="$RUNTIME/emulator/events.jsonl"
+
+adapter_running() {
+  [[ -n "$(docker ps -q --filter "name=^${ADAPTER_CONTAINER}$" 2>/dev/null)" ]]
+}
+
+adapter_wait_health() {
+  # Bounded wait: topology start (OVS bridges) takes a few minutes.
+  local i
+  for i in $(seq 1 72); do
+    if curl -sf --max-time 5 "$ADAPTER_NB/api/v1/health" >/dev/null 2>&1 \
+      && curl -sf --max-time 5 http://127.0.0.1:8080/nodes >/dev/null 2>&1; then
+      log "adapter: healthy after ~$((i * 5))s"
+      return 0
+    fi
+    sleep 5
+  done
+  return 1
+}
+
+adapter_up() {
+  docker image inspect "$ADAPTER_IMAGE" >/dev/null 2>&1 \
+    || die "adapter: image $ADAPTER_IMAGE missing — run 'labctl build'"
+  sudo -n ovs-vsctl show >/dev/null 2>&1 \
+    || die "adapter: host OVS unreachable — run scripts/host/load-ovs-kernel-modules.sh + start ovs daemons"
+  if adapter_running; then
+    log "adapter: container $ADAPTER_CONTAINER already running (down first to restart)"
+    return 0
+  fi
+  docker rm -f "$ADAPTER_CONTAINER" >/dev/null 2>&1 || true
+  docker create --name "$ADAPTER_CONTAINER" \
+    --privileged --network host \
+    -e SHELL=/bin/bash \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    -v "$REPO_ROOT/topology:/lab/topology:ro" \
+    -v "$REPO_ROOT/runtime/emulator:/lab/runtime" \
+    --entrypoint python3 "$ADAPTER_IMAGE" /opt/lab_adapter.py >/dev/null \
+    || die "adapter: docker create failed"
+  docker cp "$REPO_ROOT/adapters/onos/lab_adapter.py" "$ADAPTER_CONTAINER:/opt/lab_adapter.py" >/dev/null \
+    || die "adapter: docker cp failed"
+  docker start "$ADAPTER_CONTAINER" >/dev/null || die "adapter: docker start failed"
+  adapter_wait_health || {
+    log "adapter: NOT healthy after 360s — last logs:"
+    docker logs --tail 30 "$ADAPTER_CONTAINER" 2>&1 || true
+    die "adapter: up failed"
+  }
+  log "adapter: up (northbound $ADAPTER_NB/api/v1, emulator REST http://127.0.0.1:8080, events $ADAPTER_EVENTS)"
+}
+
+adapter_down() {
+  if adapter_running; then
+    # Graceful: SIGTERM -> adapter runs mn cleanup (bridges/veths removed).
+    docker stop -t 45 "$ADAPTER_CONTAINER" >/dev/null 2>&1 || \
+      log "adapter: WARN docker stop timed out — removing (check leaks: labctl adapter leaks)"
+  fi
+  docker rm -f "$ADAPTER_CONTAINER" >/dev/null 2>&1 || true
+  # Safety net: bridges orphaned by an abnormal adapter death (SIGKILL etc.)
+  # are removed here — the lab bridge namespace is unambiguous (R1-4/T-R1-4).
+  local brs
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | grep -E '^(R[1-4]|T-R[1-4])$' || true)
+  if [[ -n "$brs" ]]; then
+    log "adapter: removing orphaned lab bridges: $(echo "$brs" | tr '\n' ' ')"
+    for b in $brs; do sudo -n ovs-vsctl --if-exists del-br "$b" >/dev/null 2>&1 || true; done
+  fi
+  # Same for orphaned lab veths (root-namespace ends of mn links; deleting one
+  # end removes the pair). Needed when mn died before finishing cleanup.
+  local veths
+  veths=$(ip -o link 2>/dev/null | awk -F'[:@]' '$2 ~ /[ ](R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)/ { sub(/^ /, "", $2); print $2 }' | sort -u)
+  if [[ -n "$veths" ]]; then
+    log "adapter: removing orphaned lab veths: $(echo "$veths" | tr '\n' ' ')"
+    for v in $veths; do sudo -n ip link del "$v" >/dev/null 2>&1 || true; done
+  fi
+  local leftovers=0
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | grep -E '^(R[1-4]|T-R[1-4])$' || true)
+  [[ -n "$brs" ]] && { log "adapter: WARN lab OVS bridges remain: $brs"; leftovers=1; }
+  docker ps -q --filter "name=^${ADAPTER_CONTAINER}$" | grep -q . \
+    && { log "adapter: WARN container still running"; leftovers=1; }
+  if [[ "$leftovers" == "1" ]]; then
+    die "adapter down: leftover state detected (see WARN lines above)"
+  fi
+  log "adapter: down complete — no lab bridges/container remain"
+}
+
+adapter_status() {
+  adapter_running || { log "adapter: $ADAPTER_CONTAINER not running"; return 1; }
+  docker ps --filter "name=^${ADAPTER_CONTAINER}$" --format 'table {{.Names}}\t{{.Status}}'
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$ADAPTER_NB/api/v1/health" || true)
+  log "adapter: northbound /api/v1/health -> HTTP ${code:-none}"
+  curl -sf --max-time 5 "$ADAPTER_NB/api/v1/state" 2>/dev/null \
+    | jq '{paths: (.paths | length), states: [.paths[].state], onos_reachable: .onos.reachable, emulator_rest_reachable: .emulator.rest_reachable, fault_mode: .adapter.fault_mode}' \
+    || true
+  [[ "$code" == "200" ]]
+}
+
+adapter_provision() {
+  local src="${1:-}" dst="${2:-}" slot="${3:-1}"
+  [[ -n "$src" && -n "$dst" ]] || die "usage: labctl adapter provision <source> <destination> [slot]"
+  local cid="nb-$(date -u +%Y%m%d%H%M%S)"
+  log "adapter: POST /api/v1/paths cid=$cid $src->$dst slot=$slot"
+  curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' \
+    -d "{\"correlation_id\":\"$cid\",\"source\":\"$src\",\"destination\":\"$dst\",\"slot\":$slot}" \
+    "$ADAPTER_NB/api/v1/paths" || die "adapter: POST /paths failed"
+  echo
+  # Bounded wait for a terminal state.
+  local i rec state
+  for i in $(seq 1 60); do
+    rec=$(curl -sf --max-time 5 "$ADAPTER_NB/api/v1/paths/$cid") || { sleep 2; continue; }
+    state=$(printf '%s' "$rec" | jq -r '.state')
+    case "$state" in
+      PROVISIONED|FAILED|CANCELLED)
+        printf '%s\n' "$rec" | jq .
+        log "adapter: terminal state $state after ~$((i * 2))s (cid=$cid)"
+        [[ "$state" == "PROVISIONED" ]] || return 1
+        return 0 ;;
+    esac
+    sleep 2
+  done
+  die "adapter: no terminal state within 120s (cid=$cid)"
+}
+
+adapter_cancel() {
+  local cid="${1:-}"
+  [[ -n "$cid" ]] || die "usage: labctl adapter cancel <correlation_id>"
+  curl -sf --max-time 10 -X DELETE "$ADAPTER_NB/api/v1/paths/$cid" | jq . \
+    || die "adapter: DELETE /paths/$cid failed"
+}
+
+adapter_cmd() {  # generic GET passthrough: dump | events [n] | cli <karaf-cmd>
+  local sub="${1:-}"
+  case "$sub" in
+    dump)
+      curl -sf --max-time 10 "$ADAPTER_NB/api/v1/state" | jq . ;;
+    events)
+      local n="${2:-50}"
+      curl -sf --max-time 10 "$ADAPTER_NB/api/v1/events?limit=$n" | jq -r '.events[] | "\(.ts_utc) \(.correlation_id) \(.event) \(.state) \(.reason)"' ;;
+    faults)
+      local mode="${2:-none}"
+      curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' \
+        -d "{\"mode\":\"$mode\"}" "$ADAPTER_NB/api/v1/faults" | jq . ;;
+    cli)
+      shift
+      adapter_karaf "$*" ;;
+    leaks)
+      # Leak surface (Phase 4 pattern): bridges / netns / lab veths / containers.
+      sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | tr '\n' ' '; echo
+      sudo -n ip netns list 2>/dev/null | tr '\n' ' '; echo
+      ip -o link show type veth 2>/dev/null | grep -Ec '[ ](R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)' || true
+      docker ps -a --format '{{.Names}} {{.Status}}' | grep -E 'sdon-lab' || true ;;
+    *)
+      die "usage: labctl adapter <up|down|status|provision|cancel|dump|events|faults|cli|leaks|test>" ;;
+  esac
+}
+
+# Karaf console (SSH localhost:8101, onos/rocks documented default). Modern
+# OpenSSH needs HostKeyAlgorithms=+ssh-rsa for this image's sshd (A3 spike).
+adapter_karaf() {
+  local cmd="$1"
+  local askpass
+  askpass=$(mktemp)
+  printf '#!/bin/sh\necho rocks\n' > "$askpass"
+  chmod +x "$askpass"
+  SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
+    ssh -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no \
+        -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+        -p 8101 onos@127.0.0.1 "$cmd" 2>/dev/null
+  local rc=$?
+  rm -f "$askpass"
+  return $rc
+}
+
+adapter_test() {
+  exec "$REPO_ROOT/adapters/onos/phase5_suite.sh" "$@"
+}
+
+cmd_adapter() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl adapter <up|down|status|provision|cancel|dump|events|faults|cli|leaks|test>"
+  shift || true
+  case "$sub" in
+    up)        adapter_up ;;
+    down)      adapter_down ;;
+    status)    adapter_status ;;
+    provision) adapter_provision "$@" ;;
+    cancel)    adapter_cancel "$@" ;;
+    dump|events|faults|cli|leaks) adapter_cmd "$sub" "$@" ;;
+    test)      adapter_test "$@" ;;
+    *) die "unknown adapter subcommand: $sub" ;;
+  esac
+}
+
 # ----------------------------------------------------------------- main ----
 usage() {
   cat <<EOF
@@ -842,6 +1043,28 @@ Usage: scripts/labctl <command> [--quick]
                    upstream-broken, HTTP 500)
   emulation down   SIGTERM serve (clean stop) -> mn -c + lab-veth sweep ->
                    docker rm -> verify no bridges/netns/lab-veths/container
+   adapter up       start the Phase 5 translation adapter (adapters/onos/
+                    lab_adapter.py) in an ad-hoc privileged container
+                    'sdon-lab-adapter' (same pattern as emulation up; hosts
+                    the reference diamond + mnoptical REST :8080 + northbound
+                    API 127.0.0.1:8090; compose.yaml untouched)
+   adapter down     graceful stop (mn cleanup) -> docker rm -> verify no lab
+                    bridges/container remain
+   adapter status   container + northbound health + path-state summary
+   adapter provision <src> <dst> [slot]
+                    POST a path request (auto correlation id), bounded wait
+                    for PROVISIONED/FAILED/CANCELLED, print the record
+   adapter cancel <correlation_id>
+                    cancel a provisioned/in-flight request (release + CANCELLED)
+   adapter dump     full adapter state JSON (paths + emulator + ONOS views)
+   adapter events [n]   audit trail (ts, cid, event, state, reason)
+   adapter faults <none|sb_down|timeout|mid_fail>
+                    TEST-ONLY fault injection for the robustness suite
+   adapter cli '<karaf command>'
+                    ONOS Karaf console (SSH :8101, onos/rocks public default)
+   adapter leaks    leak surface: OVS bridges / netns / lab veths / containers
+   adapter test     run the Phase 5 integration + robustness suite
+                    (adapters/onos/phase5_suite.sh; evidence/phase5/)
 
 Credentials: none beyond the ONOS image's documented public default
 onos/rocks. No secret is required or committed.
@@ -863,6 +1086,7 @@ main() {
     validate) cmd_validate ;;
     topology) cmd_topology "$@" ;;
     emulation) cmd_emulation "$@" ;;
+    adapter) cmd_adapter "$@" ;;
     -h|--help|help) usage ;;
     *) printf 'Unknown command: %s\n' "$cmd" >&2; usage >&2; exit 2 ;;
   esac

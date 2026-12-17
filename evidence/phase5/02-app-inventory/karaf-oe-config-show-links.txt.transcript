@@ -1,0 +1,2 @@
+$ ./scripts/labctl adapter cli oe-config show-links
+[exit 0]

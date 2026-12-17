@@ -1,0 +1,2 @@
+$ bash -c curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' -d '{"mode":"mid_fail"}' 'http://127.0.0.1:8090/api/v1/faults'
+[exit 0]

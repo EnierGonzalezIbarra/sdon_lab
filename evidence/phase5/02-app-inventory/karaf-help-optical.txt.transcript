@@ -1,0 +1,2 @@
+$ bash -c ./scripts/labctl adapter cli 'help' | grep -iE 'optical|emulator|device|oe-config' || true
+[exit 0]

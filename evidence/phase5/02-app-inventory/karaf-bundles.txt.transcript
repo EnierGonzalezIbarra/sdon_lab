@@ -1,0 +1,2 @@
+$ ./scripts/labctl adapter cli bundle:list
+[exit 0]

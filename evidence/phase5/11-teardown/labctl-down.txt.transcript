@@ -1,0 +1,24 @@
+$ ./scripts/labctl down
+ Container sdon-lab-gnpy-1  Stopping
+ Container sdon-lab-prometheus-1  Stopping
+ Container sdon-lab-grafana-1  Stopping
+ Container sdon-lab-onos-1  Stopping
+ Container sdon-lab-optical-emulator-1  Stopping
+ Container sdon-lab-prometheus-1  Stopped
+ Container sdon-lab-prometheus-1  Removing
+ Container sdon-lab-prometheus-1  Removed
+ Container sdon-lab-grafana-1  Stopped
+ Container sdon-lab-grafana-1  Removing
+ Container sdon-lab-grafana-1  Removed
+ Container sdon-lab-onos-1  Stopped
+ Container sdon-lab-onos-1  Removing
+ Container sdon-lab-onos-1  Removed
+ Container sdon-lab-optical-emulator-1  Stopped
+ Container sdon-lab-optical-emulator-1  Removing
+ Container sdon-lab-optical-emulator-1  Removed
+ Container sdon-lab-gnpy-1  Stopped
+ Container sdon-lab-gnpy-1  Removing
+ Container sdon-lab-gnpy-1  Removed
+ Network sdon-lab_control  Removing
+ Network sdon-lab_control  Removed
+[exit 0]

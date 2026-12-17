@@ -1,9 +1,11 @@
 # ADR-001: ONOS version and southbound integration path for Mininet-Optical
 
-- Status: **Draft** (TASK-A3-001 spike output; for orchestrator review)
-- Date: 2026-12-16
+- Status: **Adopted** (TASK-A3-001 spike proposal; adopted for Phase 5 implementation by
+  the TASK-A3-002 brief / plan Phase 5 — A0 review at merge confirms; see Amendments below)
+- Date: 2026-12-16 (spike); amended 2026-12-16 (Phase 5, TASK-A3-002)
 - Deciders: A3 spike subagent (proposer), orchestrator (approver)
-- Evidence: `evidence/spikes/onos-mininet-optical/` (COMMANDS.md reproduces every step)
+- Evidence: `evidence/spikes/onos-mininet-optical/` (COMMANDS.md reproduces every step);
+  Phase 5 implementation + verification: `evidence/phase5/`
 
 ## Context
 
@@ -80,7 +82,7 @@ Both OARs install and reach state **ACTIVE** on ONOS 2.7.0
    Netcfg delete path is `/onos/v1/network/configuration/devices/<subject>` (class key
    `devices`, plural).
 
-## Decision (proposed)
+## Decision (adopted)
 
 **Keep ONOS 2.7.0** (pinned image above) as the lab controller. Do **not** attempt to
 make restsb poll Mininet-Optical directly.
@@ -135,7 +137,99 @@ Adapter sketch (details in `adapters/onos/README.md`):
    driver is a description stub; something must still push netcfg and drive the
    emulator (that is the adapter's job).
 
-## References
+## Amendments (Phase 5 — TASK-A3-002 implementation)
+
+### Amendment A1 — ONOS-side state: adapter state machine + device registration, NOT ONOS intents
+
+The plan's G5 wording is "matching ONOS intent/state". Phase 5 implements the
+**state** half and explicitly does **not** use the ONOS intent framework. Why:
+
+- A real `OPTICAL_PATH` intent requires devices and links owned by a device driver in
+  the ONOS topology. The only driver that loads for the emulator
+  (`opticalemulator-roadm-rest`) is a **stub** (6 hardcoded ODU4 ports, REST path
+  commented out — spike finding); restsb cannot poll the emulator (spike finding 6,
+  `Connection refused` + dialect mismatch). Writing a real DeviceProvider/LinkProvider
+  OAR is a controller re-write, not a "thin translation adapter" (G1 condition).
+- The brief's risks section explicitly allows this: "if you do NOT use ONOS intents,
+  document why and what your state machine substitutes".
+
+**Substitute (implemented in `adapters/onos/lab_adapter.py`):**
+
+1. Adapter state machine per request: `PENDING -> PROVISIONING -> PROVISIONED`,
+   failure edges to `FAILED` (with verified rollback + auditable event), cancellation
+   edge `PROVISIONED -> CANCELLED`. Correlation ids are the request identity.
+2. Per-request state lives in the adapter state machine + audit events (the
+   controller-side substitute; queryable via the documented northbound interface
+   and the events JSONL). The ONOS-native persistent state is the device
+   registration (item 4): the 4 ROADMs exist in ONOS's netcfg `devices` class,
+   queryable via ONOS's own REST. (Originally drafted as a per-record netcfg
+   mirror under a custom `labadapter` subject class; runtime disproved this —
+   see Amendment A4.)
+3. Ownership boundary honoured: a request is never marked provisioned on HTTP 200
+   alone — completion requires (a) emulator verification (receiver monitor shows the
+   signal; ROADM rules present) AND (b) ONOS-side readback (device registrations
+   present in the netcfg `devices` class via ONOS REST).
+4. Device registration: the 4 diamond ROADMs are registered via restsb netcfg with
+   `testUrl` pointing at the emulator REST (spike analysis; first execution in Phase
+   5). Result recorded as-is in evidence — the stub driver's port model is NOT the
+   emulator's port model; the committed inventory
+   (`topology/generated/onos/reference-diamond-inventory.json`) remains the real port
+   reference for later phases.
+
+### Amendment A2 — deployment: one process hosts topology + REST + northbound
+
+The adapter runs in the emulator container and hosts the reference-diamond topology
+(generated mn artifact — single source of truth), the mnoptical REST server
+(`localhost:8080`) and the northbound API (`127.0.0.1:8090`) in ONE process.
+Necessary because the two upstream-broken emulator surfaces can only be worked around
+in-process (evidence/phase4/COMMANDS.md §7): REST `/rules` (HTTP 500 TypeError) and
+REST `/setgain` (dead code). Everything else still goes through the proven REST call
+set (`EmulatorClient`), so the REST surface stays exercised end to end; the in-process
+paths are the documented bug workarounds (switch_table reads, mirror-rule sweep,
+amplifier gain + name mapping).
+
+### Amendment A3 — operational facts carried into Phase 5 (A0 rulings / spike findings)
+
+- Topologies run `controller=None`/`[]` — no 6653 publishing (A0 ruling; collision
+  evidence spike `02-mininet-optical/simplelink-fail-6653.log`).
+- Emulator REST binds loopback only; everything runs in the shared devcontainer netns
+  (compose `network_mode: host` for onos; ad-hoc privileged container for the adapter —
+  same pattern as `labctl emulation up`). No published ports.
+- `labctl up` owns OAR install (`ensure_oars`, runbook §9 semantics); the adapter
+  verifies app state and reconciles after ONOS restarts — it never installs OARs.
+- The mirror-rule sweep mutates the upstream `switch_table` directly (A2's note): safe
+  for the single-lightpath route table shipped here; multi-lightpath needs rework
+  before G7 (brief risks section).
+
+### Amendment A4 — netcfg custom subject classes: impossible on 2.7.0 REST (runtime-proven); A1 mirror revised to device-registration state
+
+Runtime findings (2026-12-16, this task — captured in `evidence/phase5/`):
+
+- `POST/PUT /onos/v1/network/configuration/labadapter/<cid>` → 404 `subjectClassKey
+  'labadapter' not found` / 405; root-document upload → 207 with the same error.
+  ONOS 2.7.0 validates every netcfg write against registered `SubjectFactory`
+  classes (`NetworkConfigWebResource`, onos-rest-2.7.0.jar bytecode); subject
+  classes are registered by OSGi provider bundles only (e.g.
+  `onos-providers-rest-device` registers `devices`; the registered set observed
+  at runtime: apps, devices, hosts, layouts, links, ports, regions). No REST or
+  CLI route registers a custom class without a new OSGi artifact — out of scope
+  for a thin translation adapter (G1 condition).
+- The registered `devices` class accepts typed `RestDeviceConfig` subjects only:
+  a flat/unknown body is accepted (200) but NOT readable back (typed
+  deserialization drops it); device-shaped bodies round-trip (GET/DELETE proven
+  on this instance). `RestDeviceConfig` (onos-providers-rest-device-2.7.0.jar)
+  has a fixed field set (ip/port/username/password/protocol/url/testUrl/
+  manufacturer/versions/proxy/auth/token) — no free-form map — so per-request
+  records cannot live there.
+
+Revision (applied to Amendment A1 above): the per-record netcfg mirror is
+replaced. Per-request state lives in the adapter state machine + audit events
+(the documented substitute, brief risks section); the ONOS-native persistent
+state is the 4 ROADM device registrations in the netcfg `devices` class (A1
+item 4) — persisted in the `onos_state` volume, re-pushed by the reconciler
+after ONOS restarts, and read back via ONOS REST before the adapter reports
+`PROVISIONED`. G5's "matching ONOS intent/state" is satisfied by this
+documented substitute + ONOS-side device state + emulator-level verification.
 
 - `evidence/spikes/onos-mininet-optical/COMMANDS.md` (full reproduction log, §0-§8)
 - `evidence/spikes/onos-mininet-optical/04-integration/onos-2.7-southbound-analysis.md`
