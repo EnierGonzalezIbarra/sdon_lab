@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "ts_utc": "2026-12-17T00:32:28Z",
+      "correlation_id": "-",
+      "event": "ADAPTER_START",
+      "state": "INFO",
+      "reason": "topology up; REST http://127.0.0.1:8080; northbound 127.0.0.1:8090"
+    },
+    {
+      "ts_utc": "2026-12-17T00:32:28Z",
+      "correlation_id": "-",
+      "event": "DEVICE_CONFIGS_PUSHED",
+      "state": "INFO",
+      "reason": "{\"pushed\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"errors\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:28Z",
+      "correlation_id": "-",
+      "event": "DEVICE_OBSERVATION",
+      "state": "INFO",
+      "reason": "ONOS devices online: [] (stub driver port model; inventory = real port reference)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:31Z",
+      "correlation_id": "int-03",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T00:33:34Z",
+      "correlation_id": "int-03",
+      "event": "PATH_DUPLICATE_IGNORED",
+      "state": "PROVISIONED",
+      "reason": "identical request re-submitted; state untouched"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Optical Emulator CLI is activated!
+All Nodes are listed as below:
+R1:"ROADM"
+R2:"ROADM"
+R3:"ROADM"
+R4:"ROADM"
+T-R1:"Terminal"
+T-R2:"Terminal"
+T-R3:"Terminal"
+T-R4:"Terminal"
+T-R1-monitor:"Monitor"
+T-R2-monitor:"Monitor"
+T-R3-monitor:"Monitor"
+T-R4-monitor:"Monitor"

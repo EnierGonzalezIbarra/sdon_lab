@@ -1,0 +1,111 @@
+START LEVEL 100 , List Threshold: 50
+ ID │ State  │ Lvl │ Version            │ Name
+────┼────────┼─────┼────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 12 │ Active │  80 │ 1.1.1.1            │ Apache ServiceMix :: Bundles :: kafka-clients
+ 35 │ Active │  80 │ 4.2.9              │ Apache Karaf :: OSGi Services :: Event
+ 61 │ Active │  80 │ 4.17.0             │ Apache XBean OSGI Bundle Utilities
+ 62 │ Active │  80 │ 4.17.0             │ Apache XBean :: Classpath Resource Finder
+ 95 │ Active │  80 │ 8.0.1              │ org.objectweb.asm
+ 96 │ Active │  80 │ 8.0.1              │ org.objectweb.asm.commons
+ 97 │ Active │  80 │ 8.0.1              │ org.objectweb.asm.tree
+111 │ Active │  80 │ 1.66               │ bcpkix
+112 │ Active │  80 │ 1.66               │ bcprov
+113 │ Active │  80 │ 4.0.1              │ Kryo
+114 │ Active │  80 │ 1.3.0              │ MinLog
+115 │ Active │  80 │ 1.11.7             │ ReflectASM
+116 │ Active │  80 │ 2.11.0             │ Jackson-annotations
+117 │ Active │  80 │ 2.11.0             │ Jackson-core
+118 │ Active │  80 │ 2.11.0             │ jackson-databind
+119 │ Active │  80 │ 22.0.0             │ Guava: Google Core Libraries for Java
+120 │ Active │  80 │ 1.3.2              │ config
+121 │ Active │  80 │ 2.6.1              │ Concurrent-Trees
+122 │ Active │  80 │ 3.1.9              │ Atomix
+123 │ Active │  80 │ 3.1.9              │ Atomix Cluster
+124 │ Active │  80 │ 3.1.9              │ Atomix Protocols :: Primary Backup Protocol
+125 │ Active │  80 │ 3.1.9              │ Atomix Primitive API
+126 │ Active │  80 │ 3.1.9              │ Atomix Protocols :: Raft
+127 │ Active │  80 │ 3.1.9              │ Atomix Storage
+128 │ Active │  80 │ 3.1.9              │ Atomix Utilities
+129 │ Active │  80 │ 3.2.2              │ Metrics Core
+130 │ Active │  80 │ 3.2.2              │ Jackson Integration for Metrics
+131 │ Active │  80 │ 4.2.3              │ ClassGraph
+132 │ Active │  80 │ 4.1.35.Final       │ Netty/Buffer
+133 │ Active │  80 │ 4.1.35.Final       │ Netty/Codec
+134 │ Active │  80 │ 4.1.35.Final       │ Netty/Codec/HTTP
+135 │ Active │  80 │ 4.1.35.Final       │ Netty/Codec/HTTP2
+136 │ Active │  80 │ 4.1.35.Final       │ Netty/Codec/Socks
+137 │ Active │  80 │ 4.1.35.Final       │ Netty/Common
+138 │ Active │  80 │ 4.1.35.Final       │ Netty/Handler
+139 │ Active │  80 │ 4.1.35.Final       │ Netty/Handler/Proxy
+140 │ Active │  80 │ 4.1.35.Final       │ Netty/Resolver
+141 │ Active │  80 │ 2.0.25.Final       │ Netty/TomcatNative [BoringSSL - Static]
+142 │ Active │  80 │ 4.1.35.Final       │ Netty/Transport
+143 │ Active │  80 │ 4.1.35.Final       │ Netty/Transport/Native/Epoll
+144 │ Active │  80 │ 4.1.35.Final       │ Netty/Transport/Native/Unix/Common
+145 │ Active │  80 │ 2.3.1              │ jaxb-api
+146 │ Active │  80 │ 1.0                │ jdom.jdom
+147 │ Active │  80 │ 2.9.3              │ Joda-Time
+148 │ Active │  80 │ 0.9.4              │ minimal-json
+149 │ Active │  80 │ 1.9.3              │ Apache Commons BeanUtils
+150 │ Active │  80 │ 1.10.0             │ Apache Commons Codec
+151 │ Active │  80 │ 3.2.2              │ Apache Commons Collections
+152 │ Active │  80 │ 1.10.0             │ Apache Commons Configuration
+153 │ Active │  80 │ 2.6.0              │ Apache Commons IO
+154 │ Active │  80 │ 1.3                │ Commons JXPath
+155 │ Active │  80 │ 2.6                │ Commons Lang
+156 │ Active │  80 │ 3.7.0              │ Apache Commons Lang
+157 │ Active │  80 │ 3.6.1              │ Apache Commons Math
+158 │ Active │  80 │ 1.6.0              │ Commons Pool
+159 │ Active │  80 │ 1.3.0              │ Apache Commons Text
+161 │ Active │  80 │ 3.10.5.Final       │ Netty
+162 │ Active │  80 │ 1.6.5.01           │ Hyperic Sigar OSGi bundle
+163 │ Active │  80 │ 1.0.9              │ mapdb
+164 │ Active │  80 │ 5.2                │ ASM
+165 │ Active │  80 │ 2.6.0              │ Objenesis
+166 │ Active │  80 │ 1.1.0.201802012106 │ org.osgi:org.osgi.util.function
+167 │ Active │  80 │ 1.1.1.201810101357 │ org.osgi:org.osgi.util.promise
+168 │ Active │  80 │ 3.22.0.GA          │ Javassist
+170 │ Active │  80 │ 2.0.1.Final        │ Bean Validation API
+171 │ Active │  80 │ 2.1                │ javax.ws.rs-api
+172 │ Active │  80 │ 2.5.0.b42          │ HK2 API module
+173 │ Active │  80 │ 2.5.0.b42          │ aopalliance version 1.0 repackaged as a module
+174 │ Active │  80 │ 2.5.0.b42          │ javax.inject:1 as OSGi bundle
+175 │ Active │  80 │ 2.5.0.b42          │ ServiceLocator Default Implementation
+176 │ Active │  80 │ 1.0.1              │ OSGi resource locator bundle - used by various API providers that rely on META-INF/services mechanism to locate providers.
+177 │ Active │  80 │ 2.5.0.b42          │ HK2 Implementation Utilities
+178 │ Active │  80 │ 2.27.0             │ jersey-container-servlet
+179 │ Active │  80 │ 2.27.0             │ jersey-container-servlet-core
+180 │ Active │  80 │ 2.27.0             │ jersey-core-client
+181 │ Active │  80 │ 2.27.0             │ jersey-core-common
+182 │ Active │  80 │ 2.27.0             │ jersey-core-server
+183 │ Active │  80 │ 2.27.0             │ jersey-inject-hk2
+184 │ Active │  80 │ 2.27.0             │ jersey-media-multipart
+185 │ Active │  80 │ 1.9.6              │ MIME streaming extension
+186 │ Active │  80 │ 2.7.0              │ onlab-misc
+187 │ Active │  80 │ 2.7.0              │ onlab-osgi
+188 │ Active │  80 │ 2.7.0              │ onlab-rest
+189 │ Active │  80 │ 2.7.0              │ onos-api
+190 │ Active │  80 │ 2.7.0              │ onos-cli
+191 │ Active │  80 │ 2.7.0              │ onos-core-common
+192 │ Active │  80 │ 2.7.0              │ onos-core-dist
+193 │ Active │  80 │ 2.7.0              │ onos-core-net
+194 │ Active │  80 │ 2.7.0              │ onos-core-persistence
+195 │ Active │  80 │ 2.7.0              │ onos-core-primitives
+196 │ Active │  80 │ 2.7.0              │ onos-core-serializers
+197 │ Active │  80 │ 2.7.0              │ onos-rest
+198 │ Active │  80 │ 2.7.0              │ onos-apps-optical-model
+199 │ Active │  80 │ 2.7.0              │ _onos-gui2-base-jar
+200 │ Active │  80 │ 4.5.1              │ Apache Apache HttpClient OSGi bundle
+201 │ Active │  80 │ 4.4.4              │ Apache Apache HttpCore OSGi bundle
+202 │ Active │  80 │ 2.27.0             │ jersey-media-sse
+203 │ Active │  80 │ 2.27               │ org.glassfish.jersey.security.oauth2-client
+204 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-api
+205 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-ctl
+206 │ Active │  80 │ 2.7.0              │ onos-providers-rest-device
+207 │ Active │  80 │ 2.7.0              │ onos-drivers-default
+208 │ Active │  80 │ 2.7.0              │ onos-protocols-openflow-api
+209 │ Active │  80 │ 3.2.1.onos         │ OpenFlowJ-Loxi
+210 │ Active │  80 │ 2.7.0              │ onos-drivers-optical
+211 │ Active │  80 │ 2.7.0              │ onos-drivers-opticalemulator-roadm
+212 │ Active │  80 │ 2.7.0              │ onos-drivers-utilities
+213 │ Active │  80 │ 1.0.0.SNAPSHOT     │ emulatorConfig-app

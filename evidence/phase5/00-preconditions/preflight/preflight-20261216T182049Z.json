@@ -1,0 +1,115 @@
+{
+  "script_version": "1.0.2",
+  "generated_utc": "2026-12-16T18:26:11.127268+00:00",
+  "overall_status": "PRELIMINARILY_SUITABLE",
+  "failures": 0,
+  "skips": 0,
+  "warnings": 0,
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "Ubuntu host",
+      "detail": "Ubuntu 24.04.5 LTS"
+    },
+    {
+      "status": "PASS",
+      "check": "Architecture",
+      "detail": "amd64"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: bash",
+      "detail": "/usr/bin/bash"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: curl",
+      "detail": "/usr/bin/curl"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: git",
+      "detail": "/usr/local/bin/git"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: python3",
+      "detail": "/usr/bin/python3"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: ip",
+      "detail": "/usr/sbin/ip"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: lsmod",
+      "detail": "/usr/sbin/lsmod"
+    },
+    {
+      "status": "PASS",
+      "check": "Host command: modprobe",
+      "detail": "/usr/sbin/modprobe"
+    },
+    {
+      "status": "PASS",
+      "check": "Docker Engine",
+      "detail": "daemon reachable"
+    },
+    {
+      "status": "PASS",
+      "check": "Docker Compose",
+      "detail": "2.40.3"
+    },
+    {
+      "status": "PASS",
+      "check": "Disposable Docker container",
+      "detail": "hello-world ran successfully"
+    },
+    {
+      "status": "PASS",
+      "check": "sudo authorization",
+      "detail": "privilege available for temporary network checks"
+    },
+    {
+      "status": "PASS",
+      "check": "Linux network namespace + veth",
+      "detail": "temporary namespace and veth pair created"
+    },
+    {
+      "status": "PASS",
+      "check": "Open vSwitch tools",
+      "detail": "ovs-vsctl (Open vSwitch) 3.3.9"
+    },
+    {
+      "status": "PASS",
+      "check": "OVS kernel module",
+      "detail": "loaded"
+    },
+    {
+      "status": "PASS",
+      "check": "OVS daemon/database",
+      "detail": "ovs-vsctl show succeeded"
+    },
+    {
+      "status": "PASS",
+      "check": "GNPy isolated install/import",
+      "detail": "gnpy==3.0.1 installed and imported in Python 3.11"
+    },
+    {
+      "status": "PASS",
+      "check": "ONOS isolated startup + REST",
+      "detail": "authenticated /onos/v1/applications responded"
+    },
+    {
+      "status": "PASS",
+      "check": "Mininet-Optical isolated source install",
+      "detail": "make depend/install and import mnoptical succeeded"
+    },
+    {
+      "status": "PASS",
+      "check": "RAM recommendation",
+      "detail": "15.6 GiB (>=8 GiB baseline)"
+    }
+  ]
+}

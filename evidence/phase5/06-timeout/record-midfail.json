@@ -1,0 +1,45 @@
+{
+  "correlation_id": "mf-06",
+  "source": "T-R1",
+  "destination": "T-R4",
+  "slot": 1,
+  "channel": 1,
+  "freq_hz": 191350000000000,
+  "route": [
+    [
+      "R1",
+      3,
+      1
+    ],
+    [
+      "R2",
+      1,
+      2
+    ],
+    [
+      "R4",
+      1,
+      3
+    ]
+  ],
+  "state": "FAILED",
+  "created_utc": "2026-12-17T00:34:34Z",
+  "updated_utc": "2026-12-17T00:34:34Z",
+  "reason": "fault injected: mid-provision failure (mode=mid_fail)",
+  "onos_sync": "PENDING",
+  "verify": {},
+  "cancel_requested": false,
+  "rollback": {
+    "remove:R4": "ok",
+    "remove:R2": "ok",
+    "remove:R1": "ok",
+    "mirror_sweep": {
+      "R1": [],
+      "R2": [],
+      "R4": []
+    },
+    "reset:T-R1": "ok",
+    "reset:T-R4": "ok",
+    "onos_state": "device registrations unaffected (inventory-level)"
+  }
+}

@@ -1,0 +1,2 @@
+$ curl -sf -u onos:rocks http://127.0.0.1:8181/onos/v1/network/configuration/devices
+[exit 0]
