@@ -1,0 +1,104 @@
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-001-20261217T023748Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": 10022.661,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-001",
+  "fault_type": "span_cut",
+  "notes": "Injection-only run (restoration_enabled=false). t_fault_detected..t_service_restored are A5 fields. Optical detection point: T-R4-monitor ch1 polling.",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "monitor ch1 during fault: {}",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "probe losses during window: {'service_up_at_start': True, 'first_loss_mono_ns': 3855841624108, 'first_loss_utc': '2026-12-17T02:37:49Z', 'last_loss_mono_ns': 3864862109076, 'last_loss_utc': '2026-12-17T02:37:58Z', 'recovery_mono_ns': 3865864285578, 'recovery_utc': '2026-12-17T02:37:59Z', 'lost_probes': 10, 'total_probes': 16, 'interruption_duration_ms': 10022.661}",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "identical",
+        "id": "PF-3",
+        "pass": true
+      },
+      {
+        "detail": "rules equal baseline: True",
+        "id": "PF-4",
+        "pass": true
+      },
+      {
+        "detail": "RC=0",
+        "id": "PF-5",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent); optical_gone=True",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3855454255994,
+      "utc": "2026-12-17T02:37:48Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3855841624108,
+      "first_loss_utc": "2026-12-17T02:37:49Z",
+      "interruption_duration_ms": 10022.661,
+      "last_loss_mono_ns": 3864862109076,
+      "last_loss_utc": "2026-12-17T02:37:58Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 3865864285578,
+      "recovery_utc": "2026-12-17T02:37:59Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Reference lightpath (slot 1, 191.35 THz). Packet path fails during the fault (dpRemove deletes the OVS flows); optical monitors go silent (no ch1 signal).",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3865459607946,
+      "utc": "2026-12-17T02:37:58Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3855441601059,
+      "utc": "2026-12-17T02:37:48Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}

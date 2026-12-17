@@ -1,0 +1,166 @@
+===P8-RUN-START-BEGIN===
+{
+  "artifact": "/lab/topology/generated/mininet-optical/reference-diamond-mn.py",
+  "image": "sdon-lab/optical-emulator:local 98a09763fdf1",
+  "sequencing": "adapter must be DOWN (bridge namespace + mn -c wipes all bridges)",
+  "slot": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  },
+  "source_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+  "topology_id": "diamond-v1",
+  "ts": {
+    "mono_ns": 3147637976168,
+    "utc": "2026-12-17T02:26:01Z"
+  }
+}
+===P8-RUN-START-END===
+===P8-CANONICAL-VERIFY-BEGIN===
+{
+  "failures": "expected-graph match",
+  "pass": true
+}
+===P8-CANONICAL-VERIFY-END===
+===P8-TYPE1-00-BASELINE-BEGIN===
+{
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "snapshot": {
+    "label": "type1 baseline",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {},
+      "R2": {},
+      "R3": {},
+      "R4": {}
+    },
+    "ts": "2026-12-17T02:26:01+0000"
+  },
+  "ts": {
+    "mono_ns": 3148150848591,
+    "utc": "2026-12-17T02:26:01Z"
+  }
+}
+===P8-TYPE1-00-BASELINE-END===
+*** R2.delete_switch_rule couldn't find switch rule for in_port: 1 and channel: 1
+*** R2.delete_switch_rule couldn't find switch rule for in_port: 2 and channel: 1
+===P8-TYPE1-01-INJECT-BEGIN===
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1], action='remove')  # remove WSS cross-connect carrying L-R2-R4 forward direction; REST-equivalent on a live emulator: GET /connect?node=R2&port1=1&port2=2&channels=1&action=remove",
+    "net['T-R1'].turn_on()  # re-propagate from the source terminal so optical monitors and the receiver observe the break (monitor values are per-propagation state)"
+  ],
+  "correlation_id": "p8-F-P8-001-20261217T022601Z",
+  "fault_id": "F-P8-001",
+  "surface": "in_process_mn",
+  "ts": {
+    "mono_ns": 3148751483554,
+    "utc": "2026-12-17T02:26:02Z"
+  }
+}
+===P8-TYPE1-01-INJECT-END===
+===P8-TYPE1-02-DURING-BEGIN===
+{
+  "monitor_gone": true,
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "snapshot": {
+    "label": "type1 during fault",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {},
+      "R2": {},
+      "R3": {},
+      "R4": {}
+    },
+    "ts": "2026-12-17T02:26:02+0000"
+  },
+  "ts": {
+    "mono_ns": 3148763911788,
+    "utc": "2026-12-17T02:26:02Z"
+  }
+}
+===P8-TYPE1-02-DURING-END===
+*** R2.install_switch_rule: [1, [1]]: 2
+*** R2.install_switch_rule: [2, [1]]: 1
+Traceback (most recent call last):
+  File "/lab/experiments/fault_inject.py", line 764, in cmd_all
+    run_type1(dr, net, insts["F-P8-001"], evs["F-P8-001"], probe_mod, hold)
+  File "/lab/experiments/fault_inject.py", line 294, in run_type1
+    ping_ok, ping_out = dr.ping_wait(net, "H-R1", "H-R4")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lab/emulation/diamond_runtime.py", line 335, in ping_wait
+    r = net[src].cmd(f"ping -c {count} -W 2 {net[dst].IP()} 2>&1; echo RC=$?")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 386, in cmd
+    self.sendCmd( *args, **kwargs )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 303, in sendCmd
+    assert self.shell and not self.waiting
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/lab/experiments/fault_inject.py", line 1164, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/lab/experiments/fault_inject.py", line 1155, in main
+    return cmd_all(args)
+           ^^^^^^^^^^^^^
+  File "/lab/experiments/fault_inject.py", line 786, in cmd_all
+    net.stop()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/net.py", line 585, in stop
+    link.stop()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/link.py", line 514, in stop
+    self.delete()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/link.py", line 507, in delete
+    self.intf1.delete()
+  File "/usr/local/lib/python3.12/dist-packages/mininet/link.py", line 208, in delete
+    self.cmd( 'ip link del ' + self.name )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/link.py", line 70, in cmd
+    return self.node.cmd( *args, **kwargs )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 386, in cmd
+    self.sendCmd( *args, **kwargs )
+  File "/usr/local/lib/python3.12/dist-packages/mininet/node.py", line 303, in sendCmd
+    assert self.shell and not self.waiting
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+HARNESS_EXIT=1

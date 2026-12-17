@@ -1,0 +1,12 @@
+[PASS-NEGATIVE] invalid protocol instance correctly REJECTED (7 violations):
+       invalid protocol instance: missing required field 'hold_duration_s'
+       invalid protocol instance.fault_id: 'NOT-A-VALID-ID' does not match pattern '^F-P8-[0-9]{3}$'
+       invalid protocol instance.fault_type: 'fiber_cut_whatever' not in enum ['span_cut', 'edfa_impairment', 'node_unavailable', 'control_channel_interruption']
+       invalid protocol instance.target_resource.id: expected type string, got int
+       invalid protocol instance.trigger: kind=scheduled requires scheduled_utc
+       invalid protocol instance.restoration_enabled: expected type boolean, got str
+       invalid protocol instance.announcement_mode: 'sometimes' not in enum ['hidden_from_routing', 'announced_immediately']
+[PASS-NEGATIVE] invalid measurement record correctly REJECTED (2 violations):
+       invalid measurement record.timestamps.t_fault_injected.mono_ns: expected type integer, got str
+       invalid measurement record.timestamps.t_fault_injected.utc: '2026-12-17 02:00' does not match pattern '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+NEG_EXIT=0

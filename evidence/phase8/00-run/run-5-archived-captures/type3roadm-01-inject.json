@@ -1,0 +1,11 @@
+{
+  "commands_executed": [
+    "net['R2'].reset()  # ROADM reset = dpReset + phyReset (SwitchBase.reset); same code path as REST GET /reset?node=R2 on a live emulator",
+    "net['T-R1'].turn_on()  # re-propagate so monitors/receiver observe the loss"
+  ],
+  "correlation_id": "p8-F-P8-003-20261217T023330Z",
+  "ts": {
+    "mono_ns": 3597642733402,
+    "utc": "2026-12-17T02:33:31Z"
+  }
+}

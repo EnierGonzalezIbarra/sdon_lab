@@ -1,0 +1,17 @@
+{
+  "commands_executed": [
+    "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain)  # restore the LIVE-read original gain (A2: restore-to-original is what makes the signal return to baseline)",
+    "net['T-R1'].turn_on()"
+  ],
+  "gain_after_db": 16.0,
+  "monitor": {},
+  "ping": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 12.0dB> -> <R1-R2-A-R1-R2 16.0dB>",
+  "ts": {
+    "mono_ns": 3364241333363,
+    "utc": "2026-12-17T02:29:37Z"
+  }
+}

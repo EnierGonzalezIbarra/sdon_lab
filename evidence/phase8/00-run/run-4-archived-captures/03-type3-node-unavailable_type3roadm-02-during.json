@@ -1,0 +1,34 @@
+{
+  "monitor_gone": true,
+  "note": "R4 rules also {} \u2014 CASCADE ARTIFACT: Link.reset() resets the downstream node (pin behavior; verified live on the adapter stack too). Recovery reinstalls both.",
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "snapshot": {
+    "label": "type3 during fault (R2 reset)",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {},
+      "R2": {},
+      "R3": {},
+      "R4": {}
+    },
+    "ts": "2026-12-17T02:30:04+0000"
+  },
+  "ts": {
+    "mono_ns": 3391144285636,
+    "utc": "2026-12-17T02:30:04Z"
+  }
+}

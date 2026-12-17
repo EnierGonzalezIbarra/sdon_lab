@@ -1,0 +1,13 @@
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1], action='remove')  # remove WSS cross-connect carrying L-R2-R4 forward direction; REST-equivalent on a live emulator: GET /connect?node=R2&port1=1&port2=2&channels=1&action=remove",
+    "net['T-R1'].turn_on()  # re-propagate from the source terminal so optical monitors and the receiver observe the break (monitor values are per-propagation state)"
+  ],
+  "correlation_id": "p8-F-P8-001-20261217T023748Z",
+  "fault_id": "F-P8-001",
+  "surface": "in_process_mn",
+  "ts": {
+    "mono_ns": 3855441601059,
+    "utc": "2026-12-17T02:37:48Z"
+  }
+}
