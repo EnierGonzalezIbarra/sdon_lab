@@ -127,6 +127,15 @@ CREATE TABLE IF NOT EXISTS qot_evaluations (
     created_utc         TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_qot_request ON qot_evaluations(request_id);
+
+CREATE TABLE IF NOT EXISTS failed_resources (
+    resource_id         TEXT NOT NULL,
+    fault_id            TEXT NOT NULL,
+    marked_utc          TEXT NOT NULL,
+    cleared_utc         TEXT,
+    reason              TEXT,
+    PRIMARY KEY (resource_id, fault_id)
+);
 """
 
 
@@ -412,6 +421,23 @@ class Store:
     def activate_reservation(self, request_id: str) -> int:
         return self.set_reservation_state(request_id, RES_ACTIVE)
 
+    def release_reservation_links(self, request_id: str, links: list[str]) -> int:
+        """Release only the named links' reservations for a request (Phase 8b:
+        restoration keeps ONE request owning the spectrum — the dead canonical
+        links are released per-link while the live alternate reservation stays,
+        so the Phase 7 release machinery needs no recovery-request knowledge)."""
+        if not links:
+            return 0
+        now = _now_utc()
+        marks = ",".join("?" * len(links))
+        cur = self._conn().execute(
+            f"UPDATE reservations SET state=?, updated_utc=? "
+            f"WHERE request_id=? AND link_id IN ({marks}) AND state IN (?,?,?)",
+            (RES_RELEASED, now, request_id, *links, *_LIVE_STATES),
+        )
+        self._conn().commit()
+        return cur.rowcount
+
     def list_live_reservations(self) -> list[dict]:
         rows = (
             self._conn()
@@ -433,6 +459,49 @@ class Store:
             if row:
                 return False
         return True
+
+    # -- failed resources (Phase 8b, TASK-A5-002) ----------------------------- #
+    # A resource (fibre link id) marked failed is excluded from candidate
+    # recomputation until cleared. Additive table; Phase 7 flows never touch
+    # it (an empty table = no exclusions, identical behaviour).
+
+    def mark_resource_failed(
+        self, resource_id: str, fault_id: str, reason: str = ""
+    ) -> None:
+        conn = self._conn()
+        conn.execute(
+            "INSERT INTO failed_resources(resource_id, fault_id, marked_utc, reason)"
+            " VALUES (?,?,?,?)"
+            " ON CONFLICT(resource_id, fault_id) DO UPDATE SET"
+            " cleared_utc=NULL, reason=excluded.reason",
+            (resource_id, fault_id, _now_utc(), reason),
+        )
+        conn.commit()
+
+    def list_failed_resources(self, include_cleared: bool = False) -> list[dict]:
+        q = "SELECT * FROM failed_resources"
+        if not include_cleared:
+            q += " WHERE cleared_utc IS NULL"
+        return [dict(r) for r in self._conn().execute(q + " ORDER BY marked_utc")]
+
+    def clear_resource_failed(
+        self, resource_id: str, fault_id: Optional[str] = None
+    ) -> int:
+        conn = self._conn()
+        if fault_id is None:
+            cur = conn.execute(
+                "UPDATE failed_resources SET cleared_utc=? WHERE resource_id=?"
+                " AND cleared_utc IS NULL",
+                (_now_utc(), resource_id),
+            )
+        else:
+            cur = conn.execute(
+                "UPDATE failed_resources SET cleared_utc=? WHERE resource_id=? AND fault_id=?"
+                " AND cleared_utc IS NULL",
+                (_now_utc(), resource_id, fault_id),
+            )
+        conn.commit()
+        return cur.rowcount
 
     # -- services (active end-to-end services) ------------------------------- #
 

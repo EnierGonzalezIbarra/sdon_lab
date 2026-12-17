@@ -68,7 +68,9 @@ ALL_STATES = {
 
 # Legal edges. Blocked/recovery edges are deliberate; the happy path is the
 # RECEIVED..ACTIVE chain. PROVISION_FAILED and DEGRADED are non-terminal (they
-# route into RELEASING / RESTORING); RELEASED/RESTORED/BLOCKED_* are terminal.
+# route into RELEASING / RESTORING); RESTORED routes into RELEASING only (a
+# restored service is released like any other — Phase 8b); RELEASED and
+# BLOCKED_* are terminal.
 LEGAL_TRANSITIONS: dict[str, set[str]] = {
     RECEIVED: {VALIDATED, BLOCKED_INVALID},
     VALIDATED: {CANDIDATES_COMPUTED, BLOCKED_NO_ROUTE},
@@ -88,7 +90,10 @@ LEGAL_TRANSITIONS: dict[str, set[str]] = {
     RESTORE_FAILED: {RELEASING},
     RELEASING: {RELEASED},
     RELEASED: set(),
-    RESTORED: set(),
+    # RESTORED is non-terminal ONLY for release (Phase 8b, TASK-A5-002): a
+    # restored service holds its alternate-path spectrum until released; no
+    # other edge out (no re-provisioning — the no-preemption ruling).
+    RESTORED: {RELEASING},
     BLOCKED_INVALID: set(),
     BLOCKED_NO_ROUTE: set(),
     BLOCKED_QOT: set(),

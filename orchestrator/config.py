@@ -197,9 +197,14 @@ EXPECTED_MODEL_SHA256 = (
 # paths whose sequence matches an adapter route are provisionable.              #
 # --------------------------------------------------------------------------- #
 # (source_terminal, destination_terminal) -> ROADM node sequence (in order).
-ADAPTER_ROUTES: dict[tuple[str, str], list[str]] = {
+ADAPTER_ROUTES: dict[tuple, list[str]] = {
     ("T-R1", "T-R4"): ["R1", "R2", "R4"],
     ("T-R4", "T-R1"): ["R4", "R2", "R1"],
+    # Phase 8b failover alternates (TASK-A5-002): mirror the adapter's
+    # ROUTES route-variant keys (adapters/onos/lab_adapter.py + README
+    # amendment). 3-tuple key = (source, destination, variant).
+    ("T-R1", "T-R4", "via-r3"): ["R1", "R3", "R4"],
+    ("T-R4", "T-R1", "via-r3"): ["R4", "R3", "R1"],
 }
 
 # --------------------------------------------------------------------------- #

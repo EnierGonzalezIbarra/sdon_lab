@@ -51,14 +51,20 @@ class AdapterClient:
     # -- low-level HTTP ------------------------------------------------------ #
 
     def _request(
-        self, method: str, path: str, body: Optional[dict] = None
+        self,
+        method: str,
+        path: str,
+        body: Optional[dict] = None,
+        timeout: Optional[float] = None,
     ) -> tuple[int, dict]:
         url = self.base_url + path
         data = json.dumps(body).encode() if body is not None else None
         headers = {"Content-Type": "application/json"} if data is not None else {}
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with urllib.request.urlopen(
+                req, timeout=timeout if timeout is not None else self.timeout
+            ) as resp:
                 payload = json.loads(resp.read().decode() or "{}")
                 return resp.status, payload
         except urllib.error.HTTPError as e:
@@ -99,20 +105,53 @@ class AdapterClient:
     # -- path lifecycle ------------------------------------------------------ #
 
     def submit_path(
-        self, cid: str, source: str, destination: str, slot: int
+        self,
+        cid: str,
+        source: str,
+        destination: str,
+        slot: int,
+        route: Optional[str] = None,
     ) -> tuple[int, dict]:
         """POST /paths. Returns (http_status, payload): 202 accepted, 200
-        duplicate, 409 cid-conflict, 400 invalid (validated at the boundary)."""
-        return self._request(
-            "POST",
-            "/paths",
-            {
-                "correlation_id": cid,
-                "source": source,
-                "destination": destination,
-                "slot": slot,
-            },
+        duplicate, 409 cid-conflict, 400 invalid (validated at the boundary).
+
+        ``route`` (Phase 8b): optional route-variant suffix ("via-r3");
+        omitted = canonical route (Phase 7 payload unchanged)."""
+        body = {
+            "correlation_id": cid,
+            "source": source,
+            "destination": destination,
+            "slot": slot,
+        }
+        if route:
+            body["route"] = route
+        return self._request("POST", "/paths", body)
+
+    def probe(
+        self,
+        count: int = 40,
+        interval_s: float = 0.5,
+        src_host: str = "H-R1",
+        dst_ip: str = "10.0.0.4",
+        timeout_s: float = 1.0,
+        loss_threshold: int = 3,
+    ) -> dict:
+        """POST /api/v1/probe (Phase 8b experiment surface). The probe blocks
+        for ~count*interval_s; the HTTP timeout is derived from the window."""
+        body = {
+            "count": count,
+            "interval_s": interval_s,
+            "src_host": src_host,
+            "dst_ip": dst_ip,
+            "timeout_s": timeout_s,
+            "loss_threshold": loss_threshold,
+        }
+        code, payload = self._request(
+            "POST", "/probe", body, timeout=count * interval_s + 30.0
         )
+        if code != 200:
+            raise AdapterError(f"probe -> HTTP {code}: {payload}")
+        return payload
 
     def get_path(self, cid: str) -> Optional[dict]:
         code, payload = self._request("GET", f"/paths/{cid}")
