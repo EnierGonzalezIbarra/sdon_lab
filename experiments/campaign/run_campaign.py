@@ -931,6 +931,11 @@ def run_sweep_executor(
         "compose",
         "run",
         "--rm",
+        # qot/ is baked at /app (WORKDIR) in the pinned image; a script-path
+        # python puts /campaign (not WORKDIR) on sys.path — point at the
+        # image's OWN qot/ (identity chain preserved; no mount/version drift).
+        "-e",
+        "PYTHONPATH=/app",
         "-v",
         f"{CAMPAIGN_DIR}:/campaign:ro",
         "-v",

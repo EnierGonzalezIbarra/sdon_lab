@@ -25,9 +25,14 @@ run_one() {
 }
 
 # --- E0: baseline & repeatability (3 reps; seed 1 = A7-reproduction target)
-for s in 1 2 3; do
-  run_one "E0 seed=$s" --catalog EXP-P10-000 --seed "$s"
-done
+# Resumable: sealed E0 dirs from the first pass (14:01Z, all PASS) are the
+# official set; the marker skips re-running them (console log has the record).
+if [ ! -f "$LOGDIR/.e0-done" ]; then
+  for s in 1 2 3; do
+    run_one "E0 seed=$s" --catalog EXP-P10-000 --seed "$s"
+  done
+  touch "$LOGDIR/.e0-done"
+fi
 
 # --- E1: impairment-aware routing (layers a/b1/b2/d)
 run_one "E1" --catalog EXP-P10-001 --seed 1
