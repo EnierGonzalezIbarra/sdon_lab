@@ -29,21 +29,45 @@ wait_healthy() {  # $1 = max seconds; the 5 compose services Up+healthy
   return 1
 }
 
+stack_running() {  # all 5 compose service containers running (any health)
+  local n
+  n=$(docker ps --format '{{.Names}}' \
+      | grep -cE "^sdon-lab-(onos|optical-emulator|gnpy|prometheus|grafana)" || true)
+  [ "$n" -ge 5 ]
+}
+
+onos_healthy() {  # the real gate: authenticated REST answers
+  curl -fsS -m 5 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications >/dev/null 2>&1
+}
+
+recover_reset_up() {  # documented recovery (labctl DIAG): fresh ONOS volume
+  log "recovery: labctl reset + up (killed containers corrupt the karaf/atomix volume; a plain restart does NOT fix — verified 2x)"
+  ./scripts/labctl reset >>"$LOG" 2>&1
+  docker rm sdon-lab-adapter >/dev/null 2>&1 || true
+  ./scripts/labctl up >>"$LOG" 2>&1 || true  # wait_healthy below is the gate
+  wait_healthy 300 || { log "HALT: stack unhealthy after reset+up"; exit 1; }
+}
+
 preamble() {
   log "== boot recovery preamble =="
   bash scripts/host/load-ovs-kernel-modules.sh >>"$LOG" 2>&1 \
     || { log "HALT: OVS kernel module load failed"; exit 1; }
-  ./scripts/labctl doctor >>"$LOG" 2>&1 \
-    || { log "HALT: labctl doctor failed — host not qualified this window"; exit 1; }
-  # up failure OR unhealthy-after-up -> documented recovery (labctl DIAG):
-  # reset (fresh ONOS karaf/atomix volume — killed containers corrupt it;
-  # restart does NOT fix, verified twice) then up again.
-  if ! ./scripts/labctl up >>"$LOG" 2>&1 || ! wait_healthy 60; then
-    log "stack unhealthy after up (known post-restart signature: corrupted ONOS volume state) — recovery: reset + up"
-    ./scripts/labctl reset >>"$LOG" 2>&1
-    docker rm sdon-lab-adapter >/dev/null 2>&1 || true
-    ./scripts/labctl up >>"$LOG" 2>&1 || { log "HALT: recovery up failed"; exit 1; }
-    wait_healthy 300 || { log "HALT: stack still unhealthy after reset+up"; exit 1; }
+  if stack_running && onos_healthy; then
+    # Warm start: doctor's port-free checks are the COLD-start gate (they fail
+    # against the lab's own running stack by design); this boot's qualification
+    # evidence is already in this log.
+    log "warm start: stack up, ONOS responsive — cold-start doctor + up skipped"
+  elif stack_running; then
+    # Containers present but ONOS dead (post-kill volume corruption). Skip the
+    # doomed `up` (~9 min healthcheck exhaustion) and go straight to recovery.
+    log "stack present but ONOS unresponsive — known post-kill volume corruption"
+    recover_reset_up
+  else
+    # Cold start (machine rebooted: containers exited/gone, ports free).
+    ./scripts/labctl doctor >>"$LOG" 2>&1 \
+      || { log "HALT: labctl doctor failed — host not qualified this window"; exit 1; }
+    ./scripts/labctl up >>"$LOG" 2>&1 || true  # wait_healthy below is the gate
+    wait_healthy 300 || recover_reset_up
   fi
   ./scripts/labctl adapter up >>"$LOG" 2>&1 \
     || log "WARN: adapter up failed — run preconditions will catch it"
