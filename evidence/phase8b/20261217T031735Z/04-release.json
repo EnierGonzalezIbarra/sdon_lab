@@ -1,0 +1,10 @@
+{
+  "request_id": "p8b-happy-20261217T031735Z",
+  "actions": [
+    {
+      "step": "cancel",
+      "ok": true,
+      "code": 200
+    }
+  ]
+}

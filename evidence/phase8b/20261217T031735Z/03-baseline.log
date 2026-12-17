@@ -1,0 +1,1 @@
+BASELINE PASS: service ACTIVE (cid=p8b-happy-20261217T031735Z, route=['R1', 'R2', 'R4'], slot=1, mode=sdon-lab-trx/QPSK-32GBd); probe up_at_start=True lost=0/10

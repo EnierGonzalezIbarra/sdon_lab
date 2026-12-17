@@ -1,0 +1,2 @@
+$ bash orchestrator/tests/phase7_suite.sh
+[exit 0]

@@ -63,6 +63,8 @@ no auth — lab-only surface, same trust level as the emulator REST).
 - `source`/`destination`: terminal names from the inventory (route table below).
 - `slot`: 1-based index into the inventory's `allowed_center_frequencies_hz`
   (slot 1 = 191.35 THz, 50 GHz grid; `freq_hz` is echoed in the record).
+- `route` (optional, Phase 8b): route-variant suffix, e.g. `"via-r3"` selects
+  the R3 alternate direction. Omitted = canonical route (backward compatible).
 
 Responses: `202 {"correlation_id","state":"PENDING"}` (accepted, async);
 `200 {"duplicate": true, "record": {...}}` (idempotent re-submission — same
@@ -126,6 +128,26 @@ Failure events always carry `reason` + UTC timestamp (`PATH_FAILED`,
 `ROLLBACK_DONE` with per-step results, `ONOS_SYNC_FAILED`, ...). **This file is the
 ledger source for A5** — `correlation_id` is the ledger key.
 
+### `POST /probe` — dataplane probe (Phase 8b amendment, experiment surface)
+
+```json
+{"count": 40, "interval_s": 0.5, "src_host": "H-R1", "dst_ip": "10.0.0.4"}
+```
+
+Runs A6's `probe-icmp-echo-v1` (`experiments/interruption_probe.py`, which the
+phase8b launcher docker-cp's into the adapter container at `/opt`) across the
+in-net probe hosts of the phase8b topology artifact
+(`orchestrator/experiments/diamond-hosts-mn.py` — canonical diamond + H-R1/H-R4).
+Returns `probe_net`'s full result `{definition, params, measurements,
+per_probe}`; `measurements` already applies A6's `summarize()` semantics
+(first qualifying loss episode ≥ `loss_threshold`; interruption = recovery −
+first_loss, mono_ns). The request blocks for ~`count × interval_s` seconds.
+
+Not part of the Phase 7 northbound contract: a plain `labctl adapter up`
+deployment never calls it (and returns `503` if the probe module is absent).
+Added solely for G8 failover verification ("never RESTORED without emulator +
+probe verification").
+
 ### `POST /faults` — TEST-ONLY fault injection (robustness suite)
 
 `{"mode": "none|sb_down|timeout|mid_fail"}` — rewires `EmulatorClient` to REAL
@@ -148,14 +170,29 @@ rules) to prove rollback of partials. Never use outside tests.
 
 ## Route table (current limitation, documented)
 
-| source | destination | ROADM route (in→out ports) |
-|---|---|---|
-| T-R1 | T-R4 | R1(3→1), R2(1→2), R4(1→3) |
-| T-R4 | T-R1 | R4(3→1), R2(2→1), R1(1→3) |
+| source | destination | route variant | ROADM route (in→out ports) |
+|---|---|---|---|
+| T-R1 | T-R4 | *(canonical)* | R1(3→1), R2(1→2), R4(1→3) |
+| T-R4 | T-R1 | *(canonical)* | R4(3→1), R2(2→1), R1(1→3) |
+| T-R1 | T-R4 | `via-r3` | R1(3→2), R3(1→2), R4(2→3) |
+| T-R4 | T-R1 | `via-r3` | R4(3→2), R3(2→1), R1(2→3) |
 
 Other pairs fail cleanly (`400`, no state created). Multi-route/multi-lightpath is a
 later phase: the mirror-rule sweep is only proven safe for a single lightpath
 (brief risks; ADR-001 Amendment A3).
+
+### Amendment (Phase 8b, TASK-A5-002 / G8 failover)
+
+The `via-r3` variants are the R3 alternate directions (spans L-R1-R3 +
+L-R3-R4). They exist solely so the restoration sequence can re-route an
+ACTIVE service when a span on the canonical path (L-R2-R4 for the reference
+service) is cut. Selection is the optional `route` field on `POST /paths`
+(`"route": "via-r3"`); omitted = canonical, so Phase 7 callers are
+unchanged. The record echoes `route_variant`. Single-lightpath serialization
+and the mirror-sweep semantics are unchanged — failover *replaces* the
+canonical path (release old, provision alternate, serialized), it never runs
+two lightpaths at once. Port numbers verified against
+`topology/generated/onos/reference-diamond-inventory.json`.
 
 ## Upstream-bug workarounds (encoded, not rediscovered — evidence/phase4/COMMANDS.md §7)
 
@@ -193,7 +230,8 @@ later phase: the mirror-rule sweep is only proven safe for a single lightpath
 ## Known limitations
 
 - Single lightpath at a time (serialized provisioning; mirror-sweep safety).
-- Route table has the two canonical T-R1↔T-R4 directions only.
+- Route table has the two canonical T-R1↔T-R4 directions plus the Phase 8b
+  `via-r3` failover alternates (see amendment above).
 - Fault injection rewires the client (real network failures), not the server.
 - Adapter restart loses in-memory path records (events file is the audit trail);
   ONOS device registrations survive (volume) — after an adapter restart,
