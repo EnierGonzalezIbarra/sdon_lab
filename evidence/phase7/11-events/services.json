@@ -1,0 +1,50 @@
+[
+  {
+    "request_id": "it-happy-85ac6f53",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "it-happy-85ac6f53",
+    "state": "released",
+    "provisioned_utc": "2026-12-17T01:15:02Z",
+    "released_utc": "2026-12-17T01:15:02Z"
+  },
+  {
+    "request_id": "it-raceA-444f3c19",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "it-raceA-444f3c19",
+    "state": "released",
+    "provisioned_utc": "2026-12-17T01:15:03Z",
+    "released_utc": "2026-12-17T01:15:03Z"
+  },
+  {
+    "request_id": "it-ghost-264a0892",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+    "state": "released",
+    "provisioned_utc": "2026-12-17T01:15:07Z",
+    "released_utc": "2026-12-17T01:15:07Z"
+  },
+  {
+    "request_id": "cli-09-20261217011508",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "cli-09-20261217011508",
+    "state": "released",
+    "provisioned_utc": "2026-12-17T01:15:09Z",
+    "released_utc": "2026-12-17T01:15:09Z"
+  }
+]

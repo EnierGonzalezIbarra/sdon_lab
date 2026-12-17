@@ -1,0 +1,2 @@
+$ ./scripts/labctl orchestrate submit --request-id cli-09-20261217011508 --source T-R1 --destination T-R4
+[exit 0]

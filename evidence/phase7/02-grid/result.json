@@ -1,0 +1,29 @@
+{
+  "request_id": "it-grid-d5c8515f",
+  "final_state": "BLOCKED_INVALID",
+  "reason": "center_frequency_hz 193100000000000.0 is off the fixed grid (8 x 50000000000 Hz, 191350000000000-191700000000000 Hz)",
+  "events": [
+    {
+      "id": 1,
+      "run_id": "run-20261217011500-7d18f5ac",
+      "request_id": "it-grid-d5c8515f",
+      "previous_state": null,
+      "new_state": "RECEIVED",
+      "reason": "request received",
+      "utc_timestamp": "2026-12-17T01:15:00Z",
+      "monotonic_timestamp": 6163.948599134,
+      "correlation_id": "it-grid-d5c8515f"
+    },
+    {
+      "id": 2,
+      "run_id": "run-20261217011500-7d18f5ac",
+      "request_id": "it-grid-d5c8515f",
+      "previous_state": "RECEIVED",
+      "new_state": "BLOCKED_INVALID",
+      "reason": "center_frequency_hz 193100000000000.0 is off the fixed grid (8 x 50000000000 Hz, 191350000000000-191700000000000 Hz)",
+      "utc_timestamp": "2026-12-17T01:15:00Z",
+      "monotonic_timestamp": 6163.952855017,
+      "correlation_id": "it-grid-d5c8515f"
+    }
+  ]
+}

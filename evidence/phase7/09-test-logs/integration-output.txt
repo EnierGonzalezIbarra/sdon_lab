@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspaces/sdon_lab-wt/phase7-a5
+collecting ... collected 8 items
+
+orchestrator/tests/test_integration.py::test_grid_enforcement_offgrid PASSED [ 12%]
+orchestrator/tests/test_integration.py::test_qot_infeasible_declared_policy PASSED [ 25%]
+orchestrator/tests/test_integration.py::test_happy_path_active_and_cleared PASSED [ 37%]
+orchestrator/tests/test_integration.py::test_contention_single_winner PASSED [ 50%]
+orchestrator/tests/test_integration.py::test_rollback_mid_fail PASSED    [ 62%]
+orchestrator/tests/test_integration.py::test_reconcile_ghost_restore PASSED [ 75%]
+orchestrator/tests/test_integration.py::test_reconcile_orphan PASSED     [ 87%]
+orchestrator/tests/test_integration.py::test_reconcile_coherent_noop PASSED [100%]
+
+============================== 8 passed in 7.81s ===============================
