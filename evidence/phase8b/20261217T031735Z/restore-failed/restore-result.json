@@ -1,0 +1,67 @@
+{
+  "ok": false,
+  "outcome": "restore_failed",
+  "reason": "no candidate path remains after excluding ['L-R1-R3', 'L-R2-R4', 'L-R3-R4'] (excluded: [{'roadms': ['R1', 'R2', 'R4'], 'links': ['L-R1-R2', 'L-R2-R4']}, {'roadms': ['R1', 'R3', 'R4'], 'links': ['L-R1-R3', 'L-R3-R4']}, {'roadms': ['R1', 'R2', 'R3', 'R4'], 'links': ['L-R1-R2', 'L-R2-R3', 'L-R3-R4']}])",
+  "timestamps": {
+    "t_fault_injected": {
+      "mono_ns": 6321159568133,
+      "utc": "2026-12-17T03:18:54Z"
+    },
+    "t_fault_detected": {
+      "mono_ns": 6321662078845,
+      "utc": "2026-12-17T03:18:55Z"
+    },
+    "t_recompute_started": {
+      "mono_ns": 6321705206237,
+      "utc": "2026-12-17T03:18:55Z"
+    },
+    "t_recompute_finished": {
+      "mono_ns": 6321705356928,
+      "utc": "2026-12-17T03:18:55Z"
+    },
+    "t_provision_started": null,
+    "t_service_restored": null,
+    "t_fault_cleared": null
+  },
+  "new_cid": null,
+  "candidate": null,
+  "qot_feasible": null,
+  "qot_reasons": [],
+  "excluded_candidates": [
+    {
+      "roadms": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "links": [
+        "L-R1-R2",
+        "L-R2-R4"
+      ]
+    },
+    {
+      "roadms": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "links": [
+        "L-R1-R3",
+        "L-R3-R4"
+      ]
+    },
+    {
+      "roadms": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "links": [
+        "L-R1-R2",
+        "L-R2-R3",
+        "L-R3-R4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "request_id": "p8b-rf-20261217T031425Z",
+  "run_id": "run-20261217031538-b4aced47",
+  "final_state": "ACTIVE",
+  "reason": "active",
+  "selected": {
+    "roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "mode": "sdon-lab-trx/QPSK-32GBd"
+  }
+}

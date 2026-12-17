@@ -1,0 +1,114 @@
+[
+  {
+    "ts_utc": "2026-12-17T03:17:56Z",
+    "correlation_id": "-",
+    "event": "ADAPTER_START",
+    "state": "INFO",
+    "reason": "topology up; REST http://127.0.0.1:8080; northbound 127.0.0.1:8090"
+  },
+  {
+    "ts_utc": "2026-12-17T03:17:56Z",
+    "correlation_id": "-",
+    "event": "DEVICE_CONFIGS_PUSHED",
+    "state": "INFO",
+    "reason": "{\"pushed\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"errors\": []}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:00Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "PATH_ACCEPTED",
+    "state": "PENDING",
+    "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:00Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "PATH_PROVISIONING",
+    "state": "PROVISIONING",
+    "reason": ""
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:00Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "ONOS_SYNC_OK",
+    "state": "PROVISIONING",
+    "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:00Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "PATH_PROVISIONED",
+    "state": "PROVISIONED",
+    "reason": "emulator + ONOS state verified"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:06Z",
+    "correlation_id": "-",
+    "event": "PROBE_DONE",
+    "state": "INFO",
+    "reason": "{\"service_up_at_start\": true, \"first_loss_mono_ns\": null, \"first_loss_utc\": null, \"last_loss_mono_ns\": null, \"last_loss_utc\": null, \"recovery_mono_ns\": null, \"recovery_utc\": null, \"lost_probes\": 0, \"total_probes\": 10, \"interruption_duration_ms\": null}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:07Z",
+    "correlation_id": "-",
+    "event": "PROBE_DONE",
+    "state": "INFO",
+    "reason": "{\"service_up_at_start\": true, \"first_loss_mono_ns\": null, \"first_loss_utc\": null, \"last_loss_mono_ns\": null, \"last_loss_utc\": null, \"recovery_mono_ns\": null, \"recovery_utc\": null, \"lost_probes\": 0, \"total_probes\": 5, \"interruption_duration_ms\": null}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "PATH_FAILED",
+    "state": "FAILED",
+    "reason": "cancelled by request"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "ROLLBACK_DONE",
+    "state": "FAILED",
+    "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[1, 1], [3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z",
+    "event": "PATH_CANCELLED",
+    "state": "CANCELLED",
+    "reason": "released (emulator); state is adapter-side"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z-rst-430f228a",
+    "event": "PATH_ACCEPTED",
+    "state": "PENDING",
+    "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z-rst-430f228a",
+    "event": "PATH_PROVISIONING",
+    "state": "PROVISIONING",
+    "reason": ""
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z-rst-430f228a",
+    "event": "ONOS_SYNC_OK",
+    "state": "PROVISIONING",
+    "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:10Z",
+    "correlation_id": "p8b-happy-20261217T031735Z-rst-430f228a",
+    "event": "PATH_PROVISIONED",
+    "state": "PROVISIONED",
+    "reason": "emulator + ONOS state verified"
+  },
+  {
+    "ts_utc": "2026-12-17T03:18:47Z",
+    "correlation_id": "-",
+    "event": "PROBE_DONE",
+    "state": "INFO",
+    "reason": "{\"service_up_at_start\": true, \"first_loss_mono_ns\": 6276429103536, \"first_loss_utc\": \"2026-12-17T03:18:09Z\", \"last_loss_mono_ns\": 6277041690545, \"last_loss_utc\": \"2026-12-17T03:18:10Z\", \"recovery_mono_ns\": 6277143584118, \"recovery_utc\": \"2026-12-17T03:18:10Z\", \"lost_probes\": 7, \"total_probes\": 400, \"interruption_duration_ms\": 714.481}"
+  }
+]

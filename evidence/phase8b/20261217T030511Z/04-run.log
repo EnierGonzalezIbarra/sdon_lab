@@ -1,0 +1,7 @@
+RUN: service p8b-happy-20261217T030511Z cid=p8b-happy-20261217T030511Z slot=1 mode=sdon-lab-trx/QPSK-32GBd
+RUN: fault injected at 2026-12-17T03:05:45Z
+RUN: fault detected at 2026-12-17T03:05:46Z
+RUN: restore outcome=awaiting_probe: alternate ['R1', 'R3', 'R4'] (via-r3) provisioned + emulator verified; awaiting probe recovery edge
+RUN: validator PASS
+RUN: no-preemption FAIL: service=released request=RELEASED adapter cid=p8b-happy-20261217T030511Z state=CANCELLED variant=''
+RUN FAIL: outcome=restore_failed detection=500.47 ms interruption=None ms total=None ms

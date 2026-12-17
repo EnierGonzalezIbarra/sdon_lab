@@ -129,7 +129,9 @@ def cmd_release(args) -> int:
     store.release_service(args.request_id)
     if req is not None:
         frm = req["state"]
-        if frm in ("ACTIVE", "DEGRADED"):
+        # RESTORED is releasable (Phase 8b: a restored service holds its
+        # alternate-path spectrum until released — no other edge out).
+        if frm in ("ACTIVE", "DEGRADED", "RESTORED"):
             transition(
                 store, run_id, args.request_id, "RELEASING", "manual release", cid
             )

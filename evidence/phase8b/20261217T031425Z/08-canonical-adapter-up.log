@@ -1,0 +1,2 @@
+[2026-12-17T03:16:00Z] adapter: healthy after ~10s
+[2026-12-17T03:16:00Z] adapter: up (northbound http://127.0.0.1:8090/api/v1, emulator REST http://127.0.0.1:8080, events /workspaces/sdon_lab-wt/phase7-a5/runtime/emulator/events.jsonl)

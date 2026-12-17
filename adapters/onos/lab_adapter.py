@@ -23,6 +23,10 @@ NORTHBOUND (the "documented controller interface" G5 tests; loopback-only):
                                   -> 202 {correlation_id, state} (async)
   GET    /api/v1/paths/<cid>      -> full path record (state machine)
   DELETE /api/v1/paths/<cid>      -> cancel (release + CANCELLED)
+  POST   /api/v1/probe            -> Phase 8b experiment surface: A6
+                                     probe-icmp-echo-v1 over the in-net probe
+                                     hosts (README amendment; not part of the
+                                     Phase 7 contract)
   GET    /api/v1/state            -> full dump (paths + emulator + ONOS views)
   GET    /api/v1/events?limit=N   -> audit events (JSON lines)
   POST   /api/v1/faults           {"mode":"none|sb_down|timeout|mid_fail"} TEST-ONLY
@@ -107,9 +111,12 @@ FAULT_REFUSED = "http://127.0.0.1:9"  # port 9 (discard), nothing listens
 # ------------------------------------------------------------- route table ---
 # Canonical diamond routes (port numbers from the committed inventory; A2's
 # Phase 4 lightpath pattern). Terminal tx/rx: ethPort=1, wdmPort=2 (inventory
-# terminal wdm_port). Only these two directions exist; anything else fails
-# cleanly with a no-route event (multi-route planning is a later phase — the
-# mirror-rule sweep is only proven safe for a single lightpath, brief risks).
+# terminal wdm_port). Phase 8b (TASK-A5-002, G8 failover): the R3 alternate
+# direction is ADDED — it exists so the restoration sequence can re-route an
+# ACTIVE service when a span on the canonical path is cut. Single-lightpath
+# semantics are unchanged: at most one provisioned path at a time, and the
+# mirror-sweep after any release/cancel is proven for ONE lightpath only
+# (brief risks; the orchestrator serializes all adapter operations).
 TERM_ETH, TERM_WDM = 1, 2
 ROUTES = {
     ("T-R1", "T-R4"): {
@@ -117,6 +124,14 @@ ROUTES = {
     },
     ("T-R4", "T-R1"): {
         "roadms": [("R4", 3, 1), ("R2", 2, 1), ("R1", 1, 3)],
+    },
+    # Phase 8b failover alternate (forward direction shown; the reverse
+    # direction is its exact mirror). Spans: L-R1-R3 -> L-R3-R4.
+    ("T-R1", "T-R4", "via-r3"): {
+        "roadms": [("R1", 3, 2), ("R3", 1, 2), ("R4", 2, 3)],
+    },
+    ("T-R4", "T-R1", "via-r3"): {
+        "roadms": [("R4", 3, 2), ("R3", 2, 1), ("R1", 2, 3)],
     },
 }
 
@@ -586,16 +601,36 @@ class Adapter:
             return None
         return freqs[slot - 1]
 
-    def submit_path(self, cid, source, destination, slot):
+    def _route_for(self, rec):
+        """Resolve a stored path record to its route definition (Phase 8b:
+        records may carry a route_variant suffix)."""
+        v = rec.get("route_variant") or ""
+        key = (
+            (rec["source"], rec["destination"], v)
+            if v
+            else (
+                rec["source"],
+                rec["destination"],
+            )
+        )
+        return ROUTES[key]
+
+    def submit_path(self, cid, source, destination, slot, route=None):
         """Northbound entry: validate, dedupe (idempotent re-submission),
-        queue the worker. Returns (http_status, payload)."""
+        queue the worker. Returns (http_status, payload).
+
+        ``route`` (optional, Phase 8b): route-variant suffix, e.g. "via-r3"
+        for the R3 alternate. None/omitted = canonical route (backward
+        compatible; Phase 7 callers unchanged)."""
         if not cid or not isinstance(cid, str):
             return 400, {"error": "correlation_id required (non-empty string)"}
-        route = ROUTES.get((source, destination))
-        if route is None:
+        rkey = (source, destination, route) if route else (source, destination)
+        route_def = ROUTES.get(rkey)
+        if route_def is None:
             return 400, {
-                "error": f"no route for {source}->{destination} "
-                f"(known: {sorted(ROUTES)})"
+                "error": f"no route for {source}->{destination}"
+                + (f" variant {route!r}" if route else "")
+                + f" (known: {sorted(ROUTES)})"
             }
         freq = self._freq_for_slot(slot)
         if freq is None:
@@ -610,6 +645,7 @@ class Adapter:
                     existing["source"] == source
                     and existing["destination"] == destination
                     and existing["slot"] == slot
+                    and (existing.get("route_variant") or "") == (route or "")
                 )
                 if same:
                     # Idempotent re-submission: return the record, no duplicate state.
@@ -631,7 +667,8 @@ class Adapter:
                 "slot": slot,
                 "channel": slot,
                 "freq_hz": freq,
-                "route": route["roadms"],
+                "route_variant": route or "",
+                "route": route_def["roadms"],
                 "state": "PENDING",
                 "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "updated_utc": None,
@@ -662,7 +699,7 @@ class Adapter:
 
     def _provision_worker(self, cid):
         rec = self.paths[cid]
-        route = ROUTES[(rec["source"], rec["destination"])]
+        route = self._route_for(rec)
         channel = rec["channel"]
         deadline = time.time() + PROVISION_DEADLINE_S
 
@@ -771,15 +808,10 @@ class Adapter:
                     break
             self._stop.wait(OSNR_POLL_S)
         rules = self.rules_snapshot()
-        detail["rules"] = {
-            n: rules.get(n)
-            for n, _i, _o in ROUTES[(rec["source"], rec["destination"])]["roadms"]
-        }
+        route = self._route_for(rec)
+        detail["rules"] = {n: rules.get(n) for n, _i, _o in route["roadms"]}
         signal_ok = bool(detail["signal"])
-        rules_ok = all(
-            detail["rules"].get(n)
-            for n, _i, _o in ROUTES[(rec["source"], rec["destination"])]["roadms"]
-        )
+        rules_ok = all(detail["rules"].get(n) for n, _i, _o in route["roadms"])
         return (signal_ok and rules_ok), detail
 
     def _rollback(self, cid, rec, route, channel, reason):
@@ -829,7 +861,7 @@ class Adapter:
                 "cancel_requested": True,
             }
         if rec["state"] == "PROVISIONED":
-            route = ROUTES[(rec["source"], rec["destination"])]
+            route = self._route_for(rec)
             self._rollback(
                 cid, rec, route, rec["channel"], reason="cancelled by request"
             )
@@ -842,6 +874,56 @@ class Adapter:
             "state": rec["state"],
             "note": "terminal state; nothing to cancel",
         }
+
+    def probe(self, params):
+        """Phase 8b failover verification (TASK-A5-002): run A6's
+        probe-icmp-echo-v1 (experiments/interruption_probe.py — docker-cp'd
+        to /opt by the phase8b launcher; labctl's plain adapter_up does not
+        carry it) against the in-net probe hosts of the phase8b topology
+        artifact. Returns probe_net's full result {definition, params,
+        measurements, per_probe}. EXPERIMENT surface — the Phase 7
+        northbound contract is unchanged; callers that do not use it are
+        unaffected. Requires the topology artifact to carry the probe hosts
+        (TOPO_ARTIFACT override, orchestrator/experiments/diamond-hosts-mn.py).
+        """
+        import sys
+
+        if "/opt" not in sys.path:
+            sys.path.insert(0, "/opt")
+        try:
+            import interruption_probe as ip
+        except ImportError as e:
+            return 503, {
+                "error": (
+                    "probe module unavailable: launcher must docker cp "
+                    f"experiments/interruption_probe.py -> /opt ({e})"
+                )
+            }
+        src = str(params.get("src_host", "H-R1"))
+        dst = str(params.get("dst_ip", "10.0.0.4"))
+        if self.net.get(src) is None:
+            return 400, {
+                "error": (
+                    f"probe host {src} not in topology (TOPO_ARTIFACT must "
+                    "include the phase8b probe hosts)"
+                )
+            }
+        result = ip.probe_net(
+            self.net,
+            src_host=src,
+            dst_ip=dst,
+            count=int(params.get("count", 40)),
+            interval_s=float(params.get("interval_s", 0.5)),
+            timeout_s=float(params.get("timeout_s", 1.0)),
+            loss_threshold=int(params.get("loss_threshold", 3)),
+        )
+        self.emit(
+            "PROBE_DONE",
+            "-",
+            "INFO",
+            json.dumps(result["measurements"], default=str),
+        )
+        return 200, result
 
     # ------------------------------------------------------------ state dump --
     def state_dump(self):
@@ -961,7 +1043,13 @@ class Handler(BaseHTTPRequestHandler):
                     body.get("source"),
                     body.get("destination"),
                     body.get("slot", 1),
+                    body.get("route"),
                 )
+                self._send(code, payload)
+            elif path == "/api/v1/probe":
+                # Phase 8b experiment surface (failover verification); see
+                # README amendment. Not part of the Phase 7 contract.
+                code, payload = ADAPTER.probe(body)
                 self._send(code, payload)
             elif path == "/api/v1/faults":
                 mode = body.get("mode", "none")
