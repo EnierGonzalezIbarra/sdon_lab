@@ -1,0 +1,143 @@
+# experiments/ — Phase 8 fault protocol + injection harness (TASK-A6-001)
+
+Owner: A6 (Phase 8 part 1). Everything here is injection + measurement + schema
+only — **no restoration logic** (that is A5's TASK-A5-002, dispatched after this
+merges).
+
+## Contents
+
+| Path | What |
+|---|---|
+| `instances/F-P8-00{1..5}.json` | Fault protocol instances (one per injection), validated against `observability/fault_protocol.schema.json` |
+| `samples/` | Measurement-record samples (validator positive case) |
+| `fault_inject.py` | The injection harness (types 1–4; subcommands `all`, `probe`, `type4`, `selfcheck`) |
+| `interruption_probe.py` | `probe-icmp-echo-v1` — the defined dataplane probe for "service interruption duration" |
+| `tests.sh` | The ONE-COMMAND test suite (validator positive + negative, harness selfcheck, probe selfcheck; stdlib-only, no lab; non-zero on failure) |
+
+## Fault types → mechanisms (plan §Phase 8)
+
+| # | Type | Instance | Surface | Mechanism |
+|---|---|---|---|---|
+| 1 | Fiber/span cut | F-P8-001 (target L-R2-R4) | in_process_mn | ROADM WSS cross-connect rule removal + re-propagation (`net['R2'].connect(1,2,channels=[1],action='remove')` + `turn_on`). **Optical-level**: the gOSNR monitor responds (signal disappears). NOT L2 `ip link set down` — A2 documented L2 events do not reach optical reception (`evidence/phase4/02-faults/fault-linkdown.json`). A literal fiber removal (`mn delLink`) is empirically NOT an optical cut at this pin — propagation is rule/reference-driven (`probe` subcommand, support finding). |
+| 2 | EDFA impairment | F-P8-002 (A-R1-R2, −4 dB) | in_process_mn | Declared gain change via the A2-proven mechanism: `spanamp.mock_amp_gain_adjust(gain)` + terminal `turn_on()` re-propagation. REST `/setgain` is dead code at this pin (HTTP 500; `setgainCmd` dereferences nonexistent attributes) and the adapter's `set_gain()` has no HTTP surface. Precedent numbers: −32.451 → −36.451 dB power, gOSNR 26.799 → 24.541 (`evidence/phase4/02-faults/fault-impairment.json`). |
+| 3 | ROADM / terminal unavailability | F-P8-003 (ROADM R2), F-P8-005 (terminal T-R4) | in_process_mn | Node reset (`net['R2'].reset()` == REST `/reset?node=R2` code path). **Support finding: IMPLEMENTED**, with documented pin artifacts: (a) a reset CASCADES downstream — resetting R2 clears R4's switch_table **and** T-R4's rx association (`model.rx_to_channel → {}`; rules-only recovery leaves the receiver unconfigured → blocked → dataplane down — diagnosed 2026-12-17); recovery reinstalls downstream rules **and** re-associates the receiver (`net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)`); (b) a node crash/power-off simulation is NOT available (no node-down primitive; `/disconnect` handler absent — HTTP 404). Terminal variant: reset clears the rx association; recovery = rx re-association, fallback = full release+recreate (the run records which path was used). |
+| 4 | Control-channel interruption | F-P8-004 | adapter_nb | Adapter TEST-ONLY `POST /api/v1/faults {"mode":"sb_down"}` (egress rewired to `127.0.0.1:9`, genuine TCP refused — no simulated sleeps). **Kept separate from optical faults**: optical propagation continues (direct emulator REST monitor keeps reporting gOSNR ~26.799 during the fault); only the adapter↔emulator control path breaks. Clear: `{"mode":"none"}`. |
+
+## Experiment IDs (reserved; Phase 9 owns the full run directory)
+
+- Fault instance IDs: `F-P8-<n>` (n = 001..999), reserved for Phase 8. Current:
+  F-P8-001..005 (see table above).
+- Experiment IDs: `EXP-P8-<n>`, reserved for Phase 8. Current assignment:
+  - `EXP-P8-001` Type-1 span-cut injection run (evidence `01-type1-span-cut/`)
+  - `EXP-P8-002` Type-2 EDFA impairment run (`02-type2-edfa-gain/`)
+  - `EXP-P8-003` Type-3 node-unavailability runs (`03-type3-node-unavailable/`)
+  - `EXP-P8-004` Type-4 control-channel run (`04-type4-control-channel/`)
+  - `EXP-P8-005` Type-1 support-finding probe (delLink semantics; writes into `01-type1-span-cut/`)
+- Run-directory convention **stub** (Phase 9, A6-later, owns the full version):
+  each experiment writes its raw captures under `evidence/phase8/NN-<name>/`
+  (NN = type number) as `NN-<capture>.json` + a `COMMANDS.md` at
+  `evidence/phase8/` root recording the verbatim commands. Phase 9 will wrap
+  this in a full run directory keyed by orchestrator `run_id`
+  (`run-YYYYMMDDHHMMSS-<8hex>`) with a manifest; **do not build that now —
+  this is a reservation only** (plan §Phase 9).
+
+## Running the harness (SEQUENCING IS HARD)
+
+Two mn nets cannot coexist: OVS bridge names (R1..R4, T-R1..T-R4) live in the
+shared host netns, and the net lifecycle's `mn -c` deletes ALL OVS bridges.
+The live mn net is owned by the adapter process. Therefore:
+
+```bash
+# 0. environment (from repo root)
+cp .env.example .env                      # if not already done
+./scripts/labctl up                       # compose stack (OVS modules: scripts/host/load-ovs-kernel-modules.sh after a devcontainer restart)
+./scripts/labctl adapter up               # live stack (baseline capture happens HERE)
+
+# 1. Type 4 (control channel) — against the LIVE adapter stack:
+python3 experiments/fault_inject.py type4 --evidence-root evidence/phase8
+
+# 2. Bring the adapter down (removes orphaned lab bridges/veths):
+./scripts/labctl adapter down
+
+# 3. Types 1-3 + support probe — inside the emulator image context:
+docker run --rm --privileged --network host \
+  -v /var/run/openvswitch:/var/run/openvswitch \
+  -v "$PWD/topology:/lab/topology:ro" \
+  -v "$PWD/emulation:/lab/emulation:ro" \
+  -v "$PWD/observability:/lab/observability:ro" \
+  -v "$PWD/experiments:/lab/experiments:ro" \
+  -v "$PWD/evidence/phase8:/lab/evidence-phase8" \
+  -e PHASE8_IMAGE_IDENTITY="$(docker images --no-trunc --format '{{.ID}}' sdon-lab/optical-emulator:local)" \
+  --entrypoint python3 sdon-lab/optical-emulator:local \
+  /lab/experiments/fault_inject.py all --evidence-root /lab/evidence-phase8 --hold-s 10
+# ... same image context, subcommand `probe` for the delLink support finding:
+#   /lab/experiments/fault_inject.py probe --evidence-root /lab/evidence-phase8
+
+# 4. Restore the live stack:
+./scripts/labctl adapter up
+./scripts/labctl adapter status
+```
+
+Env overrides: `FAULT_INJECT_EMULATION_DIR` (default `<repo>/emulation`; in the
+container set `/lab/emulation`), `FAULT_INJECT_OBSERVABILITY_DIR` (default
+`<repo>/observability`), `PHASE8_MN_ARTIFACT` / `PHASE4_FIXTURE` (A2 runtime
+overrides, inherited).
+
+## Interruption probe (probe-icmp-echo-v1) — declaration for A5
+
+**Chosen tool: ping** (Phase 4 used ping + iperf v2; the plan says choose one).
+Why: per-probe timing without a server process, stdlib-parseable output, and
+the loss/recovery points ARE the interruption boundaries (iperf v2 gives
+aggregate throughput windows — coarser boundaries — and needs a daemon).
+
+- **Path:** ICMP echo `H-R1 (10.0.0.1) → H-R4 (10.0.0.4)` across the reference
+  lightpath dataplane (terminal eth port 1 of T-R1 / T-R4 — the Phase 4
+  packet-side scaffolding, same hosts/addresses as `emulation/diamond_runtime.py`).
+- **One probe** = one `ping -c 1 -W <timeout_s> <dst>`; the send timestamp is
+  recorded BEFORE the command as a dual pair (`mono_ns` + `utc`).
+- **Defaults:** `count=20`, `interval_s=0.5`, `timeout_s=1.0`,
+  `loss_threshold=3`.
+- **Measurement points:** per-probe `{seq, t_mono_ns, t_utc, ok, rtt_ms}`.
+  Interruption start = first lost probe of the first QUALIFYING episode
+  (≥ `loss_threshold` consecutive losses; sub-threshold blips are noise).
+  Recovery = first successful probe after that episode.
+  `service_interruption_duration_ms = recovery_mono_ns − first_loss_mono_ns`
+  (monotonic only; UTC pairs recorded for correlation).
+- **A5 invocation:**
+  - importable: `from interruption_probe import probe_net, summarize` →
+    `probe_net(net, count=..., interval_s=..., stop_event=...)` on any live mn
+    net object (the harness runs it in a background thread across the
+    inject→clear window so loss onset AND recovery land in one stream);
+  - standalone CLI: `python3 experiments/interruption_probe.py --count 20`
+    (builds the harness-style net; requires the adapter DOWN).
+- **Caveat for A5:** the packet-side hosts (H-R1..H-R4) exist only in
+  harness-style nets — the ADAPTER's net has no hosts. If A5's restoration
+  tests must probe the adapter stack, either extend the adapter scaffolding
+  (A5's call; report the missing surface to A0 rather than patching adapters/)
+  or run the probe in a harness-style net.
+
+## Upstream quirks this harness encodes (A2 bug list, mn-optical@7ba048f)
+
+1. REST `/rules?node=X` → HTTP 500 → rules read in-process (`model.switch_table`).
+2. REST `/setgain` dead code → `mock_amp_gain_adjust` + `turn_on` (type 2).
+3. `connect()` always installs a mirror rule; `delete_switch_rule` refuses
+   rules whose in_port carries no live signal → mirror orphans survive
+   removals (dead entries; the full release sweep cleans them — A2 `lightpath_release`).
+4. Amp names carry direction prefixes: canonical `A-R1-R2` is live as
+   `R1-R2-A-R1-R2` (harness uses the live name; adapter's `amp_name_map`
+   accepts both forms but has no HTTP surface).
+5. `/disconnect` route exists but `restDisconnectHandler` is absent → HTTP 404.
+6. `mn delLink` does not cut optical propagation (rule/reference-driven model)
+   → type 1 uses WSS cross-connect removal (support finding evidence in
+   `01-type1-span-cut/90-support-finding-delLink.json`).
+
+## Tests (one command)
+
+```bash
+./experiments/tests.sh
+```
+
+Validator positive (all instances + samples), validator negative (invalid
+instance MUST be rejected), harness selfcheck (no lab), probe logic selfcheck.
+Exit non-zero on any failure. Lab runs are the evidence runs (commands in
+`evidence/phase8/COMMANDS.md`).

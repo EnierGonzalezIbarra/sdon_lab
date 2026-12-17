@@ -1,0 +1,92 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-001",
+  "fault_type": "span_cut",
+  "target_resource": {
+    "kind": "link",
+    "id": "L-R2-R4",
+    "detail": "Bidirectional OpticalLink R2:2 <-> R4:1 (80 km span, amp A-R2-R4 target_gain 16). Cut mechanism targets the WSS cross-connect that carries the span for the reference lightpath: R2 deg(1) -> deg(2), channel 1. LAYER NOTE: a literal fiber removal (mn delLink / intf delete) does NOT cut optical propagation at mnoptical@7ba048f — propagation is rule/reference-driven and the deleted link object stays referenced by the source node (empirically verified, evidence/phase8/01-type1-span-cut/support-finding.json). The optical-level cut surface that monitors DO observe is the WSS cross-connect; L2 'ip link set down' is explicitly NOT used (A2 layer-separation finding: L2 events do not reach optical reception — evidence/phase4/02-faults/fault-linkdown.json)."
+  },
+  "injection_method": {
+    "mechanism": "roadm-wss-rule-removal",
+    "surface": "in_process_mn",
+    "command_sequence": [
+      "net['R2'].connect(1, 2, channels=[1], action='remove')  # remove WSS cross-connect carrying L-R2-R4 forward direction; REST-equivalent on a live emulator: GET /connect?node=R2&port1=1&port2=2&channels=1&action=remove",
+      "net['T-R1'].turn_on()  # re-propagate from the source terminal so optical monitors and the receiver observe the break (monitor values are per-propagation state)"
+    ],
+    "notes": "Harness subcommand: experiments/fault_inject.py (type 1). Known upstream quirk (A2 bug 3): the bidirectional mirror rule (2,1)->1 at R2 survives the removal as a dead entry (its in_port never carries the unidirectional signal); harmless, cleaned by the full release sweep only."
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "hold_duration_s": 10,
+  "clear_method": {
+    "mechanism": "roadm-wss-rule-reinstall",
+    "command_sequence": [
+      "net['R2'].connect(1, 2, channels=[1])  # reinstall cross-connect (mirror rule auto-installed by connect()); REST-equivalent: GET /connect?node=R2&port1=1&port2=2&channels=1",
+      "net['T-R1'].turn_on()  # re-propagate end to end"
+    ],
+    "verification": "T-R4-monitor ch1 gosnr/power/osnr within 0.001 dB of the pre-inject capture; rule snapshot (model.switch_table via R1..R4) equal to baseline; ICMP probe H-R1 -> H-R4 recovers (first success after loss window)."
+  },
+  "expected_affected_services": [
+    {
+      "source": "T-R1",
+      "destination": "T-R4",
+      "channel": 1,
+      "route": ["R1", "R2", "R4"],
+      "note": "Reference lightpath (slot 1, 191.35 THz). Packet path fails during the fault (dpRemove deletes the OVS flows); optical monitors go silent (no ch1 signal)."
+    }
+  ],
+  "restoration_enabled": false,
+  "announcement_mode": "announced_immediately",
+  "expected_metrics": [
+    {
+      "metric": "T-R4-monitor.ch1.gosnr_db",
+      "expectation": "During fault: NO ch1 signal at the monitor (signal path broken at optical level — the monitor RESPONDS, unlike the A2 L2 link-down case where monitors kept reporting). After clear: returns to baseline 26.799 dB.",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "T-R4-monitor.ch1.power_db",
+      "expectation": "During fault: no ch1 signal. After clear: baseline -32.451 dBm within 0.001 dB.",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "ping.H-R1.H-R4",
+      "expectation": "Fails during fault (cross-connect removal also deletes the dataplane flows); recovers after clear.",
+      "source": "ping"
+    },
+    {
+      "metric": "R2.rules",
+      "expectation": "During fault: (1,1)->2 gone; mirror (2,1)->1 orphaned (A2 bug 3, dead entry). After clear: equal to baseline including mirror.",
+      "source": "rules"
+    }
+  ],
+  "pass_fail_criteria": [
+    {
+      "id": "PF-1",
+      "criterion": "During fault T-R4-monitor reports NO ch1 signal (optical monitor responds to the cut — core Type-1 requirement).",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-2",
+      "criterion": "ICMP probe H-R1 -> H-R4 fails during the fault.",
+      "source": "ping"
+    },
+    {
+      "id": "PF-3",
+      "criterion": "After clear, T-R4-monitor ch1 gosnr/power/osnr within 0.001 dB of baseline (emulator back to baseline).",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-4",
+      "criterion": "After clear, ROADM rule snapshot equal to baseline for R1/R2/R4 (R3 empty).",
+      "source": "rules"
+    },
+    {
+      "id": "PF-5",
+      "criterion": "ICMP probe recovers after clear (first success observed).",
+      "source": "ping"
+    }
+  ],
+  "evidence_dir": "evidence/phase8/01-type1-span-cut"
+}

@@ -1,0 +1,265 @@
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall R2 cross-connect (mirror auto-installed)",
+    "net['R4'].connect(1, 3, channels=[1])  # reinstall R4 cross-connect (cascade artifact: R4's table was cleared too)",
+    "net['T-R1'].turn_on()"
+  ],
+  "monitor_reacquired": false,
+  "ping": {
+    "ok": false,
+    "output": "RC=1"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 3390532267259,
+      "first_loss_utc": "2026-12-17T02:30:04Z",
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": 3412575559598,
+      "last_loss_utc": "2026-12-17T02:30:26Z",
+      "lost_probes": 26,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": false,
+      "total_probes": 26
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 0,
+        "t_mono_ns": 3390532267259,
+        "t_utc": "2026-12-17T02:30:04Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 1,
+        "t_mono_ns": 3391534471953,
+        "t_utc": "2026-12-17T02:30:05Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 3392536750760,
+        "t_utc": "2026-12-17T02:30:06Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 3393538958154,
+        "t_utc": "2026-12-17T02:30:07Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 3394039045154,
+        "t_utc": "2026-12-17T02:30:07Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 3395041600607,
+        "t_utc": "2026-12-17T02:30:08Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 3396043911148,
+        "t_utc": "2026-12-17T02:30:09Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 3397046062723,
+        "t_utc": "2026-12-17T02:30:10Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 3397546146973,
+        "t_utc": "2026-12-17T02:30:11Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 3398548337335,
+        "t_utc": "2026-12-17T02:30:12Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 3399550399759,
+        "t_utc": "2026-12-17T02:30:13Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 3400552718095,
+        "t_utc": "2026-12-17T02:30:14Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 12,
+        "t_mono_ns": 3401052833111,
+        "t_utc": "2026-12-17T02:30:14Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 13,
+        "t_mono_ns": 3402055223027,
+        "t_utc": "2026-12-17T02:30:15Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 14,
+        "t_mono_ns": 3403057499449,
+        "t_utc": "2026-12-17T02:30:16Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 15,
+        "t_mono_ns": 3404059695660,
+        "t_utc": "2026-12-17T02:30:17Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 16,
+        "t_mono_ns": 3404559779324,
+        "t_utc": "2026-12-17T02:30:18Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 17,
+        "t_mono_ns": 3405562181571,
+        "t_utc": "2026-12-17T02:30:19Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 18,
+        "t_mono_ns": 3406564385720,
+        "t_utc": "2026-12-17T02:30:20Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 19,
+        "t_mono_ns": 3407566458905,
+        "t_utc": "2026-12-17T02:30:21Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 20,
+        "t_mono_ns": 3408066544062,
+        "t_utc": "2026-12-17T02:30:21Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 21,
+        "t_mono_ns": 3409068863622,
+        "t_utc": "2026-12-17T02:30:22Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 22,
+        "t_mono_ns": 3410070959508,
+        "t_utc": "2026-12-17T02:30:23Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 23,
+        "t_mono_ns": 3411073121397,
+        "t_utc": "2026-12-17T02:30:24Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 24,
+        "t_mono_ns": 3411573205916,
+        "t_utc": "2026-12-17T02:30:25Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 25,
+        "t_mono_ns": 3412575559598,
+        "t_utc": "2026-12-17T02:30:26Z"
+      }
+    ]
+  },
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {},
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {}
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {},
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-17T02:30:27+0000"
+  },
+  "ts": {
+    "mono_ns": 3401149214990,
+    "utc": "2026-12-17T02:30:14Z"
+  }
+}

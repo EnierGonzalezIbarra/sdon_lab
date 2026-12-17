@@ -1,0 +1,115 @@
+{
+  "fail": 0,
+  "pass": 4,
+  "results": [
+    {
+      "criteria": [
+        {
+          "detail": "monitor ch1 during fault: {}",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "probe losses during window: {'service_up_at_start': True, 'first_loss_mono_ns': 3855841624108, 'first_loss_utc': '2026-12-17T02:37:49Z', 'last_loss_mono_ns': 3864862109076, 'last_loss_utc': '2026-12-17T02:37:58Z', 'recovery_mono_ns': 3865864285578, 'recovery_utc': '2026-12-17T02:37:59Z', 'lost_probes': 10, 'total_probes': 16, 'interruption_duration_ms': 10022.661}",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "identical",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "rules equal baseline: True",
+          "id": "PF-4",
+          "pass": true
+        },
+        {
+          "detail": "RC=0",
+          "id": "PF-5",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-001",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "power drop during fault: 4.0 dB (before=-32.451 during=-36.451)",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "restored power=-32.451 (baseline -32.451), gain 16.0 == 16.0",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "ping during=True after=True (impairment != cut)",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "gOSNR drop: 2.257999999999999 dB (before=26.799 during=24.541; phase4 precedent -2.258)",
+          "id": "PF-4",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-002",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "monitor ch1 during fault gone: True",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "R2 rules cleared: {}",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "cascade artifact recorded (R2+R4 cleared): R2={} R4={}",
+          "id": "PF-3",
+          "pass": true
+        },
+        {
+          "detail": "monitor==baseline:True rules==baseline:True failedChannels=[] ping=True",
+          "id": "PF-4",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-003",
+      "pass": true
+    },
+    {
+      "criteria": [
+        {
+          "detail": "service observably down during fault: monitor_ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)} ping_ok=False",
+          "id": "PF-1",
+          "pass": true
+        },
+        {
+          "detail": "recovery (natural): monitor==baseline:True ping=True probe_up=True",
+          "id": "PF-2",
+          "pass": true
+        },
+        {
+          "detail": "support finding recorded: terminal reset re-established service via natural",
+          "id": "PF-3",
+          "pass": true
+        }
+      ],
+      "fault_id": "F-P8-005",
+      "pass": true
+    }
+  ],
+  "ts": {
+    "mono_ns": 3928071042144,
+    "utc": "2026-12-17T02:39:01Z"
+  },
+  "types_run": 4
+}

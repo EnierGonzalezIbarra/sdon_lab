@@ -1,0 +1,13 @@
+{
+  "commands_executed": [
+    "curl -sf -X POST -H 'Content-Type: application/json' -d '{\"mode\":\"sb_down\"}' http://127.0.0.1:8090/api/v1/faults"
+  ],
+  "http_status": 200,
+  "response": {
+    "fault_mode": "sb_down"
+  },
+  "ts": {
+    "mono_ns": 3083817264729,
+    "utc": "2026-12-17T02:24:57Z"
+  }
+}

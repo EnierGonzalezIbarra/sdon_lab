@@ -1,0 +1,38 @@
+{
+  "commands_executed": [
+    "orig_gain = get_span_gain(net, 'R1-R2-A-R1-R2')  # read the LIVE gain (never hardcode; Amplifier.propagate rebalances system_gain around target_gain)",
+    "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain - 4.0)  # spanamp.mock_amp_gain_adjust(orig_gain - 4.0) \u2014 the A2-proven working mechanism; sets target_gain + system_gain",
+    "net['T-R1'].turn_on()  # reset signals to launch state and re-propagate end to end so the new gain reaches every downstream monitor and the receiver callbacks"
+  ],
+  "gain_during_db": 12.0,
+  "monitor": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 24.541,
+      "osnr_db": 24.826,
+      "power_db": -36.451
+    }
+  },
+  "orig_gain_db": 16.0,
+  "ping_during": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe_during": {
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "interruption_duration_ms": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "lost_probes": 0,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "service_up_at_start": true,
+    "total_probes": 5
+  },
+  "setgain_return": "<R1-R2-A-R1-R2 16.0dB> -> <R1-R2-A-R1-R2 12.0dB>",
+  "ts": {
+    "mono_ns": 3870939977176,
+    "utc": "2026-12-17T02:38:04Z"
+  }
+}
