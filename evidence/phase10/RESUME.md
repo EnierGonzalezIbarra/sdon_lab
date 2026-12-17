@@ -22,13 +22,21 @@ with a new run id. Duplicates are the only cost.
 
 1. `scripts/host/load-ovs-kernel-modules.sh` (idempotent; devcontainer restarts
    kill the OVS daemons — known signature).
-2. `scripts/labctl doctor` (host qualification gate; HALT if it fails).
-3. `scripts/labctl up` + wait for all 5 compose services Up+healthy (≤300 s).
-   Fallback per labctl DIAG: `labctl reset` + `up` again.
-4. `scripts/labctl adapter up`.
-5. Release stranded ledger state via the runner's tested `reset_live_state()`
+2. Branch on host state (observed signatures):
+   - **Warm** — all 5 compose containers up AND ONOS REST answers: cold-start
+     doctor/up are skipped. (`labctl doctor`'s port-free checks are the
+     COLD-start gate; they fail against the lab's own running stack by design.)
+   - **Warm but ONOS dead** — containers up, ONOS 503/unhealthy: the known
+     post-kill karaf/atomix volume corruption; a plain restart never fixes it
+     (verified 2x) → straight to `labctl reset` + `up` (fresh volume).
+   - **Cold** — machine rebooted, containers gone: `labctl doctor` (HALT gate)
+     → `labctl up` + ≤300 s healthy wait → same `reset` + `up` fallback if
+     unhealthy.
+3. `scripts/labctl adapter up`.
+4. Release stranded ledger state via the runner's tested `reset_live_state()`
    (release-all through the documented CLI + clear failed-resource marks +
-   verify zero live) — the Phase 9 pilot precedent.
+   verify zero live) — the Phase 9 pilot precedent. (`labctl reset` does NOT
+   touch the ledger DB — append-only evidence survives.)
 
 ## Resume rule (manifest-authoritative)
 
