@@ -1,8 +1,9 @@
-"""TASK-A4-001: direct in-process GNPy v3 evaluation — integration option (a).
+"""SDON lab QoT worker — direct in-process GNPy v3 evaluation (integration option (a)).
 
-Evaluates ONE candidate path for ONE candidate channel against a designed
-network state (optionally loaded with currently-active channels), and returns
-the typed QoT result contract of plan 6.3 (see qot.contract).
+TASK-A4-001 spike, productionised in TASK-A4-002 (Phase 6). Evaluates ONE
+candidate path for ONE candidate channel against a designed network state
+(optionally loaded with currently-active channels) and returns the typed QoT
+result contract of plan 6.3 (see qot.contract).
 
 Architecture mirrors the supported CLI flow (gnpy.tools.cli_examples):
   load_equipments_and_configs -> load_network -> designed_network (SI-reference
@@ -10,12 +11,33 @@ Architecture mirrors the supported CLI flow (gnpy.tools.cli_examples):
   gnpy.tools.worker_utils.transmission_simulation -> metric extraction from the
   destination Transceiver.
 
-Dynamic state (plan 6.4): currently-active channels are represented by passing
-them in `request["active_spectrum"]`; the worker merges them with the candidate
+Dynamic state (plan 6.4): currently-active channels are represented by
+`active_spectrum` in the request; the worker merges them with the candidate
 carrier into one initial spectrum, so GNPy's nonlinear-interference computation
-sees the true occupancy. See ADR-002 "Dynamic state" for the CLI limitations.
+sees the true occupancy. `active_services_snapshot_sha256` is verified against
+a canonical re-serialisation of `active_spectrum` (qot.contract) — a mismatch
+is a 400/QoTInputError, never a silent reinterpretation. The network is NOT
+redesigned per request (designed once on the SI reference); only propagation
+sees the live load. See ADR-002 "Dynamic state" for the CLI limitations.
+
+Request contract: plan 6.3 reconciled fields (qot.contract.QOT_REQUEST_SCHEMA):
+  request_id, topology_id, topology_sha256, active_services_snapshot_sha256,
+  source, destination, candidate_path, spectrum{center_frequency_hz,
+  slot_width_hz}, transceiver_mode "<trx_type>/<trx_mode>", directionality
+  ("unidirectional" | "bidirectional"); optional extensions: tx_power_dbm,
+  active_spectrum, schema_version.
+
+Directionality: "bidirectional" evaluates BOTH directions (reverse = reversed
+candidate_path, source/destination swapped) and aggregates conservatively:
+feasible = AND; each metric present only if every direction produced it, then
+worst case (min osnr/gsnr/q_margin, max pre_fec_ber, min received_power_dbm);
+rejection_reasons = union. Only GNPy-produced values are aggregated; nothing
+is synthesised. Per-direction detail is in the raw result file.
 
 Never fabricate: fields GNPy does not produce stay null (see qot.contract).
+Stale-state guard: GNPy does not reset q_margin/remaining_margin between
+propagations on a shared designed network; every metric array is length-checked
+against the current spectrum and treated as "not produced" when stale.
 """
 
 from __future__ import annotations
@@ -46,6 +68,8 @@ from qot.contract import (
     REASON_RX_POWER_OUT_OF_RANGE,
     REASON_NO_FEASIBILITY_MARGIN,
     REASON_RECEIVER_MODEL_UNDEFINED,
+    snapshot_sha256,
+    validate_request,
     validate_result,
 )
 
@@ -100,6 +124,11 @@ def _validate_detailed_rx(rx: dict, where: str) -> None:
             f"{where}: detailed_rx[{k!r}] must be a finite number, got {v!r}",
         )
     _require(
+        rx["k1"] > 0 and rx["k2"] > 0,
+        f"{where}: detailed_rx k1/k2 must be > 0 for the ideal-transceiver "
+        f"BER model (ber = k1*erfc(sqrt(k2*snr))), got k1={rx['k1']} k2={rx['k2']}",
+    )
+    _require(
         rx["BER-threshold"] > 0 and rx["BER-threshold"] < 0.5,
         f"{where}: detailed_rx['BER-threshold'] must be in (0, 0.5) linear, got {rx['BER-threshold']}",
     )
@@ -125,12 +154,50 @@ def _carrier_from_mode(
     )
 
 
+def _worst(vals: list, agg: str) -> Optional[float]:
+    """Aggregate a metric across directions. Present only if EVERY direction
+    produced it (None anywhere -> None: never aggregate partial information)."""
+    if any(v is None for v in vals):
+        return None
+    return min(vals) if agg == "min" else max(vals)
+
+
+def _aggregate_bidirectional(fwd: QoTResult, rev: QoTResult) -> QoTResult:
+    """Conservative aggregation of two real GNPy results (plan 6.3 directionality).
+
+    Nothing is synthesised: every value comes from one of the two evaluations.
+    """
+    reasons = list(fwd.rejection_reasons)
+    for r in rev.rejection_reasons:
+        if r not in reasons:
+            reasons.append(r)
+    return QoTResult(
+        schema_version=SCHEMA_VERSION,
+        request_id=fwd.request_id,
+        candidate_path=fwd.candidate_path,
+        mode=fwd.mode,
+        feasible=fwd.feasible and rev.feasible,
+        osnr_db=_worst([fwd.osnr_db, rev.osnr_db], "min"),
+        gsnr_db=_worst([fwd.gsnr_db, rev.gsnr_db], "min"),
+        pre_fec_ber=_worst([fwd.pre_fec_ber, rev.pre_fec_ber], "max"),
+        q_margin_db=_worst([fwd.q_margin_db, rev.q_margin_db], "min"),
+        received_power_dbm=_worst(
+            [fwd.received_power_dbm, rev.received_power_dbm], "min"
+        ),
+        rejection_reasons=reasons,
+        gnpy_version=fwd.gnpy_version,
+        model_sha256=fwd.model_sha256,
+        raw_result_file=None,
+    )
+
+
 class QoTEvaluator:
     """Loads the pinned model set once, designs the network once, evaluates requests.
 
     Parameters
     ----------
-    eqpt_path, topology_path: project model files (hashed into model_sha256).
+    eqpt_path, topology_path: project model files (hashed into model_sha256 /
+        topology_sha256, both echoed in results/raw output).
     design: if True, run the SI-reference network design at init (same design the
         `gnpy-path-request` CLI performs once before serving requests). Set False
         only when re-using a network that was designed previously (warm worker).
@@ -142,7 +209,6 @@ class QoTEvaluator:
         self.eqpt_path = Path(eqpt_path)
         self.topology_path = Path(topology_path)
         # model identity for the contract: the equipment/receiver profile file.
-        # Topology identity is carried by the request side (topology_sha256, plan 6.3).
         self.model_sha256 = sha256_file(self.eqpt_path)
         self.topology_sha256 = sha256_file(self.topology_path)
         from importlib.metadata import version
@@ -151,6 +217,9 @@ class QoTEvaluator:
         logging.getLogger("gnpy").setLevel(logging.WARNING)
         self.equipment = load_equipments_and_configs(self.eqpt_path, [], [])
         self.network = load_network(self.topology_path, self.equipment)
+        # topology_id identity (plan 6.3): the generated canonical artifact
+        # embeds network_name; cross-checked against the request when present.
+        self.topology_id: Optional[str] = self.network.graph.get("network_name")
         self.design_log: Optional[str] = None
         if design:
             self.design()
@@ -181,34 +250,101 @@ class QoTEvaluator:
     def evaluate(
         self, request: dict[str, Any], raw_out: str | Path | None = None
     ) -> QoTResult:
-        """Evaluate one candidate path. Returns the typed contract (see qot.contract).
+        """Evaluate one candidate path. Returns the typed contract (qot.contract).
 
-        request keys:
-          request_id, source, destination, candidate_path (list of ROADM uids),
-          spectrum {center_frequency_hz, slot_width_hz},
-          transceiver {trx_type, trx_mode},
-          optional: tx_power_dbm, active_spectrum (list of {frequency_hz,
-          slot_width_hz, transceiver{trx_type,trx_mode}, tx_power_dbm}).
+        Request keys: plan 6.3 reconciled set (see module docstring /
+        qot.contract.QOT_REQUEST_SCHEMA). Raises QoTInputError on any
+        structural/semantic violation — never a partially-evaluated result.
         """
-        for key in (
-            "request_id",
-            "source",
-            "destination",
-            "candidate_path",
-            "spectrum",
-            "transceiver",
-        ):
-            _require(key in request, f"request missing required key '{key}'")
-        cand_path = list(request["candidate_path"])
+        violations = validate_request(request)
+        _require(not violations, f"invalid QoT request: {violations}")
+
+        # Semantic checks against the loaded model set (stale-worker guards).
         _require(
-            len(cand_path) >= 2,
-            "candidate_path needs at least source+destination ROADM",
+            request["topology_sha256"] == self.topology_sha256,
+            f"topology_sha256 mismatch: request {request['topology_sha256']} != "
+            f"loaded topology {self.topology_sha256} ({self.topology_path}); "
+            "worker is stale — restart it with the current topology",
         )
+        if self.topology_id is not None:
+            _require(
+                request["topology_id"] == self.topology_id,
+                f"topology_id mismatch: request {request['topology_id']!r} != "
+                f"loaded topology {self.topology_id!r}",
+            )
+        active = request.get("active_spectrum") or []
+        expected_snap = snapshot_sha256(active)
+        _require(
+            request["active_services_snapshot_sha256"] == expected_snap,
+            "active_services_snapshot_sha256 mismatch: request "
+            f"{request['active_services_snapshot_sha256']} != recomputed "
+            f"{expected_snap} over canonical(active_spectrum); the declared "
+            "snapshot does not describe the supplied active_spectrum",
+        )
+
+        trx_type, trx_mode = request["transceiver_mode"].split("/")
+        directionality = request["directionality"]
+
+        fwd_result, fwd_raw = self._evaluate_direction(
+            request, trx_type, trx_mode, reverse=False
+        )
+        if directionality == "unidirectional":
+            result, raw = (
+                fwd_result,
+                {
+                    "directionality": "unidirectional",
+                    "forward": fwd_raw,
+                    "reverse": None,
+                },
+            )
+        else:
+            rev_result, rev_raw = self._evaluate_direction(
+                request, trx_type, trx_mode, reverse=True
+            )
+            result = _aggregate_bidirectional(fwd_result, rev_result)
+            raw = {
+                "directionality": "bidirectional",
+                "forward": fwd_raw,
+                "reverse": rev_raw,
+            }
+
+        raw = {
+            "request": request,
+            "model_sha256": self.model_sha256,
+            "topology_sha256": self.topology_sha256,
+            "gnpy_version": self.gnpy_version,
+            **raw,
+        }
+        violations = validate_result(result.to_dict())
+        _require(not violations, f"internal contract violation: {violations}")
+
+        if raw_out is not None:
+            raw_out = Path(raw_out)
+            raw_out.parent.mkdir(parents=True, exist_ok=True)
+            with open(raw_out, "w", encoding="utf-8") as f:
+                json.dump(raw, f, indent=2, sort_keys=True)
+                f.write("\n")
+            result.raw_result_file = str(raw_out)
+        return result
+
+    # ------------------------------------------------------------------ #
+
+    def _evaluate_direction(
+        self, request: dict[str, Any], trx_type: str, trx_mode: str, reverse: bool
+    ) -> tuple[QoTResult, dict]:
+        """Propagate ONE direction; returns (contract result, raw direction block)."""
+        cand_path = list(request["candidate_path"])
+        if reverse:
+            cand_path = list(reversed(cand_path))
+            source = request["destination"]
+            destination = request["source"]
+        else:
+            source = request["source"]
+            destination = request["destination"]
+
         spec = request["spectrum"]
         freq = float(spec["center_frequency_hz"])
         slot = float(spec["slot_width_hz"])
-        trx_type = request["transceiver"]["trx_type"]
-        trx_mode = request["transceiver"]["trx_mode"]
         mode = self._mode_of(trx_type, trx_mode)
         _require(
             mode["baud_rate"] <= slot,
@@ -226,7 +362,6 @@ class QoTEvaluator:
         # --- build spectrum: candidate + active carriers ----------------- #
         active = request.get("active_spectrum") or []
         spectrum: dict[float, Carrier] = {}
-        candidate_idx = None
         for i, act in enumerate(active):
             amode = self._mode_of(
                 act["transceiver"]["trx_type"], act["transceiver"]["trx_mode"]
@@ -264,10 +399,10 @@ class QoTEvaluator:
             "request_id": str(request["request_id"]),
             "trx_type": trx_type,
             "trx_mode": trx_mode,
-            "source": request["source"],
-            "destination": request["destination"],
+            "source": source,
+            "destination": destination,
             "bidir": False,
-            "nodes_list": cand_path + [request["destination"]],
+            "nodes_list": cand_path + [destination],
             "loose_list": ["STRICT"] * (len(cand_path) + 1),
             "format": trx_mode,
             "spacing": slot,
@@ -298,12 +433,37 @@ class QoTEvaluator:
             "propagation did not end on a transceiver",
         )
         freqs = [float(f) for f in infos.frequency]
+        n = len(freqs)
         try:
             idx = freqs.index(freq)
         except ValueError:
             raise QoTInputError(
                 f"candidate frequency {freq} not found in propagated spectrum {freqs}"
             )
+
+        # Stale-state guard: GNPy does not reset per-propagation metric arrays
+        # on the shared designed network (e.g. q_margin/remaining_margin are
+        # only assigned in one calc_feasibility branch). An array whose length
+        # does not match the CURRENT spectrum was not produced by this
+        # propagation: treat it as not produced (null), never as data.
+        def _arr(x, name: str, required: bool = False):
+            if x is None:
+                if required:
+                    raise QoTInputError(f"internal: {name} was not produced")
+                return None
+            try:
+                size = len(x)
+            except TypeError:
+                if required:
+                    raise QoTInputError(f"internal: {name} is not an array")
+                return None
+            if size != n:
+                if required:
+                    raise QoTInputError(
+                        f"internal: {name} length {size} != current spectrum {n}"
+                    )
+                return None
+            return x
 
         def _num(x):
             # NaN/inf are not JSON-representable and not physical measurements;
@@ -313,17 +473,32 @@ class QoTEvaluator:
             x = float(x)
             return x if math.isfinite(x) else None
 
-        osnr_db = _num(trx.osnr_ase[idx])
-        gsnr_db = _num(trx.snr[idx])
-        rx_power_dbm = _num(trx.rx_power_dbm[idx])
-        total_penalty = float(trx.total_penalty[idx])
+        osnr_arr = _arr(trx.osnr_ase, "osnr_ase")
+        osnr01_arr = _arr(trx.osnr_ase_01nm, "osnr_ase_01nm")
+        osnrnli_arr = _arr(trx.osnr_nli, "osnr_nli")
+        gsnr_arr = _arr(trx.snr, "snr")
+        gsnr01_arr = _arr(trx.snr_01nm, "snr_01nm")
+        rxp_arr = _arr(trx.rx_power_dbm, "rx_power_dbm")
+        penalty_arr = _arr(trx.total_penalty, "total_penalty", required=True)
+        total_penalty = float(penalty_arr[idx])
+        raw_snr_tot_arr = _arr(trx.raw_snr_tot, "raw_snr_tot")
         detailed = bool(rx)
+        # q_margin is only produced by calc_feasibility in the detailed branch;
+        # remaining_margin only in the OSNR-only branch. Never read the other.
+        q_margin_arr = _arr(trx.q_margin, "q_margin") if detailed else None
+        remaining_margin_arr = (
+            _arr(trx.remaining_margin, "remaining_margin") if not detailed else None
+        )
+
+        osnr_db = _num(osnr_arr[idx]) if osnr_arr is not None else None
+        gsnr_db = _num(gsnr_arr[idx]) if gsnr_arr is not None else None
+        rx_power_dbm = _num(rxp_arr[idx]) if rxp_arr is not None else None
 
         q_margin_db = None
         pre_fec_ber = None
         margin = None
         if detailed:
-            q_margin_db = _num(trx.q_margin[idx])
+            q_margin_db = _num(q_margin_arr[idx]) if q_margin_arr is not None else None
             margin = q_margin_db
             # GNPy 3.0.1 computes BER inside calc_feasibility but does not export it.
             # Recompute with the SAME pinned model function and SAME inputs GNPy used
@@ -331,16 +506,21 @@ class QoTEvaluator:
             # passes the dB-scale snr_sum result into ber_lin_ideal_transceiver whose
             # docstring says 'linear'; we replicate the call exactly to stay consistent
             # with q_margin (observation recorded in ADR-002).
-            try:
-                snr_arg = trx.raw_snr_tot[idx] - total_penalty
-                if math.isfinite(snr_arg) and snr_arg >= 0:
-                    pre_fec_ber = _num(
-                        ber_lin_ideal_transceiver(rx["k1"], rx["k2"], snr_arg)
-                    )
-            except (AttributeError, TypeError, ValueError):
-                pre_fec_ber = None
+            if raw_snr_tot_arr is not None:
+                try:
+                    snr_arg = raw_snr_tot_arr[idx] - total_penalty
+                    if math.isfinite(snr_arg) and snr_arg >= 0:
+                        pre_fec_ber = _num(
+                            ber_lin_ideal_transceiver(rx["k1"], rx["k2"], snr_arg)
+                        )
+                except (AttributeError, TypeError, ValueError):
+                    pre_fec_ber = None
         else:
-            margin = _num(trx.remaining_margin[idx])
+            margin = (
+                _num(remaining_margin_arr[idx])
+                if remaining_margin_arr is not None
+                else None
+            )
 
         reasons: list[str] = []
         feasible = True
@@ -362,15 +542,15 @@ class QoTEvaluator:
         # Carrier order in the propagated spectrum = insertion order of the spectrum dict.
         active_report = []
         freq_order = list(spectrum.keys())
+        margin_arr = q_margin_arr if detailed else remaining_margin_arr
         for i in range(candidate_idx):
-            a_margins = trx.q_margin if detailed else trx.remaining_margin
-            m = _num(a_margins[i]) if a_margins is not None else None
+            m = _num(margin_arr[i]) if margin_arr is not None else None
             active_report.append({"frequency_hz": freq_order[i], "margin_db": m})
 
         result = QoTResult(
             schema_version=SCHEMA_VERSION,
             request_id=str(request["request_id"]),
-            candidate_path=cand_path,
+            candidate_path=list(request["candidate_path"]),
             mode=f"{trx_type}/{trx_mode}",
             feasible=feasible,
             osnr_db=osnr_db,
@@ -383,46 +563,51 @@ class QoTEvaluator:
             model_sha256=self.model_sha256,
             raw_result_file=None,
         )
-        violations = validate_result(result.to_dict())
-        _require(not violations, f"internal contract violation: {violations}")
 
-        raw = {
-            "request": request,
-            "model_sha256": self.model_sha256,
-            "topology_sha256": self.topology_sha256,
-            "gnpy_version": self.gnpy_version,
+        dir_raw = {
+            "direction": "reverse" if reverse else "forward",
+            "source": source,
+            "destination": destination,
+            "candidate_path": cand_path,
             "path_elements": [e.uid for e in path],
             "propagated_spectrum": [
                 {
                     "index": i,
                     "frequency_hz": float(f),
                     "label": infos.label[i],
-                    "osnr_ase_db_signal_bw": _num(trx.osnr_ase[i]),
-                    "osnr_ase_db_0p1nm": _num(trx.osnr_ase_01nm[i]),
-                    "osnr_nli_db": _num(trx.osnr_nli[i]),
-                    "gsnr_db_signal_bw": _num(trx.snr[i]),
-                    "gsnr_db_0p1nm": _num(trx.snr_01nm[i]),
-                    "received_power_dbm": _num(trx.rx_power_dbm[i]),
-                    "total_penalty_db": _num(trx.total_penalty[i]),
-                    "q_margin_db": _num(trx.q_margin[i])
-                    if trx.q_margin is not None
+                    "osnr_ase_db_signal_bw": _num(osnr_arr[i])
+                    if osnr_arr is not None
                     else None,
-                    "remaining_margin_db": _num(trx.remaining_margin[i])
-                    if trx.remaining_margin is not None
+                    "osnr_ase_db_0p1nm": _num(osnr01_arr[i])
+                    if osnr01_arr is not None
                     else None,
+                    "osnr_nli_db": _num(osnrnli_arr[i])
+                    if osnrnli_arr is not None
+                    else None,
+                    "gsnr_db_signal_bw": _num(gsnr_arr[i])
+                    if gsnr_arr is not None
+                    else None,
+                    "gsnr_db_0p1nm": _num(gsnr01_arr[i])
+                    if gsnr01_arr is not None
+                    else None,
+                    "received_power_dbm": _num(rxp_arr[i])
+                    if rxp_arr is not None
+                    else None,
+                    "total_penalty_db": _num(penalty_arr[i]),
+                    "q_margin_db": _num(q_margin_arr[i])
+                    if q_margin_arr is not None
+                    else None,
+                    "remaining_margin_db": (
+                        _num(remaining_margin_arr[i])
+                        if remaining_margin_arr is not None
+                        else None
+                    ),
                 }
-                for i, f in enumerate(infos.frequency)
+                for i, f in enumerate(freqs)
             ],
             "candidate_index": idx,
             "active_carrier_report": active_report,
             "design_log": self.design_log,
             "propagation_log": propagation_log,
         }
-        if raw_out is not None:
-            raw_out = Path(raw_out)
-            raw_out.parent.mkdir(parents=True, exist_ok=True)
-            with open(raw_out, "w", encoding="utf-8") as f:
-                json.dump(raw, f, indent=2, sort_keys=True)
-                f.write("\n")
-            result.raw_result_file = str(raw_out)
-        return result
+        return result, dir_raw

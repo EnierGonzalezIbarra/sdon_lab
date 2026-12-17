@@ -1,0 +1,41 @@
+{
+  "description": "Spectrum definitions for the production QoT model set. SOURCE OF TRUTH is the canonical topology fixture (topology/reference-diamond.yaml, section 'spectrum'); this file cites it and records the derived fixed grid. Do not restate numbers here without re-reading the fixture.",
+  "source_of_truth": {
+    "file": "topology/reference-diamond.yaml",
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+    "section": "spectrum"
+  },
+  "generated_gnpy_artifact": {
+    "file": "topology/generated/gnpy/reference-diamond.network.json",
+    "sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+    "provenance_sidecar": {
+      "file": "topology/generated/gnpy/reference-diamond.network.provenance.json",
+      "sha256": "ff28be2cc2f3340fed6186c4e3dd567f19af1d0c5080393389cb08b73c0038a0"
+    }
+  },
+  "grid": {
+    "grid": "fixed",
+    "band": "C",
+    "band_range_hz": [191350000000000, 195100000000000],
+    "slot_width_hz": 50000000000,
+    "channel_spacing_hz": 50000000000,
+    "slot_count": 8,
+    "start_frequency_hz": 191350000000000,
+    "last_frequency_hz": 191700000000000,
+    "baud_rate_hz": 32000000000,
+    "roll_off": 0.15,
+    "slots_per_lightpath": 1
+  },
+  "derived_slot_centers_hz": [
+    191350000000000.0,
+    191400000000000.0,
+    191450000000000.0,
+    191500000000000.0,
+    191550000000000.0,
+    191600000000000.0,
+    191650000000000.0,
+    191700000000000.0
+  ],
+  "derivation_note": "derived_slot_centers_hz = start_frequency_hz + k * channel_spacing_hz for k in 0..slot_count-1, per the fixture 'spectrum' section (fixture is authoritative; this list is a convenience derivation, SYNTHETIC in the sense of plan 3.1 fixed-grid study inputs). Occupied bandwidth per lightpath = baud_rate_hz * (1 + roll_off) = 36.8 GHz <= 50 GHz slot (fixture guard_band_policy).",
+  "worker_enforcement_note": "The QoT worker does NOT enforce this grid (it evaluates any spectrum within the transceiver frequency range); grid-compliant allocation is the admission layer's responsibility (plan 3.4 spectrum validation lives at topology generation; A5 RWA must pick centers from derived_slot_centers_hz)."
+}
