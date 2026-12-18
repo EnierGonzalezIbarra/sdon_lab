@@ -1665,83 +1665,125 @@ def _fold_gnpy_evals(rs: RunStore) -> None:
         if sc_file.exists():
             scenario = json.loads(sc_file.read_text()).get("scenario", vname)
         for e in doc.get("evaluations", []):
-            evals.append({**e, "scenario": scenario})
+            # key normalization for e6_crossmodel (E6-only consumer; E1/E2
+            # analyses read the raw sweep files directly): executor emits
+            # 'loading' + 'route' + node-list 'path'; the analysis keys on
+            # scenario/path(route)/direction/mode/spectral_loading. Node
+            # list preserved under 'nodes'.
+            evals.append(
+                {
+                    **e,
+                    "scenario": scenario,
+                    "nodes": e.get("path"),
+                    "path": e.get("route", e.get("path")),
+                    "spectral_loading": e.get("loading"),
+                }
+            )
     rs.write_json("raw/gnpy/evals.json", {"evaluations": evals})
 
 
 def _e6_mn_session(rs: RunStore, rec, facts) -> bool:
     """mnoptical monitor session via the harness's proven primitives.
-    Adapter stack DOWN first (two mn nets cannot coexist), canonical stack
+    Adapter stack DOWN first (two mn nets cannot coexist — shared host netns),
+    session runs INSIDE the pinned emulator image (host python has no
+    mininet; Phase-8 COMMANDS.md §2 docker-run pattern), canonical adapter
     restored after. Returns True on success."""
     procedure = rs.path("raw/mnoptical/PROCEDURE.md")
+    procedure.parent.mkdir(parents=True, exist_ok=True)
     procedure.write_text(
         "# E6 mnoptical session procedure (fault_inject architecture)\n\n"
-        "1. `./scripts/labctl down`  (adapter DOWN — OVS bridge names R1..R4\n"
-        "   live in the shared netns; two mn nets cannot coexist)\n"
-        "2. mn session (in-process, diamond_runtime primitives):\n"
+        "1. `./scripts/labctl adapter down`  (adapter DOWN — OVS bridge names\n"
+        "   R1..R4 live in the shared host netns; two mn nets cannot coexist;\n"
+        "   Phase-8 COMMANDS.md §2 hard sequencing)\n"
+        "2. mn session — inside the pinned emulator image (host python has no\n"
+        "   mininet), diamond_runtime primitives, pilot docker-run pattern:\n"
         "   - `dr.ovs_preflight(); cleanup(); scrub_lab_veths()`\n"
         "   - `net = dr.build_net(dr.load_artifact())` (auto-established\n"
         "     canonical lightpath)\n"
         "   - `dr.read_monitor(dr.mon_by_name(net, 'T-R4-monitor'))`\n"
-        "3. `./scripts/labctl up` (canonical restore)\n\n"
+        "3. `./scripts/labctl adapter up` (restore the live stack)\n\n"
         "Declared scope: baseline loading, auto-established lightpath, T-R4\n"
         "ch1 (via-r3 + multi-channel mn reads = follow-up task; recorded in\n"
         "unmatched-keys.json by the analysis).\n"
     )
     swapped = False
     try:
-        rc, out, err = sh(["./scripts/labctl", "down"], timeout=600)
-        rec("labctl-down", ["labctl down"], rc, out + err)
+        rc, out, err = sh(["./scripts/labctl", "adapter", "down"], timeout=600)
+        rec("adapter-down", ["labctl adapter down"], rc, out + err)
         if rc != 0:
-            raise CampaignError(f"labctl down failed: {err[-300:]}")
+            raise CampaignError(f"labctl adapter down failed: {err[-300:]}")
         swapped = True
-        # lazy harness import (fault_inject._runtime precedent: in-container
-        # only; keeps everything else lab-free)
-        sys.path.insert(0, str(REPO / "emulation"))
-        sys.path.insert(0, str(CAMPAIGN_DIR.parent))
-        import diamond_runtime as dr  # noqa: E402
-        import fault_inject as fi  # noqa: E402
-
-        dr.ovs_preflight()
-        from mininet.clean import cleanup
-        from mininet.log import setLogLevel
-
-        cleanup()
-        fi.scrub_lab_veths()
-        setLogLevel("warn")
-        net = dr.build_net(dr.load_artifact())
-        mon = dr.read_monitor(dr.mon_by_name(net, "T-R4-monitor"))
+        # session in the emulator image context (pilot mount set; the script
+        # ships in the campaign dir, experiments/ is mounted ro at /lab)
+        argv = [
+            "docker",
+            "run",
+            "--rm",
+            "--privileged",
+            "--network",
+            "host",
+            "-v",
+            "/var/run/openvswitch:/var/run/openvswitch",
+            "-v",
+            f"{REPO / 'topology'}:/lab/topology:ro",
+            "-v",
+            f"{REPO / 'emulation'}:/lab/emulation:ro",
+            "-v",
+            f"{REPO / 'experiments'}:/lab/experiments:ro",
+            "--entrypoint",
+            "python3",
+            "sdon-lab/optical-emulator:local",
+            "/lab/experiments/campaign/e6_mn_session.py",
+        ]
+        rc, out, err = sh(argv, timeout=900)
+        rec(
+            "e6-mn-session",
+            ["e6_mn_session.py (docker run, emulator image)"],
+            rc,
+            out + err,
+        )
+        if rc != 0:
+            raise CampaignError(f"e6 mn session failed: {err[-300:]}")
+        if "===E6-MON-BEGIN===" not in out:
+            raise CampaignError("e6 mn session output lacks monitor markers")
+        mon = json.loads(
+            out.split("===E6-MON-BEGIN===", 1)[1].split("===E6-MON-END===", 1)[0]
+        )
+        if "error" in mon:
+            raise CampaignError(f"monitor read failed: {mon['error']}")
         rs.write_json(
             "raw/mnoptical/monitors.json",
             {
                 "monitors": [
                     {
+                        "scenario": "baseline",
                         "path": "via-r2",
                         "direction": "bidirectional",
                         "mode": "channel-level (monitors are per-channel — "
                         "transceiver-mode dimension declared N/A, model-scope "
-                        "difference)",
+                        "difference; matched against the canonical fixed mode "
+                        "QPSK-32GBd-RX)",
                         "spectral_loading": "baseline",
                         "osnr_db": (mon.get("ch1") or {}).get("osnr_db"),
                         "gosnr_db": (mon.get("ch1") or {}).get("gosnr_db"),
                     }
                 ],
                 "raw": mon,
-                "session": "diamond_runtime primitives (fault_inject precedent)",
+                "session": "diamond_runtime primitives in the pinned emulator "
+                "image (Phase-8 COMMANDS.md §2 pattern)",
             },
         )
-        cleanup()
         return True
     except Exception as e:  # noqa: BLE001
         facts["deviations"].append(f"mnoptical session failed: {e} (procedure stands)")
         return False
     finally:
         if swapped:
-            rc, out, err = sh(["./scripts/labctl", "up"], timeout=1200)
-            rec("labctl-up-restore", ["labctl up"], rc, out + err)
+            rc, out, err = sh(["./scripts/labctl", "adapter", "up"], timeout=600)
+            rec("adapter-up-restore", ["labctl adapter up"], rc, out + err)
             if rc != 0:
                 facts["failed_checks"].append(
-                    f"canonical stack restore after mn session failed: {err[-200:]}"
+                    f"canonical adapter restore after mn session failed: {err[-200:]}"
                 )
 
 
