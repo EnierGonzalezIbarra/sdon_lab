@@ -1444,9 +1444,17 @@ def e04_run(entry: dict, seed: int, root) -> int:
             rec("phase8b-stack-down", ["phase8b_stack.sh", "down"], rc2, out2 + err2)
             rc3, out3, err3 = sh(["./scripts/labctl", "up"], timeout=1200)
             rec("canonical-stack-restore", ["labctl up"], rc3, out3 + err3)
-            if rc3 != 0:
+            # Canonical stack = compose + adapter: the adapter process serves
+            # BOTH 8080 (mnoptical REST) and 8090 (northbound) — `labctl up`
+            # alone leaves the lab's precondition surface down, and the NEXT
+            # seed's precondition gate (which runs before its own phase8b
+            # stack-up) fails (E4 seed=2, TASK-A6-005 window 5).
+            rc4, out4, err4 = sh(["./scripts/labctl", "adapter", "up"], timeout=600)
+            rec("canonical-adapter-restore", ["labctl adapter up"], rc4, out4 + err4)
+            if rc3 != 0 or rc4 != 0:
                 facts["failed_checks"].append(
-                    f"canonical stack restore failed: {err3[-200:]}"
+                    f"canonical stack restore failed: compose rc={rc3} "
+                    f"{err3[-200:]}; adapter rc={rc4} {err4[-200:]}"
                 )
         # derived (pre-seal)
         rc, out, err = sh(
