@@ -63,3 +63,20 @@ recovery (~15 min cold path).
 Action: none taken against the host (environment property, not a campaign
 bug). If daemon flapping recurs, A0 to investigate the host; the campaign
 needs no changes beyond restarting the driver per RESUME.md.
+
+## F-10.5 — cold-FS inventory scans need marker counting, not manifest parsing (2026-12-17T23:52Z reboot)
+
+After a machine reboot the post-boot filesystem is sluggish (cold page
+cache): a `sealed_cells.py` scan over ~120 run dirs exceeded a 30 s timeout
+(observed 00:00Z; the scan itself is correct — re-run with generous timeout
+returns cleanly, rc=0). A0 guidance: for FAST inventory checks on a cold FS,
+count `.sealed` markers directly (`test -f`) — instant.
+
+Dir count ≠ cell count: at the 23:52Z reboot, 120 of 124 dirs carried
+`.sealed`, but sealed CELLS were 101 — the dir total includes 15 pilot
+duplicate identities (seeds 1001-1003 run twice pre-amendment) and 4
+FAILED E1 dirs (sealed, status FAILED — never counted by the PASSED-only
+resume scanner). The manifest-based scanner remains the authoritative
+cell-level resume source; only interactive/short-timeout checks should use
+the marker fast path. (A0's "41 cells remaining" used 161-120; the
+authoritative remainder was 161-101 = 60: E3 54 + E4×5 + E6.)
