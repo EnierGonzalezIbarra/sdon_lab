@@ -732,8 +732,8 @@ class TestAnalysisE6(unittest.TestCase):
             (rd / "raw" / "gnpy").mkdir(parents=True)
             (rd / "raw" / "mnoptical").mkdir(parents=True)
 
-            def g(sc, path, mode, osnr, gsnr):
-                return {
+            def g(sc, path, mode, osnr, gsnr, error=None):
+                e = {
                     "scenario": sc,
                     "path": path,
                     "direction": "fwd",
@@ -745,33 +745,47 @@ class TestAnalysisE6(unittest.TestCase):
                     "pre_fec_ber": 1e-4,
                     "topology_sha256": "s",
                 }
+                if error:
+                    e["error"] = error
+                return e
 
-            def m(sc, path, mode, osnr, gosnr):
+            def m(sc, path, osnr, gosnr):
                 return {
                     "scenario": sc,
                     "path": path,
                     "direction": "fwd",
-                    "mode": mode,
+                    "mode": "channel-level (N/A)",
                     "spectral_loading": "baseline",
                     "osnr_db": osnr,
                     "gosnr_db": gosnr,
                 }
 
+            CM = "QPSK-32GBd-RX"  # canonical fixed mode (CATALOG E0)
             (rd / "raw" / "gnpy" / "evals.json").write_text(
                 _dump(
                     {
                         "evaluations": [
-                            g("baseline", "R1-R2-R4", "QPSK-32GBd", 20.0, 19.0),
+                            g("baseline", "via-r2", CM, 20.0, 19.0),
+                            g("sensitivity-fiber-loss", "via-r2", CM, 12.0, 11.0),
+                            g("baseline", "via-r3", CM, 18.0, 17.0),  # gnpy-only
+                            # non-canonical: excluded from the cross-match but
+                            # still part of the sensitivity sweep:
                             g(
                                 "sensitivity-fiber-loss",
-                                "R1-R2-R4",
-                                "QPSK-32GBd",
-                                12.0,
+                                "via-r2",
+                                "QAM16-32GBd",
                                 11.0,
+                                10.0,
                             ),
+                            g("baseline", "via-r2", "QAM16-32GBd", 19.0, 18.0),
                             g(
-                                "baseline", "R1-R3-R4", "QPSK-32GBd", 18.0, 17.0
-                            ),  # gnpy-only
+                                "baseline",
+                                "via-r2",
+                                "QPSK-32GBd",
+                                None,
+                                None,
+                                error="boom",
+                            ),  # excluded (errored)
                         ]
                     }
                 )
@@ -780,37 +794,44 @@ class TestAnalysisE6(unittest.TestCase):
                 _dump(
                     {
                         "monitors": [
-                            m("baseline", "R1-R2-R4", "QPSK-32GBd", 20.5, 18.5),
+                            m("baseline", "via-r2", 20.5, 18.5),  # matched pair
                             m(
-                                "sensitivity-fiber-loss",
-                                "R1-R2-R4",
-                                "QPSK-32GBd",
-                                12.4,
-                                10.5,
-                            ),
-                            m(
-                                "baseline", "R1-R2-R4", "QAM16-32GBd", 20.1, 18.0
+                                "sensitivity-fiber-loss", "via-r3", 12.4, 10.5
                             ),  # mn-only
                         ]
                     }
                 )
             )
             res = e6_crossmodel.analyze(rd)
-            self.assertEqual(len(res["rows"]), 2)  # matched pairs
-            r = {x["scenario"]: x for x in res["rows"]}
-            self.assertAlmostEqual(r["baseline"]["osnr_residual_db"], -0.5)
-            self.assertAlmostEqual(r["baseline"]["gsnr_residual_db"], 0.5)
-            # unmatched reported honestly, never silently dropped
-            self.assertEqual(len(res["unmatched"]), 2)
+            # exactly one matched pair: mode is N/A on the mn side — the match
+            # key drops mode; gnpy contributes the canonical fixed mode
+            self.assertEqual(len(res["rows"]), 1)
+            r = res["rows"][0]
+            self.assertEqual(r["scenario"], "baseline")
+            self.assertEqual(r["path"], "via-r2")
+            self.assertEqual(r["mode"], CM)
+            self.assertAlmostEqual(r["osnr_residual_db"], -0.5)
+            self.assertAlmostEqual(r["gsnr_residual_db"], 0.5)
+            # unmatched reported honestly, never silently dropped:
+            # 2 gnpy-only (canonical, no mn counterpart) + 1 mn-only
+            # + 1 excluded summary (3 evals: 2 non-canonical + 1 errored)
             sides = sorted(u["side"] for u in res["unmatched"])
-            self.assertEqual(sides, ["gnpy-only", "mnoptical-only"])
-            # sensitivity delta vs baseline: -8 dB on both metrics
+            self.assertEqual(
+                sides, ["gnpy-excluded", "gnpy-only", "gnpy-only", "mnoptical-only"]
+            )
+            excl = [u for u in res["unmatched"] if u["side"] == "gnpy-excluded"][0]
+            self.assertEqual(excl["count"], 3)
+            # sensitivity deltas: within the GNPy sweep, per
+            # (path, direction, mode, spectral_loading) — canonical AND the
+            # non-canonical QAM16 pair
             deltas = res["sensitivity_deltas"]["sensitivity-fiber-loss"][
                 "deltas_vs_baseline"
             ]
-            self.assertEqual(len(deltas), 1)
-            self.assertAlmostEqual(deltas[0]["osnr_delta_db"], -8.0)
-            self.assertAlmostEqual(deltas[0]["gsnr_delta_db"], -8.0)
+            self.assertEqual(len(deltas), 2)
+            by_mode = {d["mode"]: d for d in deltas}
+            self.assertAlmostEqual(by_mode[CM]["osnr_delta_db"], -8.0)
+            self.assertAlmostEqual(by_mode[CM]["gsnr_delta_db"], -8.0)
+            self.assertAlmostEqual(by_mode["QAM16-32GBd"]["osnr_delta_db"], -8.0)
 
 
 # --------------------------------------------------------------------------- #

@@ -12,16 +12,23 @@ Reads the run dir's:
                             [{scenario, path, direction, mode,
                             spectral_loading, osnr_db, gosnr_db}]
 
-Matched pairs key = (scenario, path, direction, mode, spectral_loading) —
-"matched as far as both tools permit" (plan E6 step 2); unmatched keys are
+Matched pairs key = (scenario, path, direction, spectral_loading) — "matched
+as far as both tools permit" (plan E6 step 2: wavelength, launch power, span
+lengths, attenuation, amplifier assumptions, spectral loading; the mode
+dimension is N/A on the mn side — monitors are per-channel, CATALOG
+EXP-P10-006 REVISION 2 scope note — so GNPy contributes the canonical fixed
+mode, CATALOG EXP-P10-000 mode_selection: QPSK-32GBd-RX). Unmatched keys are
 REPORTED (never silently dropped). Provenance: both sides derive from the
 SAME canonical fixture via topology/converters/{to_gnpy,to_mnoptical}.py
 (recorded in the run manifest; residuals = model-scope differences, plan E6
-step 5 — explained, not hidden).
+step 5 — explained, not hidden). Sensitivity deltas are computed within the
+GNPy sweep (the mn side is ONE baseline read — no sensitivity counterpart
+exists; catalog scope note), per (path, direction, mode, spectral_loading).
 
 Outputs (deterministic; provenance sidecars):
   derived/cross-model-residuals.csv   per matched pair: osnr/gsnr residuals
-  derived/sensitivity-deltas.json     per scenario: delta vs baseline per model
+  derived/sensitivity-deltas.json     per scenario: delta vs baseline within
+                            the GNPy sweep (per path/direction/mode/loading)
   derived/unmatched-keys.json         honest recording of unmatched pairs
 
 NO pass criterion on agreement — the question IS the measurement (a large
@@ -49,10 +56,14 @@ from common import (  # noqa: E402
 )
 
 KEY_FIELDS = ("scenario", "path", "direction", "mode", "spectral_loading")
+# Cross-model match key: mode drops out (N/A on the mn side — see module
+# docstring); the GNPy side contributes CANONICAL_MODE only.
+MATCH_FIELDS = ("scenario", "path", "direction", "spectral_loading")
+CANONICAL_MODE = "QPSK-32GBd-RX"
 
 
-def _key(e: dict) -> tuple:
-    return tuple(str(e.get(k)) for k in KEY_FIELDS)
+def _key(e: dict, fields=KEY_FIELDS) -> tuple:
+    return tuple(str(e.get(k)) for k in fields)
 
 
 def analyze(run_dir: Path) -> dict:
@@ -62,25 +73,36 @@ def analyze(run_dir: Path) -> dict:
         raise ValueError(str(gnpy_doc["error"]))
     if "error" in mn_doc:
         raise ValueError(str(mn_doc["error"]))
-    gnpy = {_key(e): e for e in gnpy_doc.get("evaluations", [])}
-    mn = {_key(e): e for e in mn_doc.get("monitors", [])}
-    if not gnpy or not mn:
-        raise ValueError("empty GNPy or mnoptical side")
+    gnpy_evals = gnpy_doc.get("evaluations", [])
+    if not gnpy_evals:
+        raise ValueError("empty GNPy side")
+    mn = {_key(e, MATCH_FIELDS): e for e in mn_doc.get("monitors", [])}
+    if not mn:
+        raise ValueError("empty mnoptical side")
 
+    # GNPy side of the cross-model match: canonical fixed mode only, errored
+    # evals excluded — both recorded in unmatched, never silently dropped.
+    gnpy, excluded = {}, []
+    for e in gnpy_evals:
+        if e.get("mode") != CANONICAL_MODE or e.get("error"):
+            excluded.append(e)
+            continue
+        gnpy.setdefault(_key(e, MATCH_FIELDS), e)
     rows, unmatched = [], []
     for k in sorted(set(gnpy) | set(mn)):
         g, m = gnpy.get(k), mn.get(k)
         if g is None or m is None:
             unmatched.append(
                 {
-                    "key": dict(zip(KEY_FIELDS, k)),
+                    "key": dict(zip(MATCH_FIELDS, k)),
                     "side": "gnpy-only" if g else "mnoptical-only",
                 }
             )
             continue
         rows.append(
             {
-                **dict(zip(KEY_FIELDS, k)),
+                **dict(zip(MATCH_FIELDS, k)),
+                "mode": g.get("mode"),
                 "gnpy_osnr_db": g.get("osnr_db"),
                 "mn_osnr_db": m.get("osnr_db"),
                 "osnr_residual_db": _diff(g.get("osnr_db"), m.get("osnr_db")),
@@ -90,48 +112,41 @@ def analyze(run_dir: Path) -> dict:
                 "gnpy_topology_sha256": g.get("topology_sha256"),
             }
         )
-    # sensitivity deltas vs the baseline scenario, per model
-    scenarios = sorted({r["scenario"] for r in rows})
-    baseline = "baseline"
+    if excluded:
+        unmatched.append(
+            {
+                "side": "gnpy-excluded",
+                "count": len(excluded),
+                "reason": "non-canonical mode or errored eval — full set "
+                "preserved in raw/gnpy/evals.json",
+            }
+        )
+    # sensitivity deltas vs the baseline scenario, within the GNPy sweep (the
+    # mn side is ONE baseline read — no sensitivity counterpart exists)
+    delta_fields = tuple(f for f in KEY_FIELDS if f != "scenario")
+    base = {
+        _key(e, delta_fields): e
+        for e in gnpy_evals
+        if e.get("scenario") == "baseline" and not e.get("error")
+    }
     deltas = {}
-    for sc in scenarios:
-        if sc == baseline or baseline not in scenarios:
-            continue
+    for sc in sorted({e.get("scenario") for e in gnpy_evals} - {"baseline"}):
         per_pair = []
-        for r in rows:
-            if r["scenario"] != baseline:
+        for e in gnpy_evals:
+            if e.get("scenario") != sc or e.get("error"):
                 continue
-            base_rows = [
-                x
-                for x in rows
-                if x["scenario"] == baseline
-                and all(x[f] == r[f] for f in KEY_FIELDS if f != "scenario")
-            ]
-            for b in base_rows:
-                cur = next(
-                    (
-                        x
-                        for x in rows
-                        if x["scenario"] == sc
-                        and all(x[f] == b[f] for f in KEY_FIELDS if f != "scenario")
-                    ),
-                    None,
+            b = base.get(_key(e, delta_fields))
+            if b:
+                per_pair.append(
+                    {
+                        "path": e.get("path"),
+                        "direction": e.get("direction"),
+                        "mode": e.get("mode"),
+                        "spectral_loading": e.get("spectral_loading"),
+                        "osnr_delta_db": _diff(e.get("osnr_db"), b.get("osnr_db")),
+                        "gsnr_delta_db": _diff(e.get("gsnr_db"), b.get("gsnr_db")),
+                    }
                 )
-                if cur:
-                    per_pair.append(
-                        {
-                            "path": b["path"],
-                            "direction": b["direction"],
-                            "mode": b["mode"],
-                            "spectral_loading": b["spectral_loading"],
-                            "osnr_delta_db": _diff(
-                                cur.get("gnpy_osnr_db"), b.get("gnpy_osnr_db")
-                            ),
-                            "gsnr_delta_db": _diff(
-                                cur.get("gnpy_gsnr_db"), b.get("gnpy_gsnr_db")
-                            ),
-                        }
-                    )
         deltas[sc] = {
             "deltas_vs_baseline": per_pair,
             "binding": [DD_BINDINGS["osnr_db"], DD_BINDINGS["gsnr_db"]],
@@ -141,7 +156,8 @@ def analyze(run_dir: Path) -> dict:
         "rows": rows,
         "unmatched": unmatched,
         "sensitivity_deltas": deltas,
-        "matched_key": list(KEY_FIELDS),
+        "matched_key": list(MATCH_FIELDS),
+        "canonical_mode": CANONICAL_MODE,
         "bindings": {
             "osnr": DD_BINDINGS["osnr_db"],
             "gsnr": DD_BINDINGS["gsnr_db"],
@@ -170,7 +186,8 @@ def main(argv=None) -> int:
     result = analyze(run_dir)
 
     out_dir = Path(args.derive_to) if args.derive_to else run_dir / "derived"
-    fields = list(KEY_FIELDS) + (
+    fields = list(MATCH_FIELDS) + [
+        "mode",
         "gnpy_osnr_db",
         "mn_osnr_db",
         "osnr_residual_db",
@@ -178,7 +195,7 @@ def main(argv=None) -> int:
         "mn_gosnr_db",
         "gsnr_residual_db",
         "gnpy_topology_sha256",
-    )
+    ]
     res = write_csv(out_dir / "cross-model-residuals.csv", fields, result["rows"])
     sens = write_json(out_dir / "sensitivity-deltas.json", result["sensitivity_deltas"])
     un = write_json(out_dir / "unmatched-keys.json", result["unmatched"])
