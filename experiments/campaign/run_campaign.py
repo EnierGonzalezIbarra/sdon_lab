@@ -1602,8 +1602,8 @@ def e06_run(entry: dict, seed: int, root) -> int:
         # coexist, OVS bridge names in the shared netns; experiments/README
         # sequencing rule). Proven primitives only: diamond_runtime's own
         # build/read surface (fault_inject precedent). Scope declared:
-        # auto-established artifact lightpath (canonical), baseline loading,
-        # T-R4 monitor ch1. ---
+        # explicit lightpath_create on the canonical artifact, baseline
+        # loading, T-R4 monitor ch1. ---
         mn_ok = _e6_mn_session(rs, rec, facts)
 
         # --- derived (pre-seal) + finalize ---
@@ -1698,11 +1698,13 @@ def _e6_mn_session(rs: RunStore, rec, facts) -> bool:
         "2. mn session — inside the pinned emulator image (host python has no\n"
         "   mininet), diamond_runtime primitives, pilot docker-run pattern:\n"
         "   - `dr.ovs_preflight(); cleanup(); scrub_lab_veths()`\n"
-        "   - `net = dr.build_net(dr.load_artifact())` (auto-established\n"
-        "     canonical lightpath)\n"
+        "   - `net = dr.build_net(dr.load_artifact())`\n"
+        "   - `dr.lightpath_create(net); sleep(2)` (build_net does NOT\n"
+        "     establish the lightpath — pilot cmd_all precedent)\n"
         "   - `dr.read_monitor(dr.mon_by_name(net, 'T-R4-monitor'))`\n"
         "3. `./scripts/labctl adapter up` (restore the live stack)\n\n"
-        "Declared scope: baseline loading, auto-established lightpath, T-R4\n"
+        "Declared scope: baseline loading, explicit lightpath_create on the\n"
+        "canonical artifact, T-R4\n"
         "ch1 (via-r3 + multi-channel mn reads = follow-up task; recorded in\n"
         "unmatched-keys.json by the analysis).\n"
     )
@@ -1751,6 +1753,13 @@ def _e6_mn_session(rs: RunStore, rec, facts) -> bool:
         )
         if "error" in mon:
             raise CampaignError(f"monitor read failed: {mon['error']}")
+        # hollow-read guard: an empty signal set (lightpath not lit) must
+        # never seal as a PASSED run with null mn values
+        ch1 = mon.get("ch1") or {}
+        if ch1.get("osnr_db") is None:
+            raise CampaignError(
+                f"monitor ch1 carries no signal (raw={mon}) — lightpath not lit?"
+            )
         rs.write_json(
             "raw/mnoptical/monitors.json",
             {
