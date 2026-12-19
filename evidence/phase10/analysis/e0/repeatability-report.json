@@ -1,0 +1,126 @@
+{
+ "all_identical": false,
+ "compared_fields": [
+  "final_state",
+  "route",
+  "mode",
+  "slot",
+  "osnr_db",
+  "gsnr_db",
+  "pre_fec_ber",
+  "q_margin_db",
+  "received_power_dbm",
+  "setup_latency_s"
+ ],
+ "interpretation": "all_identical=true => the lab reproduced a stable service setup + consistent QoT across seeds (E0 question). A mismatch is a lab-state repeatability FINDING (recorded, run not relabeled).",
+ "mismatches": [
+  {
+   "binding": "run-recorded",
+   "distinct_values": {
+    "p10-e000-s1-20261217T140103Z": 1.1116300000000001,
+    "p10-e000-s2-20261217T140105Z": 1.103833,
+    "p10-e000-s3-20261217T140107Z": 1.113251
+   },
+   "field": "setup_latency_s"
+  }
+ ],
+ "n_seeds": 3,
+ "per_field": {
+  "final_state": {
+   "binding": "run-recorded",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": "ACTIVE",
+    "p10-e000-s2-20261217T140105Z": "ACTIVE",
+    "p10-e000-s3-20261217T140107Z": "ACTIVE"
+   }
+  },
+  "gsnr_db": {
+   "binding": "DATA_DICTIONARY \u00a71.2",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 21.72431839679117,
+    "p10-e000-s2-20261217T140105Z": 21.72431839679117,
+    "p10-e000-s3-20261217T140107Z": 21.72431839679117
+   }
+  },
+  "mode": {
+   "binding": "run-recorded",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": "sdon-lab-trx/QPSK-32GBd-RX",
+    "p10-e000-s2-20261217T140105Z": "sdon-lab-trx/QPSK-32GBd-RX",
+    "p10-e000-s3-20261217T140107Z": "sdon-lab-trx/QPSK-32GBd-RX"
+   }
+  },
+  "osnr_db": {
+   "binding": "DATA_DICTIONARY \u00a71.1",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 21.90556317230515,
+    "p10-e000-s2-20261217T140105Z": 21.90556317230515,
+    "p10-e000-s3-20261217T140107Z": 21.90556317230515
+   }
+  },
+  "pre_fec_ber": {
+   "binding": "DATA_DICTIONARY \u00a71.3",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 0.010004065133007996,
+    "p10-e000-s2-20261217T140105Z": 0.010004065133007996,
+    "p10-e000-s3-20261217T140107Z": 0.010004065133007996
+   }
+  },
+  "q_margin_db": {
+   "binding": "DATA_DICTIONARY \u00a71.4",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 3.86422521907568,
+    "p10-e000-s2-20261217T140105Z": 3.86422521907568,
+    "p10-e000-s3-20261217T140107Z": 3.86422521907568
+   }
+  },
+  "received_power_dbm": {
+   "binding": "evidence/phase6/MODES.md rx window",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": -20.0,
+    "p10-e000-s2-20261217T140105Z": -20.0,
+    "p10-e000-s3-20261217T140107Z": -20.0
+   }
+  },
+  "route": {
+   "binding": "run-recorded",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": "R1-R2-R4",
+    "p10-e000-s2-20261217T140105Z": "R1-R2-R4",
+    "p10-e000-s3-20261217T140107Z": "R1-R2-R4"
+   }
+  },
+  "setup_latency_s": {
+   "binding": "run-recorded",
+   "identical": false,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 1.1116300000000001,
+    "p10-e000-s2-20261217T140105Z": 1.103833,
+    "p10-e000-s3-20261217T140107Z": 1.113251
+   }
+  },
+  "slot": {
+   "binding": "run-recorded",
+   "identical": true,
+   "values": {
+    "p10-e000-s1-20261217T140103Z": 1,
+    "p10-e000-s2-20261217T140105Z": 1,
+    "p10-e000-s3-20261217T140107Z": 1
+   }
+  }
+ },
+ "schema": "campaign-e0-repeatability-v1",
+ "seeds": [
+  "p10-e000-s1-20261217T140103Z",
+  "p10-e000-s2-20261217T140105Z",
+  "p10-e000-s3-20261217T140107Z"
+ ]
+}
