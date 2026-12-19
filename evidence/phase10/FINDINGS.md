@@ -80,3 +80,59 @@ resume scanner). The manifest-based scanner remains the authoritative
 cell-level resume source; only interactive/short-timeout checks should use
 the marker fast path. (A0's "41 cells remaining" used 161-120; the
 authoritative remainder was 161-101 = 60: E3 54 + E4×5 + E6.)
+
+## F-10.6 — E6 sealed hollow once: mn session never lit the lightpath (2026-12-19)
+
+E6's mn session was the campaign's last never-load-tested TASK-A6-004 code
+path, and it failed three times before producing real data:
+
+1. `p10-e006-s1-20261218T033939Z` FAILED — PROCEDURE.md write crashed
+   (`rs.path` does not mkdir; fixed `66f5815`).
+2. `p10-e006-s1-20261219T180713Z` sealed **PASSED but HOLLOW** — the session
+   built the mn net but read an EMPTY monitor (`raw: {}`, null osnr/gosnr):
+   `build_net` does NOT establish the lightpath, and the script omitted
+   `net.start()` + `dr.lightpath_create(net)` (the pilot `cmd_all` sequence —
+   "without it every read hits an empty net, the run-4 failure mode").
+   Preserved sealed as evidence, never edited; the host-side hollow-read
+   guard (ch1 osnr None → CampaignError) was added in `c0254b8` so this can
+   never seal PASSED again.
+3. `p10-e006-s1-20261219T181138Z` FAILED — guard fired correctly (no hollow
+   PASS), but the session crashed in `lightpath_create` (`Terminal.txChannel`
+   unset — `net.start()` missing) and its crash teardown leaked 18 lab veths,
+   so the adapter-up restore collided (`RTNETLINK answers: File exists`) and
+   left the host adapter-DOWN. Repaired with the documented `labctl adapter
+   down` sweep (orphan bridge/veth removal); crash-safe teardown fixed in
+   `1fcc640`.
+4. **Canonical run: `p10-e006-s1-20261219T181958Z` PASSED with real data** —
+   mn ch1 OSNR 27.526 dB / gOSNR 26.799 dB, bit-for-bit identical to the
+   Phase-8 pilot fixture baseline
+   (`evidence/phase8/02-type2-edfa-gain/type2-03-clear-after.json`).
+
+Reading: pilot-proven primitive sequences must be copied verbatim, not
+re-derived from the library surface. No A0 follow-up needed (fixes
+committed); the hollow dir stays sealed-PASSED in the store — the canonical
+E6 run id for A7/handoff is `181958Z`.
+
+## F-10.7 — E3 arm A9|shortest_path|least_loaded blocks 100% on QoT (2026-12-17 grid, confirmed 2026-12-19)
+
+One cell of the A=9 grid blocks every request while the other four block
+none: `shortest_path × least_loaded` = 1500/1500 requests BLOCKED_QOT
+("no candidate passed QoT + declared policy", `orchestrator/admission.py`
+BLOCKED_QOT return), across all 30 seeds (run-level sd 0.0000 — fully
+deterministic). The other arms (A6 reference + A9 qot_aware_k × {first_fit,
+least_loaded} + A9 shortest_path × first_fit) block 0/1500 each.
+
+Mechanism established from READ-ONLY code (no patch — orchestrator/ rule):
+the block category is `qot`, NOT `spectrum` (free slots exist); same route
+(R1-R2-R4) and slot grid as the passing `shortest_path × first_fit` arm.
+`admission.py`'s BD-2 comment documents that shortest_path with no route
+preference keeps the pre-BD-2 canonical-only selectable set — under
+least_loaded the candidate evaluation set/ranking diverges such that zero
+candidates are QoT-feasible, while first_fit on the same route admits 100%.
+
+Reading: this is a measured policy-interaction result at/over capacity
+(E3's declared question — "how do routing × spectrum policies interact"),
+recorded as observed; every run sealed PASSED on its own criteria
+(integrity + warm-up + leak check). Whether the candidate-set semantics
+are intended A5 behavior is an **A0 ruling** (same posture as F-10.3);
+no A6-side action — the grid numbers stand as measured.
