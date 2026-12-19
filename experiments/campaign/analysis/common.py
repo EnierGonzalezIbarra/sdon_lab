@@ -80,7 +80,9 @@ def read_manifest(run_dir: Path) -> dict:
     """manifest.yaml of a run dir (yamlmini; pre-seal and sealed alike)."""
     import sys
 
-    obs = Path(__file__).resolve().parents[2] / "observability"
+    # analysis/common.py sits THREE levels under the repo root
+    # (experiments/campaign/analysis/) — parents[3], not [2].
+    obs = Path(__file__).resolve().parents[3] / "observability"
     sys.path.insert(0, str(obs))
     import yamlmini  # noqa: E402
 
