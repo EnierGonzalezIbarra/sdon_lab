@@ -20,3 +20,20 @@ proofs. Nothing under evidence/runs/ was touched.
 Contract flags honoured (A6): store surface unchanged; DEFAULT_ROUTING_POLICY
 and DEFAULT_SLOT_POLICY read AT CALL TIME; QoTClient construction untouched
 (instance-level swap seam intact).
+
+<!-- a5-004-hard-guard -->
+
+## TASK-A5-004 — systematic-error hard guard (A7 G10 review finding 3)
+
+Appended by `orchestrator/experiments/make_hard_guard_evidence.py`
+(idempotent). Same ground rules: NO lab, NO Docker, NO campaign runs — the
+pipeline runs in-process on a real Store (tmpdir DB) with declared stub
+transport. The campaign-1 failure mode is reproduced through the REAL QoT
+request contract (`qot/contract.py` via `QoTClient.build_request`): a 66-char
+request id fails the 64-char contract exactly as the campaign-1 harness bug
+did. The contract itself and request-id semantics are NOT touched (A6 owns
+those). Unit proof: `orchestrator/tests/test_admission_hard_guard.py`.
+
+| artifact | shows |
+| --- | --- |
+| `a5-004-systematic-halt.json` | (a) identical-error burst: requests below the threshold keep BLOCKED_QOT (cause recorded per-request); at `SYSTEMATIC_QOT_ERROR_STREAK`=3 consecutive requests the pipeline HALTs with `SystematicQoTError` naming the error class + an example — the HALTing request is recorded BLOCKED_INVALID (forced record), NEVER BLOCKED_QOT. (b) divergent errors -> BLOCKED_QOT as today, no HALT. (c) all-green -> ACTIVE, guard silent. |

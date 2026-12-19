@@ -82,6 +82,24 @@ ROUTE_PREFERENCES: dict[str, Optional[str]] = {
 DEFAULT_K = 3
 
 # --------------------------------------------------------------------------- #
+# Systematic-error hard guard (TASK-A5-004; A7 G10 review finding 3).           #
+#                                                                             #
+# Campaign 1 masked a harness bug as a real result: 66-char request ids        #
+# violate the 64-char QoT request_id contract, so EVERY candidate evaluation   #
+# raised the SAME contract error for 30 consecutive seeds, and admission       #
+# recorded that as a legitimate-looking 100% BLOCKED_QOT arm. A systematic     #
+# upstream contract/schema failure must HALT the pipeline, never masquerade    #
+# as a physics/policy outcome.                                                #
+#                                                                             #
+# Trigger: the IDENTICAL error signature (exception class + message) for       #
+# EVERY candidate evaluated in a request, on >= this many consecutive          #
+# requests (read at call time — house pattern). Requests below the threshold   #
+# keep the per-request BLOCKED_QOT behaviour; a single divergent error never   #
+# halts.                                                                      #
+# --------------------------------------------------------------------------- #
+SYSTEMATIC_QOT_ERROR_STREAK = 3
+
+# --------------------------------------------------------------------------- #
 # Fixed grid (plan §7.4; topology/reference-diamond.yaml spectrum block)       #
 # --------------------------------------------------------------------------- #
 # 8 x 50 GHz slots, 191.35-191.70 THz. Slot i (1-based) centre =

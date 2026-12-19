@@ -57,6 +57,21 @@ class ProvisioningFailed(Exception):
     pass
 
 
+class SystematicQoTError(Exception):
+    """HARD GUARD (TASK-A5-004; A7 G10 review finding 3).
+
+    Candidate QoT-evaluation errors are SYSTEMATIC when the identical error
+    signature (class + message) fires for EVERY candidate in a request AND
+    for every request in a burst of >= config.SYSTEMATIC_QOT_ERROR_STREAK
+    consecutive requests. Campaign 1 masked exactly that as a real result:
+    66-char request ids violated the 64-char QoT contract, every evaluation
+    raised the same error for 30 seeds, and admission recorded a legitimate-
+    looking 100% BLOCKED_QOT arm. A systematic upstream contract/schema
+    failure must HALT the pipeline, never masquerade as a physics/policy
+    outcome. Per-request, non-repeating errors are NOT systematic and keep
+    the BLOCKED_QOT behaviour."""
+
+
 @dataclass
 class ServiceRequest:
     """An arriving demand (plan §7.2 input)."""
@@ -125,6 +140,10 @@ class AdmissionPipeline:
         self.topo = topo or get_topology()
         self.qot = qot or QoTClient()
         self.adapter = adapter or AdapterClient()
+        # Systematic-error hard guard state (TASK-A5-004): (signature,
+        # consecutive-request count) of the current systematic burst; None =
+        # no burst in progress.
+        self._qot_error_streak: Optional[tuple[str, int]] = None
 
     # -- step 1: validation -------------------------------------------------- #
 
@@ -258,7 +277,29 @@ class AdmissionPipeline:
 
         try:
             return self._run_steps(req, request_id, cid, run_id, go, pre_reserve_hook)
+        except SystematicQoTError as e:
+            # HARD GUARD (TASK-A5-004): record the HALT honestly — NEVER a
+            # BLOCKED_QOT outcome for the burst — and propagate so the caller
+            # stops the run. CANDIDATES_COMPUTED -> BLOCKED_INVALID is not a
+            # declared edge, so this is a forced record (event still emitted;
+            # the same safety-net shape as the internal-error handler below).
+            cur = self.store.get_request(request_id)["state"]
+            self.store.update_request(
+                request_id, state=statemachine.BLOCKED_INVALID, reason=f"HALT: {e}"
+            )
+            self.store.record_event(
+                run_id,
+                request_id,
+                cur,
+                statemachine.BLOCKED_INVALID,
+                f"HALT (forced record): {e}",
+                cid,
+            )
+            raise
         except Exception as e:  # noqa: BLE001 — never leave a request mid-flight silently
+            # An unexpected internal error breaks any systematic burst: the
+            # guard must only ever count CONSECUTIVE systematic requests.
+            self._qot_error_streak = None
             # Unexpected internal error: record it, move to PROVISION_FAILED only if
             # we had reserved, else BLOCKED_INVALID. Fail loud — but NEVER mask the
             # original error with an illegal-edge error of our own.
@@ -294,12 +335,14 @@ class AdmissionPipeline:
         # ---- stale-worker gate (ADR-002 §14.1): verify identity before trusting.
         ok, why = self.qot.verify_worker_identity()
         if not ok:
+            self._qot_error_streak = None  # never reached QoT: burst broken
             go(statemachine.BLOCKED_INVALID, f"QoT worker not trustworthy: {why}")
             return self._result(request_id, run_id, statemachine.BLOCKED_INVALID, why)
 
         # ---- step 1: validate.
         errors = self.validate(req)
         if errors:
+            self._qot_error_streak = None  # never reached QoT: burst broken
             go(statemachine.BLOCKED_INVALID, "; ".join(errors))
             return self._result(
                 request_id, run_id, statemachine.BLOCKED_INVALID, "; ".join(errors)
@@ -332,6 +375,7 @@ class AdmissionPipeline:
             ]
             k_info_detail += f" route={req.route} after_filter={len(candidates)}"
         if not candidates:
+            self._qot_error_streak = None  # never reached QoT: burst broken
             if req.route is None:
                 # Unchanged pre-BD-2 wording (byte-identical for null route).
                 go(
@@ -355,9 +399,17 @@ class AdmissionPipeline:
         go(statemachine.CANDIDATES_COMPUTED, k_info_detail)
 
         # ---- steps 4-7: modes x candidates x slots -> QoT -> policy -> select.
-        selected, ranked, block_state, block_reason = self._select(
+        selected, ranked, block_state, block_reason, qot_error_sig = self._select(
             req, request_id, run_id, candidates, active_spectrum
         )
+        # HARD GUARD (TASK-A5-004): track the systematic-error burst BEFORE
+        # any outcome is recorded — a HALT must never leave a BLOCKED_QOT
+        # record behind (a systematic contract failure masquerading as a
+        # physics/policy outcome is exactly what campaign 1 got wrong).
+        if block_state == statemachine.BLOCKED_QOT and qot_error_sig is not None:
+            self._track_qot_error_burst(qot_error_sig, request_id)
+        else:
+            self._qot_error_streak = None  # any other outcome breaks the burst
         if selected is None:
             go(block_state, block_reason)
             return self._result(request_id, run_id, block_state, block_reason)
@@ -464,14 +516,22 @@ class AdmissionPipeline:
     def _select(self, req, request_id, run_id, candidates, active_spectrum):
         """Iterate modes (first-feasible), evaluate QoT per candidate, apply the
         routing policy. Returns (selected_entry | None, ranked_list, block_state,
-        block_reason) — ranked_list is the policy-ordered feasible list the
-        selection came from (BD-2 evidence: dual-route ranking made explicit)."""
+        block_reason, systematic_error_sig) — ranked_list is the policy-ordered
+        feasible list the selection came from (BD-2 evidence: dual-route
+        ranking made explicit); systematic_error_sig is the request's uniform
+        candidate-evaluation error signature when EVERY evaluation attempted
+        raised the IDENTICAL class+message, else None (TASK-A5-004 hard
+        guard: _run_steps() turns a burst of those into a HALT)."""
         from qot.contract import snapshot_sha256
 
         modes = [req.mode] if req.mode else config.MODE_ORDER
         any_feasible = False
         any_provisionable_feasible = False
         any_slot_free = False
+        # Hard-guard bookkeeping (TASK-A5-004): one signature per QoT-
+        # evaluation attempt that RAISED (class + message, verbatim).
+        eval_attempts = 0
+        error_sigs: list[str] = []
         for mode_name in modes:
             mode = config.transceiver_mode(mode_name)
             entries: list[routing.CandidateEntry] = []
@@ -483,6 +543,7 @@ class AdmissionPipeline:
                 center_hz = self.topo.slot_frequency_hz(slot)
                 # step 5: QoT feasibility with the current active-channel snapshot.
                 try:
+                    eval_attempts += 1
                     qot_req = self.qot.build_request(
                         self.topo,
                         request_id,
@@ -496,6 +557,7 @@ class AdmissionPipeline:
                     )
                     result = self.qot.evaluate(qot_req)
                 except (QoTError, ValueError) as e:
+                    error_sigs.append(f"{type(e).__name__}: {e}")
                     self.store.record_qot_evaluation(
                         request_id,
                         run_id,
@@ -569,8 +631,19 @@ class AdmissionPipeline:
                     entries, config.DEFAULT_ROUTING_POLICY, self.store
                 )
                 if ranked:
-                    return ranked[0], ranked, None, None
+                    # Some evaluation succeeded -> not systematic (sig None).
+                    return ranked[0], ranked, None, None, None
                 # feasible candidates exist but none provisionable for this mode
+        # SYSTEMATIC signature (TASK-A5-004, A7 finding 3): EVERY evaluation
+        # attempted in this request raised, and every error carried the
+        # IDENTICAL class+message. (All-errored implies the BLOCKED_QOT
+        # outcome below — QoT was asked of every candidate with a free slot
+        # and answered with the same failure.)
+        systematic_sig: Optional[str] = None
+        if eval_attempts and len(error_sigs) == eval_attempts:
+            sigs = set(error_sigs)
+            if len(sigs) == 1:
+                systematic_sig = error_sigs[0]
         if not any_feasible:
             if not any_slot_free:
                 # Honest labelling: no candidate even had a free slot — this is
@@ -580,12 +653,14 @@ class AdmissionPipeline:
                     [],
                     statemachine.BLOCKED_SPECTRUM,
                     "no candidate path has a free slot (spectrum continuity)",
+                    systematic_sig,
                 )
             return (
                 None,
                 [],
                 statemachine.BLOCKED_QOT,
                 "no candidate passed QoT + declared policy",
+                systematic_sig,
             )
         if not any_provisionable_feasible:
             return (
@@ -595,8 +670,51 @@ class AdmissionPipeline:
                 (
                     "feasible candidates exist but none are realizable by the adapter route table"
                 ),
+                systematic_sig,
             )
-        return None, [], statemachine.BLOCKED_QOT, "no feasible candidate selected"
+        return (
+            None,
+            [],
+            statemachine.BLOCKED_QOT,
+            "no feasible candidate selected",
+            systematic_sig,
+        )
+
+    # -- systematic-error hard guard (TASK-A5-004) ---------------------------- #
+
+    def _track_qot_error_burst(self, sig: Optional[str], request_id: str) -> None:
+        """Update the systematic-error burst state and HALT when the burst
+        crosses the declared threshold.
+
+        A request whose EVERY candidate evaluation failed with one identical
+        error signature extends the burst; ANY other outcome (sig=None) breaks
+        it — "consecutive" means consecutive. At
+        config.SYSTEMATIC_QOT_ERROR_STREAK consecutive identical-signature
+        requests this raises SystematicQoTError instead of letting another
+        BLOCKED_QOT be recorded: a systematic upstream contract/schema failure
+        must never masquerade as a physics/policy outcome (campaign 1: 66-char
+        request ids -> 100% QoT block across 30 seeds looked like a real
+        result — A7 G10 finding 3)."""
+        if sig is None:
+            self._qot_error_streak = None
+            return
+        count = (
+            self._qot_error_streak[1] + 1
+            if self._qot_error_streak and self._qot_error_streak[0] == sig
+            else 1
+        )
+        self._qot_error_streak = (sig, count)
+        if count >= config.SYSTEMATIC_QOT_ERROR_STREAK:
+            raise SystematicQoTError(
+                f"systematic QoT-evaluation failure — {count} consecutive "
+                f"requests (latest: {request_id}) each failed EVERY candidate "
+                f"with the identical error signature {sig!r}. This is a "
+                f"systematic upstream contract/schema failure, NOT a "
+                f"per-request QoT physics/policy outcome; recording it as "
+                f"BLOCKED_QOT would let a harness/contract bug masquerade "
+                f"as a real result (campaign 1 precedent). Fix the request "
+                f"construction / worker contract, then re-run."
+            )
 
     # -- step 12 failure path: rollback + release (§7.6) --------------------- #
 
