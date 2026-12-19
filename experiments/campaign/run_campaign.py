@@ -56,6 +56,8 @@ import dataclasses
 import importlib.util
 import io
 import json
+import os
+import re
 import sys
 import time
 import traceback
@@ -83,7 +85,11 @@ from make_variant_model import (  # noqa: E402
     make_variant,
 )
 
-OPERATOR = "A6 (TASK-A6-004)"
+# Operator label for the manifest/run-store (TASK-A6-006 cleanup, A7 F-A7-6:
+# was hardcoded, so another agent's reproduction run got mislabeled — the git
+# block disambiguated, but the label should be right at the source). Override:
+# CAMPAIGN_OPERATOR_AGENT env var, e.g. "A7 (TASK-A7-002)".
+OPERATOR = os.environ.get("CAMPAIGN_OPERATOR_AGENT", "A6 (TASK-A6-004)")
 CATALOG_PATH = CAMPAIGN_DIR / "CATALOG.yaml"
 DRIVER_SRC = REPO / "orchestrator" / "experiments" / "run_restoration.py"
 STACK_SH = REPO / "orchestrator" / "experiments" / "phase8b_stack.sh"
@@ -184,6 +190,70 @@ def run_id_for(
     if not _valid_run_id(run_id):
         raise CampaignError(f"run id would be invalid: {run_id!r}")
     return run_id
+
+
+# -------------------------------------------------------------------------- #
+# Request-id contract (TASK-A6-006 / A7 F-A7-1 + F-A7-2, A0-ruled)            #
+# -------------------------------------------------------------------------- #
+# Generation-1 E3 ids were {run_id}-a{i:03d}: the sp*least_loaded arm's run
+# id is 61 chars, so request ids hit 66 — over the QoT contract's 64-char cap
+# (qot/contract.py REQUEST_ID_PATTERN). All 35,139 ledger evals for that arm
+# died pre-physics and admission reclassified them BLOCKED_QOT (F-10.7; the
+# qotk*least_loaded sibling sits at exactly 64 — one char from the same
+# failure). Fix: compact arm slug + FULL stamp in the request id (run-dir
+# names keep the full slug — evidence identity is unchanged), and EVERY
+# generated id is validated against the contract regex BEFORE anything is
+# sent. Fail hard pre-flight, never mid-run.
+
+E3_ARM_SLUG = {
+    ("qot_aware_k", "first_fit"): "qk-ff",
+    ("qot_aware_k", "least_loaded"): "qk-ll",
+    ("shortest_path", "first_fit"): "sp-ff",
+    ("shortest_path", "least_loaded"): "sp-ll",
+}
+E3_ID_TARGET_LEN = 56  # declared target with margin; hard contract cap: 64
+
+
+def preflight_request_ids(ids, context: str) -> None:
+    """Validate EVERY generated request id against the QoT contract regex
+    before anything is sent. Fail hard, pre-flight (A7 F-A7-2): generation-1
+    surfaced a 66-char id mid-run as a BLOCKED_QOT terminal state instead of
+    a build-time error."""
+    from qot.contract import REQUEST_ID_PATTERN  # single source of truth
+
+    bad = [rid for rid in ids if not re.match(REQUEST_ID_PATTERN, rid)]
+    if bad:
+        raise CampaignError(
+            f"{context}: {len(bad)} request id(s) violate the QoT contract "
+            f"{REQUEST_ID_PATTERN} (cap 64 chars): "
+            + "; ".join(f"{rid!r} ({len(rid)} chars)" for rid in bad[:3])
+        )
+
+
+def checked_request_id(run_id: str, suffix: str, context: str) -> str:
+    """Build + contract-validate one request id ({run_id}-{suffix})."""
+    rid = f"{run_id}-{suffix}"
+    preflight_request_ids([rid], context)
+    return rid
+
+
+def e3_request_id(run_id: str, routing: str, spectrum: str, i: int) -> str:
+    """E3 request id: run id with the arm slug compacted, + -a{i:03d}.
+
+    Shortening choice (TASK-A6-006): compress ONLY the arm slug via the
+    fixed E3_ARM_SLUG mapping (qot_aware_k->qk, shortest_path->sp,
+    first_fit->ff, least_loaded->ll); keep the full timestamp so re-run
+    generations of one cell never collide in the append-only ledger. Longest
+    arm lands at 45 chars (target <=56; 21-char margin to the hard cap).
+    The run-dir name keeps the FULL slug — only the wire id is compact.
+    """
+    slug = E3_ARM_SLUG.get((routing, spectrum))
+    if slug is None:
+        raise CampaignError(f"E3 arm unknown: ({routing}, {spectrum})")
+    full = f"-{routing.replace('_', '-')}-{spectrum.replace('_', '-')}"
+    if full not in run_id:
+        raise CampaignError(f"E3 arm slug {full!r} not in run id {run_id!r}")
+    return f"{run_id.replace(full, f'-{slug}', 1)}-a{i:03d}"
 
 
 def bd_support() -> dict:
@@ -495,9 +565,11 @@ OUTCOME_FIELDS = (
 RELEASE_FIELDS = ("request_id", "expiry_s", "release_s", "release_latency_s", "rc")
 
 
-def build_outcome_row(i, wl, run_id, submit_wall_s, active_wall_s, result) -> dict:
-    """Pure row builder (unit-tested without the lab). `result` = anything
-    with final_state/reason/selected (AdmissionResult-shaped)."""
+def build_outcome_row(i, wl, rid, submit_wall_s, active_wall_s, result) -> dict:
+    """Pure row builder (unit-tested without the lab). `rid` = the request id
+    EXACTLY as submitted (TASK-A6-006: recorded id == sent id by construction —
+    generation-1 rebuilt it here and could drift from the wire id).
+    `result` = anything with final_state/reason/selected (AdmissionResult-shaped)."""
     sel = getattr(result, "selected", None)
     route = slot = mode = None
     qot = None
@@ -511,7 +583,7 @@ def build_outcome_row(i, wl, run_id, submit_wall_s, active_wall_s, result) -> di
     terminal = result.final_state
     accepted = terminal == "ACTIVE"
     return {
-        "request_id": f"{run_id}-a{i:03d}",
+        "request_id": rid,
         "arrival_index": i,
         "phase": "warmup" if i < wl["warmup_arrivals"] else "measured",
         "scheduled_s": round(wl["scheduled_s"][i], 4),
@@ -553,6 +625,13 @@ def e3_traffic_run(
             "merge A5's a5-build-deltas first (contract TASK-A5-003)"
         )
     run_id = run_id_for("EXP-P10-003", seed, level, routing, spectrum)
+    # pre-flight EVERY request id against the QoT contract BEFORE the run
+    # exists or anything is sent (TASK-A6-006 / A7 F-A7-2): generation-1's
+    # 66-char sp*ll ids surfaced mid-run as BLOCKED_QOT instead of here.
+    preflight_request_ids(
+        [e3_request_id(run_id, routing, spectrum, i) for i in range(wl["n_arrivals"])],
+        f"E3 seed={seed} ({routing},{spectrum})",
+    )
     checks = preconditions()
     require_ok(checks)
     start_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -618,10 +697,10 @@ def e3_traffic_run(
             if wait > 0:
                 time.sleep(wait)
             submit_wall = now_mono() - t0
-            rid = f"{run_id}-a{i:03d}"
+            rid = e3_request_id(run_id, routing, spectrum, i)
             res = driver.submit(rid, hold_s=wl["hold_s"][i])
             active_wall = now_mono() - t0
-            row = build_outcome_row(i, wl, run_id, submit_wall, active_wall, res)
+            row = build_outcome_row(i, wl, rid, submit_wall, active_wall, res)
             outcomes.append(row)
             if row["terminal_state"] == "ACTIVE":
                 live.append({"rid": rid, "expiry": active_wall + wl["hold_s"][i]})
@@ -714,7 +793,7 @@ def e00_run(entry: dict, seed: int, root) -> int:
         seq[0] += 1
         rs.record_command(seq[0], name, argv, rc, out)
 
-    rid = f"{run_id}-svc"
+    rid = checked_request_id(run_id, "svc", "E0-service")
     facts = base_facts(run_id, "EXP-P10-000", start_utc, rid, 0, 1)
     try:
         rs.write_json(
@@ -997,7 +1076,7 @@ def e01_run(entry: dict, seed: int, root) -> int:
         # pipeline, zero identity deviation)
         driver = Driver()
         policy = driver.policy_override(min_q_margin_db=99.0)
-        rid = f"{run_id}-b1"
+        rid = checked_request_id(run_id, "b1", "E1-b1")
         res = driver.submit(rid, hold_s=60, policy=policy)
         rs.write_json(
             "raw/b1-blocked-qot.json",
@@ -1174,7 +1253,7 @@ def _e1_variant_worker_layers(rs: RunStore, facts: dict, rec, driver) -> None:
         )
 
         for route, expect in (("via-r2", "BLOCKED_QOT"), ("via-r3", "ACTIVE")):
-            rid = f"{rs.run_id}-b2-{route}"
+            rid = checked_request_id(rs.run_id, f"b2-{route}", "E1-b2")
             res = driver.submit(rid, hold_s=60, route=route)
             rs.write_json(
                 f"raw/b2-{route}.json",
@@ -1197,7 +1276,7 @@ def _e1_variant_worker_layers(rs: RunStore, facts: dict, rec, driver) -> None:
         # (d) route=null under both policies: selection divergence
         for policy_name in ("qot_aware_k", "shortest_path"):
             driver.set_cell(policy_name, "first_fit")
-            rid = f"{rs.run_id}-d-{policy_name}"
+            rid = checked_request_id(rs.run_id, f"d-{policy_name}", "E1-d")
             res = driver.submit(rid, hold_s=60, route=None)
             sel = res.selected
             roadms = (
@@ -1252,7 +1331,7 @@ def e02_run(entry: dict, seed: int, root) -> int:
         driver = Driver()
         live_runs = []
         for mode in E2_MODES:
-            rid = f"{run_id}-fx-{mode}"
+            rid = checked_request_id(run_id, f"fx-{mode}", "E2-fixed-mode")
             res = driver.submit(rid, hold_s=60, mode=mode)
             live_runs.append(
                 {
@@ -1269,7 +1348,7 @@ def e02_run(entry: dict, seed: int, root) -> int:
             )
             if res.final_state == "ACTIVE":
                 release_request(rid)
-        rid = f"{run_id}-adaptive"
+        rid = checked_request_id(run_id, "adaptive", "E2-adaptive")
         res = driver.submit(rid, hold_s=60, mode=None)  # first-feasible MODE_ORDER
         live_runs.append(
             {
@@ -1370,7 +1449,7 @@ def e04_run(entry: dict, seed: int, root) -> int:
         seq[0] += 1
         rs.record_command(seq[0], name, argv, rc, out)
 
-    rid = f"{run_id}-svc"
+    rid = checked_request_id(run_id, "svc", "E4-service")
     facts = base_facts(run_id, "EXP-P10-004", start_utc, rid, 0, 1)
     stack_up = False
     try:
