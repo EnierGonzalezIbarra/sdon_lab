@@ -15,6 +15,7 @@ callers extract between them). Exit 0 = session ran to completion; an inner
 
 import json
 import sys
+import time
 
 sys.path.insert(0, "/lab/emulation")
 sys.path.insert(0, "/lab/experiments")
@@ -31,6 +32,11 @@ cleanup()
 fi.scrub_lab_veths()
 setLogLevel("warn")
 net = dr.build_net(dr.load_artifact())
+# Provision the reference lightpath BEFORE the read — build_net alone does
+# NOT establish it (pilot cmd_all: without this every read hits an empty net,
+# the run-4 failure mode)
+dr.lightpath_create(net)
+time.sleep(2)
 mon = dr.read_monitor(dr.mon_by_name(net, "T-R4-monitor"))
 cleanup()
 
