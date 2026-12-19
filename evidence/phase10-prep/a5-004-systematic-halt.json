@@ -1,0 +1,62 @@
+{
+  "a_systematic_burst_halt": {
+    "threshold": 3,
+    "requests_below_threshold": [
+      {
+        "request_id": "guard-0-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "final_state": "BLOCKED_QOT",
+        "reason": "no candidate passed QoT + declared policy",
+        "qot_error_rows_recorded": 15
+      },
+      {
+        "request_id": "guard-1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "final_state": "BLOCKED_QOT",
+        "reason": "no candidate passed QoT + declared policy",
+        "qot_error_rows_recorded": 15
+      }
+    ],
+    "halt": {
+      "request_id": "guard-2-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "error_class": "SystematicQoTError",
+      "diagnostic": "systematic QoT-evaluation failure \u2014 3 consecutive requests (latest: guard-2-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) each failed EVERY candidate with the identical error signature \"ValueError: QoT request contract violation: ['request_id must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ (used as a file name when raw results are persisted)']\". This is a systematic upstream contract/schema failure, NOT a per-request QoT physics/policy outcome; recording it as BLOCKED_QOT would let a harness/contract bug masquerade as a real result (campaign 1 precedent). Fix the request construction / worker contract, then re-run."
+    },
+    "halt_request_record": {
+      "state": "BLOCKED_INVALID",
+      "reason": "HALT: systematic QoT-evaluation failure \u2014 3 consecutive requests (latest: guard-2-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) each failed EVERY candidate with the identical error signature \"ValueError: QoT request contract violation: ['request_id must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ (used as a file name when raw results are persisted)']\". This is a systematic upstream contract/schema failure, NOT a per-request QoT physics/policy outcome; recording it as BLOCKED_QOT would let a harness/contract bug masquerade as a real result (campaign 1 precedent). Fix the request construction / worker contract, then re-run.",
+      "event_states": [
+        "RECEIVED",
+        "VALIDATED",
+        "CANDIDATES_COMPUTED",
+        "BLOCKED_INVALID"
+      ],
+      "blocked_qot_recorded": false
+    }
+  },
+  "b_divergent_errors_block_without_halt": {
+    "final_state": "BLOCKED_QOT",
+    "reason": "no candidate passed QoT + declared policy",
+    "qot_error_rows_recorded": 15
+  },
+  "c_all_green_unchanged": {
+    "final_state": "ACTIVE",
+    "reason": "active",
+    "adapter_submits": [
+      {
+        "cid": "green-demo",
+        "slot": 1,
+        "route": null
+      }
+    ]
+  },
+  "_meta": {
+    "generated_by": "orchestrator/experiments/make_hard_guard_evidence.py",
+    "task": "TASK-A5-004 (A7 G10 review finding 3)",
+    "algorithm_version": "phase7-a5-v2",
+    "stub_declaration": {
+      "qot": "OfflineQoT: the REAL QoTClient.build_request (REAL contract check) + declared feasible evaluate (no POST); DivergentQoT: synthetic class-divergent errors.",
+      "adapter": "StubAdapter: reports PROVISIONED; records submit_path calls.",
+      "note": "synthetic transport \u2014 offline unit-level proof, never lab evidence; the contract and request-id semantics are NOT touched (A6 owns the runner-side id convention)"
+    },
+    "lab": "NOT REQUIRED (in-process hard-guard demonstration)"
+  }
+}
