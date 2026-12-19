@@ -1698,7 +1698,7 @@ def _e6_mn_session(rs: RunStore, rec, facts) -> bool:
         "2. mn session — inside the pinned emulator image (host python has no\n"
         "   mininet), diamond_runtime primitives, pilot docker-run pattern:\n"
         "   - `dr.ovs_preflight(); cleanup(); scrub_lab_veths()`\n"
-        "   - `net = dr.build_net(dr.load_artifact())`\n"
+        "   - `net = dr.build_net(dr.load_artifact()); net.start()`\n"
         "   - `dr.lightpath_create(net); sleep(2)` (build_net does NOT\n"
         "     establish the lightpath — pilot cmd_all precedent)\n"
         "   - `dr.read_monitor(dr.mon_by_name(net, 'T-R4-monitor'))`\n"

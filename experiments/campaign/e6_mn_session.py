@@ -31,14 +31,23 @@ from mininet.log import setLogLevel  # noqa: E402
 cleanup()
 fi.scrub_lab_veths()
 setLogLevel("warn")
-net = dr.build_net(dr.load_artifact())
-# Provision the reference lightpath BEFORE the read — build_net alone does
-# NOT establish it (pilot cmd_all: without this every read hits an empty net,
-# the run-4 failure mode)
-dr.lightpath_create(net)
-time.sleep(2)
-mon = dr.read_monitor(dr.mon_by_name(net, "T-R4-monitor"))
-cleanup()
+net = None
+try:
+    net = dr.build_net(dr.load_artifact())
+    net.start()  # start nodes (build() alone leaves Terminal.txChannel etc. unset)
+    # Provision the reference lightpath BEFORE the read — build_net alone does
+    # NOT establish it (pilot cmd_all: without this every read hits an empty
+    # net, the run-4 failure mode)
+    dr.lightpath_create(net)
+    time.sleep(2)
+    mon = dr.read_monitor(dr.mon_by_name(net, "T-R4-monitor"))
+finally:
+    if net is not None:
+        net.stop()
+    # crash-safe teardown: mn -c removes the mn bridges even if build died
+    # mid-way (a leaked net made the NEXT adapter up collide — RTNETLINK
+    # File exists, 2026-12-19); start-of-run scrub catches veth stragglers
+    cleanup()
 
 print("===E6-MON-BEGIN===")
 print(json.dumps(mon))
