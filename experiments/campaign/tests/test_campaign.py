@@ -1006,5 +1006,156 @@ class TestRunnerHelpers(unittest.TestCase):
         self.assertEqual(rc.main(["--list"]), 0)
 
 
+class TestRequestIdContract(unittest.TestCase):
+    """TASK-A6-006 / A7 F-A7-1 + F-A7-2 (A0-ruled): request-id convention +
+    preflight validation.
+
+    Generation-1 evidence: the E3 sp*least_loaded arm built ids as
+    {run_id}-a{i:03d} — 66 chars, over the QoT contract's 64-char cap
+    (qot/contract.py REQUEST_ID_PATTERN). All 35,139 ledger evals died
+    pre-physics; admission reclassified them BLOCKED_QOT (F-10.7). The
+    qotk*least_loaded sibling sits at exactly 64 — one char from the same
+    failure.
+    """
+
+    ARMS = [
+        ("qot_aware_k", "first_fit"),
+        ("qot_aware_k", "least_loaded"),
+        ("shortest_path", "first_fit"),
+        ("shortest_path", "least_loaded"),
+    ]
+
+    def test_generation1_66char_ids_fail_preflight(self):
+        # the exact generation-1 construction for the failing arm
+        run_id = "p10-e003-s1001-a9-shortest-path-least-loaded-20261217T142308Z"
+        legacy = f"{run_id}-a000"
+        self.assertEqual(len(legacy), 66)  # the documented violation
+        with self.assertRaises(rc.CampaignError):
+            rc.preflight_request_ids([legacy], "test")
+
+    def test_new_convention_within_target_for_every_arm(self):
+        import re
+
+        from qot.contract import REQUEST_ID_PATTERN  # single source of truth
+
+        for routing, spectrum in self.ARMS:
+            for seed in (1001, 1030):
+                run_id = rc.run_id_for("EXP-P10-003", seed, 9, routing, spectrum)
+                for i in (0, 69):
+                    rid = rc.e3_request_id(run_id, routing, spectrum, i)
+                    self.assertLessEqual(len(rid), rc.E3_ID_TARGET_LEN)
+                    self.assertTrue(re.match(REQUEST_ID_PATTERN, rid), rid)
+        # documented worst case: longest arm at seed 1030 -> 45 chars
+        # (target <=56; 21-char margin to the hard 64 cap)
+        run_id = rc.run_id_for("EXP-P10-003", 1030, 9, "shortest_path", "least_loaded")
+        rid = rc.e3_request_id(run_id, "shortest_path", "least_loaded", 69)
+        self.assertEqual(len(rid), 45)
+
+    def test_e3_request_id_arm_mapping_and_guards(self):
+        run_id = "p10-e003-s1001-a6-qot-aware-k-first-fit-20261217T141426Z"
+        self.assertEqual(
+            rc.e3_request_id(run_id, "qot_aware_k", "first_fit", 5),
+            "p10-e003-s1001-a6-qk-ff-20261217T141426Z-a005",
+        )
+        # unknown arm -> hard error, never a silently-long id
+        with self.assertRaises(rc.CampaignError):
+            rc.e3_request_id(run_id, "bogus", "first_fit", 0)
+        # slug missing from the run id -> hard error
+        with self.assertRaises(rc.CampaignError):
+            rc.e3_request_id("p10-e003-s1001-a9-x", "shortest_path", "least_loaded", 0)
+
+    def test_ids_unique_across_generations(self):
+        # same cell, two stamps (invalidated gen-1 + re-run gen-2): no
+        # append-only-ledger collision — the stamp stays for this reason
+        r1 = "p10-e003-s1001-a9-shortest-path-least-loaded-20261217T142308Z"
+        r2 = "p10-e003-s1001-a9-shortest-path-least-loaded-20261219T200000Z"
+        self.assertNotEqual(
+            rc.e3_request_id(r1, "shortest_path", "least_loaded", 0),
+            rc.e3_request_id(r2, "shortest_path", "least_loaded", 0),
+        )
+
+    def test_checked_request_id_validates_every_caller(self):
+        rid = rc.checked_request_id("p10-e001-s1-20261217T141416Z", "svc", "E0-service")
+        self.assertEqual(rid, "p10-e001-s1-20261217T141416Z-svc")
+        # boundary: a 61-char run id + 4-char suffix = 65 > cap -> hard fail
+        long_run = "p10-e003-s1001-a9-shortest-path-least-loaded-20261217T142308Z"
+        with self.assertRaises(rc.CampaignError):
+            rc.checked_request_id(long_run, "svc", "test")
+
+    def test_build_outcome_row_records_sent_id(self):
+        wl = workload.generate_workload(1001, 9)
+        rid = "p10-e003-s1001-a9-sp-ll-20261219T200000Z-a025"
+        row = rc.build_outcome_row(25, wl, rid, 41.5, 42.6, _FakeResult())
+        self.assertEqual(row["request_id"], rid)  # recorded == sent
+
+
+class TestSealedCellsExclusion(unittest.TestCase):
+    """TASK-A6-006 resume amendment: sealed_cells.py --exclude-dir removes
+    invalidated sealed dirs from the resume count. The sealed dirs themselves
+    stay untouched (immutable history) — the amendment is external metadata."""
+
+    def _load_module(self):
+        import importlib.util
+
+        path = (
+            Path(rc.__file__).resolve().parents[2]
+            / "evidence"
+            / "phase10"
+            / "console"
+            / "sealed_cells.py"
+        )
+        spec = importlib.util.spec_from_file_location("sealed_cells_t", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def _fake_runs(self, root: Path) -> Path:
+        d = root / "p10-e003-s1001-a9-shortest-path-least-loaded-20261217T142308Z"
+        (d / "raw").mkdir(parents=True)
+        (d / "manifest.yaml").write_text(
+            '"run":\n  "status": "PASSED"\n  "run_id": "%s"\n' % d.name
+        )
+        (d / "raw" / "cell.json").write_text(
+            json.dumps(
+                {
+                    "seed": 1001,
+                    "offered_load_erlangs": 9,
+                    "routing_policy": "shortest_path",
+                    "spectrum_policy": "least_loaded",
+                }
+            )
+        )
+        return d
+
+    def test_excluded_dir_never_counts(self):
+        import io
+        from contextlib import redirect_stdout
+
+        mod = self._load_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp) / "runs"
+            runs.mkdir()
+            d = self._fake_runs(runs)
+            mod.RUNS = runs
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(mod.main([]), 0)
+            self.assertIn("e003 1001 9 shortest_path least_loaded", buf.getvalue())
+
+            excl = Path(tmp) / "invalidated.txt"
+            excl.write_text("# comment\n%s\n" % d.name)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(mod.main(["--exclude-dir", str(excl)]), 0)
+            self.assertNotIn("e003", buf.getvalue())
+
+    def test_missing_exclusion_file_fails_hard(self):
+        mod = self._load_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(
+                mod.main(["--exclude-dir", str(Path(tmp) / "nope.txt")]), 2
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
