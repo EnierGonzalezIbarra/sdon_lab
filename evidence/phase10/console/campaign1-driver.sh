@@ -126,8 +126,19 @@ run_one() {
 # Snapshot at start is fine — sealing happens on disk by the runner; a restart
 # re-scans. Nothing lives only in this process across cells.
 preamble
-DONE_CELLS=$(python3 "$HERE/sealed_cells.py" 2>>"$LOG") \
-  || { log "HALT: sealed-cell scan failed"; exit 1; }
+# TASK-A6-006 resume amendment (A0-ruled): invalidated sealed dirs — the
+# generation-1 sp*least_loaded cells whose 66-char request ids violated the
+# QoT contract (F-10.7 / A7 F-A7-1) — never count toward resume while
+# invalidated-cells.txt exists. The sealed dirs stay untouched; the cells
+# re-run with compact request ids + new run ids.
+if [[ -f "$HERE/invalidated-cells.txt" ]]; then
+  log "resume amendment: invalidated-cells.txt active — $(grep -cEv '^[[:space:]]*(#|$)' "$HERE/invalidated-cells.txt") sealed dirs excluded from resume"
+  DONE_CELLS=$(python3 "$HERE/sealed_cells.py" --exclude-dir "$HERE/invalidated-cells.txt" 2>>"$LOG") \
+    || { log "HALT: sealed-cell scan failed"; exit 1; }
+else
+  DONE_CELLS=$(python3 "$HERE/sealed_cells.py" 2>>"$LOG") \
+    || { log "HALT: sealed-cell scan failed"; exit 1; }
+fi
 log "sealed cells at start: $(printf '%s\n' "$DONE_CELLS" | grep -c . || true)"
 
 cell_done() { printf '%s\n' "$DONE_CELLS" | grep -Fxq "$1"; }

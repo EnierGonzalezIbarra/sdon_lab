@@ -64,3 +64,19 @@ EXP-P10-000 --seed 1`; compare derived metrics to the sealed dir (all
 physics fields deterministic; setup_latency is wall-clock, F-10.1).
 
 A6 stops here — campaign execution complete, host handed over.
+
+## Addendum (TASK-A6-006, 2026-12-20) — superseded-in-part
+
+The E3 headline row above ("4 arms 0% blocked; A9 shortest_path×least_loaded
+**100% QoT-blocked** ... A0 ruling requested") and the F-10.7 ruling request
+are **superseded-in-part**: A7's G10 review refuted the result — the 100%
+block is a harness artifact (66-char request ids violate the 64-char QoT
+contract; all 35,139 arm evals died pre-physics; F-A7-1, ledger-verified) —
+and A0 ruled + TASK-A6-006 remediated it (id-convention fix + preflight
+validation + 30-cell re-run + re-derivation in `analysis/e3-r2/`).
+
+**Corrected result: the arm blocks 0%; all five E3 arms block 0% at the
+declared load envelope.** Full detail: CAMPAIGN-REPORT.md §E3-correction,
+FINDINGS.md F-10.7 addendum, `analysis/e3-r2/derivation-note.json`,
+RESUME.md §Invalidated-generation. All other experiments' headline rows are
+unaffected (their data was never invalidated; no other arm re-ran).

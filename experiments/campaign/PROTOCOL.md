@@ -581,6 +581,42 @@ after; E6 mn session swaps both ways).
     default-constant reading, the runner's preflight + the recorded slot
     distributions make the mismatch visible (never silent).
 
+### 9.1 Post-execution lessons (added TASK-A6-006, A7 G10 review — F-A7-8)
+
+Written after Campaign 1 execution; these are exactly the lessons §9 (written
+pre-execution) could not contain. Addendum style: items 1-12 above unchanged.
+
+13. **Request-id contract boundary trap (F-A7-1/2):** every generated request
+    id must satisfy `qot/contract.py` REQUEST_ID_PATTERN (≤64 chars) WITH
+    margin — a harness-level contract violation can masquerade as a
+    measurement result (campaign 1: 66-char ids → every candidate eval died
+    pre-physics → a legitimate-looking 100% BLOCKED_QOT arm). The runner now
+    PREFLIGHT-VALIDATES every generated id against the contract regex before
+    anything is sent (fail hard pre-flight, never mid-run), and the id
+    convention keeps the longest arm at 45 chars (21-char margin).
+14. **Pilot-review red flag (F-A7-4, process):** an arm at 100% blocking with
+    run-level sd=0.0000 sitting next to a same-route sibling at 0% was waved
+    through pilot variance review. Determinism at an extreme, adjacent to a
+    contradictory sibling, is a red flag that must be investigated (ledger
+    check first) BEFORE the full grid runs — not after.
+15. **Systematic-error masking + hard guard (F-A7-3 → TASK-A5-004):**
+    `admission.py` swallowed systematic QoT contract violations as per-
+    candidate continues → BLOCKED_QOT. A5's hard-guard (merged on
+    a0-orchestration, 453d47d) now raises `SystematicQoTError` after
+    `SYSTEMATIC_QOT_ERROR_STREAK` (3) consecutive requests with an identical
+    error signature, force-records the HALTed request BLOCKED_INVALID (never
+    BLOCKED_QOT), and propagates. Campaign-runner interaction (TASK-A6-006
+    decision): `Driver.submit` calls `AdmissionPipeline.run` IN-PROCESS, so
+    the exception lands in `e3_traffic_run`'s generic catch-all → clean
+    FAILED seal with the full diagnostic as `reason` + rc=1 → driver HALT.
+    That is the A0-preferred handling; no runner-side special case was added
+    (zero new code; identical behaviour with or without the guard merged).
+16. **Tooling boundaries are documented, not silently assumed (F-A7-5/7):**
+    `reanalyze.py` covers the event+measurement schema only — E3 sealed-dir-
+    alone reanalysis is owned by `e3_blocking.py` (boundary noted in the
+    script docstring). E4's p95 on n=5 equals the max: distributional
+    reference only, never a tail estimate (Phase 11 constraint).
+
 ---
 
 ## 10. What execution needs from A0 (approval checklist — REVISION 2)
