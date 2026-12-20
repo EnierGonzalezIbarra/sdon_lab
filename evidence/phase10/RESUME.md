@@ -71,8 +71,29 @@ CATALOG v2 full grid = seeds 1001-1030 × 5 arms (150 cells). The 15 pilot
 cells (seeds 1001-1003) are the same cell identities — under the resume rule
 they are NOT re-run by the full-grid loop. (The pre-amendment driver did
 re-run them once; those duplicate sealed dirs exist and are harmless — for
-final analysis, de-duplicate by cell key, keeping one dir per cell, e.g. the
-latest stamp.)
+final analysis, de-duplicate by cell key, keeping the EARLIEST sealed dir per
+cell. That is the rule the campaign aggregate actually executed and declared
+in CAMPAIGN-REPORT §E3; deterministic categories were verified identical
+between the dup copies, so the choice moves no blocking number.)
+
+## Invalidated generation — TASK-A6-006 resume amendment
+
+The generation-1 E3 arm `shortest_path×least_loaded` (33 sealed dirs: 30
+seeds + 3 pilot dups, stamps 2026-12-17/18) is INVALIDATED: its request ids
+were built `{run_id}-a{i:03d}` = 66 chars, over the QoT contract's 64-char
+cap (`qot/contract.py` REQUEST_ID_PATTERN) — all 35,139 ledger evals died
+pre-physics and admission reclassified them BLOCKED_QOT (F-10.7; A7 G10
+review F-A7-1; A0 ruled harness artifact — the arm has no valid measurement).
+The sealed dirs stay untouched (immutable history, never deleted or edited).
+`console/invalidated-cells.txt` lists them; `sealed_cells.py --exclude-dir`
+(passed automatically by `campaign1-driver.sh` while the file exists) keeps
+them out of the resume count. The 30 cells re-ran under the fixed id
+convention (compact arm slug + full stamp; every generated id preflighted
+against the contract regex before anything is sent — `run_campaign.py`
+`E3_ARM_SLUG` / `preflight_request_ids`). The corrected aggregate lives in
+`analysis/e3-r2/` (earliest VALID dir per cell key, invalidated generation
+explicitly excluded; generation-1 `analysis/e3/` untouched, superseded-in-
+part per CAMPAIGN-REPORT addendum).
 
 ## FAILED cells
 

@@ -14,7 +14,14 @@ One key per line, stdout:
   e004 <seed>                                  E4 (seeds 1-5)
   e003 <seed> <level:g> <routing> <spectrum>   E3 (from raw/cell.json)
 
-Usage: python3 evidence/phase10/console/sealed_cells.py
+RESUME AMENDMENT (TASK-A6-006, A0-ruled): --exclude-dir <file> lists run-dir
+basenames (one per line, # comments allowed) that are INVALIDATED despite
+being sealed PASSED — e.g. generation-1 sp*least_loaded dirs whose 66-char
+request ids violated the QoT contract (F-10.7 / A7 F-A7-1). Invalidated
+cells re-run with new ids; the sealed dirs stay untouched (immutable
+history). Without the flag the scan is unchanged (manifest-authoritative).
+
+Usage: python3 sealed_cells.py [--exclude-dir <file>]
 """
 
 from __future__ import annotations
@@ -63,11 +70,29 @@ def cell_key(run_dir: Path, manifest: dict) -> str | None:
     return f"{parts[1]} {parts[2][1:]}"
 
 
-def main() -> int:
+def main(argv: list[str]) -> int:
+    exclude: set[str] = set()
+    if argv and argv[0] == "--exclude-dir":
+        if len(argv) < 2:
+            print("sealed_cells: --exclude-dir needs a file path", file=sys.stderr)
+            return 2
+        xpath = Path(argv[1])
+        if not xpath.is_file():
+            print(f"sealed_cells: exclusion file not found: {xpath}", file=sys.stderr)
+            return 2
+        for line in xpath.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                exclude.add(line)
+    elif argv:
+        print(f"sealed_cells: unknown args: {argv}", file=sys.stderr)
+        return 2
     if not RUNS.is_dir():
         return 0
     seen: set[str] = set()
     for d in sorted(RUNS.glob("p10-*")):
+        if d.name in exclude:
+            continue  # invalidated generation (TASK-A6-006): sealed, never counts
         mpath = d / "manifest.yaml"
         if not mpath.is_file():
             continue  # unsealed (crash mid-cell) — never counts
@@ -86,4 +111,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

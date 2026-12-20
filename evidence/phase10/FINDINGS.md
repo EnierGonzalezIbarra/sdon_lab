@@ -136,3 +136,48 @@ recorded as observed; every run sealed PASSED on its own criteria
 (integrity + warm-up + leak check). Whether the candidate-set semantics
 are intended A5 behavior is an **A0 ruling** (same posture as F-10.3);
 no A6-side action — the grid numbers stand as measured.
+
+### F-10.7 ADDENDUM (TASK-A6-006, 2026-12-20) — A7 refutation, A0 ruling, remediation
+
+**A7 G10 review refutation (F-A7-1, ledger-verified; A0 independently
+verified):** the mechanism recorded above is WRONG. A7's read-only ledger
+query showed every one of the arm's 35,139 QoT evaluations failed the 64-char
+request-id contract — arm ids were 66 chars (`{run_id}-a{i:03d}`, run id 61
+chars + 5-char suffix, vs `qot/contract.py` REQUEST_ID_PATTERN cap 64) — and
+zero physics was evaluated (feasible recorded NULL, not 0). Admission
+reclassified the per-candidate errors as BLOCKED_QOT, producing a
+legitimate-looking 100%-blocked arm. The qotk×least_loaded sibling sits at
+exactly 64 chars — one char from the same failure. A0 ruling: **harness
+artifact; the arm has no valid measurement; the campaign headline overclaims.**
+
+**Remediation (TASK-A6-006, A0-ruled):** (1) new id convention — compact arm
+slug (`qk-ff`/`qk-ll`/`sp-ff`/`sp-ll`) + FULL timestamp stamp (run-dir names
+keep the full slug; the stamp keeps re-run generations collision-free in the
+append-only ledger); longest arm now 45 chars (target ≤56; 21-char margin to
+the hard cap). (2) Preflight — EVERY generated request id is validated
+against the contract regex before anything is sent, wired at all 8 id
+construction sites; the unit suite proves the 66-char generation-1 case now
+fails pre-flight (48/48 OK). (3) The 33 invalidated gen-1 dirs stay sealed
+and untouched (immutable history); `console/invalidated-cells.txt` +
+`sealed_cells.py --exclude-dir` exclude them from resume. (4) The 30 cells
+re-ran across two power windows (a 23:06Z machine restart killed one
+mid-cell; the manifest-authoritative resume re-ran it; all rc=0, no HALT).
+(5) Re-derivation: `analysis/e3-r2/` — earliest VALID dir per cell identity,
+invalidated generation explicitly excluded (rule + reasons in
+`analysis/e3-r2/derivation-note.json`; the other four arms' 120 dirs are a
+byte-identical selection to `analysis/e3/`).
+
+**Corrected result:** the arm blocks **0/1500 (0%)** — carried 9.00/9.00
+erlangs, run-level sd 0.0000, Wilson [0.0, 0.00255], setup latency p50 2.43 s
+(newly measurable: gen-1's sp×ll admitted nothing, so it had no latency
+data). Statistically indistinguishable from its same-route sibling
+sp×first_fit. **Corrected E3 headline: all five arms block 0% at the
+declared load envelope.** Ledger verification of gen-2: 7,068 evals, 0
+over-cap ids, 0 regex-invalid (max id length 45), zero contract violations.
+
+The original finding text above is preserved unmodified (historical record);
+its "Reading" paragraph and mechanism are superseded by this addendum. A0's
+open ruling on F-10.3 is unaffected. The orchestrator-side lesson (systematic
+contract violations must HALT, never masquerade as BLOCKED_QOT) became A5's
+hard-guard (TASK-A5-004, merged on a0-orchestration 453d47d); the campaign
+runner's interaction with it is documented in PROTOCOL §9.1 item 15.

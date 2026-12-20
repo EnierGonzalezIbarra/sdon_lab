@@ -14,6 +14,15 @@ filenames and checksums").
 Checksums are verified FIRST: a run whose SHA256SUMS does not verify is
 reported FAILED and nothing is derived from suspect data.
 
+Documented boundary (A7 G10 finding F-A7-5 — documented, not extended):
+this script covers the event+measurement schema (canonical-events.jsonl,
+measurement.json, traffic-probes.csv). The E3 traffic-grid runs use a
+different outcomes schema (raw/outcomes.csv + raw/workload.json +
+raw/cell.json); sealed-dir-alone reanalysis of E3 is owned by
+experiments/campaign/analysis/e3_blocking.py (+ provenance sidecars), the
+versioned script for that schema. Pointing this tool at an E3 dir derives
+0 request rows by design — use e3_blocking.py there.
+
 Usage:
   reanalyze.py RUN_DIR                     # derive into RUN_DIR/derived (pre-seal)
   reanalyze.py RUN_DIR --derive-to DIR     # write elsewhere (sealed-dir safe)

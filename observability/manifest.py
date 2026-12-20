@@ -473,10 +473,13 @@ def build_manifest(repo_root, facts: dict) -> dict:
             "holding_time_distribution": None,
             "demand_size_distribution": None,
             "offered_load": None,
-            "note": "PLACEHOLDER until Phase 10 (the campaign phase owns "
-            "traffic generation; §9.2 fields reserved here, null — "
-            "never fabricated). Pilot = single admitted service + "
-            "fault + restoration, no traffic model.",
+            "note": "Phase 10: this experiment declares fixed/declared demand "
+            "only — no traffic model (fields null by design, never fabricated). "
+            "The E3 traffic grid (EXP-P10-003) fills this block from the "
+            "seeded campaign workload generator (run_campaign.py traffic_facts). "
+            "(TASK-A6-006: was 'PLACEHOLDER until Phase 10' — stale after "
+            "execution; sealed manifests untouched, generator fixed for future "
+            "runs.)",
         },
         "fault": {
             "schedule": "single event-triggered fault (no schedule): injected "
@@ -494,8 +497,12 @@ def build_manifest(repo_root, facts: dict) -> dict:
         "counts": {
             "warmup_events": facts.get("warmup_events"),
             "measured_requests": facts.get("measured_requests", 1),
-            "note": "warmup_events = probe warmup cycles before the measured "
-            "window (A5 driver: 5 warmup + 10 baseline cycles)",
+            "note": "warmup_events = warmup cycles before the measured window; "
+            "semantics per experiment: A5-driver fault runs = driver probe "
+            "warmup (5 warmup + 10 baseline cycles); E3 = arrival warmup (first "
+            "N arrivals excluded from measurement, occupancy still builds); "
+            "null where the experiment declares none. (TASK-A6-006: was "
+            "probe-only text — wrong for E3 arrival warmup.)",
         },
         "measurement": {
             "probe_definition": "probe-icmp-echo-v1 (experiments/"
