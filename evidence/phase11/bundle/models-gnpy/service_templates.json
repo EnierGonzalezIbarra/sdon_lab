@@ -1,0 +1,40 @@
+{
+  "templates": [
+    {
+      "schema_version": 1,
+      "request_id": "tmpl-primary-r1-r4",
+      "topology_id": "diamond-v1",
+      "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+      "active_services_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "source": "trx R1",
+      "destination": "trx R4",
+      "candidate_path": ["roadm R1", "roadm R2", "roadm R4"],
+      "spectrum": {
+        "center_frequency_hz": 191350000000000.0,
+        "slot_width_hz": 50000000000.0
+      },
+      "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX",
+      "directionality": "bidirectional",
+      "tx_power_dbm": 0.0,
+      "active_spectrum": []
+    },
+    {
+      "schema_version": 1,
+      "request_id": "tmpl-alt-r1-r4",
+      "topology_id": "diamond-v1",
+      "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+      "active_services_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "source": "trx R1",
+      "destination": "trx R4",
+      "candidate_path": ["roadm R1", "roadm R3", "roadm R4"],
+      "spectrum": {
+        "center_frequency_hz": 191350000000000.0,
+        "slot_width_hz": 50000000000.0
+      },
+      "transceiver_mode": "sdon-lab-trx/QPSK-32GBd-RX",
+      "directionality": "bidirectional",
+      "tx_power_dbm": 0.0,
+      "active_spectrum": []
+    }
+  ]
+}
