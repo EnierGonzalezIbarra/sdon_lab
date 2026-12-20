@@ -9,6 +9,10 @@ rev 2 / CATALOG v2; every cell sealed through the run-store lifecycle.
 > addendum). **Corrected E3 result: all five arms block 0% at the declared
 > load envelope.** See §E3-correction. This report is otherwise exactly as
 > written at handoff (addendum style; nothing deleted).
+>
+> **Erratum (TASK-A6-007, 2026-12-20):** three wording-level corrections to
+> §E3-correction (A7 re-verification, F-A7-10/11/12; no number moves) —
+> see §E3-erratum.
 
 | | |
 |---|---|
@@ -210,6 +214,70 @@ exactly). Inventory delta: +33 sealed gen-2 sp×ll dirs (3 pilot dups + 30
 full) + 2 unsealed kill-debris dirs; 161/161 identities still sealed, 33
 invalidated gen-1 sp×ll dirs untouched.
 
+### E3-erratum (TASK-A6-007, 2026-12-20 — A7 re-verification F-A7-10/11/12)
+
+Wording-only corrections to §E3-correction and
+`analysis/e3-r2/derivation-note.json`, per A7's remediation re-verification
+(TASK-A7-003, merged 4ce0781; G10 **PASS-with-findings** — every corrected
+number reproduced exactly, Wilson bit-level). **No number moves.**
+Addendum-style: the original sentences stand; this section supersedes their
+wording (same discipline as the F-10.7 correction).
+
+**1. F-A7-10 (Low) — the 6 non-feasible gen-2 evals are mischaracterized.**
+
+- *Original* (§E3-correction "Ledger verification" paragraph, repeated in
+  `derivation-note.json` `exclusion.ledger_contrast_gen2`): "6 genuine
+  candidate rejections (normal k=3 physics)".
+- *Corrected*: the 6 rows are `feasible=NULL` ledger rows with reason
+  `qot_error: worker HTTP 500: {"error": "AttributeError: 'Transceiver'
+  object has no attribute 'raw_snr_tot'"}` — the known QPSK-32GBd
+  cold-worker deviation (deviations register item 8), **not** physics
+  candidate rejections. They are the first evaluation round of the 3
+  candidates for the FIRST request (warmup a000) of two freshly restarted
+  driver sessions — s1009 (errors 21:16:18–19Z) and s1011 (session started
+  00:07:16Z); each request's same 3 candidate paths re-evaluated
+  `feasible=1` ~1 s later (cold-worker transient, self-recovering). Both
+  requests reached RELEASED and appear in the rollup as
+  warmup/ACTIVE/accepted. Zero blocked rows, zero aggregate impact (A7's
+  criterion-1 exact recompute confirms). Note: `feasible=NULL` is the same
+  signature as gen-1's contract violations — a worker crash is not a physics
+  rejection, and relabeling this known deviation violated the report's own
+  item-8 standard ("never relabeled"); the report's `raw_snr_tot` disclosure
+  (E6 section) was E6-only — the gen-2 occurrence is now disclosed here.
+- *Source*: A7 TASK-A7-003 §4 (Ledger re-check), F-A7-10.
+
+**2. F-A7-11 (Info) — the margin arithmetic.**
+
+- *Original* (§E3-correction "Remediation" (1); repeated in FINDINGS.md
+  F-10.7 addendum, in the `run_campaign.py` preflight docstring and
+  `test_campaign.py` comment, and in commits 130c9f3 / 621d3ef): "longest
+  arm 45 chars (target ≤56; 21-char margin to the hard cap)".
+- *Corrected*: the actual margin is **19 chars (64 − 45)**; **21** is the
+  number of chars removed by slug compaction (run id 61 → 40). Cosmetic doc
+  inaccuracy; no functional impact — preflight validates against the true
+  64-char contract cap and the suite enforces it. Erratum recorded here;
+  git history is immutable (commit messages not rewritten); the two code
+  comments are left as-is per TASK-A6-007's read-only scope (flagged to A0
+  for any follow-up).
+- *Source*: A7 TASK-A7-003 §3 (Id fix), F-A7-11.
+
+**3. F-A7-12 (Info) — restart count in the deviations paragraph.**
+
+- *Original* (§E3-correction "Run-window deviations" + "Remediation" (4);
+  repeated in FINDINGS.md F-10.7 addendum): "a 23:06Z machine restart killed
+  one mid-cell" / "re-ran across two power windows".
+- *Corrected*: a **second, earlier machine restart (~20:57Z)** is missing
+  from the paragraph — it killed the first remediation s1009 attempt (dir
+  `p10-e003-s1009-a9-shortest-path-least-loaded-20261219T194241Z`, unsealed,
+  preserved); that event is recorded only in the driver log (boot-recovery
+  preamble 20:57:51Z) + the preserved debris. "Two power windows"
+  undercounts: the remediation spanned **three driver sessions**
+  (log-verified preambles 19:07:41Z, 20:57:51Z, 23:50:45Z) across two
+  mid-campaign machine restarts. Everything is logged and accounted for;
+  the resume protocol handled both restarts correctly. Disclosure-
+  completeness only; no number moves.
+- *Source*: A7 TASK-A7-003 §6 (Deviation honesty), F-A7-12.
+
 ## E4 — EXP-P10-004, seeds 1-5: fiber cut & restoration
 
 **Headline: PASS — 5/5 restoration success.** Success rate 1.0 over 5
@@ -276,6 +344,12 @@ preserved in `raw/gnpy/evals.json`).
    headline: all five arms 0%). FINDINGS F-10.7 addendum + §E3-correction.
 8. QPSK-32GBd `raw_snr_tot` deviation (E2 + E6 sweep) — recorded, preserved,
    excluded from feasibility/matching, never relabeled.
+9. Erratum (TASK-A6-007) — three wording corrections to §E3-correction
+   (A7 re-verification F-A7-10/11/12: the 6 non-feasible gen-2 evals are
+   cold-worker HTTP 500s, not physics rejections; id margin 19 not 21;
+   three driver sessions across two restarts, not "two power windows").
+   No number moves. §E3-erratum + FINDINGS F-10.7 ERRATUM +
+   `analysis/e3-r2/derivation-note.json` `erratum` key.
 
 ## Checksums & provenance state
 
