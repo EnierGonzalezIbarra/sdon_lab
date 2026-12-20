@@ -139,6 +139,12 @@ def build(worktree: Path, runs: Path, out: Path) -> int:
     # --- phase-10 evidence (reports, findings, resume, analysis, console) ---
     shutil.copytree(worktree / "evidence/phase10", out / "evidence-phase10")
 
+    # --- phase-11 pipeline scripts (this task's own tooling, self-contained) --
+    ps = out / "pipeline-scripts"
+    ps.mkdir()
+    for f in sorted((worktree / "experiments/phase11/analysis").glob("*.py")):
+        shutil.copy2(f, ps / f.name)
+
     # --- version locks ------------------------------------------------------
     vl = out / "version-locks"
     vl.mkdir()

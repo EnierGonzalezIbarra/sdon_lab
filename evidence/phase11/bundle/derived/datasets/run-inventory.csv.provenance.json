@@ -1,0 +1,10 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [],
+ "output": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/datasets/run-inventory.csv",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase10-a7/experiments/phase11/analysis/p11_analysis.py",
+  "sha256": "cef4797f3dd72b1d08e956ada8c917862cba968c62c2985a09135709c25b5b38"
+ }
+}

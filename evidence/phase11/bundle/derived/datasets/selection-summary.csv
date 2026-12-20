@@ -1,0 +1,11 @@
+arm,phase,n_requests,routes_top3,modes,terminal_states,duration_s_p50
+a6-qot-aware-k-first-fit,measured,1650,R1-R2-R4=1650,sdon-lab-trx/QPSK-32GBd=1650,ACTIVE=1650,1.1922
+a6-qot-aware-k-first-fit,warmup,661,R1-R2-R4=661,sdon-lab-trx/QPSK-32GBd=658; sdon-lab-trx/QPSK-32GBd-RX=3,ACTIVE=661,1.2079
+a9-qot-aware-k-first-fit,measured,1650,R1-R2-R4=1650,sdon-lab-trx/QPSK-32GBd=1650,ACTIVE=1650,1.17795
+a9-qot-aware-k-first-fit,warmup,695,R1-R2-R4=695,sdon-lab-trx/QPSK-32GBd=693; sdon-lab-trx/QPSK-32GBd-RX=2,ACTIVE=695,1.2008
+a9-qot-aware-k-least-loaded,measured,1650,R1-R2-R4=1650,sdon-lab-trx/QPSK-32GBd=1650,ACTIVE=1650,1.4571
+a9-qot-aware-k-least-loaded,warmup,660,R1-R2-R4=660,sdon-lab-trx/QPSK-32GBd=660,ACTIVE=660,1.4732
+a9-shortest-path-first-fit,measured,1650,R1-R2-R4=1650,sdon-lab-trx/QPSK-32GBd=1650,ACTIVE=1650,1.19195
+a9-shortest-path-first-fit,warmup,660,R1-R2-R4=660,sdon-lab-trx/QPSK-32GBd=660,ACTIVE=660,1.20175
+a9-shortest-path-least-loaded,measured,3316,=1656; R1-R2-R4=1660,=1656; sdon-lab-trx/QPSK-32GBd=1660,ACTIVE=1660; BLOCKED_QOT=1656,2.4165
+a9-shortest-path-least-loaded,warmup,1379,=686; R1-R2-R4=693,=686; sdon-lab-trx/QPSK-32GBd=691; sdon-lab-trx/QPSK-32GBd-RX=2,ACTIVE=693; BLOCKED_QOT=686,2.4343
