@@ -136,6 +136,20 @@ def build(worktree: Path, runs: Path, out: Path) -> int:
     if topo_src.is_dir():
         shutil.copytree(topo_src, out / "topology-equipment")
 
+    # --- fault definitions + adapter + GNPy model configs (paper methods
+    #     must be writable from preserved data: no guessed parameters) -----
+    for src_rel, dst_name in (
+        ("experiments/instances", "fault-definitions"),
+        ("adapters/onos", "adapter-onos"),
+        ("models/gnpy", "models-gnpy"),
+        ("qot", "qot-method"),
+    ):
+        s = worktree / src_rel
+        if s.is_dir():
+            shutil.copytree(
+                s, out / dst_name, ignore=shutil.ignore_patterns("__pycache__")
+            )
+
     # --- phase-10 evidence (reports, findings, resume, analysis, console) ---
     shutil.copytree(worktree / "evidence/phase10", out / "evidence-phase10")
 
@@ -155,6 +169,10 @@ def build(worktree: Path, runs: Path, out: Path) -> int:
     print(
         "version-locks: env.example + phase2-digests.txt (+ IMAGE-PINS.md written by hand)"
     )
+
+    # runtime bytecode never ships in the release bundle
+    for pc in out.glob("**/__pycache__"):
+        shutil.rmtree(pc)
 
     print(f"BUNDLE SKELETON READY: {out}")
     return 0
