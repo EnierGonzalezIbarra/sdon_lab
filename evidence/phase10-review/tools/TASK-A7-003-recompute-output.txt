@@ -1,0 +1,63 @@
+=== INVENTORY ===
+total e003 dirs parsed: 205
+  (6, 'qot_aware_k', 'first_fit'): 34 dirs, sealed=33, invalidated=0
+  (9, 'qot_aware_k', 'first_fit'): 35 dirs, sealed=33, invalidated=0
+  (9, 'qot_aware_k', 'least_loaded'): 33 dirs, sealed=33, invalidated=0
+  (9, 'shortest_path', 'first_fit'): 33 dirs, sealed=33, invalidated=0
+  (9, 'shortest_path', 'least_loaded'): 70 dirs, sealed=66, invalidated=33
+sp x ll gen-1: 35 (sealed 33, unsealed 2)
+sp x ll gen-2: 35 (sealed 33, unsealed 2)
+
+=== TASK 2: invalidation rule ===
+invalidated-cells.txt entries: 33
+  non-e003 entries: 0; non-sp-ll entries: 0
+  listed & gen-1 & sealed: 33
+  gen-1 sealed sp-ll dirs on disk: 33
+  listed == gen1-sealed set: True
+  unsealed gen-1 sp-ll (should NOT be listed): ['p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z', 'p10-e003-s1010-a9-shortest-path-least-loaded-20261217T202522Z'] -> listed: [False, False]
+
+=== SELECTION (earliest valid per cell identity) ===
+identities found: 150 (expect 150)
+identities with >1 valid dir (dedup exercised): 15
+selected sp-ll dirs: 30; all gen-2: True
+e3-r2 breakdown run_dirs: 150; my selection: 150; identical: True
+  curves A6|qot_aware_k|first_fit: run_ids identical (30 dirs)
+  curves A9|qot_aware_k|first_fit: run_ids identical (30 dirs)
+  curves A9|qot_aware_k|least_loaded: run_ids identical (30 dirs)
+  curves A9|shortest_path|first_fit: run_ids identical (30 dirs)
+  curves A9|shortest_path|least_loaded: run_ids identical (30 dirs)
+
+=== TASK 1: recompute A9|shortest_path|least_loaded from raw rows ===
+runs: 30; pooled blocked/total: 0/1500
+run-level mean/sd: 0.000000 / 0.000000
+wilson pooled: [0.000000000000000, 0.002554430720181]
+carried mean: 9.000000 Erlangs (offered 9.0)
+latency group (mean of run means): mean=2.4401691 p50=2.4342450 p95=2.4889213 p99=2.5174695
+
+=== COMPARISON vs analysis/e3-r2 ===
+breakdown rows compared: 30; mismatches: 0
+  curves n_runs: r2=30 mine=30 OK
+  curves pooled_requests: r2=1500 mine=1500 OK
+  curves pooled_blocked: r2=0 mine=0 OK
+  curves run_level_mean: r2=0.0 mine=0.0 OK
+  curves run_level_sd: r2=0.0 mine=0.0 OK
+  curves wilson_lo: r2=0.0 mine=0.0 OK
+  curves wilson_hi: r2=0.002554430720181488 mine=0.002554430720181488 OK
+  curves offered_load_erlangs: r2=9.0 mine=9.0 OK
+  curves carried_mean: r2=9.0 mine=9.0 OK
+  latency group mean: r2=2.440169066666667 mine=2.440169066666667 OK
+  latency group p50: r2=2.4342449999999998 mine=2.4342449999999998 OK
+  latency group p95: r2=2.4889213333333333 mine=2.4889213333333333 OK
+  latency group p99: r2=2.5174695 mine=2.5174695 OK
+latency mismatches: 0
+rollup: total rows 10500; sp-ll rows r2=2100 mine=2100
+rollup row mismatches (sp-ll): 0
+
+=== TASK 2b: other arms e3-r2 vs analysis/e3 ===
+e3 breakdown dirs: 150; e3-r2 other-arm dirs: 120; e3 other-arm dirs: 120
+other-arm selection identical: True
+breakdown row mismatches (120 other dirs): 0
+curves groups (4 arms) identical: True (4/4)
+latency groups (4 arms) identical: True
+
+DONE
