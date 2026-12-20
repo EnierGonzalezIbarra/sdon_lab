@@ -1,0 +1,10 @@
+{
+  "hold_mean_s": 15.0,
+  "lambda_per_s": 0.4,
+  "measured_requests": 50,
+  "offered_load_erlangs": 6.0,
+  "routing_policy": "qot_aware_k",
+  "seed": 1005,
+  "spectrum_policy": "first_fit",
+  "warmup_arrivals": 20
+}

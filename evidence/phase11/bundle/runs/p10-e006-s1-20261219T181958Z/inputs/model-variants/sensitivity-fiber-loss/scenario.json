@@ -1,0 +1,6 @@
+{
+ "scenario": "fiber_loss_plus_0.1dB_per_km",
+ "rate_db_per_km": 0.1,
+ "span_km": 80.0,
+ "precedent": "evidence/spikes/gnpy-v3/sensitivity/"
+}

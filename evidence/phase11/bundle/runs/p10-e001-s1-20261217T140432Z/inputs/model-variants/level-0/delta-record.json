@@ -1,0 +1,14 @@
+{
+ "canonical": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/topology/generated/gnpy/reference-diamond.network.json",
+  "sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+ },
+ "changes": [],
+ "determinism": "json.dumps(sort_keys=True, indent=1) \u2014 same inputs, same bytes",
+ "schema": "campaign-variant-v1",
+ "span_fragment": "L-R2-R4",
+ "variant": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140432Z/inputs/model-variants/level-0/network.json",
+  "sha256": "76afb799f0d72401eb56b095d8f89b43736c124b837b8c607899c179dc16b37e"
+ }
+}

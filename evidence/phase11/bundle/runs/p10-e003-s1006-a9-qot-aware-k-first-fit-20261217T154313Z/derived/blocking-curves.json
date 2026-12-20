@@ -1,0 +1,35 @@
+{
+ "A9|qot_aware_k|first_fit": {
+  "blocking_probability": {
+   "binding": "DATA_DICTIONARY \u00a72.2",
+   "pooled_blocked": 0,
+   "pooled_requests": 50,
+   "run_level_mean": 0.0,
+   "run_level_sd": 0.0,
+   "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+   "wilson_pooled": [
+    0.0,
+    0.07134759913335872
+   ]
+  },
+  "carried_load_erlangs_mean": 9.0,
+  "latency_percentiles_pooled_s": {
+   "mean": 1.2971620000000001,
+   "mean_note": "mean over runs of per-run mean",
+   "p50": 1.2945,
+   "p50_note": "mean over runs of per-run p50",
+   "p95": 1.3192549999999998,
+   "p95_note": "mean over runs of per-run p95",
+   "p99": 1.3631739999999999,
+   "p99_note": "mean over runs of per-run p99"
+  },
+  "n_runs": 1,
+  "offered_load_erlangs": 9.0,
+  "routing_policy": "qot_aware_k",
+  "run_ids": [
+   "p10-e003-s1006-a9-qot-aware-k-first-fit-20261217T154313Z"
+  ],
+  "spectrum_policy": "first_fit",
+  "utilization_mean": 0.7605545964117035
+ }
+}

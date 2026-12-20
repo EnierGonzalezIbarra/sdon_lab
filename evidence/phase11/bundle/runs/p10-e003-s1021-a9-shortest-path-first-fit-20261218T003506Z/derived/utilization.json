@@ -1,0 +1,12 @@
+{
+ "note": "time-weighted reserved_slots/slots over each run's measured window (declared sampling rule: active->expiry intervals)",
+ "per_run": {
+  "p10-e003-s1021-a9-shortest-path-first-fit-20261218T003506Z": {
+   "mean_utilization": 0.8119108060114172,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 117.46979999999999
+  }
+ }
+}

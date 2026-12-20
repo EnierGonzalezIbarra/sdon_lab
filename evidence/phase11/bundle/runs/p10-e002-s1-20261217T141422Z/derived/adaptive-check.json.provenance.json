@@ -1,0 +1,35 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/live-mode-runs.json",
+   "sha256": "286dce4fa57da0aad60fa21b532945fb6dff9ad5320556e80facc32193845de6"
+  },
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/mode-evals/level-0.json",
+   "sha256": "1909e387a9c8c79c10b06e87ead40dbd13c7ea734ed33c58545f238f3699ebf3"
+  },
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/mode-evals/level-2.json",
+   "sha256": "fcd3b04179ff1039cadea7274722250a68f76be98646dc69556ee5d244c11d24"
+  },
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/mode-evals/level-4.json",
+   "sha256": "2031962c6b44c4af426928fd9c44752a914b0f1a67c66b4e9d15541adca91dac"
+  },
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/mode-evals/level-6.json",
+   "sha256": "7d21f026e1121697b33d9dc22a3cf3ec92402e30b9ba315d2857b2344298a557"
+  },
+  {
+   "path": "evidence/runs/p10-e002-s1-20261217T141422Z/raw/mode-evals/level-8.json",
+   "sha256": "ddfbaaa4a04d09a140e50336211e76ea5a12eb1101aafcbf0e22dccde86ad9f3"
+  }
+ ],
+ "output": "evidence/runs/p10-e002-s1-20261217T141422Z/derived/adaptive-check.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e2_modes.py",
+  "sha256": "bb7b1a264685900529e3464363932983a6b6a3fa298abb5a77ddf1d23e3c46de"
+ }
+}

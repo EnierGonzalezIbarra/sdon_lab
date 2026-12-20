@@ -1,0 +1,23 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e003-s1006-a6-qot-aware-k-first-fit-20261217T153955Z/raw/cell.json",
+   "sha256": "48c550f28208556fc48cc5e480fecd4a9d8512ea481a74326cc533ffbb888651"
+  },
+  {
+   "path": "evidence/runs/p10-e003-s1006-a6-qot-aware-k-first-fit-20261217T153955Z/raw/outcomes.csv",
+   "sha256": "e46b23b4df2e6ba94b66f2a77c821159c0b069ee54181743684a97e4cacb9c3a"
+  },
+  {
+   "path": "evidence/runs/p10-e003-s1006-a6-qot-aware-k-first-fit-20261217T153955Z/raw/workload.json",
+   "sha256": "1028884ba03f580fc5cc42733fdd516bc76c0f5a317974a18057a5417e0582ec"
+  }
+ ],
+ "output": "evidence/runs/p10-e003-s1006-a6-qot-aware-k-first-fit-20261217T153955Z/derived/blocking-breakdown.csv",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e3_blocking.py",
+  "sha256": "896ceeb1c142352c2ea467c89621e0b847cf354023385623346727aab5c6aca7"
+ }
+}

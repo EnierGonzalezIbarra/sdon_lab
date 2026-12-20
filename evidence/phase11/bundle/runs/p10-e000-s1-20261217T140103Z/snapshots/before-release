@@ -1,0 +1,12 @@
+{
+  "devices": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "intents": {
+    "intents": []
+  },
+  "links": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "source": "ONOS 2.7 REST (authenticated)"
+}

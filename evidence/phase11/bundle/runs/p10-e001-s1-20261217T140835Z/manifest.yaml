@@ -1,0 +1,823 @@
+"adapter":
+  "deployment": "phase8b_stack.sh artifact variant (TOPO_ARTIFACT=diamond-hosts-mn.py: canonical diamond + probe hosts H-R1/H-R4) \u2014 A5 TASK-A5-002 precedent, read-only reuse"
+  "lab_adapter_sha256": "5ea07820db12dc9a7851bab510e3658cafd13b2e37a18e409575b1bb111c35fb"
+
+"algorithms":
+  "algorithm_config":
+    "K": 3
+    "K_semantics": "min(K_config, available_provisionable)"
+    "algorithm_version": "phase7-a5-v2"
+    "cost_formula": "cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better"
+    "cost_refs":
+      "osnr_ref_db": 20.0
+      "q_margin_ref_db": 10.0
+
+    "cost_weights":
+      "w_occ": 1.0
+      "w_qot": 1.0
+
+    "grid":
+      "guard_band_extra_hz": 0
+      "guard_band_policy": "contiguous_raster_no_extra_guard_band"
+      "slot_count": 8
+      "slot_width_hz": 50000000000
+      "slots_per_lightpath": 1
+      "start_hz": 191350000000000
+
+    "mode_allowlist":
+      - "QPSK-32GBd"
+      - "QPSK-32GBd-RX"
+      - "QPSK-32GBd-RX-HS"
+      - "QAM16-32GBd"
+      - "QAM16-32GBd-RX"
+    "mode_detailed_rx":
+      "QAM16-32GBd": false
+      "QAM16-32GBd-RX": true
+      "QPSK-32GBd": false
+      "QPSK-32GBd-RX": true
+      "QPSK-32GBd-RX-HS": true
+
+    "policy":
+      "max_pre_fec_ber": 0.068
+      "min_osnr_db": 11.0
+      "min_q_margin_db": 0.0
+      "rx_power_max_dbm": 5.0
+      "rx_power_min_dbm": -35.0
+
+    "routing_policy": "qot_aware_k"
+    "slot_policy": "first_fit"
+
+  "note": "cited from the orchestrator run_manifests table (live SQLite read) + orchestrator.config.algorithm_config() \u2014 plan \u00a77.3 'preserve the exact algorithm version/configuration in every run manifest'"
+  "orchestrator_run_manifest_row":
+    "algorithm_version": "phase7-a5-v2"
+    "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+    "created_utc": "2026-12-17T14:08:41Z"
+    "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+    "run_id": "run-20261217140841-1e86d776"
+    "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+
+
+"collected_utc": "2026-12-17T14:08:41Z"
+"counts":
+  "measured_requests": 1
+  "note": "warmup_events = probe warmup cycles before the measured window (A5 driver: 5 warmup + 10 baseline cycles)"
+  "warmup_events": 0
+
+"deviations":
+  - "b1: expected BLOCKED_QOT, got ACTIVE (finding, recorded \u2014 never relabeled)"
+  - "variant-worker layers: pipeline QoTClient instance swapped to the variant worker + EXPECTED_TOPOLOGY_SHA256 patched in-process to the variant (level 8 dB; sha 1409ce2e4b0c...); recorded per A5/pilot in-process precedent; no production file modified"
+  - "b2 via-r3: expected ACTIVE, got BLOCKED_QOT (finding, recorded)"
+"emulator":
+  "mininet_commit": "6eb8973c0bfd13c25c244a3871130c5e36b5fbd7"
+  "mininet_optical_commit": "7ba048f4b91413baf1e0e916fa4d2bc3d963bea7"
+  "note": "mnoptical 7ba048f... \u2014 the pin every Phase 8 support finding (delLink propagation semantics, reset cascade, /disconnect 404) was diagnosed against"
+  "pin_source": ".env source pins (asserted inside the image builds; docs/runbook.md \u00a7Image pins)"
+
+"environment":
+  "host":
+    "cpu_count": 4
+    "disk_free_gb": 18.7
+    "host_label": "codespaces-01 (cited: evidence/environment/codespaces-01/assessment.md \u2014 devcontainer, Docker-in-Docker, privileged; resources below plan minimum, deviations recorded there)"
+    "hostname": "codespaces-1d303f"
+    "kernel": "Linux codespaces-1d303f 6.8.0-1073-azure #82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026 x86_64"
+    "mem_total_mb": 15994
+    "openvswitch_modules_loaded": 1
+    "os_pretty": "Ubuntu 24.04.5 LTS"
+    "ovs_vsctl_version": "ovs-vsctl (Open vSwitch) 3.3.9\nDB Schema 8.5.1"
+    "platform": "linux"
+
+  "image_digests":
+    "gnpy_worker":
+      "image_id": "sha256:0fd483473bbd1a9471e2917ff3777a4c2a7275693cb201daba6baf6fa745350c"
+      "ref": "sdon-lab/gnpy:local"
+      "repo_digests":
+        - "sdon-lab/gnpy@sha256:0fd483473bbd1a9471e2917ff3777a4c2a7275693cb201daba6baf6fa745350c"
+
+    "grafana":
+      "image_id": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      "ref": "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+      "repo_digests":
+        - "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+
+    "onos":
+      "image_id": "sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2"
+      "ref": "onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2"
+      "repo_digests":
+        - "onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2"
+
+    "optical_emulator":
+      "image_id": "sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc"
+      "ref": "sdon-lab/optical-emulator:local"
+      "repo_digests":
+        - "sdon-lab/optical-emulator@sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc"
+
+    "prometheus":
+      "image_id": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      "ref": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+      "repo_digests":
+        - "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+
+
+  "software_versions":
+    "docker_compose": "2.40.3"
+    "docker_server": "29.10.2-1"
+    "python": "3.12.3"
+
+
+"excluded_data": []
+"failed_checks":
+  - "CampaignError: E1 analysis failed: lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'evidence/runs/p10-e001-s1-20261217T140835Z/manifest.yaml'\n"
+  - "CampaignError: E1 analysis failed: lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'evidence/runs/p10-e001-s1-20261217T140835Z/manifest.yaml'\n"
+"fault":
+  "instance_citation":
+    "path": "experiments/instances/F-P8-001.json"
+    "sha256": "8590d3bb1d858c6c35b0ebe33ba616cc3cc428902721ffa579bdec0048dd2693"
+
+  "protocol_schema": "observability/fault_protocol.schema.json"
+  "schedule": "single event-triggered fault (no schedule): injected mid-run by the A5 driver via the A6 F-P8-001 primitive (WSS cross-connect removal at R2, L-R2-R4)"
+  "target_ids":
+    - "L-R2-R4"
+
+"git":
+  "branch": "a6-campaign-exec"
+  "commit": "dbbda5ce0946e58027e7478e2edb0eb880003861"
+  "dirty_entry_count": 2
+  "dirty_tree": true
+  "note": "dirty_tree recorded honestly at collection time (\u00a79.2); the commit is HEAD at collection, not necessarily the final commit of this work"
+
+"gnpy":
+  "gnpy_version": "3.0.1"
+  "identity_matches_orchestrator_expectation": true
+  "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+  "source": "GET /health (worker self-reported identity; the orchestrator verifies the same hashes before trusting any result)"
+  "topology_id": "diamond-v1"
+  "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+
+"hashes":
+  "adapter_lab_adapter":
+    "path": "adapters/onos/lab_adapter.py"
+    "sha256": "5ea07820db12dc9a7851bab510e3658cafd13b2e37a18e409575b1bb111c35fb"
+
+  "compose":
+    "path": "compose.yaml"
+    "sha256": "7d387aeeda631e596bcc365df14fbeae80a401caf9bda46261d8a50ba6c748e8"
+
+  "equipment_config":
+    "path": "models/gnpy/eqpt_config.json"
+    "sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+
+  "equipment_manifest":
+    "path": "models/gnpy/MANIFEST.json"
+    "sha256": "a87cadede0ae6ad4a6af86a7731ad1535792b451d092144079ced619db45af63"
+
+  "fault_inject_harness":
+    "path": "experiments/fault_inject.py"
+    "sha256": "98c94c1e775a202f848ba4879d67ddfb44326bdc8a1e19ac16b96d4ecfd85edf"
+
+  "fault_instance_F-P8-001":
+    "path": "experiments/instances/F-P8-001.json"
+    "sha256": "8590d3bb1d858c6c35b0ebe33ba616cc3cc428902721ffa579bdec0048dd2693"
+
+  "interruption_probe":
+    "path": "experiments/interruption_probe.py"
+    "sha256": "b1f8cb8e581a56e328d8e2917e3308a844466b5224c43138cf0f9702498b7a7e"
+
+  "orchestrator_config":
+    "path": "orchestrator/config.py"
+    "sha256": "40790aed72a538d043e65399e4cbc0e705a1becb5bfd835e2cef95c68f965a5e"
+
+  "pilot_artifact_a5":
+    "path": "orchestrator/experiments/diamond-hosts-mn.py"
+    "sha256": "a2e571312ad40922d8f96c8faa35272f02302dce3bac52bdce95c44b6ae6fe98"
+
+  "pilot_driver_a5":
+    "path": "orchestrator/experiments/run_restoration.py"
+    "sha256": "2755d08c8fa7035399eb76ec2d708a337eda31b12b45144f518f5f71f0b812cd"
+
+  "prometheus_config":
+    "path": "infra/prometheus/prometheus.yml"
+    "sha256": "42dca90f354cc86e4e99771ef90ae05050553f91db601dde0b27947d73a86dc7"
+
+  "schema_canonical_event":
+    "path": "observability/canonical_event.schema.json"
+    "sha256": "d3668d98eaeedd18b47fb975b9a13f738ee15863c59c6eb44edde3077eb36ab9"
+
+  "schema_fault_protocol":
+    "path": "observability/fault_protocol.schema.json"
+    "sha256": "3b70a9a77c9d4ea9df6ce29b189a108e7e239ca2bcea1cd7abce77624a1509cf"
+
+  "schema_measurement":
+    "path": "observability/measurement_schema.json"
+    "sha256": "cc34d40d55d311bfb5bda317ea0d7e5a8c10125ef5185a65d2780c5155138d9b"
+
+  "spectrum_definitions":
+    "path": "models/gnpy/spectrum_definitions.json"
+    "sha256": "1ec9ebe7fd0a9e0f4ea9f97ef40a1e11ca48488e0d432c1089d80636e203171a"
+
+  "topology_fixture":
+    "path": "topology/reference-diamond.yaml"
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+
+  "topology_generated":
+    "topology/generated/gnpy/reference-diamond.network.json": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+    "topology/generated/gnpy/reference-diamond.network.provenance.json": "ff28be2cc2f3340fed6186c4e3dd567f19af1d0c5080393389cb08b73c0038a0"
+    "topology/generated/mininet-optical/reference-diamond-graph.json": "15c8572a9eb74cda43832b947b100ea37d1e8c5c54d0320a1dbe7d7ce42a228b"
+    "topology/generated/mininet-optical/reference-diamond-mn.py": "abcd7f399bac9a4e0690cc139f5b3f11e4a004b1470494634f6305b7d0904810"
+    "topology/generated/onos/reference-diamond-inventory.json": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+
+  "transceiver_profiles_MODES":
+    "path": "evidence/phase6/MODES.md"
+    "sha256": "2084e4ed1c34188f55e336764d065acbc615c8a8ede949dcf54d1eabf7c26fcc"
+
+
+"measurement":
+  "clock_source": "time.monotonic_ns() (host monotonic clock; orchestrator events carry time.monotonic() REAL seconds \u2014 join: seconds x 1e9 == mono_ns)"
+  "detection": "T-R4-monitor ch1 polling, 0.5 s x 2 confirm (A5 MonitorDetector)"
+  "measurement_interval_s": 0.1
+  "probe_cadence_ruling": "A0-RATIFIED deviation: 0.1 s interval/timeout vs the 0.5/1.0 template (TASK-A5-002 handoff ruling; recorded in the probe docs + DATA_DICTIONARY.md)"
+  "probe_definition": "probe-icmp-echo-v1 (experiments/interruption_probe.py)"
+  "probe_interval_s": 0.1
+
+"onos":
+  "applications":
+    "org.onosproject.acl": "2.7.0"
+    "org.onosproject.artemis": "2.7.0"
+    "org.onosproject.bgprouter": "2.7.0"
+    "org.onosproject.castor": "2.7.0"
+    "org.onosproject.cfm": "2.7.0"
+    "org.onosproject.cluster-ha": "2.7.0"
+    "org.onosproject.config": "2.7.0"
+    "org.onosproject.cord-support": "2.7.0"
+    "org.onosproject.cpman": "2.7.0"
+    "org.onosproject.cpr": "2.7.0"
+    "org.onosproject.demo": "2.7.0"
+    "org.onosproject.dhcp": "2.7.0"
+    "org.onosproject.dhcprelay": "2.7.0"
+    "org.onosproject.distributedprimitives": "2.7.0"
+    "org.onosproject.drivermatrix": "2.7.0"
+    "org.onosproject.drivers": "2.7.0"
+    "org.onosproject.drivers.arista": "2.7.0"
+    "org.onosproject.drivers.barefoot": "2.7.0"
+    "org.onosproject.drivers.bmv2": "2.7.0"
+    "org.onosproject.drivers.ciena.c5162": "2.7.0"
+    "org.onosproject.drivers.ciena.c5170": "2.7.0"
+    "org.onosproject.drivers.ciena.waveserver": "2.7.0"
+    "org.onosproject.drivers.ciena.waveserverai": "2.7.0"
+    "org.onosproject.drivers.cisco.netconf": "2.7.0"
+    "org.onosproject.drivers.cisco.rest": "2.7.0"
+    "org.onosproject.drivers.corsa": "2.7.0"
+    "org.onosproject.drivers.czechlight": "2.7.0"
+    "org.onosproject.drivers.flowspec": "2.7.0"
+    "org.onosproject.drivers.fujitsu": "2.7.0"
+    "org.onosproject.drivers.gnmi": "2.7.0"
+    "org.onosproject.drivers.gnoi": "2.7.0"
+    "org.onosproject.drivers.hp": "2.7.0"
+    "org.onosproject.drivers.juniper": "2.7.0"
+    "org.onosproject.drivers.lisp": "2.7.0"
+    "org.onosproject.drivers.lumentum": "2.7.0"
+    "org.onosproject.drivers.mellanox": "2.7.0"
+    "org.onosproject.drivers.netconf": "2.7.0"
+    "org.onosproject.drivers.odtn-driver": "2.7.0"
+    "org.onosproject.drivers.oplink": "2.7.0"
+    "org.onosproject.drivers.optical": "2.7.0"
+    "org.onosproject.drivers.opticalemulator.roadm": "2.7.0"
+    "org.onosproject.drivers.ovsdb": "2.7.0"
+    "org.onosproject.drivers.p4runtime": "2.7.0"
+    "org.onosproject.drivers.polatis.netconf": "2.7.0"
+    "org.onosproject.drivers.polatis.openflow": "2.7.0"
+    "org.onosproject.drivers.server": "2.7.0"
+    "org.onosproject.drivers.stratum": "2.7.0"
+    "org.onosproject.drivers.stratum-odtn": "2.7.0"
+    "org.onosproject.drivers.zte": "2.7.0"
+    "org.onosproject.election": "2.7.0"
+    "org.onosproject.emulatorConfig.app": "1.0.SNAPSHOT"
+    "org.onosproject.events": "2.7.0"
+    "org.onosproject.faultmanagement": "2.7.0"
+    "org.onosproject.fibinstaller": "2.7.0"
+    "org.onosproject.flow-perf": "2.7.0"
+    "org.onosproject.flowanalyzer": "2.7.0"
+    "org.onosproject.flowspec-api": "2.7.0"
+    "org.onosproject.fpm": "2.7.0"
+    "org.onosproject.fwd": "2.7.0"
+    "org.onosproject.gangliametrics": "2.7.0"
+    "org.onosproject.generaldeviceprovider": "2.7.0"
+    "org.onosproject.graphitemetrics": "2.7.0"
+    "org.onosproject.gui": "2.7.0"
+    "org.onosproject.gui2": "2.7.0"
+    "org.onosproject.hostprobingprovider": "2.7.0"
+    "org.onosproject.hostprovider": "2.7.0"
+    "org.onosproject.imr": "2.7.0"
+    "org.onosproject.inbandtelemetry": "2.7.0"
+    "org.onosproject.influxdbmetrics": "2.7.0"
+    "org.onosproject.intentperf": "2.7.0"
+    "org.onosproject.intentsynchronizer": "2.7.0"
+    "org.onosproject.k8s-networking": "2.7.0"
+    "org.onosproject.k8s-node": "2.7.0"
+    "org.onosproject.kafka-integration": "2.7.0"
+    "org.onosproject.kubevirt-networking": "2.7.0"
+    "org.onosproject.kubevirt-node": "2.7.0"
+    "org.onosproject.layout": "2.7.0"
+    "org.onosproject.linkdiscovery": "2.7.0"
+    "org.onosproject.linkprops": "2.7.0"
+    "org.onosproject.lisp": "2.7.0"
+    "org.onosproject.lldpprovider": "2.7.0"
+    "org.onosproject.loadtest": "2.7.0"
+    "org.onosproject.mappingmanagement": "2.7.0"
+    "org.onosproject.mcast": "2.7.0"
+    "org.onosproject.messaging-perf": "2.7.0"
+    "org.onosproject.metrics": "2.7.0"
+    "org.onosproject.mfwd": "2.7.0"
+    "org.onosproject.mlb": "2.7.0"
+    "org.onosproject.mobility": "2.7.0"
+    "org.onosproject.models.ciena.waveserverai": "2.7.0"
+    "org.onosproject.models.common": "2.7.0"
+    "org.onosproject.models.ietf": "2.7.0"
+    "org.onosproject.models.openconfig": "2.7.0"
+    "org.onosproject.models.openconfig-infinera": "2.7.0"
+    "org.onosproject.models.openconfig-odtn": "2.7.0"
+    "org.onosproject.models.openroadm": "2.7.0"
+    "org.onosproject.models.polatis": "2.7.0"
+    "org.onosproject.models.tapi": "2.7.0"
+    "org.onosproject.netcfg-monitor": "2.7.0"
+    "org.onosproject.netcfghostprovider": "2.7.0"
+    "org.onosproject.netcfglinksprovider": "2.7.0"
+    "org.onosproject.netconf": "2.7.0"
+    "org.onosproject.network-troubleshoot": "2.7.0"
+    "org.onosproject.newoptical": "2.7.0"
+    "org.onosproject.node-diagnosis": "2.7.0"
+    "org.onosproject.nodemetrics": "2.7.0"
+    "org.onosproject.null": "2.7.0"
+    "org.onosproject.odtn-api": "2.7.0"
+    "org.onosproject.odtn-service": "2.7.0"
+    "org.onosproject.ofagent": "2.7.0"
+    "org.onosproject.onlp-demo": "2.7.0"
+    "org.onosproject.onos-topo": "2.7.0"
+    "org.onosproject.openflow": "2.7.0"
+    "org.onosproject.openflow-base": "2.7.0"
+    "org.onosproject.openflow-message": "2.7.0"
+    "org.onosproject.openroadm": "2.7.0"
+    "org.onosproject.openstacknetworking": "2.7.0"
+    "org.onosproject.openstacknetworkingui": "2.7.0"
+    "org.onosproject.openstacknode": "2.7.0"
+    "org.onosproject.openstacktelemetry": "2.7.0"
+    "org.onosproject.openstacktroubleshoot": "2.7.0"
+    "org.onosproject.openstackvtap": "2.7.0"
+    "org.onosproject.optical-model": "2.7.0"
+    "org.onosproject.optical-rest": "2.7.0"
+    "org.onosproject.ovsdb": "2.7.0"
+    "org.onosproject.ovsdb-base": "2.7.0"
+    "org.onosproject.ovsdbhostprovider": "2.7.0"
+    "org.onosproject.p4runtime": "2.7.0"
+    "org.onosproject.p4tutorial.mytunnel": "2.7.0"
+    "org.onosproject.p4tutorial.pipeconf": "2.7.0"
+    "org.onosproject.packet-stats": "2.7.0"
+    "org.onosproject.packetthrottle": "2.7.0"
+    "org.onosproject.pathpainter": "2.7.0"
+    "org.onosproject.pim": "2.7.0"
+    "org.onosproject.pipelines.basic": "2.7.0"
+    "org.onosproject.pipelines.fabric": "2.7.0"
+    "org.onosproject.portloadbalancer": "2.7.0"
+    "org.onosproject.powermanagement": "2.7.0"
+    "org.onosproject.primitiveperf": "2.7.0"
+    "org.onosproject.protocols.gnmi": "2.7.0"
+    "org.onosproject.protocols.gnoi": "2.7.0"
+    "org.onosproject.protocols.grpc": "2.7.0"
+    "org.onosproject.protocols.p4runtime": "2.7.0"
+    "org.onosproject.protocols.restconfserver": "2.7.0"
+    "org.onosproject.protocols.xmpp": "2.7.0"
+    "org.onosproject.protocols.xmpp.pubsub": "2.7.0"
+    "org.onosproject.proxyarp": "2.7.0"
+    "org.onosproject.rabbitmq": "2.7.0"
+    "org.onosproject.reactive-routing": "2.7.0"
+    "org.onosproject.restconf": "2.7.0"
+    "org.onosproject.restsb": "2.7.0"
+    "org.onosproject.roadm": "2.7.0"
+    "org.onosproject.route-service": "2.7.0"
+    "org.onosproject.routeradvertisement": "2.7.0"
+    "org.onosproject.routescale": "2.7.0"
+    "org.onosproject.scalablegateway": "2.7.0"
+    "org.onosproject.sdnip": "2.7.0"
+    "org.onosproject.simplefabric": "2.7.0"
+    "org.onosproject.snmp": "2.7.0"
+    "org.onosproject.tl1": "2.7.0"
+    "org.onosproject.transaction-perf": "2.7.0"
+    "org.onosproject.tunnel": "2.7.0"
+    "org.onosproject.virtual": "2.7.0"
+    "org.onosproject.virtualbng": "2.7.0"
+    "org.onosproject.vpls": "2.7.0"
+    "org.onosproject.vrouter": "2.7.0"
+    "org.onosproject.workflow": "2.7.0"
+    "org.onosproject.workflow.ofoverlay": "2.7.0"
+    "org.onosproject.xmpp.device": "2.7.0"
+    "org.onosproject.yang": "2.7.0"
+    "org.onosproject.yang-gui": "2.7.0"
+
+  "auth_note": "ONOS REST basic auth (public default per docs/runbook.md \u00a7Credentials) is used for live queries; the credential never appears in this manifest or any captured artifact (sanitize.py enforces)."
+  "image_pin_env": "onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2"
+  "lab_apps_active":
+    - "org.onosproject.drivers.optical"
+    - "org.onosproject.drivers.opticalemulator.roadm"
+    - "org.onosproject.newoptical"
+    - "org.onosproject.optical-model"
+    - "org.onosproject.optical-rest"
+  "version": "2.7.0 (image pin onosproject/onos:2.7.0; digest in image-digests)"
+
+"orchestrator_ledger_snapshot":
+  "events_per_request":
+    "p10-e000-s1-20261217T140103Z-svc": 9
+    "p10-e000-s2-20261217T140105Z-svc": 9
+    "p10-e000-s3-20261217T140107Z-svc": 9
+    "p10-e001-s1-20261217T140645Z-b1": 7
+    "p10-e001-s1-20261217T140645Z-b2-via-r2": 4
+    "p10-e001-s1-20261217T140645Z-b2-via-r3": 4
+    "p10-e001-s1-20261217T140645Z-d-qot_aware_k": 4
+    "p10-e001-s1-20261217T140645Z-d-shortest_path": 4
+    "p10-e001-s1-20261217T140835Z-b1": 7
+    "p10-e001-s1-20261217T140835Z-b2-via-r2": 4
+    "p10-e001-s1-20261217T140835Z-b2-via-r3": 4
+    "p10-e001-s1-20261217T140835Z-d-qot_aware_k": 4
+    "p10-e001-s1-20261217T140835Z-d-shortest_path": 4
+    "p9p-happy-20261217T112827Z": 9
+    "p9p-happy-20261217T113130Z": 12
+
+  "failed_resources":
+    - "cleared_utc": "2026-12-17T11:32:26Z"
+      "fault_id": "F-P8-001"
+      "marked_utc": "2026-12-17T11:28:45Z"
+      "reason": "fault F-P8-001 (span_cut)"
+      "resource_id": "L-R2-R4"
+  "qot_evaluations_per_request":
+    "p10-e000-s1-20261217T140103Z-svc": 3
+    "p10-e000-s2-20261217T140105Z-svc": 3
+    "p10-e000-s3-20261217T140107Z-svc": 3
+    "p10-e001-s1-20261217T140645Z-b1": 3
+    "p10-e001-s1-20261217T140645Z-b2-via-r2": 5
+    "p10-e001-s1-20261217T140645Z-b2-via-r3": 5
+    "p10-e001-s1-20261217T140645Z-d-qot_aware_k": 15
+    "p10-e001-s1-20261217T140645Z-d-shortest_path": 15
+    "p10-e001-s1-20261217T140835Z-b1": 3
+    "p10-e001-s1-20261217T140835Z-b2-via-r2": 5
+    "p10-e001-s1-20261217T140835Z-b2-via-r3": 5
+    "p10-e001-s1-20261217T140835Z-d-qot_aware_k": 15
+    "p10-e001-s1-20261217T140835Z-d-shortest_path": 15
+    "p9p-happy-20261217T112827Z": 7
+    "p9p-happy-20261217T113130Z": 4
+
+  "requests":
+    - "correlation_id": "p9p-happy-20261217T112827Z-rst-957f594d"
+      "created_utc": "2026-12-17T11:28:34Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p9p-happy-20261217T112827Z"
+      "run_id": "run-20261217112834-caf0fed2"
+      "slot": 1
+      "source": "T-R1"
+      "state": "RESTORING"
+      "updated_utc": "2026-12-17T11:28:46Z"
+    - "correlation_id": "p9p-happy-20261217T113130Z-rst-22e4b41d"
+      "created_utc": "2026-12-17T11:31:38Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p9p-happy-20261217T113130Z"
+      "run_id": "run-20261217113138-5512a5b7"
+      "slot": 1
+      "source": "T-R1"
+      "state": "RELEASED"
+      "updated_utc": "2026-12-17T13:58:40Z"
+    - "correlation_id": "p10-e000-s1-20261217T140103Z-svc"
+      "created_utc": "2026-12-17T14:01:03Z"
+      "destination": "T-R4"
+      "mode": "QPSK-32GBd-RX"
+      "request_id": "p10-e000-s1-20261217T140103Z-svc"
+      "run_id": "run-20261217140103-0d5c7405"
+      "slot": 1
+      "source": "T-R1"
+      "state": "RELEASED"
+      "updated_utc": "2026-12-17T14:01:04Z"
+    - "correlation_id": "p10-e000-s2-20261217T140105Z-svc"
+      "created_utc": "2026-12-17T14:01:05Z"
+      "destination": "T-R4"
+      "mode": "QPSK-32GBd-RX"
+      "request_id": "p10-e000-s2-20261217T140105Z-svc"
+      "run_id": "run-20261217140105-e05a54cf"
+      "slot": 1
+      "source": "T-R1"
+      "state": "RELEASED"
+      "updated_utc": "2026-12-17T14:01:06Z"
+    - "correlation_id": "p10-e000-s3-20261217T140107Z-svc"
+      "created_utc": "2026-12-17T14:01:07Z"
+      "destination": "T-R4"
+      "mode": "QPSK-32GBd-RX"
+      "request_id": "p10-e000-s3-20261217T140107Z-svc"
+      "run_id": "run-20261217140107-778d8986"
+      "slot": 1
+      "source": "T-R1"
+      "state": "RELEASED"
+      "updated_utc": "2026-12-17T14:01:08Z"
+    - "correlation_id": "p10-e001-s1-20261217T140645Z-b1"
+      "created_utc": "2026-12-17T14:06:48Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140645Z-b1"
+      "run_id": "run-20261217140648-842b79af"
+      "slot": 1
+      "source": "T-R1"
+      "state": "ACTIVE"
+      "updated_utc": "2026-12-17T14:06:49Z"
+    - "correlation_id": "p10-e001-s1-20261217T140645Z-b2-via-r2"
+      "created_utc": "2026-12-17T14:06:51Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140645Z-b2-via-r2"
+      "run_id": "run-20261217140651-0c3e5ab5"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:06:52Z"
+    - "correlation_id": "p10-e001-s1-20261217T140645Z-b2-via-r3"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140645Z-b2-via-r3"
+      "run_id": "run-20261217140652-f7010d62"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:06:52Z"
+    - "correlation_id": "p10-e001-s1-20261217T140645Z-d-qot_aware_k"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140645Z-d-qot_aware_k"
+      "run_id": "run-20261217140652-617b53b6"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:06:52Z"
+    - "correlation_id": "p10-e001-s1-20261217T140645Z-d-shortest_path"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140645Z-d-shortest_path"
+      "run_id": "run-20261217140652-0994e46e"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:06:52Z"
+    - "correlation_id": "p10-e001-s1-20261217T140835Z-b1"
+      "created_utc": "2026-12-17T14:08:37Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140835Z-b1"
+      "run_id": "run-20261217140837-56093801"
+      "slot": 1
+      "source": "T-R1"
+      "state": "ACTIVE"
+      "updated_utc": "2026-12-17T14:08:38Z"
+    - "correlation_id": "p10-e001-s1-20261217T140835Z-b2-via-r2"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140835Z-b2-via-r2"
+      "run_id": "run-20261217140841-1e86d776"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:08:41Z"
+    - "correlation_id": "p10-e001-s1-20261217T140835Z-b2-via-r3"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140835Z-b2-via-r3"
+      "run_id": "run-20261217140841-1669a91b"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:08:41Z"
+    - "correlation_id": "p10-e001-s1-20261217T140835Z-d-qot_aware_k"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140835Z-d-qot_aware_k"
+      "run_id": "run-20261217140841-ec5f87cd"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:08:41Z"
+    - "correlation_id": "p10-e001-s1-20261217T140835Z-d-shortest_path"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "destination": "T-R4"
+      "mode": "(first-feasible)"
+      "request_id": "p10-e001-s1-20261217T140835Z-d-shortest_path"
+      "run_id": "run-20261217140841-9ad2bd1c"
+      "slot": null
+      "source": "T-R1"
+      "state": "BLOCKED_QOT"
+      "updated_utc": "2026-12-17T14:08:41Z"
+  "run_manifests":
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140841-1e86d776"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140841-1669a91b"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140841-ec5f87cd"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"shortest_path\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:08:41Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140841-9ad2bd1c"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 99.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 99.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:08:37Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140837-56093801"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140652-f7010d62"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140652-617b53b6"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"shortest_path\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:06:52Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140652-0994e46e"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:06:51Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140651-0c3e5ab5"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 99.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 99.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:06:48Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140648-842b79af"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:01:07Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140107-778d8986"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:01:05Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140105-e05a54cf"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v2"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v2\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T14:01:03Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217140103-0d5c7405"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "phase7-a5-v1"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T11:31:38Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217113138-5512a5b7"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    - "algorithm_version": "1"
+      "config_json": "{}"
+      "created_utc": "2026-12-17T11:28:34Z"
+      "inventory_sha256": null
+      "model_sha256": null
+      "run_id": "__schema__"
+      "topology_sha256": null
+    - "algorithm_version": "phase7-a5-v1"
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}"
+      "created_utc": "2026-12-17T11:28:34Z"
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936"
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+      "run_id": "run-20261217112834-caf0fed2"
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+  "services":
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p9p-happy-20261217T112827Z"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd-RX"
+      "provisioned_utc": "2026-12-17T11:28:35Z"
+      "released_utc": "2026-12-17T11:31:29Z"
+      "request_id": "p9p-happy-20261217T112827Z"
+      "slot": 1
+      "source": "T-R1"
+      "state": "released"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p9p-happy-20261217T113130Z-rst-22e4b41d"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd"
+      "provisioned_utc": "2026-12-17T11:32:26Z"
+      "released_utc": "2026-12-17T13:58:40Z"
+      "request_id": "p9p-happy-20261217T113130Z"
+      "slot": 1
+      "source": "T-R1"
+      "state": "released"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p10-e000-s1-20261217T140103Z-svc"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd-RX"
+      "provisioned_utc": "2026-12-17T14:01:04Z"
+      "released_utc": "2026-12-17T14:01:04Z"
+      "request_id": "p10-e000-s1-20261217T140103Z-svc"
+      "slot": 1
+      "source": "T-R1"
+      "state": "released"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p10-e000-s2-20261217T140105Z-svc"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd-RX"
+      "provisioned_utc": "2026-12-17T14:01:06Z"
+      "released_utc": "2026-12-17T14:01:06Z"
+      "request_id": "p10-e000-s2-20261217T140105Z-svc"
+      "slot": 1
+      "source": "T-R1"
+      "state": "released"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p10-e000-s3-20261217T140107Z-svc"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd-RX"
+      "provisioned_utc": "2026-12-17T14:01:08Z"
+      "released_utc": "2026-12-17T14:01:08Z"
+      "request_id": "p10-e000-s3-20261217T140107Z-svc"
+      "slot": 1
+      "source": "T-R1"
+      "state": "released"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p10-e001-s1-20261217T140645Z-b1"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd"
+      "provisioned_utc": "2026-12-17T14:06:49Z"
+      "released_utc": null
+      "request_id": "p10-e001-s1-20261217T140645Z-b1"
+      "slot": 1
+      "source": "T-R1"
+      "state": "active"
+    - "center_frequency_hz": 191350000000000.0
+      "correlation_id": "p10-e001-s1-20261217T140835Z-b1"
+      "destination": "T-R4"
+      "mode": "sdon-lab-trx/QPSK-32GBd"
+      "provisioned_utc": "2026-12-17T14:08:38Z"
+      "released_utc": null
+      "request_id": "p10-e001-s1-20261217T140835Z-b1"
+      "slot": 1
+      "source": "T-R1"
+      "state": "active"
+  "source": "orchestrator SQLite ledger (read-only URI mode)"
+
+"run":
+  "end_utc": "2026-12-17T14:08:41Z"
+  "experiment_id": "EXP-P10-001"
+  "failure_reason": "CampaignError: E1 analysis failed: lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'evidence/runs/p10-e001-s1-20261217T140835Z/manifest.yaml'\n"
+  "operator_agent": "A6 (TASK-A6-004)"
+  "random_seed": null
+  "random_seed_note": "no RNG consumed: deterministic experiment; seed is a run-identity label (pilot precedent)"
+  "run_id": "p10-e001-s1-20261217T140835Z"
+  "start_utc": "2026-12-17T14:08:35Z"
+  "status": "FAILED"
+
+"schema_version": 1
+"traffic":
+  "arrival_process": null
+  "demand_size_distribution": null
+  "generation_model": null
+  "holding_time_distribution": null
+  "note": "PLACEHOLDER until Phase 10 (the campaign phase owns traffic generation; \u00a79.2 fields reserved here, null \u2014 never fabricated). Pilot = single admitted service + fault + restoration, no traffic model."
+  "offered_load": null
+

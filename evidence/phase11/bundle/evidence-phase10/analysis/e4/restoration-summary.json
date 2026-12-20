@@ -1,0 +1,12 @@
+{
+ "bindings": {
+  "intervals": "DATA_DICTIONARY \u00a72.5",
+  "path_stretch": "DATA_DICTIONARY \u00a72.3",
+  "probe_quantization": "0.1 s cadence -> \u00b1100 ms (DD \u00a73.2, A0-ratified)",
+  "success_criteria": "A5 criteria R-1..R-3 (run pass criteria)"
+ },
+ "n_runs": 5,
+ "note": "5 independent physical runs (fresh stack each); no RNG consumed \u2014 seed_label is run identity (manifest random_seed null).",
+ "success_rate": 1.0,
+ "total_ms_median": 38050.989
+}

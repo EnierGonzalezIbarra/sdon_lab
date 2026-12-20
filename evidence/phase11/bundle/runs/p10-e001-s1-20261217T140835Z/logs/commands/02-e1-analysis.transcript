@@ -1,0 +1,22 @@
+$ e1_sweep.py evidence/runs/p10-e001-s1-20261217T140835Z
+[exit 1]
+Traceback (most recent call last):
+  File "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e1_sweep.py", line 225, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e1_sweep.py", line 183, in main
+    result = analyze(run_dir)
+             ^^^^^^^^^^^^^^^^
+  File "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e1_sweep.py", line 70, in analyze
+    manifest = read_manifest(run_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/common.py", line 89, in read_manifest
+    return yamlmini.loads((Path(run_dir) / "manifest.yaml").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'evidence/runs/p10-e001-s1-20261217T140835Z/manifest.yaml'
