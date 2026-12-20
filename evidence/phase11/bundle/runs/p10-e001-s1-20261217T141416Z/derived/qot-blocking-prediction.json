@@ -1,0 +1,42 @@
+[
+ {
+  "divergence": false,
+  "level_db": 0.0,
+  "qot_aware_k_blocked_qot": false,
+  "qot_aware_k_choice": "via-r2",
+  "shortest_path_choice": "via-r2",
+  "shortest_path_is_feasible": true
+ },
+ {
+  "divergence": false,
+  "level_db": 2.0,
+  "qot_aware_k_blocked_qot": false,
+  "qot_aware_k_choice": "via-r2",
+  "shortest_path_choice": "via-r2",
+  "shortest_path_is_feasible": true
+ },
+ {
+  "divergence": false,
+  "level_db": 4.0,
+  "qot_aware_k_blocked_qot": false,
+  "qot_aware_k_choice": "via-r2",
+  "shortest_path_choice": "via-r2",
+  "shortest_path_is_feasible": true
+ },
+ {
+  "divergence": false,
+  "level_db": 6.0,
+  "qot_aware_k_blocked_qot": false,
+  "qot_aware_k_choice": "via-r2",
+  "shortest_path_choice": "via-r2",
+  "shortest_path_is_feasible": true
+ },
+ {
+  "divergence": true,
+  "level_db": 8.0,
+  "qot_aware_k_blocked_qot": false,
+  "qot_aware_k_choice": "via-r3",
+  "shortest_path_choice": "via-r2",
+  "shortest_path_is_feasible": true
+ }
+]

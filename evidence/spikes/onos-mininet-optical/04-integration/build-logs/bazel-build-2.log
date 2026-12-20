@@ -1,0 +1,30 @@
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+    currently loading: drivers/opticalemulator/roadm
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (1 packages loaded, 0 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (42 packages loaded, 12 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (56 packages loaded, 24 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (136 packages loaded, 368 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (149 packages loaded, 613 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (149 packages loaded, 2435 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (149 packages loaded, 2435 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (150 packages loaded, 2501 targets configured)
+Analyzing: target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (150 packages loaded, 2501 targets configured)
+INFO: Analyzed target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar (151 packages loaded, 2800 targets configured).
+INFO: Found 1 target...
+[0 / 8] [Prepa] BazelWorkspaceStatusAction stable-status.txt
+ERROR: /work/onos-src/drivers/opticalemulator/roadm/BUILD:28:9: Generating app.xml descriptor for app: onos-drivers-opticalemulator-roadm-app-xml failed (Exit 127): onos_app_tools failed: error executing command bazel-out/host/bin/tools/build/bazel/onos_app_tools -n mvn:org.onosproject:onos-drivers-opticalemulator-roadm:2.7.0 -a org.onosproject.drivers.opticalemulator.roadm -o 'ONOS Community' -c Drivers -u ... (remaining 20 argument(s) skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox onos_app_tools failed: error executing command bazel-out/host/bin/tools/build/bazel/onos_app_tools -n mvn:org.onosproject:onos-drivers-opticalemulator-roadm:2.7.0 -a org.onosproject.drivers.opticalemulator.roadm -o 'ONOS Community' -c Drivers -u ... (remaining 20 argument(s) skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox
+/usr/bin/env: 'python': No such file or directory
+Target //drivers/opticalemulator/roadm:onos-drivers-opticalemulator-roadm-oar failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 16.512s, Critical Path: 0.06s
+INFO: 7 processes: 7 internal.
+FAILED: Build did NOT complete successfully
+FAILED: Build did NOT complete successfully
+BAZEL_EXIT=1

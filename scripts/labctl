@@ -1,0 +1,1144 @@
+#!/usr/bin/env bash
+# labctl — SDON lab lifecycle control (TASK-A1-001, Phase 2 foundation / gate G2).
+#
+# Subcommands: doctor | build | up | status | down | reset | logs | validate |
+#              topology (TASK-A2-001) | emulation (TASK-A2-002, additive) |
+#              adapter (TASK-A3-002, additive) | orchestrate (TASK-A5-001,
+#              additive — Phase 7 QoT-aware orchestrator)
+#
+# Design rules honoured here:
+#   - Host preparation is REUSED, never reimplemented:
+#       * doctor  -> invokes scripts/preflight-ubuntu.sh (21 qualified checks)
+#       * up      -> invokes scripts/host/load-ovs-kernel-modules.sh (idempotent)
+#   - No secrets: ONOS onos/rocks is the image's documented PUBLIC default.
+#   - Every failing probe exits non-zero. Failures are printed, not hidden.
+#
+# State lives under runtime/ (gitignored). Evidence capture: redirect this
+# script's output, e.g. `./scripts/labctl up 2>&1 | tee evidence/phase2/...`.
+set -Eeuo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+COMPOSE="docker compose"
+RUNTIME="$REPO_ROOT/runtime"
+PREFLIGHT_OUT="$RUNTIME/preflight"
+PROJECT="sdon-lab"
+
+# GNPY pin used when delegating to preflight (matches qot/requirements.lock.txt).
+PREFLIGHT_GNPY_VERSION="3.0.1"
+
+# OAR artifacts committed from the A3 spike (read-only references).
+OAR_DIR="evidence/spikes/onos-mininet-optical/05-onos-emulator-integration/artifacts"
+
+log()  { printf '[%s] %s\n' "$(date -u +%FT%TZ)" "$*"; }
+die()  { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+
+require_env() {
+  [[ -f .env ]] || die ".env missing — run 'cp .env.example .env' first (docs/runbook.md step 1)"
+  set -a; # shellcheck disable=SC1091
+  source .env; set +a
+}
+
+# ---------------------------------------------------------------- doctor ----
+# Reuses scripts/preflight-ubuntu.sh in full (it qualifies the host: OS,
+# docker/compose, namespaces, OVS, ONOS startup, GNPy, Mininet-Optical).
+# ADDS the foundation-specific checks the brief lists: port conflicts, OVS
+# kernel-module guidance, KVM-explicitly-not-required, docker socket, compose.
+cmd_doctor() {
+  local quick=""
+  [[ "${1:-}" == "--quick" ]] && quick="--quick"
+  if [[ -f .env ]]; then
+    set -a; # shellcheck disable=SC1091
+    source .env; set +a
+  else
+    log "WARN: .env not found — preflight will use its own defaults (run 'cp .env.example .env' for the pinned flow)"
+  fi
+
+  log "== labctl doctor: reusing scripts/preflight-ubuntu.sh (not a reimplementation) =="
+  local pf_status=0
+  ONOS_IMAGE="${ONOS_IMAGE:-onosproject/onos:2.7.0}" \
+  GNPY_VERSION="$PREFLIGHT_GNPY_VERSION" \
+  PREFLIGHT_OUT_DIR="$PREFLIGHT_OUT" \
+    scripts/preflight-ubuntu.sh $quick || pf_status=$?
+  log "preflight exit status: $pf_status (0 = host qualified)"
+
+  local failures=0
+  dpass() { printf 'PASS: %s - %s\n' "$1" "$2"; }
+  dfail() { printf 'FAIL: %s - %s\n' "$1" "$2"; failures=$((failures+1)); }
+
+  log "== labctl doctor: foundation-specific additions =="
+
+  # Port conflicts for the ports compose/lab needs (run doctor BEFORE up;
+  # while the stack is up these ports are legitimately occupied by the lab).
+  local p
+  for p in 8181 8101 8080 8077 9090 3000; do
+    if ss -ltnH | awk '{print $4}' | grep -Eq "(:|\.)${p}\$"; then
+      dfail "port $p" "already listening — free it before 'labctl up'"
+    else
+      dpass "port $p" "free"
+    fi
+  done
+
+  # OVS kernel-module state: report + guidance. (preflight also FAILs on a
+  # missing module, so a cold VM cannot pass doctor.)
+  if lsmod 2>/dev/null | grep -q '^openvswitch'; then
+    dpass "OVS kernel module" "loaded (lsmod)"
+  else
+    dfail "OVS kernel module" "NOT loaded — run scripts/host/load-ovs-kernel-modules.sh (idempotent; required after every Codespace VM restart; 'labctl up' calls it automatically)"
+  fi
+
+  # KVM: explicitly NOT required. Never fail on /dev/kvm.
+  if [[ -e /dev/kvm ]]; then
+    dpass "KVM" "/dev/kvm present — informational only; this lab does NOT require KVM"
+  else
+    dpass "KVM" "/dev/kvm absent — EXPECTED and OK; this lab does NOT require KVM"
+  fi
+
+  # Docker socket access + compose version (explicit, in addition to preflight).
+  if docker info >/dev/null 2>&1; then
+    dpass "docker socket" "daemon reachable ($(docker version --format '{{.Server.Version}}' 2>/dev/null))"
+  else
+    dfail "docker socket" "daemon not reachable"
+  fi
+  if docker compose version >/dev/null 2>&1; then
+    dpass "compose version" "$(docker compose version --short 2>/dev/null)"
+  else
+    dfail "compose version" "Compose v2 plugin unavailable"
+  fi
+
+  if (( pf_status != 0 || failures > 0 )); then
+    log "DOCTOR RESULT: FAIL (preflight=$pf_status, foundation_failures=$failures)"
+    return 1
+  fi
+  log "DOCTOR RESULT: PASS"
+}
+
+# ---------------------------------------------------------------- build ----
+# Sequential builds (4 vCPU host — never build the two images in parallel).
+cmd_build() {
+  require_env
+  log "== building optical-emulator (sequential: 1/2) =="
+  local t0 t1
+  t0=$(date +%s)
+  $COMPOSE build optical-emulator
+  t1=$(date +%s); log "optical-emulator build took $((t1-t0))s"
+
+  log "== building gnpy (sequential: 2/2) =="
+  t0=$(date +%s)
+  $COMPOSE build gnpy
+  t1=$(date +%s); log "gnpy build took $((t1-t0))s"
+
+  log "== built image identities (recorded in docs/runbook.md §Image pins) =="
+  for img in sdon-lab/optical-emulator:local sdon-lab/gnpy:local; do
+    docker image inspect "$img" --format '{{.RepoTags}} ID={{.Id}}'
+  done
+}
+
+# -------------------------------------------------- inventory (shared) ------
+# Deterministic, diffable service inventory: one line per service.
+print_inventory() {
+  printf '%-18s %-28s %-38s %-20s %-10s %-8s\n' SERVICE CONTAINER IMAGE IMAGE_ID HEALTH STATE
+  local s cid img_id health state
+  for s in onos optical-emulator gnpy prometheus grafana; do
+    cid="$($COMPOSE ps -q "$s" 2>/dev/null || true)"
+    if [[ -z "$cid" ]]; then
+      printf '%-18s %-28s %-38s %-20s %-10s %-8s\n' "$s" "-" "-" "-" "-" "absent"
+      continue
+    fi
+    img_id="$(docker inspect "$cid" --format '{{.Image}}' | cut -c8-19)"
+    health="$(docker inspect "$cid" --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}')"
+    state="$(docker inspect "$cid" --format '{{.State.Status}}')"
+    printf '%-18s %-28s %-38s %-20s %-10s %-8s\n' \
+      "$s" "$(docker inspect "$cid" --format '{{.Name}}' | tr -d /)" \
+      "$(docker inspect "$cid" --format '{{.Config.Image}}')" "$img_id" "$health" "$state"
+  done
+}
+
+# ------------------------------------------------------------------ up ----
+# Idempotent OAR assurance (A0 ruling 2026-12-16; A3 semantics: a docker
+# restart keeps installed apps, but a FULL container recreation loses them —
+# evidence/spikes/onos-mininet-optical/05-onos-emulator-integration/
+# restart-resilience.txt). 'up' therefore re-ensures the two lab OARs after
+# every start: GET first, install ONLY what is missing, bounded waits,
+# non-zero exit if an app cannot reach ACTIVE.
+ensure_oars() {
+  local onos_cid="$1" rc=0
+  local oars=(opticalemulator-roadm emulatorConfig-app-1.0-SNAPSHOT)
+  local apps=(org.onosproject.drivers.opticalemulator.roadm org.onosproject.emulatorConfig.app)
+  # Driver OAR first: base optical apps cascade to ACTIVE only on driver install
+  # (A3 smoke.sh order).
+  local i oar app state resp attempt
+  for i in 0 1; do
+    oar="${oars[$i]}"; app="${apps[$i]}"
+    state=$(curl -s --max-time 10 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications \
+      | jq -r ".applications[] | select(.name==\"$app\") | .state" 2>/dev/null | head -n1)
+    if [[ "$state" == ACTIVE ]]; then
+      log "OAR ensure: $app already ACTIVE (skip)"
+      continue
+    fi
+    log "OAR ensure: $app state='${state:-missing}' — installing $oar.oar"
+    docker cp "$OAR_DIR/$oar.oar" "$onos_cid:/tmp/$oar.oar" >/dev/null || { rc=1; break; }
+    resp=""
+    for attempt in 1 2 3 4 5 6; do
+      resp=$(curl -s --max-time 30 -u onos:rocks -X POST -H 'Content-Type: application/json' \
+        -d "{\"url\":\"file:///tmp/$oar.oar\",\"activate\":true}" \
+        http://127.0.0.1:8181/onos/v1/applications)
+      printf '%s' "$resp" | grep -q ACTIVE && break
+      log "OAR ensure: attempt $attempt for $oar not ACTIVE yet: $resp"
+      sleep 10
+    done
+    # Bounded wait for this app (and the driver cascade) to reach ACTIVE.
+    local j
+    for ((j=0; j<12; j++)); do
+      state=$(curl -s --max-time 10 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications \
+        | jq -r ".applications[] | select(.name==\"$app\") | .state" 2>/dev/null | head -n1)
+      [[ "$state" == ACTIVE ]] && break
+      sleep 5
+    done
+    if [[ "$state" == ACTIVE ]]; then
+      log "OAR ensure: $app ACTIVE"
+    else
+      vfail_msg="OAR ensure: $app did not reach ACTIVE within bounded wait (last state: ${state:-missing})"
+      log "$vfail_msg"
+      rc=1
+      break
+    fi
+  done
+  return $rc
+}
+
+cmd_up() {
+  require_env
+  log "== ensuring OVS kernel-module state (idempotent; reuses scripts/host/) =="
+  scripts/host/load-ovs-kernel-modules.sh
+
+  log "== docker compose up -d --wait =="
+  if ! $COMPOSE up -d --wait; then
+    # Diagnostic (not a workaround): if ONOS is unhealthy, check the known
+    # boot-break signature (persisted onos_state carrying a custom-OAR feature
+    # record — runbook §9 item 8) and point at the recovery.
+    local onos_cid hc
+    onos_cid="$($COMPOSE ps -q onos 2>/dev/null || true)"
+    if [[ -n "$onos_cid" ]]; then
+      hc=$(docker inspect "$onos_cid" --format '{{if .State.Health}}{{.State.Health.Status}}{{end}}' 2>/dev/null || true)
+      if [[ "$hc" == unhealthy ]]; then
+        if docker logs "$onos_cid" 2>&1 | grep -q 'Could not find artifact org.onosproject.emulatorConfig'; then
+          log "DIAG: ONOS boot broke on a persisted custom-OAR feature record (runbook §9 item 8)."
+        else
+          log "DIAG: ONOS unhealthy after compose up (boot failure; known signature not matched)."
+        fi
+        log "DIAG: recovery: './scripts/labctl reset' (fresh volume) then './scripts/labctl up'."
+      fi
+    fi
+    return 1
+  fi
+
+  local onos_cid
+  onos_cid="$($COMPOSE ps -q onos)"
+  log "== idempotent OAR ensure (recreation loses installed OARs — A3 semantics) =="
+  ensure_oars "$onos_cid" || return 1
+
+  log "== service inventory (digest-verified) =="
+  print_inventory
+  log "== image identities =="
+  for s in onos optical-emulator gnpy prometheus grafana; do
+    cid="$($COMPOSE ps -q "$s")"
+    printf '%-18s %s\n' "$s" "$(docker inspect "$cid" --format '{{.Config.Image}} {{.Image}}')"
+  done
+}
+
+# -------------------------------------------------------------- status ----
+cmd_status() {
+  require_env
+  $COMPOSE ps
+  echo
+  print_inventory
+  echo
+
+  local rc=0
+  # ONOS REST (authenticated) — from the netns, 127.0.0.1:8181.
+  local apps
+  if apps=$(curl -fsS --max-time 5 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications 2>/dev/null); then
+    printf 'PROBE onos-rest:      OK (%s applications)\n' \
+      "$(printf '%s' "$apps" | jq '.applications | length')"
+  else
+    printf 'PROBE onos-rest:      FAIL (no authenticated 200 from 127.0.0.1:8181)\n'; rc=1
+  fi
+
+  # gnpy worker — malformed body must yield HTTP 400 (serving + input guard).
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST \
+    -H 'Content-Type: application/json' -d '{bad json' http://127.0.0.1:8077/evaluate 2>/dev/null || echo 000)
+  if [[ "$code" == 400 ]]; then
+    printf 'PROBE gnpy-worker:    OK (malformed POST -> HTTP 400)\n'
+  else
+    printf 'PROBE gnpy-worker:    FAIL (expected HTTP 400, got %s)\n' "$code"; rc=1
+  fi
+
+  # Emulator REST — only meaningful if a topology is running (Phase 3/4).
+  if curl -fsS --max-time 3 http://127.0.0.1:8080/nodes >/dev/null 2>&1; then
+    printf 'PROBE emulator-rest:  OK (topology running on localhost:8080)\n'
+  else
+    printf 'PROBE emulator-rest:  INFO no topology running (expected at foundation level)\n'
+  fi
+
+  # Host OVS state (lab-relevant bridges).
+  printf 'HOST ovs bridges:   %s\n' "$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | tr '\n' ' ' || echo '<ovs-vsctl unavailable>')"
+
+  # Health gate: every service must be healthy.
+  local unhealthy
+  unhealthy=$(docker ps --filter "name=${PROJECT}" --format '{{.Names}}' | while read -r c; do
+    h=$(docker inspect "$c" --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}')
+    [[ "$h" == healthy || "$h" == none ]] || printf '%s(%s) ' "$c" "$h"
+  done)
+  if [[ -n "$unhealthy" ]]; then
+    printf 'HEALTH: FAIL unhealthy services: %s\n' "$unhealthy"; rc=1
+  else
+    printf 'HEALTH: OK (all services healthy)\n'
+  fi
+  return $rc
+}
+
+# ---------------------------------------------------------------- down ----
+# FIX v2 part 1 of 2 (runbook §9 item 8): uninstall the two lab OARs WHILE
+# ONOS is still up, so the persisted atomix store carries no app records for
+# the next boot to re-trigger. Why part 2 (cache purge) is also needed:
+# installing an OAR ALSO leaves karaf-written feature-repository records in
+# the volume's regenerable karaf cache (data/cache/**), which survive the
+# REST uninstall and break container recreation two ways (mode A: unresolvable
+# mvn: coordinates; mode B: felix-cache poison — proven in
+# evidence/phase2/03-g2-cycle/07h-modeB-tests.log). With BOTH parts, down
+# leaves the volume in a provably bootable state and 'up' re-installs the OARs
+# via ensure_oars (A3's "recreation => re-install" semantics, guaranteed).
+# Tolerant: skips when REST is unreachable (stack already down), warns on odd
+# HTTP codes without failing 'down' (recovery = 'reset' then 'up').
+uninstall_lab_oars() {
+  local app code present
+  if ! curl -s -o /dev/null --max-time 5 -u onos:rocks \
+      http://127.0.0.1:8181/onos/v1/applications; then
+    log "down: ONOS REST unreachable — skipping OAR uninstall (stack already down?)"
+    return 0
+  fi
+  # Dependent first (emulatorConfig), then the driver OAR — mirrors install
+  # order reversed. 204 = uninstalled; 404 = already absent.
+  for app in org.onosproject.emulatorConfig.app \
+             org.onosproject.drivers.opticalemulator.roadm; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 -u onos:rocks \
+      -X DELETE "http://127.0.0.1:8181/onos/v1/applications/$app")
+    case "$code" in
+      204|404) log "down: uninstalled $app (HTTP $code)" ;;
+      *) log "WARN: down: DELETE $app returned HTTP $code — volume may carry a stale app record; if the next 'up' fails feature resolution, use 'reset' then 'up'" ;;
+    esac
+  done
+  # Single verification pass: both records must be gone from the store.
+  present=$(curl -s --max-time 10 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications \
+    | jq -r '[.applications[] | select(.name == "org.onosproject.emulatorConfig.app" or .name == "org.onosproject.drivers.opticalemulator.roadm")] | length' \
+    2>/dev/null || echo "?")
+  if [[ "$present" != "0" ]]; then
+    log "WARN: down: $present lab-app record(s) still present after uninstall (next 'up' may fail — recovery: 'reset' then 'up')"
+  else
+    log "down: store verified clean of lab-app records (next boot will not re-resolve them)"
+  fi
+}
+
+# FIX v2 part 2 of 2 (runbook §9 item 8): purge the REGENERABLE karaf cache
+# from the state volume AFTER compose down. EXACT scope removed:
+#   <volume>/cache/**  ONLY (felix bundle cache + karaf features-service
+#   state incl. state.json) — fully rebuilt by karaf on the next boot.
+# SURVIVES (verified by the post-purge ls below): data/log/** (karaf.log —
+# the only non-regenerable content, kept for debugging continuity),
+# data/db/** (atomix store), data/generated-bundles, data/kar, data/port,
+# data/tmp. Why: OAR installs leave karaf-written feature-repo records and
+# felix-cache state in data/cache that break container recreation on this
+# pinned image (modes A+B; discriminating tests in
+# evidence/phase2/03-g2-cycle/07h-modeB-tests.log — the compact-format edit
+# kept state.json clean yet boot still failed; only a cache purge fixed it).
+# Implemented as a one-shot helper container over the SAME digest-pinned
+# ONOS image (no new dependency), entrypoint overridden with rm.
+purge_karaf_cache() {
+  local vol="${PROJECT}_onos_state" n
+  n=$(docker volume ls --format '{{.Name}}' | grep -c "^${vol}$" || true)
+  if [[ "$n" != 1 ]]; then
+    log "WARN: down: volume ${vol} count=${n} (expected exactly 1) — cache purge skipped; if the next 'up' fails ONOS boot use 'reset' then 'up'"
+    return 0
+  fi
+  log "down: purging ${vol}:/data/cache (regenerable karaf state only; log/db/tmp/... survive — see function comment)"
+  docker run --rm --entrypoint rm -v "$vol:/data" "$ONOS_IMAGE" -rf /data/cache
+  # Scope verification: only cache/ must be gone; everything else survives.
+  docker run --rm --entrypoint ls -v "$vol:/data" "$ONOS_IMAGE" /data
+}
+
+cmd_down() {
+  require_env
+  uninstall_lab_oars
+  $COMPOSE down
+  purge_karaf_cache
+  log "down complete (volume kept: lab-app records removed + regenerable karaf cache purged; 'up' boots clean and re-installs the OARs; 'reset' for the full clean state)"
+}
+
+# --------------------------------------------------------------- reset ----
+# down + volumes + mn state + lab-prefixed OVS bridges, then VERIFY clean.
+cmd_reset() {
+  require_env
+
+  # 1. mn -c inside the RUNNING emulator first (removes mn namespaces and the
+  #    mn-created OVS bridges — A3-proven; mn's own cleanup, mininet/clean.py).
+  local ecid
+  ecid="$($COMPOSE ps -q optical-emulator 2>/dev/null || true)"
+  if [[ -n "$ecid" ]]; then
+    log "running 'mn -c' inside the emulator container (proven mn state cleaner)"
+    docker exec "$ecid" bash -c 'mn -c' 2>&1 | tail -n 3 || log "WARN: mn -c reported an error (container may already be stopped)"
+  fi
+
+  # 2. compose down including named volumes (onos_state).
+  $COMPOSE down -v --remove-orphans
+
+  # 3. Delete ONLY lab-prefixed OVS bridges (lab-*). Convention: Phase 3+
+  #    topologies must name manual bridges lab-*; mn-created bridges are
+  #    removed by mn -c above. Non-lab bridges are never touched.
+  local br
+  for br in $(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null || true); do
+    case "$br" in
+      lab-*) sudo -n ovs-vsctl --if-exists del-br "$br" && log "removed lab bridge: $br" ;;
+      *)     log "kept non-lab bridge: $br (not touched by reset)" ;;
+    esac
+  done
+
+  # 4. Verify genuinely clean state and print the verification.
+  log "== reset verification =="
+  local rc=0 leftovers=""
+  local containers volumes netns bridges
+  containers=$(docker ps -a --filter "name=${PROJECT}" --format '{{.Names}}')
+  volumes=$(docker volume ls --filter "name=${PROJECT}" --format '{{.Name}}')
+  netns=$(sudo -n ip netns list 2>/dev/null || true)
+  bridges=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null || true)
+
+  if [[ -n "$containers" ]]; then leftovers+="containers: $containers"$'\n'; fi
+  if [[ -n "$volumes" ]];    then leftovers+="volumes: $volumes"$'\n'; fi
+  if [[ -n "$netns" ]];      then leftovers+="netns: $netns"$'\n'; fi
+  if [[ -n "$bridges" ]];    then leftovers+="ovs bridges: $bridges"$'\n'; fi
+
+  printf 'containers (%s-*): %s\n' "$PROJECT" "${containers:-<none>}"
+  printf 'volumes (%s_*):   %s\n' "$PROJECT" "${volumes:-<none>}"
+  printf 'netns:            %s\n' "${netns:-<empty>}"
+  printf 'ovs bridges:      %s\n' "${bridges:-<none>}"
+  if [[ -n "$leftovers" ]]; then
+    printf 'RESET RESULT: DIRTY\n%s' "$leftovers"
+    return 1
+  fi
+  printf 'RESET RESULT: VERIFIED CLEAN\n'
+}
+
+# ---------------------------------------------------------------- logs ----
+cmd_logs() {
+  require_env
+  local ts; ts="$(date -u +%Y%m%dT%H%M%SZ)"
+  mkdir -p "$RUNTIME/logs"
+  $COMPOSE logs --no-color --timestamps > "$RUNTIME/logs/${ts}-all.log" 2>&1
+  local s
+  for s in onos optical-emulator gnpy prometheus grafana; do
+    $COMPOSE logs --no-color --timestamps "$s" > "$RUNTIME/logs/${ts}-${s}.log" 2>/dev/null || true
+  done
+  log "captured to $RUNTIME/logs/ :"
+  ls -la "$RUNTIME/logs" | grep "$ts" || true
+}
+
+# ------------------------------------------------------------ validate ----
+# Foundation-level acceptance probes (task brief step 6):
+#   V1 ONOS REST authenticated
+#   V2 both committed OARs installable via POST /onos/v1/applications (the
+#      2.7 JSON-body API; the 1.x POST /applications/install?url= endpoint is
+#      REMOVED in 2.7 and returns 405) + app-id record
+#   V3 gnpy worker serving
+#   V4 emulator image functional (import + mn + ovs-vsctl + host OVSDB)
+#   V5 REST-direction / shared-netns proof (acceptance criterion): emulator
+#      container reaches ONOS REST live; both containers see the SAME listen
+#      sockets (=> same netns => the emulator's future 8080 bind is reachable
+#      from ONOS at 127.0.0.1:8080, per A3 connectivity matrix test1/test2).
+cmd_validate() {
+  require_env
+  local rc=0
+  vpass() { printf 'PASS: %s\n' "$1"; }
+  vfail() { printf 'FAIL: %s\n' "$1"; rc=1; }
+
+  local onos_cid emu_cid gnpy_cid
+  onos_cid="$($COMPOSE ps -q onos 2>/dev/null || true)"
+  emu_cid="$($COMPOSE ps -q optical-emulator 2>/dev/null || true)"
+  gnpy_cid="$($COMPOSE ps -q gnpy 2>/dev/null || true)"
+  [[ -n "$onos_cid" && -n "$emu_cid" && -n "$gnpy_cid" ]] \
+    || { vfail "stack not fully up (onos/optical-emulator/gnpy containers missing) — run 'labctl up' first"; return 1; }
+
+  # --- V1: ONOS REST authenticated ---------------------------------------
+  local http_code app_count
+  http_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -u onos:rocks \
+    http://127.0.0.1:8181/onos/v1/applications)
+  if [[ "$http_code" == 200 ]]; then
+    app_count=$(curl -fsS -u onos:rocks http://127.0.0.1:8181/onos/v1/applications | jq '.applications | length')
+    vpass "V1 ONOS REST authenticated (HTTP 200, $app_count applications)"
+  else
+    vfail "V1 ONOS REST authenticated (HTTP $http_code, expected 200)"
+  fi
+
+  # --- V2: OAR installation via the 2.7 JSON-body API ---------------------
+  # Order + retries follow the A3 smoke.sh findings: driver OAR FIRST (base
+  # optical apps cascade INSTALLED->ACTIVE only on driver install), captured
+  # responses, retries (an early POST can silently fail — smoke run 1).
+  # Idempotent (A0 ruling 2026-12-16): an app already ACTIVE (e.g. installed
+  # by 'up's ensure_oars after a recreation) is verified, not re-installed.
+  local oar names apps resp attempt oar_app oar_state
+  names=(opticalemulator-roadm emulatorConfig-app-1.0-SNAPSHOT)
+  apps=(org.onosproject.drivers.opticalemulator.roadm org.onosproject.emulatorConfig.app)
+  for idx in 0 1; do
+    oar="${names[$idx]}"; oar_app="${apps[$idx]}"
+    oar_state=$(curl -s --max-time 10 -u onos:rocks http://127.0.0.1:8181/onos/v1/applications \
+      | jq -r ".applications[] | select(.name==\"$oar_app\") | .state" 2>/dev/null | head -n1)
+    if [[ "$oar_state" == ACTIVE ]]; then
+      vpass "V2 $oar.oar: $oar_app already ACTIVE (idempotent skip — verified via GET)"
+      continue
+    fi
+    docker cp "$OAR_DIR/$oar.oar" "$onos_cid:/tmp/$oar.oar" >/dev/null
+    for attempt in 1 2 3 4 5 6; do
+      resp=$(curl -s -u onos:rocks -X POST -H 'Content-Type: application/json' \
+        -d "{\"url\":\"file:///tmp/$oar.oar\",\"activate\":true}" \
+        http://127.0.0.1:8181/onos/v1/applications)
+      if printf '%s' "$resp" | grep -q ACTIVE; then break; fi
+      log "install attempt $attempt for $oar did not report ACTIVE: $resp"
+      sleep 10
+    done
+    if printf '%s' "$resp" | grep -q ACTIVE; then
+      vpass "V2 installed $oar.oar via POST /onos/v1/applications (ACTIVE)"
+    else
+      vfail "V2 installed $oar.oar (last response: $resp)"
+    fi
+  done
+
+  # Cascade wait: all five relevant apps ACTIVE (smoke.sh assertion).
+  local cascade_ok=0 i
+  for ((i=0; i<12; i++)); do
+    cascade_ok=$(curl -s -u onos:rocks http://127.0.0.1:8181/onos/v1/applications | python3 -c "
+import json, sys
+a = {x['name']: x['state'] for x in json.load(sys.stdin)['applications']}
+need = ['org.onosproject.drivers.opticalemulator.roadm',
+        'org.onosproject.emulatorConfig.app',
+        'org.onosproject.restsb', 'org.onosproject.optical-model',
+        'org.onosproject.drivers.optical']
+print(1 if all(a.get(n) == 'ACTIVE' for n in need) else 0)")
+    [[ "$cascade_ok" == 1 ]] && break
+    sleep 5
+  done
+  if [[ "$cascade_ok" == 1 ]]; then
+    vpass "V2 cascade: driver + emulatorConfig + restsb + optical-model + drivers.optical all ACTIVE"
+    log "app ids (recorded for the runbook):"
+    curl -s -u onos:rocks http://127.0.0.1:8181/onos/v1/applications | jq -r \
+      '.applications[] | select(.name | test("opticalemulator|emulatorConfig|restsb|optical-model|drivers.optical")) | "  \(.name) id=\(.id) state=\(.state) version=\(.version)"'
+  else
+    vfail "V2 cascade: not all five apps ACTIVE within 60s"
+  fi
+
+  # API-drift negative control: the 1.x install endpoint must be gone (405).
+  local old_code
+  old_code=$(curl -s -o /dev/null -w '%{http_code}' -u onos:rocks -X POST \
+    "http://127.0.0.1:8181/onos/v1/applications/install?url=file:///tmp/opticalemulator-roadm.oar")
+  if [[ "$old_code" == 405 ]]; then
+    vpass "V2b negative control: 1.x /applications/install?url= returns HTTP 405 (removed in 2.7, as documented)"
+  else
+    printf 'INFO: V2b 1.x /applications/install?url= returned HTTP %s (expected 405)\n' "$old_code"
+  fi
+
+  # --- V3: gnpy worker serving ---------------------------------------------
+  local gcode
+  gcode=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST \
+    -H 'Content-Type: application/json' -d '{bad json' http://127.0.0.1:8077/evaluate)
+  if [[ "$gcode" == 400 ]]; then
+    vpass "V3 gnpy worker serving (malformed POST -> HTTP 400)"
+  else
+    vfail "V3 gnpy worker serving (expected HTTP 400, got $gcode)"
+  fi
+
+  # --- V4: emulator image functional (inside the RUNNING container) ---------
+  if docker exec "$emu_cid" python3 -c 'import mnoptical; print("mnoptical:", mnoptical.__file__)' 2>/dev/null; then
+    vpass "V4 emulator: import mnoptical OK"
+  else
+    vfail "V4 emulator: import mnoptical FAILED"
+  fi
+  local mnver
+  if mnver=$(docker exec "$emu_cid" bash -c 'mn --version 2>&1 | head -n1'); then
+    vpass "V4 emulator: mn present ($mnver)"
+  else
+    vfail "V4 emulator: mn not runnable"
+  fi
+  local ovsver
+  if ovsver=$(docker exec "$emu_cid" ovs-vsctl --version 2>&1 | head -n1); then
+    vpass "V4 emulator: ovs-vsctl present ($ovsver)"
+  else
+    vfail "V4 emulator: ovs-vsctl not runnable"
+  fi
+  if docker exec "$emu_cid" ovs-vsctl show >/dev/null 2>&1; then
+    vpass "V4 emulator: host OVSDB reachable via mounted /var/run/openvswitch"
+  else
+    vfail "V4 emulator: ovs-vsctl show failed (OVS socket mount?)"
+  fi
+
+  # --- V5: REST directions / shared netns (acceptance criterion) -----------
+  # V5a: emulator container -> ONOS REST, authenticated, over the shared netns.
+  local v5a
+  v5a=$(docker exec "$emu_cid" curl -s -o /dev/null -w '%{http_code}' --max-time 10 \
+    -u onos:rocks http://127.0.0.1:8181/onos/v1/applications 2>/dev/null || echo 000)
+  if [[ "$v5a" == 200 ]]; then
+    vpass "V5a emulator->ONOS REST over shared netns (HTTP 200, authenticated)"
+  else
+    vfail "V5a emulator->ONOS REST (expected HTTP 200, got $v5a)"
+  fi
+  # V5b: same listen-socket set in both containers => same netns => whatever
+  # the emulator binds (8080 with a topology running) is on ONOS's loopback.
+  local sig_onos sig_emu
+  sig_onos=$(docker exec "$onos_cid" cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | awk '$4=="0A"{print $2}' | sort -u)
+  sig_emu=$(docker exec "$emu_cid" cat /proc/net/tcp /proc/net/tcp6 2>/dev/null | awk '$4=="0A"{print $2}' | sort -u)
+  if [[ -n "$sig_onos" && "$sig_onos" == "$sig_emu" ]]; then
+    vpass "V5b shared netns proven: identical listen sockets in onos + emulator containers ($(printf '%s\n' "$sig_onos" | wc -l) listeners; full set captured in evidence 03b/04b)"
+  else
+    vfail "V5b shared netns NOT proven (listen-socket sets differ — network_mode: host broken?)"
+  fi
+
+  if (( rc == 0 )); then
+    log "VALIDATE RESULT: PASS"
+  else
+    log "VALIDATE RESULT: FAIL"
+  fi
+  return $rc
+}
+
+# ------------------------------------------------------------- topology ----
+# TASK-A2-001 (Phase 3 / G3): canonical topology validate/generate. Additive
+# only — delegates to topology/converters/cli.py; no .env/docker needed.
+cmd_topology() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl topology <validate|generate> [...]"
+  shift || true
+  case "$sub" in
+    validate|generate)
+      exec python3 "$REPO_ROOT/topology/converters/cli.py" "$sub" "$@" ;;
+    *)
+      die "unknown topology subcommand: $sub (expected validate|generate)" ;;
+  esac
+}
+
+# ------------------------------------------------------------- emulation ----
+# TASK-A2-002 (Phase 4 / G4): additive group — runs the reference-diamond
+# emulation stack (emulation/diamond_runtime.py) in an ad-hoc privileged
+# container, same proven pattern as the A3 spike / Phase 3 smoke:
+#   --privileged --network host + host OVS socket mount. compose.yaml is NOT
+#   touched; REST stays loopback-in-container (runbook §5; shared devcontainer
+#   netns makes it reachable from the host at 127.0.0.1:8080 — same pattern
+#   ONOS uses in A3). No published ports. One emulation stack at a time.
+EMULATION_CONTAINER="sdon-lab-emulation"
+EMULATION_IMAGE="sdon-lab/optical-emulator:local"
+EMULATION_REST="http://127.0.0.1:8080"
+
+emulation_running() {
+  [[ -n "$(docker ps -q --filter "name=^${EMULATION_CONTAINER}$" 2>/dev/null)" ]]
+}
+
+cmd_emulation() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl emulation <up|status|dump|down> [...]"
+  shift || true
+  case "$sub" in
+    up)     emulation_up "$@" ;;
+    status) emulation_status "$@" ;;
+    dump)   emulation_dump "$@" ;;
+    down)   emulation_down "$@" ;;
+    *) die "unknown emulation subcommand: $sub (expected up|status|dump|down)" ;;
+  esac
+}
+
+emulation_up() {
+  if emulation_running; then
+    log "emulation: container $EMULATION_CONTAINER already running"
+    return 0
+  fi
+  # Preconditions: image + host OVS daemons (devcontainer-restart quirk:
+  # 'service openvswitch-switch start' may bring up ovsdb-server only).
+  docker image inspect "$EMULATION_IMAGE" >/dev/null 2>&1 \
+    || die "emulation: image $EMULATION_IMAGE missing — run 'labctl build'"
+  sudo -n ovs-vsctl show >/dev/null 2>&1 \
+    || die "emulation: host OVS unreachable — start ovsdb-server AND ovs-vswitchd (see evidence/phase4/00-mode-declaration.md)"
+  # Refuse to collide with a live emulation stack under another name.
+  docker run -d --name "$EMULATION_CONTAINER" \
+    --privileged --network host \
+    -e SHELL=/bin/bash \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    -v "$REPO_ROOT/topology:/lab/topology:ro" \
+    -v "$REPO_ROOT/emulation:/lab/emulation:ro" \
+    --entrypoint python3 "$EMULATION_IMAGE" \
+    /lab/emulation/diamond_runtime.py serve >/dev/null \
+    || die "emulation: docker run failed"
+  log "emulation: started $EMULATION_CONTAINER (REST $EMULATION_REST/nodes in-container; shared netns)"
+  # Bounded wait for the REST agent (topology start takes a few minutes).
+  local i
+  for i in $(seq 1 60); do
+    if curl -sf --max-time 5 "$EMULATION_REST/nodes" >/dev/null 2>&1; then
+      log "emulation: REST ready after ~$((i * 5))s"
+      return 0
+    fi
+    sleep 5
+  done
+  die "emulation: REST not ready after 300s — check 'docker logs $EMULATION_CONTAINER'"
+}
+
+emulation_status() {
+  if ! emulation_running; then
+    log "emulation: $EMULATION_CONTAINER not running"
+    return 1
+  fi
+  docker ps --filter "name=^${EMULATION_CONTAINER}$" \
+    --format 'table {{.Names}}\t{{.Status}}'
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$EMULATION_REST/nodes" || true)
+  log "emulation: REST /nodes -> HTTP ${code:-none}"
+  [[ "$code" == "200" ]] || return 1
+  # Leak-surface summary (in-container view; host-side capture is smoke's job).
+  docker exec "$EMULATION_CONTAINER" bash -c \
+    'echo "bridges: $(ovs-vsctl list-br | tr "\n" " ")"; echo "netns: $(ip netns list | tr "\n" " ")"'
+}
+
+emulation_dump() {
+  local what="${1:-all}"
+  emulation_running || die "emulation: $EMULATION_CONTAINER not running — run 'labctl emulation up' first"
+  case "$what" in
+    topology|ports|monitors|signal|rules|all) ;;
+    *) die "emulation dump: unknown what '$what' (expected topology|ports|monitors|signal|rules|all)" ;;
+  esac
+  # Fast path: read state from the RUNNING serve via REST + OVS (no second mn
+  # network — bridge names would collide). NOTE: REST /rules?node=X is
+  # upstream-broken (HTTP 500, restRulesHandler TypeError — verified
+  # 2026-12-16); forwarding state is captured from the OVS flow tables
+  # instead. signal = receiver block state via the dest terminal's flow
+  # table + the T-R4 monitor values.
+  local path
+  case "$what" in
+    topology) path="/links" ;;
+    ports)    path="/ports?node=T-R1" ;;
+    monitors) path="/monitors" ;;
+    *)        path="" ;;
+  esac
+  if [[ "$what" == "rules" ]]; then
+    for br in R1 R2 R3 R4; do
+      printf '=== %s flows ===\n' "$br"
+      sudo -n ovs-ofctl dump-flows "$br" 2>/dev/null || echo "(bridge absent)"
+    done
+    return 0
+  fi
+  if [[ -n "$path" ]]; then
+    curl -sf --max-time 10 "$EMULATION_REST$path" \
+      || die "emulation dump: REST $path failed"
+    echo
+    return 0
+  fi
+  if [[ "$what" == "signal" ]]; then
+    docker exec "$EMULATION_CONTAINER" bash -c \
+      'ovs-ofctl dump-flows T-R4 2>/dev/null | grep -ci badfeed | sed "s/^/T-R4 block-flows(badfeed cookie): /"; ovs-ofctl dump-flows T-R4 2>/dev/null | head -20'
+    curl -sf --max-time 10 "$EMULATION_REST/monitor?monitor=T-R4-monitor" || echo
+    return 0
+  fi
+  # what == all: compose the JSON envelope from the live endpoints (rules via
+  # OVS flow tables — REST /rules is upstream-broken, see above).
+  python3 - "$EMULATION_REST" <<'PYEOF'
+import json, subprocess, sys, urllib.request
+base = sys.argv[1]
+def get(p):
+    try:
+        with urllib.request.urlopen(base + p, timeout=10) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:
+        return {"error": str(e)}
+def flows(br):
+    try:
+        out = subprocess.run(["sudo", "-n", "ovs-ofctl", "dump-flows", br],
+                             capture_output=True, text=True, timeout=15)
+        return out.stdout.strip() or f"(rc={out.returncode})"
+    except Exception as e:
+        return f"error: {e}"
+print(json.dumps({
+    "nodes": get("/nodes"), "links": get("/links"),
+    "ports": {n: get(f"/ports?node={n}") for n in ("R1","R2","R3","R4","T-R1","T-R2","T-R3","T-R4")},
+    "monitors": get("/monitors"),
+    "flows": {n: flows(n) for n in ("R1","R2","R3","R4","T-R1","T-R2","T-R3","T-R4")},
+}, indent=2))
+PYEOF
+}
+
+emulation_down() {
+  if ! emulation_running; then
+    log "emulation: $EMULATION_CONTAINER not running — nothing to do"
+    return 0
+  fi
+  # SIGTERM -> runtime stop handler (rest.stop, net.stop, mn -c, veth sweep).
+  docker exec "$EMULATION_CONTAINER" pkill -f diamond_runtime.py >/dev/null 2>&1 || true
+  local i
+  for i in $(seq 1 24); do
+    emulation_running || break
+    sleep 5
+  done
+  # Fallback: hard-remove whatever is left (container FS is ephemeral).
+  docker rm -f "$EMULATION_CONTAINER" >/dev/null 2>&1 || true
+  # mn state is kernel/netns-global: sweep from a throwaway container too
+  # (covers stacks whose serve died without cleanup).
+  docker run --rm --privileged --network host \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    --entrypoint bash "$EMULATION_IMAGE" -c 'mn -c' >/dev/null 2>&1 || true
+  # Verify clean (G4 surfaces). Host side:
+  local leftovers=0
+  local brs nss veths
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | tr '\n' ' ' || true)
+  nss=$(sudo -n ip netns list 2>/dev/null | tr '\n' ' ' || true)
+  veths=$(ip -o link show type veth 2>/dev/null | grep -Ec ':(R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)' || true)
+  [[ "$brs" == *"R1"* || "$brs" == *"T-R1"* ]] && { log "WARN: lab OVS bridges remain: $brs"; leftovers=1; }
+  [[ -n "${nss// /}" ]] && { log "WARN: netns remain: $nss"; leftovers=1; }
+  [[ "${veths:-0}" != "0" ]] && { log "WARN: lab veths remain: $veths"; leftovers=1; }
+  docker ps -q --filter "name=^${EMULATION_CONTAINER}$" | grep -q . \
+    && { log "WARN: container still running"; leftovers=1; }
+  if [[ "$leftovers" == "1" ]]; then
+    die "emulation down: leftover state detected (see WARN lines above)"
+  fi
+  log "emulation: down complete — no bridges/netns/lab-veths/container remain"
+}
+
+# -------------------------------------------------------------- adapter ----
+# TASK-A3-002 (Phase 5 / G5): ADDITIVE group — the ONOS<->emulator translation
+# adapter (adapters/onos/lab_adapter.py) in an ad-hoc privileged container,
+# same proven pattern as 'emulation up' (privileged + host net + OVS socket;
+# compose.yaml untouched; REST loopback-in-container, runbook §5; shared netns
+# makes 8080/8090 reachable from the host). One adapter stack at a time.
+ADAPTER_CONTAINER="sdon-lab-adapter"
+ADAPTER_IMAGE="sdon-lab/optical-emulator:local"
+ADAPTER_NB="http://127.0.0.1:8090"
+ADAPTER_EVENTS="$RUNTIME/emulator/events.jsonl"
+
+adapter_running() {
+  [[ -n "$(docker ps -q --filter "name=^${ADAPTER_CONTAINER}$" 2>/dev/null)" ]]
+}
+
+adapter_wait_health() {
+  # Bounded wait: topology start (OVS bridges) takes a few minutes.
+  local i
+  for i in $(seq 1 72); do
+    if curl -sf --max-time 5 "$ADAPTER_NB/api/v1/health" >/dev/null 2>&1 \
+      && curl -sf --max-time 5 http://127.0.0.1:8080/nodes >/dev/null 2>&1; then
+      log "adapter: healthy after ~$((i * 5))s"
+      return 0
+    fi
+    sleep 5
+  done
+  return 1
+}
+
+adapter_up() {
+  docker image inspect "$ADAPTER_IMAGE" >/dev/null 2>&1 \
+    || die "adapter: image $ADAPTER_IMAGE missing — run 'labctl build'"
+  sudo -n ovs-vsctl show >/dev/null 2>&1 \
+    || die "adapter: host OVS unreachable — run scripts/host/load-ovs-kernel-modules.sh + start ovs daemons"
+  if adapter_running; then
+    log "adapter: container $ADAPTER_CONTAINER already running (down first to restart)"
+    return 0
+  fi
+  docker rm -f "$ADAPTER_CONTAINER" >/dev/null 2>&1 || true
+  docker create --name "$ADAPTER_CONTAINER" \
+    --privileged --network host \
+    -e SHELL=/bin/bash \
+    -v /var/run/openvswitch:/var/run/openvswitch \
+    -v "$REPO_ROOT/topology:/lab/topology:ro" \
+    -v "$REPO_ROOT/runtime/emulator:/lab/runtime" \
+    --entrypoint python3 "$ADAPTER_IMAGE" /opt/lab_adapter.py >/dev/null \
+    || die "adapter: docker create failed"
+  docker cp "$REPO_ROOT/adapters/onos/lab_adapter.py" "$ADAPTER_CONTAINER:/opt/lab_adapter.py" >/dev/null \
+    || die "adapter: docker cp failed"
+  docker start "$ADAPTER_CONTAINER" >/dev/null || die "adapter: docker start failed"
+  adapter_wait_health || {
+    log "adapter: NOT healthy after 360s — last logs:"
+    docker logs --tail 30 "$ADAPTER_CONTAINER" 2>&1 || true
+    die "adapter: up failed"
+  }
+  log "adapter: up (northbound $ADAPTER_NB/api/v1, emulator REST http://127.0.0.1:8080, events $ADAPTER_EVENTS)"
+}
+
+adapter_down() {
+  if adapter_running; then
+    # Graceful: SIGTERM -> adapter runs mn cleanup (bridges/veths removed).
+    docker stop -t 45 "$ADAPTER_CONTAINER" >/dev/null 2>&1 || \
+      log "adapter: WARN docker stop timed out — removing (check leaks: labctl adapter leaks)"
+  fi
+  docker rm -f "$ADAPTER_CONTAINER" >/dev/null 2>&1 || true
+  # Safety net: bridges orphaned by an abnormal adapter death (SIGKILL etc.)
+  # are removed here — the lab bridge namespace is unambiguous (R1-4/T-R1-4).
+  local brs
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | grep -E '^(R[1-4]|T-R[1-4])$' || true)
+  if [[ -n "$brs" ]]; then
+    log "adapter: removing orphaned lab bridges: $(echo "$brs" | tr '\n' ' ')"
+    for b in $brs; do sudo -n ovs-vsctl --if-exists del-br "$b" >/dev/null 2>&1 || true; done
+  fi
+  # Same for orphaned lab veths (root-namespace ends of mn links; deleting one
+  # end removes the pair). Needed when mn died before finishing cleanup.
+  local veths
+  veths=$(ip -o link 2>/dev/null | awk -F'[:@]' '$2 ~ /[ ](R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)/ { sub(/^ /, "", $2); print $2 }' | sort -u)
+  if [[ -n "$veths" ]]; then
+    log "adapter: removing orphaned lab veths: $(echo "$veths" | tr '\n' ' ')"
+    for v in $veths; do sudo -n ip link del "$v" >/dev/null 2>&1 || true; done
+  fi
+  local leftovers=0
+  brs=$(sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | grep -E '^(R[1-4]|T-R[1-4])$' || true)
+  [[ -n "$brs" ]] && { log "adapter: WARN lab OVS bridges remain: $brs"; leftovers=1; }
+  docker ps -q --filter "name=^${ADAPTER_CONTAINER}$" | grep -q . \
+    && { log "adapter: WARN container still running"; leftovers=1; }
+  if [[ "$leftovers" == "1" ]]; then
+    die "adapter down: leftover state detected (see WARN lines above)"
+  fi
+  log "adapter: down complete — no lab bridges/container remain"
+}
+
+adapter_status() {
+  adapter_running || { log "adapter: $ADAPTER_CONTAINER not running"; return 1; }
+  docker ps --filter "name=^${ADAPTER_CONTAINER}$" --format 'table {{.Names}}\t{{.Status}}'
+  local code
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$ADAPTER_NB/api/v1/health" || true)
+  log "adapter: northbound /api/v1/health -> HTTP ${code:-none}"
+  curl -sf --max-time 5 "$ADAPTER_NB/api/v1/state" 2>/dev/null \
+    | jq '{paths: (.paths | length), states: [.paths[].state], onos_reachable: .onos.reachable, emulator_rest_reachable: .emulator.rest_reachable, fault_mode: .adapter.fault_mode}' \
+    || true
+  [[ "$code" == "200" ]]
+}
+
+adapter_provision() {
+  local src="${1:-}" dst="${2:-}" slot="${3:-1}"
+  [[ -n "$src" && -n "$dst" ]] || die "usage: labctl adapter provision <source> <destination> [slot]"
+  local cid="nb-$(date -u +%Y%m%d%H%M%S)"
+  log "adapter: POST /api/v1/paths cid=$cid $src->$dst slot=$slot"
+  curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' \
+    -d "{\"correlation_id\":\"$cid\",\"source\":\"$src\",\"destination\":\"$dst\",\"slot\":$slot}" \
+    "$ADAPTER_NB/api/v1/paths" || die "adapter: POST /paths failed"
+  echo
+  # Bounded wait for a terminal state.
+  local i rec state
+  for i in $(seq 1 60); do
+    rec=$(curl -sf --max-time 5 "$ADAPTER_NB/api/v1/paths/$cid") || { sleep 2; continue; }
+    state=$(printf '%s' "$rec" | jq -r '.state')
+    case "$state" in
+      PROVISIONED|FAILED|CANCELLED)
+        printf '%s\n' "$rec" | jq .
+        log "adapter: terminal state $state after ~$((i * 2))s (cid=$cid)"
+        [[ "$state" == "PROVISIONED" ]] || return 1
+        return 0 ;;
+    esac
+    sleep 2
+  done
+  die "adapter: no terminal state within 120s (cid=$cid)"
+}
+
+adapter_cancel() {
+  local cid="${1:-}"
+  [[ -n "$cid" ]] || die "usage: labctl adapter cancel <correlation_id>"
+  curl -sf --max-time 10 -X DELETE "$ADAPTER_NB/api/v1/paths/$cid" | jq . \
+    || die "adapter: DELETE /paths/$cid failed"
+}
+
+adapter_cmd() {  # generic GET passthrough: dump | events [n] | cli <karaf-cmd>
+  local sub="${1:-}"
+  case "$sub" in
+    dump)
+      curl -sf --max-time 10 "$ADAPTER_NB/api/v1/state" | jq . ;;
+    events)
+      local n="${2:-50}"
+      curl -sf --max-time 10 "$ADAPTER_NB/api/v1/events?limit=$n" | jq -r '.events[] | "\(.ts_utc) \(.correlation_id) \(.event) \(.state) \(.reason)"' ;;
+    faults)
+      local mode="${2:-none}"
+      curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' \
+        -d "{\"mode\":\"$mode\"}" "$ADAPTER_NB/api/v1/faults" | jq . ;;
+    cli)
+      shift
+      adapter_karaf "$*" ;;
+    leaks)
+      # Leak surface (Phase 4 pattern): bridges / netns / lab veths / containers.
+      sudo -n ovs-vsctl --no-heading list-br 2>/dev/null | tr '\n' ' '; echo
+      sudo -n ip netns list 2>/dev/null | tr '\n' ' '; echo
+      ip -o link show type veth 2>/dev/null | grep -Ec '[ ](R[1-4]|T-R[1-4]|H-R[1-4])-(wdm|eth)' || true
+      docker ps -a --format '{{.Names}} {{.Status}}' | grep -E 'sdon-lab' || true ;;
+    *)
+      die "usage: labctl adapter <up|down|status|provision|cancel|dump|events|faults|cli|leaks|test>" ;;
+  esac
+}
+
+# Karaf console (SSH localhost:8101, onos/rocks documented default). Modern
+# OpenSSH needs HostKeyAlgorithms=+ssh-rsa for this image's sshd (A3 spike).
+adapter_karaf() {
+  local cmd="$1"
+  local askpass
+  askpass=$(mktemp)
+  printf '#!/bin/sh\necho rocks\n' > "$askpass"
+  chmod +x "$askpass"
+  SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
+    ssh -o HostKeyAlgorithms=+ssh-rsa -o StrictHostKeyChecking=no \
+        -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+        -p 8101 onos@127.0.0.1 "$cmd" 2>/dev/null
+  local rc=$?
+  rm -f "$askpass"
+  return $rc
+}
+
+adapter_test() {
+  exec "$REPO_ROOT/adapters/onos/phase5_suite.sh" "$@"
+}
+
+cmd_adapter() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl adapter <up|down|status|provision|cancel|dump|events|faults|cli|leaks|test>"
+  shift || true
+  case "$sub" in
+    up)        adapter_up ;;
+    down)      adapter_down ;;
+    status)    adapter_status ;;
+    provision) adapter_provision "$@" ;;
+    cancel)    adapter_cancel "$@" ;;
+    dump|events|faults|cli|leaks) adapter_cmd "$sub" "$@" ;;
+    test)      adapter_test "$@" ;;
+    *) die "unknown adapter subcommand: $sub" ;;
+  esac
+}
+
+# ------------------------------------------- orchestrate (Phase 7) -------- #
+# TASK-A5-001 (additive): thin passthrough to the QoT-aware orchestrator
+# (orchestrator/cli.py). The orchestrator runs on the HOST with system python3
+# and talks to the adapter / gnpy worker over HTTP; it never mutates compose.
+cmd_orchestrate() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl orchestrate <submit|release|reconcile|status|probe|test>"
+  shift || true
+  case "$sub" in
+    submit|release|reconcile|status|probe)
+      exec python3 -m orchestrator.cli "$sub" "$@"
+      ;;
+    test)
+      exec "$REPO_ROOT/orchestrator/tests/phase7_suite.sh" "$@"
+      ;;
+    *) die "unknown orchestrate subcommand: $sub" ;;
+  esac
+}
+
+# ----------------------------------------------------------------- main ----
+usage() {
+  cat <<EOF
+labctl — SDON lab lifecycle control (Phase 2 foundation)
+
+Usage: scripts/labctl <command> [--quick]
+
+  doctor [--quick]  qualify the host (reuses scripts/preflight-ubuntu.sh) +
+                    foundation checks: port conflicts, OVS kernel modules,
+                    KVM (explicitly NOT required), docker socket, compose
+  build             build the two local images SEQUENTIALLY (emulator, gnpy)
+                    and print their identities
+  up                ensure OVS kernel-module state (scripts/host/), then
+                    compose up -d --wait, then idempotently ensure the two
+                    lab OARs are installed + ACTIVE (recreation loses them —
+                    A3 semantics; bounded waits, non-zero if unreachable);
+                    print service inventory + digests
+  status            compose ps + health + REST probes (ONOS, gnpy, emulator)
+  down              uninstall lab OARs (REST) -> compose down (volumes
+                    kept) -> purge the REGENERABLE karaf cache from the
+                    state volume (exact scope: <vol>/cache/** only; runbook
+                    §9 item 8); 'up' then boots clean + re-installs OARs
+  reset             down -v + mn -c in the emulator + delete ONLY lab-prefixed
+                    (lab-*) OVS bridges, then verify genuinely clean state
+  logs              capture compose logs (timestamped) to runtime/logs/
+  validate          foundation probes: ONOS REST auth, both OARs installable
+                    via the 2.7 JSON API, gnpy worker, emulator functional
+  topology validate <canonical.yaml>   validate a canonical topology file
+                   (TASK-A2-001; schema topology/SCHEMA.md)
+  topology generate --target {gnpy|mininet-optical|onos}
+                   [--source <file>] [--out-dir <dir>]
+                   generate a target representation from the canonical
+                   topology (validates first; refuses invalid sources)
+  emulation up     start the reference-diamond emulation stack (ad-hoc
+                   privileged container 'sdon-lab-emulation' running
+                   emulation/diamond_runtime.py serve; REST stays
+                   loopback-in-container, runbook §5; no published ports)
+  emulation status container + REST + in-container mn surface summary
+  emulation dump <topology|ports|monitors|signal|rules|all>
+                   machine-readable state JSON from the RUNNING stack
+                   (rules/forwarding via OVS flow tables — REST /rules is
+                   upstream-broken, HTTP 500)
+  emulation down   SIGTERM serve (clean stop) -> mn -c + lab-veth sweep ->
+                   docker rm -> verify no bridges/netns/lab-veths/container
+   adapter up       start the Phase 5 translation adapter (adapters/onos/
+                    lab_adapter.py) in an ad-hoc privileged container
+                    'sdon-lab-adapter' (same pattern as emulation up; hosts
+                    the reference diamond + mnoptical REST :8080 + northbound
+                    API 127.0.0.1:8090; compose.yaml untouched)
+   adapter down     graceful stop (mn cleanup) -> docker rm -> verify no lab
+                    bridges/container remain
+   adapter status   container + northbound health + path-state summary
+   adapter provision <src> <dst> [slot]
+                    POST a path request (auto correlation id), bounded wait
+                    for PROVISIONED/FAILED/CANCELLED, print the record
+   adapter cancel <correlation_id>
+                    cancel a provisioned/in-flight request (release + CANCELLED)
+   adapter dump     full adapter state JSON (paths + emulator + ONOS views)
+   adapter events [n]   audit trail (ts, cid, event, state, reason)
+   adapter faults <none|sb_down|timeout|mid_fail>
+                    TEST-ONLY fault injection for the robustness suite
+   adapter cli '<karaf command>'
+                    ONOS Karaf console (SSH :8101, onos/rocks public default)
+   adapter leaks    leak surface: OVS bridges / netns / lab veths / containers
+   adapter test     run the Phase 5 integration + robustness suite
+                    (adapters/onos/phase5_suite.sh; evidence/phase5/)
+    orchestrate submit [--source T-R1] [--destination T-R4] [--slot N]
+                     [--mode M] [--freq-hz F] [--policy-json JSON] [--k N]
+                     [--request-id ID] [--correlation-id ID]
+                     run the Phase 7 QoT-aware admission pipeline for one
+                     demand (TASK-A5-001): QoT + spectrum checks BEFORE any
+                     ONOS call; ACTIVE only after adapter PROVISIONED +
+                     emulator verification; events + run manifest in the
+                     orchestrator ledger (runtime/orchestrator/orchestrator.db)
+    orchestrate release --request-id ID
+                     release an active service (adapter cancel + reservation
+                     freed + RELEASING -> RELEASED)
+    orchestrate reconcile
+                     §7.6 restart reconciliation: DB vs adapter state vs
+                     emulator dumps vs ONOS netcfg registrations (never
+                     intents); ghosts restored, orphans cancelled, stale
+                     reservations repaired; verdict coherent/reconciled/errors
+    orchestrate status
+                     dump the ledger (requests / services / live reservations
+                     / recent events / run manifests)
+    orchestrate probe
+                     QoT worker identity check + REAL per-mode evaluation
+                     table on the canonical route (no mocks)
+    orchestrate test run the Phase 7 suite (one command;
+                     orchestrator/tests/phase7_suite.sh; evidence/phase7/)
+
+Credentials: none beyond the ONOS image's documented public default
+onos/rocks. No secret is required or committed.
+EOF
+}
+
+main() {
+  local cmd="${1:-}"
+  [[ -n "$cmd" ]] || { usage >&2; exit 2; }
+  shift || true
+  case "$cmd" in
+    doctor)   cmd_doctor "$@" ;;
+    build)    cmd_build ;;
+    up)       cmd_up ;;
+    status)   cmd_status ;;
+    down)     cmd_down ;;
+    reset)    cmd_reset ;;
+    logs)     cmd_logs ;;
+    validate) cmd_validate ;;
+    topology) cmd_topology "$@" ;;
+    emulation) cmd_emulation "$@" ;;
+    adapter) cmd_adapter "$@" ;;
+    orchestrate) cmd_orchestrate "$@" ;;
+    -h|--help|help) usage ;;
+    *) printf 'Unknown command: %s\n' "$cmd" >&2; usage >&2; exit 2 ;;
+  esac
+}
+
+main "$@"

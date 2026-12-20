@@ -1,0 +1,5 @@
+PASS: emulator stack present (mnoptical importable)
+PASS: ONOS 2.7.0 REST ready
+FAIL: base optical apps never became ACTIVE
+HINT: containers left running for inspection: a3-mnoptical-spike a3-onos-spike
+SMOKE_EXIT=1

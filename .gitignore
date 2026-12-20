@@ -1,0 +1,14 @@
+# agent scratch / ledger (not part of deliverables)
+.superpowers/
+
+# generated runtime + experiment evidence (code, schemas, manifests, checksums stay in Git)
+evidence/runs/
+runtime/
+
+# local environment overrides / secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/

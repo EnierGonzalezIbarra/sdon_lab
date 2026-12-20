@@ -1,0 +1,2 @@
+$ python3 orchestrator/experiments/run_restoration.py --runstamp 20261217T031735Z run --request-id p8b-happy-20261217T031735Z
+[exit 0]

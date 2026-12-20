@@ -1,0 +1,10 @@
+{
+ "binding": "DATA_DICTIONARY \u00a72.4",
+ "curve_groups": {
+  "A9|shortest_path|least_loaded": null
+ },
+ "note": "submit->active per accepted request (\u00a72.4); includes serialization queueing (lab property, PROTOCOL W4); warmup excluded; percentiles pooled per run then run-level mean (declared aggregation)",
+ "per_run": {
+  "p10-e003-s1027-a9-shortest-path-least-loaded-20261218T020850Z": null
+ }
+}

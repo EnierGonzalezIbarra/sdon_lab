@@ -1,0 +1,23 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e003-s1016-a9-shortest-path-first-fit-20261217T214856Z/raw/cell.json",
+   "sha256": "705dcc3b2da4eca452e4adb722f3d45dc39eea4acc109c01e4b129e100d2e89c"
+  },
+  {
+   "path": "evidence/runs/p10-e003-s1016-a9-shortest-path-first-fit-20261217T214856Z/raw/outcomes.csv",
+   "sha256": "0c14d1dff6f210803901da327bef5bada3814baf84da411bd60323278a9f6f8d"
+  },
+  {
+   "path": "evidence/runs/p10-e003-s1016-a9-shortest-path-first-fit-20261217T214856Z/raw/workload.json",
+   "sha256": "303475255112e5d3bed3cae9e0513b834df15c54f95a644d1aea104f2e26de43"
+  }
+ ],
+ "output": "evidence/runs/p10-e003-s1016-a9-shortest-path-first-fit-20261217T214856Z/derived/latency-percentiles.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e3_blocking.py",
+  "sha256": "896ceeb1c142352c2ea467c89621e0b847cf354023385623346727aab5c6aca7"
+ }
+}

@@ -1,0 +1,104 @@
+=== STEP 5c: one optical operation end-to-end (ONOS-side CLI -> emulator state) ===
+
+--- baseline: emulator rules for t1 (expect none) ---
+$ curl -s "localhost:8080/rules?node=t1"
+
+    <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+    <html>
+        <head>
+            <title>Error: 404 Not Found</title>
+            <style type="text/css">
+              html {background-color: #eee; font-family: sans-serif;}
+              body {background-color: #fff; border: 1px solid #ddd;
+                    padding: 15px; margin: 15px;}
+              pre {background-color: #eee; border: 1px solid #ddd; padding: 5px;}
+            </style>
+        </head>
+        <body>
+            <h1>Error: 404 Not Found</h1>
+            <p>Sorry, the requested URL <tt>&#039;http://localhost:8080/rules?node=t1&#039;</tt>
+               caused an error:</p>
+            <pre>No rules handler for t1</pre>
+        </body>
+    </html>
+
+
+--- operation issued from inside ONOS (Karaf console, oe-config) ---
+$ oe-config terminal t1 1 2 1 0    # node=t1 ethPort=1 wdmPort=2 channel=1 power=0
+Optical Emulator CLI is activated!
+Terminal configuration is done!
+$ oe-config terminal t2 1 2 1 0
+Optical Emulator CLI is activated!
+Terminal configuration is done!
+
+--- verify EMULATOR state changed ---
+$ curl -s "localhost:8080/rules?node=t1"
+
+    <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+    <html>
+        <head>
+            <title>Error: 404 Not Found</title>
+            <style type="text/css">
+              html {background-color: #eee; font-family: sans-serif;}
+              body {background-color: #fff; border: 1px solid #ddd;
+                    padding: 15px; margin: 15px;}
+              pre {background-color: #eee; border: 1px solid #ddd; padding: 5px;}
+            </style>
+        </head>
+        <body>
+            <h1>Error: 404 Not Found</h1>
+            <p>Sorry, the requested URL <tt>&#039;http://localhost:8080/rules?node=t1&#039;</tt>
+               caused an error:</p>
+            <pre>No rules handler for t1</pre>
+        </body>
+    </html>
+
+$ curl -s "localhost:8080/rules?node=t2"
+
+    <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+    <html>
+        <head>
+            <title>Error: 404 Not Found</title>
+            <style type="text/css">
+              html {background-color: #eee; font-family: sans-serif;}
+              body {background-color: #fff; border: 1px solid #ddd;
+                    padding: 15px; margin: 15px;}
+              pre {background-color: #eee; border: 1px solid #ddd; padding: 5px;}
+            </style>
+        </head>
+        <body>
+            <h1>Error: 404 Not Found</h1>
+            <p>Sorry, the requested URL <tt>&#039;http://localhost:8080/rules?node=t2&#039;</tt>
+               caused an error:</p>
+            <pre>No rules handler for t2</pre>
+        </body>
+    </html>
+
+
+--- optical signal on: turn_on + OSNR monitor (emulator state) ---
+$ curl -s "localhost:8080/turn_on?node=t1"
+OK
+$ curl -s "localhost:8080/turn_on?node=t2"
+OK
+$ curl -s "localhost:8080/monitor?monitor=t1-monitor"
+{"osnr": {"1": {"freq": 191350000000000.0, "osnr": 78.41765525687032, "gosnr": -30.323093430107043, "power": 0.9155878059757852, "ase": 1.3180578570002568e-08, "nli": 986.3007037529494}}}
+
+--- clean before/after via /reset (terminals have no /rules handler; monitor is the observable) ---
+$ curl -s "localhost:8080/reset?node=t1" ; curl -s "localhost:8080/reset?node=t2"
+OKOK
+$ curl -s "localhost:8080/monitor?monitor=t1-monitor"   (AFTER reset, BEFORE re-config: expect no signal)
+{"osnr": {}}
+$ oe-config terminal t1 1 2 1 0   (re-issue from inside ONOS)
+Optical Emulator CLI is activated!
+Terminal configuration is done!
+$ oe-config terminal t2 1 2 1 0
+Optical Emulator CLI is activated!
+Terminal configuration is done!
+$ curl -s "localhost:8080/turn_on?node=t1" ; curl -s "localhost:8080/turn_on?node=t2"
+OKOK
+$ curl -s "localhost:8080/monitor?monitor=t1-monitor"   (AFTER re-config: signal restored)
+{"osnr": {"1": {"freq": 191350000000000.0, "osnr": 78.41765525687032, "gosnr": -30.323093430107043, "power": 0.9155878059757852, "ase": 1.3180578570002568e-08, "nli": 986.3007037529494}}}
+
+CONCLUSION: operation issued from the ONOS process (oe-config) changed emulator
+state observably: monitor osnr {} (off) -> {channel 1 @ 191.35 THz, power ~0.92}
+(transmit power 0 dBm as requested). /rules is ROADM-only (404 for terminals).

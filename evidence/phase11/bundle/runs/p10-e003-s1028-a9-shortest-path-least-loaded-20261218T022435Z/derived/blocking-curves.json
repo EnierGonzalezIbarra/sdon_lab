@@ -1,0 +1,26 @@
+{
+ "A9|shortest_path|least_loaded": {
+  "blocking_probability": {
+   "binding": "DATA_DICTIONARY \u00a72.2",
+   "pooled_blocked": 50,
+   "pooled_requests": 50,
+   "run_level_mean": 1.0,
+   "run_level_sd": 0.0,
+   "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+   "wilson_pooled": [
+    0.9286524008666414,
+    1.0
+   ]
+  },
+  "carried_load_erlangs_mean": 0.0,
+  "latency_percentiles_pooled_s": null,
+  "n_runs": 1,
+  "offered_load_erlangs": 9.0,
+  "routing_policy": "shortest_path",
+  "run_ids": [
+   "p10-e003-s1028-a9-shortest-path-least-loaded-20261218T022435Z"
+  ],
+  "spectrum_policy": "least_loaded",
+  "utilization_mean": 0.0
+ }
+}

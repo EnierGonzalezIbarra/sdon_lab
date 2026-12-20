@@ -1,0 +1,138 @@
+{
+  "active_carrier_report": [
+    {
+      "frequency_hz": 193000000000000.0,
+      "margin_db": 9.341613248514694
+    },
+    {
+      "frequency_hz": 193200000000000.0,
+      "margin_db": 9.33396754775029
+    },
+    {
+      "frequency_hz": 193300000000000.0,
+      "margin_db": 9.333657623554906
+    }
+  ],
+  "candidate_index": 1,
+  "design_log": "",
+  "gnpy_version": "3.0.1",
+  "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+  "path_elements": [
+    "trx Lannion_CAS",
+    "roadm Lannion_CAS",
+    "east edfa in Lannion_CAS to Stbrieuc",
+    "fiber (Lannion_CAS -> Stbrieuc)-F056",
+    "east edfa in Stbrieuc to Rennes_STA",
+    "fiber (Stbrieuc -> Rennes_STA)-F057",
+    "west edfa in Rennes_STA to Stbrieuc",
+    "roadm Rennes_STA",
+    "trx Rennes_STA"
+  ],
+  "propagated_spectrum": [
+    {
+      "frequency_hz": 193000000000000.0,
+      "gsnr_db_0p1nm": 28.089832822108754,
+      "gsnr_db_signal_bw": 24.007433168990264,
+      "index": 0,
+      "label": "active-0",
+      "osnr_ase_db_0p1nm": 29.23992678588323,
+      "osnr_ase_db_signal_bw": 25.157527132764734,
+      "osnr_nli_db": 30.34030715437644,
+      "q_margin_db": 9.341613248514694,
+      "received_power_dbm": -20.0,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    },
+    {
+      "frequency_hz": 193100000000000.0,
+      "gsnr_db_0p1nm": 27.986664325789047,
+      "gsnr_db_signal_bw": 23.90426467267055,
+      "index": 1,
+      "label": "candidate",
+      "osnr_ase_db_0p1nm": 29.23810197297406,
+      "osnr_ase_db_signal_bw": 25.155702319855564,
+      "osnr_nli_db": 29.918719543815342,
+      "q_margin_db": 9.33396754775029,
+      "received_power_dbm": -19.999999999999996,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    },
+    {
+      "frequency_hz": 193200000000000.0,
+      "gsnr_db_0p1nm": 27.982520716815213,
+      "gsnr_db_signal_bw": 23.900121063696716,
+      "index": 2,
+      "label": "active-1",
+      "osnr_ase_db_0p1nm": 29.236339305316342,
+      "osnr_ase_db_signal_bw": 25.153939652197845,
+      "osnr_nli_db": 29.907454373074952,
+      "q_margin_db": 9.333657623554906,
+      "received_power_dbm": -20.0,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    },
+    {
+      "frequency_hz": 193300000000000.0,
+      "gsnr_db_0p1nm": 28.07789676244186,
+      "gsnr_db_signal_bw": 23.995497109323367,
+      "index": 3,
+      "label": "active-2",
+      "osnr_ase_db_0p1nm": 29.234639283211692,
+      "osnr_ase_db_signal_bw": 25.152239630093195,
+      "osnr_nli_db": 30.306514639272443,
+      "q_margin_db": 9.34073562346216,
+      "received_power_dbm": -20.0,
+      "remaining_margin_db": null,
+      "total_penalty_db": 0.0
+    }
+  ],
+  "propagation_log": "",
+  "request": {
+    "active_spectrum": [
+      {
+        "frequency_hz": 193000000000000.0,
+        "slot_width_hz": 50000000000.0,
+        "transceiver": {
+          "trx_mode": "QPSK-32GBd-RX-HS",
+          "trx_type": "sdon-lab-trx"
+        },
+        "tx_power_dbm": 0.0
+      },
+      {
+        "frequency_hz": 193200000000000.0,
+        "slot_width_hz": 50000000000.0,
+        "transceiver": {
+          "trx_mode": "QPSK-32GBd-RX-HS",
+          "trx_type": "sdon-lab-trx"
+        },
+        "tx_power_dbm": 0.0
+      },
+      {
+        "frequency_hz": 193300000000000.0,
+        "slot_width_hz": 50000000000.0,
+        "transceiver": {
+          "trx_mode": "QPSK-32GBd-RX-HS",
+          "trx_type": "sdon-lab-trx"
+        },
+        "tx_power_dbm": 0.0
+      }
+    ],
+    "candidate_path": [
+      "roadm Lannion_CAS",
+      "roadm Rennes_STA"
+    ],
+    "destination": "trx Rennes_STA",
+    "request_id": "dynamic-193.00-193.20-193.30",
+    "source": "trx Lannion_CAS",
+    "spectrum": {
+      "center_frequency_hz": 193100000000000.0,
+      "slot_width_hz": 50000000000.0
+    },
+    "transceiver": {
+      "trx_mode": "QPSK-32GBd-RX-HS",
+      "trx_type": "sdon-lab-trx"
+    },
+    "tx_power_dbm": 0.0
+  },
+  "topology_sha256": "2f0fe7d6f89563153aa1412a1037724eeba664aedf3fd4be5f95b4bbfdfe1274"
+}

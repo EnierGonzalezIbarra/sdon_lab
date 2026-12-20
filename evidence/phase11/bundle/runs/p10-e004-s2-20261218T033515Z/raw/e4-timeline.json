@@ -1,0 +1,52 @@
+{
+  "affected_services": 1,
+  "failure_reason": null,
+  "fault_id": "F-P8-001",
+  "intervals_ms": {
+    "computation": 0.121,
+    "detection": 500.516,
+    "interruption_probe": 612.485,
+    "provisioning": 37450.542,
+    "total": 38048.861
+  },
+  "path_stretch": null,
+  "path_stretch_note": "DATA_DICTIONARY \u00a72.3 (canonical via-r2->via-r3 reference; None when the driver does not report it \u2014 never fabricated)",
+  "restored_route": [
+    "R1",
+    "R3",
+    "R4"
+  ],
+  "seed_label": "s2",
+  "success": true,
+  "t_inject_mono_ns": 3528106195288,
+  "timestamps_raw": {
+    "t_fault_cleared": {
+      "mono_ns": 3566168350431,
+      "utc": "2026-12-18T03:36:10Z"
+    },
+    "t_fault_detected": {
+      "mono_ns": 3528606711280,
+      "utc": "2026-12-18T03:35:32Z"
+    },
+    "t_fault_injected": {
+      "mono_ns": 3528106195288,
+      "utc": "2026-12-18T03:35:32Z"
+    },
+    "t_provision_started": {
+      "mono_ns": 3528704513985,
+      "utc": "2026-12-18T03:35:32Z"
+    },
+    "t_recompute_finished": {
+      "mono_ns": 3528616945519,
+      "utc": "2026-12-18T03:35:32Z"
+    },
+    "t_recompute_started": {
+      "mono_ns": 3528616824744,
+      "utc": "2026-12-18T03:35:32Z"
+    },
+    "t_service_restored": {
+      "mono_ns": 3566155056107,
+      "utc": "2026-12-18T03:36:10Z"
+    }
+  }
+}

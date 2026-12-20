@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-17T03:20:09.117Z",
+  "monotonic_ns": null,
+  "run_id": "run-20261217031958-c0ffee01",
+  "request_id": null,
+  "trace_id": null,
+  "component": "adapter",
+  "event": "FAULT_SET",
+  "state": "FAULT_SB_DOWN",
+  "topology_sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278",
+  "details": {
+    "source": "adapter runtime/emulator/events.jsonl (read-only)",
+    "correlation_id": "-",
+    "reason": "TEST-ONLY fault mode sb_down (control-path injection)",
+    "fault_window_join": true
+  }
+}

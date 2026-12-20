@@ -1,0 +1,94 @@
+{
+  "correlation": {
+    "correlation_id": "p8-F-P8-005-20261217T023835Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "derived": {
+    "computation_time_ms": null,
+    "detection_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "service_interruption_duration_ms": null,
+    "total_restoration_time_ms": null
+  },
+  "fault_id": "F-P8-005",
+  "fault_type": "node_unavailable",
+  "notes": "Injection-only run. Recovery path used: natural. Type-3 terminal support finding recorded in this run's evidence.",
+  "observation": {
+    "criteria_results": [
+      {
+        "detail": "service observably down during fault: monitor_ch1={'freq_hz': 191350000000000.0, 'power_db': np.float64(-32.451), 'osnr_db': np.float64(27.526), 'gosnr_db': np.float64(26.799)} ping_ok=False",
+        "id": "PF-1",
+        "pass": true
+      },
+      {
+        "detail": "recovery (natural): monitor==baseline:True ping=True probe_up=True",
+        "id": "PF-2",
+        "pass": true
+      },
+      {
+        "detail": "support finding recorded: terminal reset re-established service via natural",
+        "id": "PF-3",
+        "pass": true
+      }
+    ],
+    "observed_by": "monitor + receiver + ping observation at fault time",
+    "restore_failed": false,
+    "t_fault_observed": {
+      "mono_ns": 3903212029735,
+      "utc": "2026-12-17T02:38:36Z"
+    }
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": null,
+      "first_loss_utc": null,
+      "interruption_duration_ms": null,
+      "last_loss_mono_ns": null,
+      "last_loss_utc": null,
+      "lost_probes": 0,
+      "recovery_mono_ns": null,
+      "recovery_utc": null,
+      "service_up_at_start": true,
+      "total_probes": 5
+    },
+    "params": {
+      "count": 5,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.2,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": null,
+    "ran": true
+  },
+  "protocol_version": "1.0",
+  "service": {
+    "channel": 1,
+    "destination": "T-R4",
+    "note": "Service cut at the destination terminal: the signal reaches R4's add/drop port but the terminal cannot receive/convert it.",
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "source": "T-R1"
+  },
+  "timestamps": {
+    "t_fault_cleared": {
+      "mono_ns": 3921264343573,
+      "utc": "2026-12-17T02:38:54Z"
+    },
+    "t_fault_detected": null,
+    "t_fault_injected": {
+      "mono_ns": 3902195401705,
+      "utc": "2026-12-17T02:38:35Z"
+    },
+    "t_provision_started": null,
+    "t_recompute_finished": null,
+    "t_recompute_started": null,
+    "t_service_restored": null
+  }
+}

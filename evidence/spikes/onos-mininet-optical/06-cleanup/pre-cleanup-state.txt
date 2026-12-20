@@ -1,0 +1,29 @@
+=== OVS bridges BEFORE cleanup (lab-created state) ===
+f32d3d4b-b684-4ac6-9b5b-41a20ee433ba
+    Bridge t1
+        fail_mode: secure
+        Port t1-eth1
+            Interface t1-eth1
+        Port t1-wdm2
+            Interface t1-wdm2
+        Port t1
+            Interface t1
+                type: internal
+    Bridge t2
+        fail_mode: secure
+        Port t2
+            Interface t2
+                type: internal
+        Port t2-wdm2
+            Interface t2-wdm2
+        Port t2-eth1
+            Interface t2-eth1
+    ovs_version: "3.3.9"
+
+=== network namespaces BEFORE cleanup ===
+
+=== containers BEFORE cleanup ===
+a3-onos-spike Up 42 seconds
+a3-mvn-build Up 26 minutes
+a3-mnoptical-spike Up 29 minutes
+a3-onos-build Up 29 minutes

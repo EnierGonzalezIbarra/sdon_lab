@@ -1,0 +1,89 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-003",
+  "fault_type": "node_unavailable",
+  "target_resource": {
+    "kind": "roadm",
+    "id": "R2",
+    "detail": "ROADM R2 (degree 4: ports 1<-R1, 2->R4, 3<-R3, 4->T-R2). Unavailability simulated as node reset: switch_table cleared + OVS flows reset + physical model reset (dpReset + phyReset)."
+  },
+  "injection_method": {
+    "mechanism": "node-reset",
+    "surface": "in_process_mn",
+    "command_sequence": [
+      "net['R2'].reset()  # ROADM reset = dpReset + phyReset (SwitchBase.reset); same code path as REST GET /reset?node=R2 on a live emulator",
+      "net['T-R1'].turn_on()  # re-propagate so monitors/receiver observe the loss"
+    ],
+    "notes": "SUPPORT FINDING (Type 3, answered with evidence): ROADMs ARE simulatable as unavailable via reset — IMPLEMENTED. Documented pin artifact: a node reset cascades downstream — resetting R2 clears R4's switch_table AND T-R4's rx association (model.rx_to_channel -> {}; diagnosed 2026-12-17 with a live in-container experiment: rules-only recovery leaves the receiver unconfigured, receiver_callback reports success=False, the terminal blocks the channel, and the dataplane stays down). Recovery must therefore reinstall the downstream rules AND re-associate the receiver (net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)). Verified live on the adapter stack (evidence/phase8/00-environment/upstream-surface-probes/04a-04d) and in the harness net (evidence/phase8/03-type3-node-unavailable/). A node-crash/power-off simulation is NOT available at this pin (no 'node down' primitive in mn-optical; /disconnect handler is absent — HTTP 404)."
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "hold_duration_s": 10,
+  "clear_method": {
+    "mechanism": "node-rules-reinstall",
+    "command_sequence": [
+      "net['R2'].connect(1, 2, channels=[1])  # reinstall R2 cross-connect (mirror auto-installed)",
+      "net['R4'].connect(1, 3, channels=[1])  # reinstall R4 cross-connect (cascade artifact: R4's table was cleared too)",
+      "net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)  # RE-ASSOCIATE the receiver (cascade artifact: R2 reset also cleared T-R4's rx_to_channel; without this the receiver stays unconfigured -> blocked -> dataplane down)",
+      "net['T-R1'].turn_on()"
+    ],
+    "verification": "Rule snapshot equal to baseline (R1/R2/R4 incl. mirrors; R3 empty); T-R4-monitor ch1 within 0.001 dB of baseline; T-R4 receiver failedChannels == [] and no block flow; ICMP probe recovers."
+  },
+  "expected_affected_services": [
+    {
+      "source": "T-R1",
+      "destination": "T-R4",
+      "channel": 1,
+      "route": ["R1", "R2", "R4"],
+      "note": "Service cut: the lightpath traverses R2. Cascade artifact additionally clears R4's cross-connects (pin behavior), so recovery reinstalls both."
+    }
+  ],
+  "restoration_enabled": false,
+  "announcement_mode": "announced_immediately",
+  "expected_metrics": [
+    {
+      "metric": "T-R4-monitor.ch1.gosnr_db",
+      "expectation": "During fault: NO ch1 signal (optical monitors respond). After clear: baseline 26.799 dB within 0.001 dB.",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "R2.rules",
+      "expectation": "During fault: {} (switch_table cleared). After clear: baseline {(1,1):2, (2,1):1}.",
+      "source": "rules"
+    },
+    {
+      "metric": "R4.rules",
+      "expectation": "During fault: {} — CASCADE ARTIFACT (Link.reset resets dst_node; pin behavior, documented, not a harness bug). After clear: baseline {(1,1):3, (3,1):1}.",
+      "source": "rules"
+    },
+    {
+      "metric": "ping.H-R1.H-R4",
+      "expectation": "Fails during fault; recovers after clear.",
+      "source": "ping"
+    }
+  ],
+  "pass_fail_criteria": [
+    {
+      "id": "PF-1",
+      "criterion": "During fault T-R4-monitor reports NO ch1 signal.",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-2",
+      "criterion": "During fault R2.rules == {} (node switching state cleared).",
+      "source": "rules"
+    },
+    {
+      "id": "PF-3",
+      "criterion": "Cascade artifact observed and recorded: R4.rules also {} during fault (expected pin behavior; recovery covers it).",
+      "source": "rules"
+    },
+    {
+      "id": "PF-4",
+      "criterion": "After clear: rules equal baseline, monitor within 0.001 dB of baseline, receiver failedChannels == [] (no block flow), ICMP probe recovers.",
+      "source": "rules+emulator_monitor+ping"
+    }
+  ],
+  "evidence_dir": "evidence/phase8/03-type3-node-unavailable"
+}

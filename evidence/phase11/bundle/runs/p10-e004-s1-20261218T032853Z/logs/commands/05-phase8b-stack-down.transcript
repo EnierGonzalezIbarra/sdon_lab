@@ -1,0 +1,3 @@
+$ phase8b_stack.sh down
+[exit 0]
+phase8b-stack: phase8b adapter: down complete — no lab bridges/container remain

@@ -1,0 +1,15 @@
+== G9 reanalysis proof — sealed run dir ALONE (no shell history, no agent conversation)
+
+$ sha256sum -c evidence/runs/p9-pilot-20261217T113130Z/SHA256SUMS --quiet
+INTEGRITY: OK (76 files)
+
+$ python3 observability/analysis/reanalyze.py evidence/runs/p9-pilot-20261217T113130Z --verify-only
+CHECKSUMS: OK (SHA256SUMS verify)
+rc=0
+
+$ python3 observability/analysis/reanalyze.py evidence/runs/p9-pilot-20261217T113130Z --derive-to evidence/phase9/pilot-reanalysis/
+CHECKSUMS: OK (SHA256SUMS verify)
+DERIVED: evidence/phase9/pilot-reanalysis/request-results.csv + evidence/phase9/pilot-reanalysis/run-summary.json (+ provenance sidecars)
+RUN SUMMARY: run_id=p9-pilot-20261217T113130Z status=PASSED requests=2 interruption_ms=613.982 total_restoration_ms=38054.052
+REANALYZE: PASS
+rc=0

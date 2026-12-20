@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "adaptive": false,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": "QPSK-32GBd",
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-fx-QPSK-32GBd",
+      "selected_mode": null
+    },
+    {
+      "adaptive": false,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": "QPSK-32GBd-RX",
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-fx-QPSK-32GBd-RX",
+      "selected_mode": null
+    },
+    {
+      "adaptive": false,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": "QPSK-32GBd-RX-HS",
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-fx-QPSK-32GBd-RX-HS",
+      "selected_mode": null
+    },
+    {
+      "adaptive": false,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": "QAM16-32GBd",
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-fx-QAM16-32GBd",
+      "selected_mode": null
+    },
+    {
+      "adaptive": false,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": "QAM16-32GBd-RX",
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-fx-QAM16-32GBd-RX",
+      "selected_mode": null
+    },
+    {
+      "adaptive": true,
+      "final_state": "BLOCKED_QOT",
+      "level_db": 0.0,
+      "mode_requested": null,
+      "path": "via-r2",
+      "request_id": "p10-e002-s1-20261217T141422Z-adaptive",
+      "selected_mode": null
+    }
+  ]
+}

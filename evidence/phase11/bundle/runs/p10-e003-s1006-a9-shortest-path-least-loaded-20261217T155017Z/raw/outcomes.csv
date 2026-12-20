@@ -1,0 +1,7 @@
+request_id,arrival_index,phase,scheduled_s,actual_submit_s,pacing_delay_s,terminal_state,category,reason,route,slot,mode,q_margin_db,osnr_db,hold_s_enforced,active_s,expiry_s,duration_s
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a000,0,warmup,0.7093,0.7094,0.0001,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,6,,,
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a001,1,warmup,1.142,1.5443,0.4023,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,4,,,
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a002,2,warmup,1.1628,2.3391,1.1763,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,1,,,
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a003,3,warmup,5.6147,5.6148,0.0001,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,40,,,
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a004,4,warmup,6.2636,6.4133,0.1497,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,6,,,
+p10-e003-s1006-a9-shortest-path-least-loaded-20261217T155017Z-a005,5,warmup,6.2648,7.1965,0.9317,BLOCKED_QOT,qot,no candidate passed QoT + declared policy,,,,,,1,,,

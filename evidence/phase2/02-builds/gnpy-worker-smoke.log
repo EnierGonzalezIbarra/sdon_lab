@@ -1,0 +1,44 @@
++ docker rm -f sdon-gnpy-smoke
++ docker run -d --name sdon-gnpy-smoke -v /workspaces/sdon_lab-wt/phase2-a1/models/gnpy:/lab/models/gnpy:ro -v /workspaces/sdon_lab-wt/phase2-a1/evidence/spikes/gnpy-v3/inputs:/lab/gnpy-inputs:ro -p 127.0.0.1:8077:8077 sdon-lab/gnpy:local python -m qot.worker_http --host 0.0.0.0 --port 8077 --eqpt /lab/models/gnpy/eqpt_config_spike.json --topology /lab/gnpy-inputs/meshTopologyExampleV2.json
+7bce08da2cdce4729e2f3409695f65cfe1d3e1e7692c68e2600ba7fe2ec03c89
+++ seq 1 30
++ for i in $(seq 1 30)
+++ curl -s -o /dev/null -w '%{http_code}' --max-time 3 -X POST -H 'Content-Type: application/json' -d '{bad json' http://127.0.0.1:8077/evaluate
+++ echo 000
++ code=000000
++ '[' 000000 = 400 ']'
++ sleep 2
++ for i in $(seq 1 30)
+++ curl -s -o /dev/null -w '%{http_code}' --max-time 3 -X POST -H 'Content-Type: application/json' -d '{bad json' http://127.0.0.1:8077/evaluate
++ code=400
++ '[' 400 = 400 ']'
++ break
++ echo 'WORKER_READY_AFTER_ATTEMPT=2 (malformed POST -> HTTP 400, expected 400)'
+WORKER_READY_AFTER_ATTEMPT=2 (malformed POST -> HTTP 400, expected 400)
++ echo '--- valid request (A4-equivalent: expect feasible=true osnr_db~24.7899) ---'
+--- valid request (A4-equivalent: expect feasible=true osnr_db~24.7899) ---
++ curl -s --max-time 60 -X POST -H 'Content-Type: application/json' --data @evidence/phase2/02-builds/gnpy-smoke-request.json http://127.0.0.1:8077/evaluate
++ jq .
+{
+  "schema_version": 1,
+  "request_id": "a1-foundation-smoke",
+  "candidate_path": [
+    "roadm Lorient_KMA",
+    "roadm Vannes_KBE"
+  ],
+  "mode": "sdon-lab-trx/QPSK-32GBd-RX",
+  "feasible": true,
+  "osnr_db": 24.789869941385973,
+  "gsnr_db": 24.789865699430507,
+  "pre_fec_ber": 0.009712283135938282,
+  "q_margin_db": 3.90552085764844,
+  "received_power_dbm": -20.0,
+  "rejection_reasons": [],
+  "gnpy_version": "3.0.1",
+  "model_sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4",
+  "raw_result_file": null
+}
++ echo '--- stop ---'
+--- stop ---
++ docker rm -f sdon-gnpy-smoke
+sdon-gnpy-smoke

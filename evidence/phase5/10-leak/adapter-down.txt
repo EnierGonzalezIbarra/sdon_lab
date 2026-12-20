@@ -1,0 +1,1 @@
+[2026-12-17T00:35:07Z] adapter: down complete — no lab bridges/container remain

@@ -1,0 +1,758 @@
++ export DEBIAN_FRONTEND=noninteractive
++ DEBIAN_FRONTEND=noninteractive
++ export PIP_BREAK_SYSTEM_PACKAGES=1
++ PIP_BREAK_SYSTEM_PACKAGES=1
++ rm -f /usr/lib/python3.12/EXTERNALLY-MANAGED
++ cd /opt/mininet
++ timeout 1500 ./util/install.sh -nv
+Detected Linux distribution: Ubuntu 24.04 noble amd64
+sys.version_info(major=3, minor=12, micro=3, releaselevel='final', serial=0)
+Detected Python (python3) version 3
+Installing Mininet dependencies
+Reading package lists...
+Building dependency tree...
+Reading state information...
+gcc is already the newest version (4:13.2.0-7ubuntu1).
+make is already the newest version (4.3-4.1build2).
+socat is already the newest version (1.8.0.0-4ubuntu0.1).
+psmisc is already the newest version (23.7-1build1).
+xterm is already the newest version (390-1ubuntu3).
+ssh is already the newest version (1:9.6p1-3ubuntu13.20).
+iperf is already the newest version (2.1.9+dfsg-1).
+telnet is already the newest version (0.17+2.5-3ubuntu4.2).
+ethtool is already the newest version (1:6.7-1build1).
+help2man is already the newest version (1.49.3).
+pyflakes3 is already the newest version (3.2.0-1).
+pylint is already the newest version (3.0.3-2).
+python3-pep8 is already the newest version (1.7.1-11ubuntu1).
+net-tools is already the newest version (2.10-0.1ubuntu4.4).
+python3-tk is already the newest version (3.12.3-0ubuntu1).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+Requirement already satisfied: pexpect in /usr/local/lib/python3.12/dist-packages (4.9.0)
+Requirement already satisfied: ptyprocess>=0.5 in /usr/local/lib/python3.12/dist-packages (from pexpect) (0.7.0)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Reading package lists...
+Building dependency tree...
+Reading state information...
+iproute2 is already the newest version (6.1.0-1ubuntu6.4).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+cgroup-tools is already the newest version (2.0.2-2build1).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+cgroupfs-mount is already the newest version (1.4).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Installing Mininet core
+/opt/mininet /opt/mininet
+install -D mnexec /usr/bin/mnexec
+install -D -t /usr/share/man/man1 mn.1 mnexec.1
+python3 -m pip uninstall -y mininet || true
+WARNING: Skipping mininet as it is not installed.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+python3 -m pip install .
+Processing /opt/mininet
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (from mininet==2.3.1b4) (68.1.2)
+Building wheels for collected packages: mininet
+  Building wheel for mininet (setup.py): started
+  Building wheel for mininet (setup.py): finished with status 'done'
+  Created wheel for mininet: filename=mininet-2.3.1b4-py3-none-any.whl size=160943 sha256=dccc65ebb3025028588a6363ed72d520abb597c93b37d81e7e71e210007e6fe0
+  Stored in directory: /tmp/pip-ephem-wheel-cache-tlsmaboc/wheels/9c/60/15/f8ac73ed612e5ce20ec5c3a611f23b97f3028940ae324959a8
+Successfully built mininet
+Installing collected packages: mininet
+Successfully installed mininet-2.3.1b4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+/opt/mininet
+Installing Open vSwitch...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+openvswitch-switch is already the newest version (3.3.9-0ubuntu0.24.04.1).
+0 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package openvswitch-controller
+Attempting to install openvswitch-testcontroller
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  openvswitch-pki
+The following NEW packages will be installed:
+  openvswitch-pki openvswitch-testcontroller
+0 upgraded, 2 newly installed, 0 to remove and 2 not upgraded.
+Need to get 309 kB of archives.
+After this operation, 993 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 openvswitch-pki all 3.3.9-0ubuntu0.24.04.1 [13.3 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 openvswitch-testcontroller amd64 3.3.9-0ubuntu0.24.04.1 [295 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 309 kB in 1s (265 kB/s)
+Selecting previously unselected package openvswitch-pki.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 25528 files and directories currently installed.)
+Preparing to unpack .../openvswitch-pki_3.3.9-0ubuntu0.24.04.1_all.deb ...
+Unpacking openvswitch-pki (3.3.9-0ubuntu0.24.04.1) ...
+Selecting previously unselected package openvswitch-testcontroller.
+Preparing to unpack .../openvswitch-testcontroller_3.3.9-0ubuntu0.24.04.1_amd64.deb ...
+Unpacking openvswitch-testcontroller (3.3.9-0ubuntu0.24.04.1) ...
+Setting up openvswitch-pki (3.3.9-0ubuntu0.24.04.1) ...
+Creating controllerca...
+Creating switchca...
+Setting up openvswitch-testcontroller (3.3.9-0ubuntu0.24.04.1) ...
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
++ git clone https://github.com/mininet-optical/mininet-optical.git /opt/mininet-optical
+Cloning into '/opt/mininet-optical'...
++ cd /opt/mininet-optical
+++ git rev-parse HEAD
++ test 7ba048f4b91413baf1e0e916fa4d2bc3d963bea7 = 7ba048f4b91413baf1e0e916fa4d2bc3d963bea7
++ make depend
+sudo python3 -m pip install -r requirements.txt
+Collecting numpy (from -r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy (from -r requirements.txt (line 2))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 3.5 MB/s eta 0:00:00
+Collecting bottle (from -r requirements.txt (line 3))
+  Downloading bottle-0.13.5-py2.py3-none-any.whl.metadata (1.6 kB)
+Collecting lxml (from -r requirements.txt (line 4))
+  Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting xmltodict (from -r requirements.txt (line 5))
+  Downloading xmltodict-1.1.1-py3-none-any.whl.metadata (16 kB)
+Collecting netconf (from -r requirements.txt (line 6))
+  Downloading netconf-2.1.0-py2.py3-none-any.whl.metadata (1.5 kB)
+Collecting ncclient (from -r requirements.txt (line 7))
+  Downloading ncclient-0.7.2-py3-none-any.whl.metadata (12 kB)
+Collecting sphinx (from -r requirements.txt (line 8))
+  Downloading sphinx-9.1.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting sphinx-autoapi (from -r requirements.txt (line 9))
+  Downloading sphinx_autoapi-3.9.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting myst-parser (from -r requirements.txt (line 10))
+  Downloading myst_parser-5.2.0-py3-none-any.whl.metadata (5.6 kB)
+Collecting monotonic>=1.3 (from netconf->-r requirements.txt (line 6))
+  Downloading monotonic-1.6-py2.py3-none-any.whl.metadata (1.5 kB)
+Collecting paramiko>=1.10.1 (from netconf->-r requirements.txt (line 6))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting sshutil>=1.5.0 (from netconf->-r requirements.txt (line 6))
+  Downloading sshutil-1.5.0-py2.py3-none-any.whl.metadata (1.1 kB)
+Collecting sphinxcontrib-applehelp>=1.0.7 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-devhelp>=1.0.6 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-htmlhelp>=2.0.6 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-jsmath>=1.0.1 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting sphinxcontrib-qthelp>=1.0.6 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-serializinghtml>=1.1.9 (from sphinx->-r requirements.txt (line 8))
+  Downloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting Jinja2>=3.1 (from sphinx->-r requirements.txt (line 8))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting Pygments>=2.17 (from sphinx->-r requirements.txt (line 8))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting docutils<0.23,>=0.21 (from sphinx->-r requirements.txt (line 8))
+  Downloading docutils-0.22.4-py3-none-any.whl.metadata (15 kB)
+Collecting snowballstemmer>=2.2 (from sphinx->-r requirements.txt (line 8))
+  Downloading snowballstemmer-3.2.1-py3-none-any.whl.metadata (8.1 kB)
+Collecting babel>=2.13 (from sphinx->-r requirements.txt (line 8))
+  Downloading babel-2.19.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting alabaster>=0.7.14 (from sphinx->-r requirements.txt (line 8))
+  Downloading alabaster-1.0.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting imagesize>=1.3 (from sphinx->-r requirements.txt (line 8))
+  Downloading imagesize-2.0.1-py3-none-any.whl.metadata (7.0 kB)
+Collecting requests>=2.30.0 (from sphinx->-r requirements.txt (line 8))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting roman-numerals>=1.0.0 (from sphinx->-r requirements.txt (line 8))
+  Downloading roman_numerals-4.1.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting packaging>=23.0 (from sphinx->-r requirements.txt (line 8))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: astroid>=3.0 in /usr/lib/python3/dist-packages (from sphinx-autoapi->-r requirements.txt (line 9)) (3.0.2)
+Collecting PyYAML (from sphinx-autoapi->-r requirements.txt (line 9))
+  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting markdown-it-py~=4.2 (from myst-parser->-r requirements.txt (line 10))
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting mdit-py-plugins~=0.7 (from myst-parser->-r requirements.txt (line 10))
+  Downloading mdit_py_plugins-0.7.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1->sphinx->-r requirements.txt (line 8))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting mdurl~=0.1 (from markdown-it-py~=4.2->myst-parser->-r requirements.txt (line 10))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting bcrypt>=3.2 (from paramiko>=1.10.1->netconf->-r requirements.txt (line 6))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Requirement already satisfied: cryptography>=3.3 in /usr/lib/python3/dist-packages (from paramiko>=1.10.1->netconf->-r requirements.txt (line 6)) (41.0.7)
+Collecting invoke>=2.0 (from paramiko>=1.10.1->netconf->-r requirements.txt (line 6))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting pynacl>=1.5 (from paramiko>=1.10.1->netconf->-r requirements.txt (line 6))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.30.0->sphinx->-r requirements.txt (line 8))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 5.0 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests>=2.30.0->sphinx->-r requirements.txt (line 8))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.30.0->sphinx->-r requirements.txt (line 8))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.30.0->sphinx->-r requirements.txt (line 8))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting cffi>=2.0.0 (from pynacl>=1.5->paramiko>=1.10.1->netconf->-r requirements.txt (line 6))
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->pynacl>=1.5->paramiko>=1.10.1->netconf->-r requirements.txt (line 6))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 28.7 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 14.6 MB/s eta 0:00:00
+Downloading bottle-0.13.5-py2.py3-none-any.whl (104 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.8/104.8 kB 11.5 MB/s eta 0:00:00
+Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 41.3 MB/s eta 0:00:00
+Downloading xmltodict-1.1.1-py3-none-any.whl (14 kB)
+Downloading netconf-2.1.0-py2.py3-none-any.whl (31 kB)
+Downloading ncclient-0.7.2-py3-none-any.whl (95 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.6/95.6 kB 8.7 MB/s eta 0:00:00
+Downloading sphinx-9.1.1-py3-none-any.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 38.9 MB/s eta 0:00:00
+Downloading sphinx_autoapi-3.9.0-py3-none-any.whl (36 kB)
+Downloading myst_parser-5.2.0-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.3/103.3 kB 12.0 MB/s eta 0:00:00
+Downloading alabaster-1.0.0-py3-none-any.whl (13 kB)
+Downloading babel-2.19.0-py3-none-any.whl (11.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 38.5 MB/s eta 0:00:00
+Downloading docutils-0.22.4-py3-none-any.whl (633 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 633.2/633.2 kB 33.5 MB/s eta 0:00:00
+Downloading imagesize-2.0.1-py3-none-any.whl (14 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 12.4 MB/s eta 0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 11.1 MB/s eta 0:00:00
+Downloading mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.9/72.9 kB 8.9 MB/s eta 0:00:00
+Downloading monotonic-1.6-py2.py3-none-any.whl (8.2 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 15.0 MB/s eta 0:00:00
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.6/211.6 kB 18.7 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 37.6 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 8.2 MB/s eta 0:00:00
+Downloading roman_numerals-4.1.0-py3-none-any.whl (7.7 kB)
+Downloading snowballstemmer-3.2.1-py3-none-any.whl (115 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 115.9/115.9 kB 12.0 MB/s eta 0:00:00
+Downloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.3/119.3 kB 12.8 MB/s eta 0:00:00
+Downloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.5/82.5 kB 10.2 MB/s eta 0:00:00
+Downloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.7/98.7 kB 10.3 MB/s eta 0:00:00
+Downloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.1/78.1 kB 9.9 MB/s eta 0:00:00
+Downloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.7/88.7 kB 10.6 MB/s eta 0:00:00
+Downloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.1/92.1 kB 10.7 MB/s eta 0:00:00
+Downloading sshutil-1.5.0-py2.py3-none-any.whl (21 kB)
+Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 33.9 MB/s eta 0:00:00
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.3/265.3 kB 21.9 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 14.5 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 17.6 MB/s eta 0:00:00
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 8.0 MB/s eta 0:00:00
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.0/161.0 kB 16.4 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 35.4 MB/s eta 0:00:00
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 13.2 MB/s eta 0:00:00
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.8/221.8 kB 19.3 MB/s eta 0:00:00
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 8.2 MB/s eta 0:00:00
+Installing collected packages: monotonic, bottle, xmltodict, urllib3, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, roman-numerals, PyYAML, Pygments, pycparser, packaging, numpy, mdurl, MarkupSafe, lxml, invoke, imagesize, idna, docutils, charset_normalizer, certifi, bcrypt, babel, alabaster, scipy, requests, markdown-it-py, Jinja2, cffi, sphinx, pynacl, mdit-py-plugins, sphinx-autoapi, paramiko, myst-parser, sshutil, ncclient, netconf
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.5 Pygments-2.21.0 alabaster-1.0.0 babel-2.19.0 bcrypt-5.1.0 bottle-0.13.5 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 docutils-0.22.4 idna-3.22 imagesize-2.0.1 invoke-3.0.3 lxml-6.2.1 markdown-it-py-4.3.0 mdit-py-plugins-0.7.0 mdurl-0.1.2 monotonic-1.6 myst-parser-5.2.0 ncclient-0.7.2 netconf-2.1.0 numpy-2.5.5 packaging-26.4 paramiko-5.1.0 pycparser-3.12 pynacl-1.6.2 requests-2.34.2 roman-numerals-4.1.0 scipy-1.18.1 snowballstemmer-3.2.1 sphinx-9.1.1 sphinx-autoapi-3.9.0 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 sshutil-1.5.0 urllib3-2.8.1 xmltodict-1.1.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+sudo python3 -m pip install build wheel
+Collecting build
+  Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: wheel in /usr/lib/python3/dist-packages (0.42.0)
+Requirement already satisfied: packaging>=24.0 in /usr/local/lib/python3.12/dist-packages (from build) (26.4)
+Collecting pyproject_hooks (from build)
+  Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+Downloading build-1.6.1-py3-none-any.whl (31 kB)
+Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+Installing collected packages: pyproject_hooks, build
+Successfully installed build-1.6.1 pyproject_hooks-1.3.3
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+sudo apt -y install python3-pygraphviz
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  fontconfig fonts-liberation fonts-liberation-sans-narrow fonts-liberation2
+  graphviz libann0 libcairo2 libcdt5 libcgraph6 libdatrie1 libfribidi0
+  libgraphite2-3 libgts-0.7-5t64 libgts-bin libgvc6 libgvpr2 libharfbuzz0b
+  liblab-gamut1 libltdl7 libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+  libpathplan4 libpixman-1-0 libthai-data libthai0 libxcb-render0 libxcb-shm0
+Suggested packages:
+  gsfonts graphviz-doc python-pygraphviz-doc
+The following NEW packages will be installed:
+  fontconfig fonts-liberation fonts-liberation-sans-narrow fonts-liberation2
+  graphviz libann0 libcairo2 libcdt5 libcgraph6 libdatrie1 libfribidi0
+  libgraphite2-3 libgts-0.7-5t64 libgts-bin libgvc6 libgvpr2 libharfbuzz0b
+  liblab-gamut1 libltdl7 libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+  libpathplan4 libpixman-1-0 libthai-data libthai0 libxcb-render0 libxcb-shm0
+  python3-pygraphviz
+0 upgraded, 29 newly installed, 0 to remove and 2 not upgraded.
+Need to get 7790 kB of archives.
+After this operation, 19.9 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libfribidi0 amd64 1.0.13-3build1 [26.1 kB]
+Get:2 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 fontconfig amd64 2.15.0-1.1ubuntu2 [180 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 fonts-liberation all 1:2.1.5-3 [1603 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 fonts-liberation-sans-narrow all 1:1.07.6-4 [197 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 fonts-liberation2 all 1:2.1.5-3 [3418 B]
+Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 libann0 amd64 1.1.2+doc-9build1 [25.5 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libcdt5 amd64 2.42.2-9ubuntu0.1 [21.6 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libcgraph6 amd64 2.42.2-9ubuntu0.1 [44.6 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble/universe amd64 libgts-0.7-5t64 amd64 0.7.6+darcs121130-5.2build1 [161 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libpixman-1-0 amd64 0.42.2-1build1 [279 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 libxcb-render0 amd64 1.15-1ubuntu2 [16.2 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble/main amd64 libxcb-shm0 amd64 1.15-1ubuntu2 [5756 B]
+Get:14 http://archive.ubuntu.com/ubuntu noble/main amd64 libcairo2 amd64 1.18.0-3build1 [566 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble/main amd64 libltdl7 amd64 2.4.7-7build1 [40.3 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgraphite2-3 amd64 1.3.14-2ubuntu0.24.04.1 [73.4 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libharfbuzz0b amd64 8.3.0-2ubuntu0.1 [469 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble/main amd64 libthai-data all 0.1.29-2build1 [158 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble/main amd64 libdatrie1 amd64 0.2.13-3build1 [19.0 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble/main amd64 libthai0 amd64 0.1.29-2build1 [18.9 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libpathplan4 amd64 2.42.2-9ubuntu0.1 [24.0 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libgvc6 amd64 2.42.2-9ubuntu0.1 [716 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libgvpr2 amd64 2.42.2-9ubuntu0.1 [187 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 liblab-gamut1 amd64 2.42.2-9ubuntu0.1 [1886 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 graphviz amd64 2.42.2-9ubuntu0.1 [642 kB]
+Get:26 http://archive.ubuntu.com/ubuntu noble/universe amd64 libgts-bin amd64 0.7.6+darcs121130-5.2build1 [44.0 kB]
+Get:27 http://archive.ubuntu.com/ubuntu noble/universe amd64 python3-pygraphviz amd64 1.7-4build1 [78.3 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpangoft2-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [42.6 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpangocairo-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [28.8 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 7790 kB in 1s (5810 kB/s)
+Selecting previously unselected package libfribidi0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 25541 files and directories currently installed.)
+Preparing to unpack .../00-libfribidi0_1.0.13-3build1_amd64.deb ...
+Unpacking libfribidi0:amd64 (1.0.13-3build1) ...
+Selecting previously unselected package fontconfig.
+Preparing to unpack .../01-fontconfig_2.15.0-1.1ubuntu2_amd64.deb ...
+Unpacking fontconfig (2.15.0-1.1ubuntu2) ...
+Selecting previously unselected package fonts-liberation.
+Preparing to unpack .../02-fonts-liberation_1%3a2.1.5-3_all.deb ...
+Unpacking fonts-liberation (1:2.1.5-3) ...
+Selecting previously unselected package fonts-liberation-sans-narrow.
+Preparing to unpack .../03-fonts-liberation-sans-narrow_1%3a1.07.6-4_all.deb ...
+Unpacking fonts-liberation-sans-narrow (1:1.07.6-4) ...
+Selecting previously unselected package fonts-liberation2.
+Preparing to unpack .../04-fonts-liberation2_1%3a2.1.5-3_all.deb ...
+Unpacking fonts-liberation2 (1:2.1.5-3) ...
+Selecting previously unselected package libann0.
+Preparing to unpack .../05-libann0_1.1.2+doc-9build1_amd64.deb ...
+Unpacking libann0 (1.1.2+doc-9build1) ...
+Selecting previously unselected package libcdt5:amd64.
+Preparing to unpack .../06-libcdt5_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking libcdt5:amd64 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package libcgraph6:amd64.
+Preparing to unpack .../07-libcgraph6_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking libcgraph6:amd64 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package libgts-0.7-5t64:amd64.
+Preparing to unpack .../08-libgts-0.7-5t64_0.7.6+darcs121130-5.2build1_amd64.deb ...
+Unpacking libgts-0.7-5t64:amd64 (0.7.6+darcs121130-5.2build1) ...
+Selecting previously unselected package libpixman-1-0:amd64.
+Preparing to unpack .../09-libpixman-1-0_0.42.2-1build1_amd64.deb ...
+Unpacking libpixman-1-0:amd64 (0.42.2-1build1) ...
+Selecting previously unselected package libxcb-render0:amd64.
+Preparing to unpack .../10-libxcb-render0_1.15-1ubuntu2_amd64.deb ...
+Unpacking libxcb-render0:amd64 (1.15-1ubuntu2) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../11-libxcb-shm0_1.15-1ubuntu2_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.15-1ubuntu2) ...
+Selecting previously unselected package libcairo2:amd64.
+Preparing to unpack .../12-libcairo2_1.18.0-3build1_amd64.deb ...
+Unpacking libcairo2:amd64 (1.18.0-3build1) ...
+Selecting previously unselected package libltdl7:amd64.
+Preparing to unpack .../13-libltdl7_2.4.7-7build1_amd64.deb ...
+Unpacking libltdl7:amd64 (2.4.7-7build1) ...
+Selecting previously unselected package libgraphite2-3:amd64.
+Preparing to unpack .../14-libgraphite2-3_1.3.14-2ubuntu0.24.04.1_amd64.deb ...
+Unpacking libgraphite2-3:amd64 (1.3.14-2ubuntu0.24.04.1) ...
+Selecting previously unselected package libharfbuzz0b:amd64.
+Preparing to unpack .../15-libharfbuzz0b_8.3.0-2ubuntu0.1_amd64.deb ...
+Unpacking libharfbuzz0b:amd64 (8.3.0-2ubuntu0.1) ...
+Selecting previously unselected package libthai-data.
+Preparing to unpack .../16-libthai-data_0.1.29-2build1_all.deb ...
+Unpacking libthai-data (0.1.29-2build1) ...
+Selecting previously unselected package libdatrie1:amd64.
+Preparing to unpack .../17-libdatrie1_0.2.13-3build1_amd64.deb ...
+Unpacking libdatrie1:amd64 (0.2.13-3build1) ...
+Selecting previously unselected package libthai0:amd64.
+Preparing to unpack .../18-libthai0_0.1.29-2build1_amd64.deb ...
+Unpacking libthai0:amd64 (0.1.29-2build1) ...
+Selecting previously unselected package libpango-1.0-0:amd64.
+Preparing to unpack .../19-libpango-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libpangoft2-1.0-0:amd64.
+Preparing to unpack .../20-libpangoft2-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libpangocairo-1.0-0:amd64.
+Preparing to unpack .../21-libpangocairo-1.0-0_1.52.1+ds-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libpathplan4:amd64.
+Preparing to unpack .../22-libpathplan4_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking libpathplan4:amd64 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package libgvc6.
+Preparing to unpack .../23-libgvc6_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking libgvc6 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package libgvpr2:amd64.
+Preparing to unpack .../24-libgvpr2_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking libgvpr2:amd64 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package liblab-gamut1:amd64.
+Preparing to unpack .../25-liblab-gamut1_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking liblab-gamut1:amd64 (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package graphviz.
+Preparing to unpack .../26-graphviz_2.42.2-9ubuntu0.1_amd64.deb ...
+Unpacking graphviz (2.42.2-9ubuntu0.1) ...
+Selecting previously unselected package libgts-bin.
+Preparing to unpack .../27-libgts-bin_0.7.6+darcs121130-5.2build1_amd64.deb ...
+Unpacking libgts-bin (0.7.6+darcs121130-5.2build1) ...
+Selecting previously unselected package python3-pygraphviz.
+Preparing to unpack .../28-python3-pygraphviz_1.7-4build1_amd64.deb ...
+Unpacking python3-pygraphviz (1.7-4build1) ...
+Setting up libgraphite2-3:amd64 (1.3.14-2ubuntu0.24.04.1) ...
+Setting up libpixman-1-0:amd64 (0.42.2-1build1) ...
+Setting up fontconfig (2.15.0-1.1ubuntu2) ...
+Regenerating fonts cache... done.
+Setting up libdatrie1:amd64 (0.2.13-3build1) ...
+Setting up libxcb-render0:amd64 (1.15-1ubuntu2) ...
+Setting up liblab-gamut1:amd64 (2.42.2-9ubuntu0.1) ...
+Setting up libxcb-shm0:amd64 (1.15-1ubuntu2) ...
+Setting up libcairo2:amd64 (1.18.0-3build1) ...
+Setting up libpathplan4:amd64 (2.42.2-9ubuntu0.1) ...
+Setting up libann0 (1.1.2+doc-9build1) ...
+Setting up libfribidi0:amd64 (1.0.13-3build1) ...
+Setting up libltdl7:amd64 (2.4.7-7build1) ...
+Setting up fonts-liberation (1:2.1.5-3) ...
+Setting up libharfbuzz0b:amd64 (8.3.0-2ubuntu0.1) ...
+Setting up libthai-data (0.1.29-2build1) ...
+Setting up libgts-0.7-5t64:amd64 (0.7.6+darcs121130-5.2build1) ...
+Setting up libcdt5:amd64 (2.42.2-9ubuntu0.1) ...
+Setting up libcgraph6:amd64 (2.42.2-9ubuntu0.1) ...
+Setting up fonts-liberation-sans-narrow (1:1.07.6-4) ...
+Setting up libgts-bin (0.7.6+darcs121130-5.2build1) ...
+Setting up libthai0:amd64 (0.1.29-2build1) ...
+Setting up fonts-liberation2 (1:2.1.5-3) ...
+Setting up libgvpr2:amd64 (2.42.2-9ubuntu0.1) ...
+Setting up libpango-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Setting up libpangoft2-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Setting up libpangocairo-1.0-0:amd64 (1.52.1+ds-1ubuntu0.24.04.1) ...
+Setting up libgvc6 (2.42.2-9ubuntu0.1) ...
+Setting up graphviz (2.42.2-9ubuntu0.1) ...
+Setting up python3-pygraphviz (1.7-4build1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
++ make install
+rm -rf build dist *.egg-info
+find . -name '*.pyc' -o -name __pycache__ \
+-o -name '*~' -o -name '#*' -o -name '*.png' \
+| xargs rm -rf
+rm -rf testcerts mnoptical/demo/*txt Monitor_Lightpath.txt
+rm -rf docs/build/*
+pyproject-build --wheel
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools
+  - wheel
+* Getting build dependencies for wheel...
+running egg_info
+creating mininet_optical.egg-info
+writing mininet_optical.egg-info/PKG-INFO
+writing dependency_links to mininet_optical.egg-info/dependency_links.txt
+writing requirements to mininet_optical.egg-info/requires.txt
+writing top-level names to mininet_optical.egg-info/top_level.txt
+writing manifest file 'mininet_optical.egg-info/SOURCES.txt'
+reading manifest file 'mininet_optical.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'mininet_optical.egg-info/SOURCES.txt'
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/mnoptical
+copying mnoptical/units.py -> build/lib/mnoptical
+copying mnoptical/edfa_params.py -> build/lib/mnoptical
+copying mnoptical/rest.py -> build/lib/mnoptical
+copying mnoptical/node.py -> build/lib/mnoptical
+copying mnoptical/visualize_topo.py -> build/lib/mnoptical
+copying mnoptical/__init__.py -> build/lib/mnoptical
+copying mnoptical/network.py -> build/lib/mnoptical
+copying mnoptical/terminal_params.py -> build/lib/mnoptical
+copying mnoptical/dataplane.py -> build/lib/mnoptical
+copying mnoptical/link.py -> build/lib/mnoptical
+copying mnoptical/visualization.py -> build/lib/mnoptical
+creating build/lib/mnoptical/examples
+copying mnoptical/examples/unilinear2.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/test-attenuator.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/roadm_with_amps.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/uniroadmchain.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/singleroadm.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/cosmostutorial.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/nc_add_connection.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/singlelink.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/sigcommtutorial.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/config_lroadmring.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/simplelink.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/__init__.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/uniring.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/unilinear1.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/lroadmring.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/sixnodestopo.py -> build/lib/mnoptical/examples
+copying mnoptical/examples/dbgtest.py -> build/lib/mnoptical/examples
+creating build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/Control_Test_Mininet_REST.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/simpledemo.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/apsp.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/demo.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/Demo_Control.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/demolib.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/lroadm.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/demo_2021.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/Control_Test_Lum.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/fakecontroller.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/Demo_Control_2.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/hwtopo.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/Simulation_API.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/__init__.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/demo_hwtopo.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/demolib_2021.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/netconfserver.py -> build/lib/mnoptical/ofcdemo
+copying mnoptical/ofcdemo/lumentum_NETCONF_API.py -> build/lib/mnoptical/ofcdemo
+creating build/lib/mnoptical/topo
+copying mnoptical/topo/cost239.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/linear_multiloc.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/ofc_demo.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/linear_params.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/cian_small_linear.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/__init__.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/deutsche_telekom.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/helper_funcs.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/linear.py -> build/lib/mnoptical/topo
+copying mnoptical/topo/ring_topology.py -> build/lib/mnoptical/topo
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/mnoptical
+copying build/lib/mnoptical/units.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/edfa_params.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/rest.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+creating build/bdist.linux-x86_64/wheel/mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/Control_Test_Mininet_REST.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/simpledemo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/apsp.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/demo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/Demo_Control.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/demolib.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/lroadm.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/demo_2021.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/Control_Test_Lum.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/fakecontroller.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/Demo_Control_2.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/hwtopo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/Simulation_API.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/__init__.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/demo_hwtopo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/demolib_2021.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/netconfserver.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/ofcdemo/lumentum_NETCONF_API.py -> build/bdist.linux-x86_64/wheel/./mnoptical/ofcdemo
+copying build/lib/mnoptical/node.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/visualize_topo.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+creating build/bdist.linux-x86_64/wheel/mnoptical/examples
+copying build/lib/mnoptical/examples/unilinear2.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/test-attenuator.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/roadm_with_amps.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/uniroadmchain.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/singleroadm.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/cosmostutorial.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/nc_add_connection.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/singlelink.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/sigcommtutorial.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/config_lroadmring.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/simplelink.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/__init__.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/uniring.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/unilinear1.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/lroadmring.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/sixnodestopo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/examples/dbgtest.py -> build/bdist.linux-x86_64/wheel/./mnoptical/examples
+copying build/lib/mnoptical/__init__.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/network.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/terminal_params.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/dataplane.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+creating build/bdist.linux-x86_64/wheel/mnoptical/topo
+copying build/lib/mnoptical/topo/cost239.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/linear_multiloc.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/ofc_demo.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/linear_params.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/cian_small_linear.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/__init__.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/deutsche_telekom.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/helper_funcs.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/linear.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/topo/ring_topology.py -> build/bdist.linux-x86_64/wheel/./mnoptical/topo
+copying build/lib/mnoptical/link.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+copying build/lib/mnoptical/visualization.py -> build/bdist.linux-x86_64/wheel/./mnoptical
+running install_egg_info
+running egg_info
+writing mininet_optical.egg-info/PKG-INFO
+writing dependency_links to mininet_optical.egg-info/dependency_links.txt
+writing requirements to mininet_optical.egg-info/requires.txt
+writing top-level names to mininet_optical.egg-info/top_level.txt
+reading manifest file 'mininet_optical.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'mininet_optical.egg-info/SOURCES.txt'
+Copying mininet_optical.egg-info to build/bdist.linux-x86_64/wheel/./mininet_optical-0.0.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/mininet_optical-0.0.0.dist-info/WHEEL
+creating '/opt/mininet-optical/dist/.tmp-xi41kb3_/mininet_optical-0.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'mininet_optical-0.0.0.dist-info/licenses/LICENSE'
+adding 'mnoptical/__init__.py'
+adding 'mnoptical/dataplane.py'
+adding 'mnoptical/edfa_params.py'
+adding 'mnoptical/link.py'
+adding 'mnoptical/network.py'
+adding 'mnoptical/node.py'
+adding 'mnoptical/rest.py'
+adding 'mnoptical/terminal_params.py'
+adding 'mnoptical/units.py'
+adding 'mnoptical/visualization.py'
+adding 'mnoptical/visualize_topo.py'
+adding 'mnoptical/examples/__init__.py'
+adding 'mnoptical/examples/config_lroadmring.py'
+adding 'mnoptical/examples/cosmostutorial.py'
+adding 'mnoptical/examples/dbgtest.py'
+adding 'mnoptical/examples/lroadmring.py'
+adding 'mnoptical/examples/nc_add_connection.py'
+adding 'mnoptical/examples/roadm_with_amps.py'
+adding 'mnoptical/examples/sigcommtutorial.py'
+adding 'mnoptical/examples/simplelink.py'
+adding 'mnoptical/examples/singlelink.py'
+adding 'mnoptical/examples/singleroadm.py'
+adding 'mnoptical/examples/sixnodestopo.py'
+adding 'mnoptical/examples/test-attenuator.py'
+adding 'mnoptical/examples/unilinear1.py'
+adding 'mnoptical/examples/unilinear2.py'
+adding 'mnoptical/examples/uniring.py'
+adding 'mnoptical/examples/uniroadmchain.py'
+adding 'mnoptical/ofcdemo/Control_Test_Lum.py'
+adding 'mnoptical/ofcdemo/Control_Test_Mininet_REST.py'
+adding 'mnoptical/ofcdemo/Demo_Control.py'
+adding 'mnoptical/ofcdemo/Demo_Control_2.py'
+adding 'mnoptical/ofcdemo/Simulation_API.py'
+adding 'mnoptical/ofcdemo/__init__.py'
+adding 'mnoptical/ofcdemo/apsp.py'
+adding 'mnoptical/ofcdemo/demo.py'
+adding 'mnoptical/ofcdemo/demo_2021.py'
+adding 'mnoptical/ofcdemo/demo_hwtopo.py'
+adding 'mnoptical/ofcdemo/demolib.py'
+adding 'mnoptical/ofcdemo/demolib_2021.py'
+adding 'mnoptical/ofcdemo/fakecontroller.py'
+adding 'mnoptical/ofcdemo/hwtopo.py'
+adding 'mnoptical/ofcdemo/lroadm.py'
+adding 'mnoptical/ofcdemo/lumentum_NETCONF_API.py'
+adding 'mnoptical/ofcdemo/netconfserver.py'
+adding 'mnoptical/ofcdemo/simpledemo.py'
+adding 'mnoptical/topo/__init__.py'
+adding 'mnoptical/topo/cian_small_linear.py'
+adding 'mnoptical/topo/cost239.py'
+adding 'mnoptical/topo/deutsche_telekom.py'
+adding 'mnoptical/topo/helper_funcs.py'
+adding 'mnoptical/topo/linear.py'
+adding 'mnoptical/topo/linear_multiloc.py'
+adding 'mnoptical/topo/linear_params.py'
+adding 'mnoptical/topo/ofc_demo.py'
+adding 'mnoptical/topo/ring_topology.py'
+adding 'mininet_optical-0.0.0.dist-info/METADATA'
+adding 'mininet_optical-0.0.0.dist-info/WHEEL'
+adding 'mininet_optical-0.0.0.dist-info/top_level.txt'
+adding 'mininet_optical-0.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+Successfully built mininet_optical-0.0.0-py3-none-any.whl
+python3 -m pip install --upgrade --verbose dist/*.whl
+Using pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+Processing ./dist/mininet_optical-0.0.0-py3-none-any.whl
+Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (2.5.5)
+Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (1.18.1)
+Requirement already satisfied: bottle in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (0.13.5)
+Installing collected packages: mininet-optical
+Successfully installed mininet-optical-0.0.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+sudo python3 -m pip install --upgrade --verbose dist/*.whl
+Using pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+Processing ./dist/mininet_optical-0.0.0-py3-none-any.whl
+Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (2.5.5)
+Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (1.18.1)
+Requirement already satisfied: bottle in /usr/local/lib/python3.12/dist-packages (from mininet-optical==0.0.0) (0.13.5)
+mininet-optical is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ python3 -c 'import mnoptical; print("mnoptical import OK:", mnoptical.__file__)'
+mnoptical import OK: /opt/mininet-optical/mnoptical/__init__.py
++ which mn ovs-vsctl python3
+/usr/local/bin/mn
+/usr/bin/ovs-vsctl
+/usr/bin/python3
++ head -2
++ mn --version
+2.3.1b4
+EXIT=0

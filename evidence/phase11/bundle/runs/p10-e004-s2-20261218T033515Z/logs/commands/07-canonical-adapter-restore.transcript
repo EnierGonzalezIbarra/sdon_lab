@@ -1,0 +1,4 @@
+$ labctl adapter up
+[exit 0]
+[2026-12-18T03:36:19Z] adapter: healthy after ~10s
+[2026-12-18T03:36:19Z] adapter: up (northbound http://127.0.0.1:8090/api/v1, emulator REST http://127.0.0.1:8080, events /workspaces/sdon_lab-wt/phase9-a6/runtime/emulator/events.jsonl)

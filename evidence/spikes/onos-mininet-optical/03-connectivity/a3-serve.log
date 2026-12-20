@@ -1,0 +1,14 @@
+*** Creating network
+*** Adding hosts:
+h1 h2 
+*** Adding switches:
+t1 t2 
+*** Adding links:
+(h1, t1) (h2, t2) (t1, t2) 
+*** Configuring hosts
+h1 h2 
+*** Starting controller
+
+*** Starting 2 switches
+t1 t2 ...
+A3-SPIKE-READY topology-up rest-on-localhost:8080

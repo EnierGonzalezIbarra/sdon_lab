@@ -1,0 +1,2 @@
+run_dir,seed,offered_erlangs,n_measured,accepted,qot,spectrum,no_route,provisioning_failure,invalid,unknown,total_blocking,blocking_probability,carried_load_erlangs,n_warmup_excluded
+p10-e003-s1007-a6-qot-aware-k-first-fit-20261217T190355Z,1007,6.0,50,50,0,0,0,0,0,0,0,0.0,6.0,20

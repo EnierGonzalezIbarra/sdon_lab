@@ -1,0 +1,32 @@
+[
+  {
+    "detail": "rc=0 loader script",
+    "name": "ovs-kernel-modules",
+    "ok": true
+  },
+  {
+    "detail": ".env (pins)",
+    "name": "env-file",
+    "ok": true
+  },
+  {
+    "detail": "authenticated (171 entries)",
+    "name": "onos-rest",
+    "ok": true
+  },
+  {
+    "detail": "identity keys: ['gnpy_version', 'model_sha256', 'status', 'topology_id']",
+    "name": "qot-worker",
+    "ok": true
+  },
+  {
+    "detail": "answered HTTP 404",
+    "name": "adapter-rest",
+    "ok": true
+  },
+  {
+    "detail": "answered HTTP 404",
+    "name": "emulator-rest",
+    "ok": true
+  }
+]

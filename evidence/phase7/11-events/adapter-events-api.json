@@ -1,0 +1,1992 @@
+{
+  "events": [
+    {
+      "ts_utc": "2026-12-17T00:46:12Z",
+      "correlation_id": "-",
+      "event": "ADAPTER_START",
+      "state": "INFO",
+      "reason": "topology up; REST http://127.0.0.1:8080; northbound 127.0.0.1:8090"
+    },
+    {
+      "ts_utc": "2026-12-17T00:46:13Z",
+      "correlation_id": "-",
+      "event": "DEVICE_CONFIGS_PUSHED",
+      "state": "INFO",
+      "reason": "{\"pushed\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"errors\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:47:13Z",
+      "correlation_id": "-",
+      "event": "DEVICE_OBSERVATION",
+      "state": "INFO",
+      "reason": "ONOS devices online: [] (stub driver port model; inventory = real port reference)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:58:36Z",
+      "correlation_id": "smoke-01",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T00:58:36Z",
+      "correlation_id": "smoke-01",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T00:58:36Z",
+      "correlation_id": "smoke-01",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:58:36Z",
+      "correlation_id": "smoke-01",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T00:59:04Z",
+      "correlation_id": "smoke-01",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T00:59:04Z",
+      "correlation_id": "smoke-01",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T00:59:04Z",
+      "correlation_id": "smoke-01",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:14Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:14Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:14Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:14Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-happy-1835b31d",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:15Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:16Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:17Z",
+      "correlation_id": "it-rollback-8e7bc54a",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:17Z",
+      "correlation_id": "it-rollback-8e7bc54a",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:17Z",
+      "correlation_id": "it-rollback-8e7bc54a",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:17Z",
+      "correlation_id": "it-rollback-8e7bc54a",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:17Z",
+      "correlation_id": "it-rollback-8e7bc54a",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:18Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:18Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:18Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:18Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:18Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-ghost-13ea3872",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:19Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:20Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:20Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:20Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:20Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[1, 2], [2, 2]], \"R4\": [[1, 2], [3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "it-ghost-13ea3872-rst-5b7728c7",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:21Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:22Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:22Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:22Z",
+      "correlation_id": "it-raceA-095fb1cf",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:23Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:23Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:05:23Z",
+      "correlation_id": "orphan-0461a14c",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:09Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:09Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:09Z",
+      "correlation_id": "it-raceA-095fb1cf-rst-c0759f6e",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:23Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:23Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:23Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:23Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-happy-9522d33d",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:24Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "it-raceB-6adce59e",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "it-rollback-88bc30eb",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:25Z",
+      "correlation_id": "it-rollback-88bc30eb",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:26Z",
+      "correlation_id": "it-rollback-88bc30eb",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:26Z",
+      "correlation_id": "it-rollback-88bc30eb",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:26Z",
+      "correlation_id": "it-rollback-88bc30eb",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:26Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:27Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:27Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:27Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:27Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:28Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "it-ghost-d853b43f-rst-9a2ce470",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:29Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:30Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:30Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:30Z",
+      "correlation_id": "orphan-121f729d",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:55Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:55Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:55Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:55Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-happy-58765b72",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:56Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "it-raceA-b513e9ee",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "it-rollback-30711eb2",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:57Z",
+      "correlation_id": "it-rollback-30711eb2",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:58Z",
+      "correlation_id": "it-rollback-30711eb2",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:58Z",
+      "correlation_id": "it-rollback-30711eb2",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:58Z",
+      "correlation_id": "it-rollback-30711eb2",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:59Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:59Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:59Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:59Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:10:59Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:00Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "it-ghost-98fd35bb-rst-f85cd177",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:01Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:02Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:02Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:11:02Z",
+      "correlation_id": "orphan-b24cc39f",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:26Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:26Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:26Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:26Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-happy-f3cd419c",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:27Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-raceA-60f564eb",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-rollback-7cee289e",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-rollback-7cee289e",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-rollback-7cee289e",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-rollback-7cee289e",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:28Z",
+      "correlation_id": "it-rollback-7cee289e",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:29Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:29Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:29Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:29Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:29Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:30Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:30Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:30Z",
+      "correlation_id": "it-ghost-3fd54516",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:31Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:31Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:31Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:31Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "it-ghost-3fd54516-rst-66e4fe11",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:32Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "orphan-fda4b809",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "cli-09",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:33Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:34Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:34Z",
+      "correlation_id": "cli-09",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:13:34Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:14Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:14Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:14Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:14Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-happy-3e7424c2",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:15Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "it-raceB-ac166b50",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "it-rollback-39cf7a31",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:16Z",
+      "correlation_id": "it-rollback-39cf7a31",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:17Z",
+      "correlation_id": "it-rollback-39cf7a31",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:17Z",
+      "correlation_id": "it-rollback-39cf7a31",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:17Z",
+      "correlation_id": "it-rollback-39cf7a31",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:18Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:18Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:18Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:18Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:18Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:19Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "it-ghost-02f6ae5e-rst-85fa05c1",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:20Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:21Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:21Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:21Z",
+      "correlation_id": "orphan-c988a43d",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:14:21Z",
+      "correlation_id": "cli-09",
+      "event": "PATH_DUPLICATE_IGNORED",
+      "state": "CANCELLED",
+      "reason": "identical request re-submitted; state untouched"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:01Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:01Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:01Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:01Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-happy-85ac6f53",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:02Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-raceA-444f3c19",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> mid_fail"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-rollback-d54fae77",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-rollback-d54fae77",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-rollback-d54fae77",
+      "event": "PROVISION_FAILED",
+      "state": "PROVISIONING",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-rollback-d54fae77",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "fault injected: mid-provision failure (mode=mid_fail)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:03Z",
+      "correlation_id": "it-rollback-d54fae77",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [], \"R2\": [], \"R4\": []}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:04Z",
+      "correlation_id": "-",
+      "event": "FAULT_SET",
+      "state": "INFO",
+      "reason": "fault mode -> none"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:05Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:05Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:05Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:05Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:06Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=2 (191400000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:07Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 2]], \"R2\": [[2, 2]], \"R4\": [[3, 2]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "orphan-eef2a8d0",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "PATH_ACCEPTED",
+      "state": "PENDING",
+      "reason": "T-R1->T-R4 slot=1 (191350000000000 Hz)"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "PATH_PROVISIONING",
+      "state": "PROVISIONING",
+      "reason": ""
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "ONOS_SYNC_OK",
+      "state": "PROVISIONING",
+      "reason": "{\"present\": [\"rest:127.0.0.1:9001\", \"rest:127.0.0.1:9002\", \"rest:127.0.0.1:9003\", \"rest:127.0.0.1:9004\"], \"missing\": []}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:08Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "PATH_PROVISIONED",
+      "state": "PROVISIONED",
+      "reason": "emulator + ONOS state verified"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:09Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "PATH_FAILED",
+      "state": "FAILED",
+      "reason": "cancelled by request"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:09Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "ROLLBACK_DONE",
+      "state": "FAILED",
+      "reason": "{\"remove:R4\": \"ok\", \"remove:R2\": \"ok\", \"remove:R1\": \"ok\", \"mirror_sweep\": {\"R1\": [[1, 1]], \"R2\": [[2, 1]], \"R4\": [[3, 1]]}, \"reset:T-R1\": \"ok\", \"reset:T-R4\": \"ok\", \"onos_state\": \"device registrations unaffected (inventory-level)\"}"
+    },
+    {
+      "ts_utc": "2026-12-17T01:15:09Z",
+      "correlation_id": "cli-09-20261217011508",
+      "event": "PATH_CANCELLED",
+      "state": "CANCELLED",
+      "reason": "released (emulator); state is adapter-side"
+    }
+  ]
+}

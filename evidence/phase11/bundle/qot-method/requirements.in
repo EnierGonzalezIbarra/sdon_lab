@@ -1,0 +1,2 @@
+# TASK-A4-001 spike input: exact GNPy pin decided in ADR-002 (3.0.0 vs 3.0.1 rationale recorded there).
+gnpy==3.0.1

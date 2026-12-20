@@ -1,0 +1,13 @@
+$ e6_mn_session.py (docker run, emulator image)
+[exit 0]
+*** R1.install_switch_rule: [3, [1]]: 1
+*** R1.install_switch_rule: [1, [1]]: 3
+*** R2.install_switch_rule: [1, [1]]: 2
+*** R2.install_switch_rule: [2, [1]]: 1
+*** R4.install_switch_rule: [1, [1]]: 3
+*** R4.install_switch_rule: [3, [1]]: 1
+*** T-R1.turn_on <ch1:191.35THz> on port 2
+*** T-R4 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 26.798957 dB OSNR: 27.525864 dB
+===E6-MON-BEGIN===
+{"ch1": {"freq_hz": 191350000000000.0, "power_db": -32.451, "osnr_db": 27.526, "gosnr_db": 26.799}}
+===E6-MON-END===

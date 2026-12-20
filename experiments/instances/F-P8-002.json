@@ -1,0 +1,93 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-002",
+  "fault_type": "edfa_impairment",
+  "target_resource": {
+    "kind": "amplifier",
+    "id": "A-R1-R2",
+    "detail": "Span amplifier on L-R1-R2 (80 km), canonical target_gain 16.0 dB. LIVE emulator name carries a direction prefix (A2 bug 4): 'R1-R2-A-R1-R2' on phyLink1 (R1->R2 = lightpath direction). Impairment: declared gain -4 dB (16.0 -> 12.0)."
+  },
+  "injection_method": {
+    "mechanism": "edfa-gain-declaration",
+    "surface": "in_process_mn",
+    "command_sequence": [
+      "orig_gain = get_span_gain(net, 'R1-R2-A-R1-R2')  # read the LIVE gain (never hardcode; Amplifier.propagate rebalances system_gain around target_gain)",
+      "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain - 4.0)  # spanamp.mock_amp_gain_adjust(orig_gain - 4.0) — the A2-proven working mechanism; sets target_gain + system_gain",
+      "net['T-R1'].turn_on()  # reset signals to launch state and re-propagate end to end so the new gain reaches every downstream monitor and the receiver callbacks"
+    ],
+    "notes": "REST /setgain is DEAD CODE at mnoptical@7ba048f (setgainCmd dereferences reset_propagation_struct/output_port_node1/port_to_optical_signal_power_out which do not exist; empirically HTTP 500 — evidence/phase8/00-environment/upstream-surface-probes/setgain-500.html). The adapter's set_gain() (in-process amp_name_map) has NO HTTP surface. Hence in_process_mn is the only working injection surface for declared gain changes. Precedent numbers: Phase 4 evidence/phase4/02-faults/fault-impairment.json (-32.451 -> -36.451 dB power, gOSNR 26.799 -> 24.541)."
+  },
+  "trigger": {
+    "kind": "manual"
+  },
+  "hold_duration_s": 10,
+  "clear_method": {
+    "mechanism": "edfa-gain-restore",
+    "command_sequence": [
+      "set_span_gain(net, 'R1-R2-A-R1-R2', orig_gain)  # restore the LIVE-read original gain (A2: restore-to-original is what makes the signal return to baseline)",
+      "net['T-R1'].turn_on()"
+    ],
+    "verification": "T-R4-monitor ch1 power_db within 1.0 dB of baseline (-32.451); live amp target_gain == orig_gain; ICMP probe unaffected throughout (impairment does not cut the service)."
+  },
+  "expected_affected_services": [
+    {
+      "source": "T-R1",
+      "destination": "T-R4",
+      "channel": 1,
+      "route": ["R1", "R2", "R4"],
+      "note": "Service DEGRADES but does NOT cut: optical power and gOSNR drop ~4 dB / ~2.3 dB; the packet path stays up (no rule/flow change). This is the impairment semantics — distinct from span_cut (F-P8-001)."
+    }
+  ],
+  "restoration_enabled": false,
+  "announcement_mode": "announced_immediately",
+  "expected_metrics": [
+    {
+      "metric": "T-R4-monitor.ch1.power_db",
+      "expectation": "-4 dB shift from baseline: -32.451 dBm -> ~-36.451 dBm during fault; restored to within 1.0 dB of baseline after clear.",
+      "tolerance": 0.5,
+      "unit": "dB",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "T-R4-monitor.ch1.gosnr_db",
+      "expectation": "~ -2.26 dB shift (Phase 4 precedent: 26.799 -> 24.541); recovers after clear.",
+      "tolerance": 1.0,
+      "unit": "dB",
+      "source": "emulator_monitor"
+    },
+    {
+      "metric": "ping.H-R1.H-R4",
+      "expectation": "Continues to succeed during the fault (impairment, not a cut) — the dataplane is unaffected by gain changes.",
+      "source": "ping"
+    },
+    {
+      "metric": "amp.R1-R2-A-R1-R2.target_gain",
+      "expectation": "16.0 -> 12.0 during fault; 16.0 after clear (live-read, not assumed).",
+      "unit": "dB",
+      "source": "in_process"
+    }
+  ],
+  "pass_fail_criteria": [
+    {
+      "id": "PF-1",
+      "criterion": "Power drop at T-R4-monitor ch1 > 2.0 dB during fault (observable impairment; A2 assert threshold).",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-2",
+      "criterion": "After clear, |power_db - baseline| < 1.0 dB (A2 tolerance) and live target_gain == orig_gain.",
+      "source": "emulator_monitor"
+    },
+    {
+      "id": "PF-3",
+      "criterion": "ICMP probe keeps succeeding during the fault (service degraded, not cut).",
+      "source": "ping"
+    },
+    {
+      "id": "PF-4",
+      "criterion": "gOSNR shift during fault within [1.0, 4.0] dB drop (model-consistent; Phase 4 measured -2.258).",
+      "source": "emulator_monitor"
+    }
+  ],
+  "evidence_dir": "evidence/phase8/02-type2-edfa-gain"
+}

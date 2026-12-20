@@ -1,0 +1,199 @@
+{
+  "topology_id": "diamond-v1",
+  "schema_version": 1,
+  "nodes": [
+    {
+      "name": "R1",
+      "class": "ROADM"
+    },
+    {
+      "name": "R2",
+      "class": "ROADM"
+    },
+    {
+      "name": "R3",
+      "class": "ROADM"
+    },
+    {
+      "name": "R4",
+      "class": "ROADM"
+    }
+  ],
+  "links": [
+    {
+      "endpoints": [
+        [
+          "R1",
+          1
+        ],
+        [
+          "R2",
+          1
+        ]
+      ],
+      "span_km": 80.0,
+      "amplifier": {
+        "name": "A-R1-R2",
+        "target_gain_db": 16.0,
+        "edfa_variety": "std_medium_gain"
+      }
+    },
+    {
+      "endpoints": [
+        [
+          "R2",
+          2
+        ],
+        [
+          "R4",
+          1
+        ]
+      ],
+      "span_km": 80.0,
+      "amplifier": {
+        "name": "A-R2-R4",
+        "target_gain_db": 16.0,
+        "edfa_variety": "std_medium_gain"
+      }
+    },
+    {
+      "endpoints": [
+        [
+          "R1",
+          2
+        ],
+        [
+          "R3",
+          1
+        ]
+      ],
+      "span_km": 100.0,
+      "amplifier": {
+        "name": "A-R1-R3",
+        "target_gain_db": 20.0,
+        "edfa_variety": "std_medium_gain"
+      }
+    },
+    {
+      "endpoints": [
+        [
+          "R3",
+          2
+        ],
+        [
+          "R4",
+          2
+        ]
+      ],
+      "span_km": 100.0,
+      "amplifier": {
+        "name": "A-R3-R4",
+        "target_gain_db": 20.0,
+        "edfa_variety": "std_medium_gain"
+      }
+    },
+    {
+      "endpoints": [
+        [
+          "R2",
+          3
+        ],
+        [
+          "R3",
+          3
+        ]
+      ],
+      "span_km": 40.0,
+      "amplifier": {
+        "name": "A-R2-R3",
+        "target_gain_db": 8.0,
+        "edfa_variety": "std_low_gain"
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "name": "T-R1",
+      "roadm": "R1",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "name": "XPN-R1-1",
+          "power_dbm": 0.0,
+          "band": "C"
+        }
+      ]
+    },
+    {
+      "name": "T-R2",
+      "roadm": "R2",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "name": "XPN-R2-1",
+          "power_dbm": 0.0,
+          "band": "C"
+        }
+      ]
+    },
+    {
+      "name": "T-R3",
+      "roadm": "R3",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "name": "XPN-R3-1",
+          "power_dbm": 0.0,
+          "band": "C"
+        }
+      ]
+    },
+    {
+      "name": "T-R4",
+      "roadm": "R4",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "name": "XPN-R4-1",
+          "power_dbm": 0.0,
+          "band": "C"
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "roadm": "R1",
+      "roadm_port": 3,
+      "terminal": "T-R1",
+      "terminal_port": 2,
+      "span_m": 1.0
+    },
+    {
+      "roadm": "R2",
+      "roadm_port": 4,
+      "terminal": "T-R2",
+      "terminal_port": 2,
+      "span_m": 1.0
+    },
+    {
+      "roadm": "R3",
+      "roadm_port": 4,
+      "terminal": "T-R3",
+      "terminal_port": 2,
+      "span_m": 1.0
+    },
+    {
+      "roadm": "R4",
+      "roadm_port": 3,
+      "terminal": "T-R4",
+      "terminal_port": 2,
+      "span_m": 1.0
+    }
+  ],
+  "source_topology": {
+    "topology_id": "diamond-v1",
+    "schema_version": 1,
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+  }
+}

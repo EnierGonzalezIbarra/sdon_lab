@@ -1,0 +1,20 @@
+{
+  "label": "after release",
+  "monitors": {
+    "T-R1-monitor": {},
+    "T-R2-monitor": {},
+    "T-R3-monitor": {},
+    "T-R4-monitor": {}
+  },
+  "receiver_T-R4": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "rules": {
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {}
+  },
+  "ts": "2026-12-16T18:09:27+0000"
+}

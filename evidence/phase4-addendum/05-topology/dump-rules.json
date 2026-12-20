@@ -1,0 +1,12 @@
+=== R1 flows ===
+NXST_FLOW reply (xid=0x4):
+ cookie=0x0, duration=3.385s, table=0, n_packets=14, n_bytes=1188, idle_age=1, ipv6 actions=drop
+=== R2 flows ===
+NXST_FLOW reply (xid=0x4):
+ cookie=0x0, duration=3.336s, table=0, n_packets=20, n_bytes=1704, idle_age=1, ipv6 actions=drop
+=== R3 flows ===
+NXST_FLOW reply (xid=0x4):
+ cookie=0x0, duration=3.285s, table=0, n_packets=18, n_bytes=1528, idle_age=1, ipv6 actions=drop
+=== R4 flows ===
+NXST_FLOW reply (xid=0x4):
+ cookie=0x0, duration=3.244s, table=0, n_packets=14, n_bytes=1192, idle_age=1, ipv6 actions=drop

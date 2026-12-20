@@ -1,0 +1,79 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-001",
+  "fault_type": "span_cut",
+  "service": {
+    "source": "T-R1",
+    "destination": "T-R4",
+    "channel": 1,
+    "route": ["R1", "R2", "R4"]
+  },
+  "correlation": {
+    "correlation_id": "p8-F-P8-001-20261217T000000Z",
+    "request_id": null,
+    "run_id": null
+  },
+  "timestamps": {
+    "t_fault_injected": {
+      "mono_ns": 100000000000,
+      "utc": "2026-12-17T00:00:00Z"
+    },
+    "t_fault_detected": null,
+    "t_recompute_started": null,
+    "t_recompute_finished": null,
+    "t_provision_started": null,
+    "t_service_restored": null,
+    "t_fault_cleared": {
+      "mono_ns": 115000000000,
+      "utc": "2026-12-17T00:00:15Z"
+    }
+  },
+  "derived": {
+    "detection_time_ms": null,
+    "computation_time_ms": null,
+    "restoration_provisioning_time_ms": null,
+    "total_restoration_time_ms": null,
+    "service_interruption_duration_ms": 12500.0
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "ran": true,
+    "params": {
+      "count": 400,
+      "interval_s": 0.5,
+      "timeout_s": 1.0,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "dst_ip": "10.0.0.4"
+    },
+    "measurements": {
+      "service_up_at_start": true,
+      "first_loss_mono_ns": 101000000000,
+      "first_loss_utc": "2026-12-17T00:00:01Z",
+      "last_loss_mono_ns": 113000000000,
+      "last_loss_utc": "2026-12-17T00:00:13Z",
+      "recovery_mono_ns": 113500000000,
+      "recovery_utc": "2026-12-17T00:00:14Z",
+      "lost_probes": 25,
+      "total_probes": 32,
+      "interruption_duration_ms": 12500.0
+    },
+    "per_probe": null
+  },
+  "observation": {
+    "t_fault_observed": {
+      "mono_ns": 101500000000,
+      "utc": "2026-12-17T00:00:02Z"
+    },
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent); optical_gone=True",
+    "criteria_results": [
+      {"id": "PF-1", "pass": true, "detail": "monitor ch1 during fault: {}"},
+      {"id": "PF-2", "pass": true, "detail": "probe losses during window: 25"},
+      {"id": "PF-3", "pass": true, "detail": "identical"},
+      {"id": "PF-4", "pass": true, "detail": "rules equal baseline: True"},
+      {"id": "PF-5", "pass": true, "detail": "RC=0"}
+    ],
+    "restore_failed": false
+  },
+  "notes": "SAMPLE record (validator positive case): injection-only shape as emitted by experiments/fault_inject.py for F-P8-001. t_fault_detected..t_service_restored are A5 restoration-pipeline fields (null in injection-only runs). Values illustrative; the live run evidence is under evidence/phase8/."
+}

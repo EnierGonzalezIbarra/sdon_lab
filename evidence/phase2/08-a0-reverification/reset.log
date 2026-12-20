@@ -1,0 +1,7 @@
+[2026-12-16T14:46:05Z] == reset verification ==
+containers (sdon-lab-*): <none>
+volumes (sdon-lab_*):   <none>
+netns:            <empty>
+ovs bridges:      <none>
+RESET RESULT: VERIFIED CLEAN
+RESET_EXIT=0

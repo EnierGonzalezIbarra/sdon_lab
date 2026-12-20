@@ -1,0 +1,252 @@
+{
+  "request": {
+    "request_id": "it-ghost-264a0892",
+    "run_id": "run-20261217011504-d7e4545b",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "mode": "(first-feasible)",
+    "directionality": "bidirectional",
+    "bit_rate_bps": null,
+    "state": "RESTORED",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+    "candidate_path_json": "[\"R1\", \"R2\", \"R4\"]",
+    "reason": "re-provisioned as it-ghost-264a0892-rst-d872e7a6; emulator verified (emulator verified (signal + rules on ['R1', 'R2', 'R4']))",
+    "created_utc": "2026-12-17T01:15:04Z",
+    "updated_utc": "2026-12-17T01:15:07Z"
+  },
+  "service": {
+    "request_id": "it-ghost-264a0892",
+    "source": "T-R1",
+    "destination": "T-R4",
+    "slot": 1,
+    "center_frequency_hz": 191350000000000.0,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "correlation_id": "it-ghost-264a0892-rst-d872e7a6",
+    "state": "active",
+    "provisioned_utc": "2026-12-17T01:15:07Z",
+    "released_utc": null
+  },
+  "events": [
+    {
+      "id": 43,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": null,
+      "new_state": "RECEIVED",
+      "reason": "request received",
+      "utc_timestamp": "2026-12-17T01:15:04Z",
+      "monotonic_timestamp": 6168.168102716,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 44,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "RECEIVED",
+      "new_state": "VALIDATED",
+      "reason": "validation passed (endpoints, modes, directionality, hold time, grid)",
+      "utc_timestamp": "2026-12-17T01:15:04Z",
+      "monotonic_timestamp": 6168.172194554,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 45,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "VALIDATED",
+      "new_state": "CANDIDATES_COMPUTED",
+      "reason": "K_config=3 loop_free=4 provisionable=1 K_effective=1",
+      "utc_timestamp": "2026-12-17T01:15:04Z",
+      "monotonic_timestamp": 6168.175169579,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 46,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "CANDIDATES_COMPUTED",
+      "new_state": "QOT_EVALUATED",
+      "reason": "selected ['R1', 'R2', 'R4'] slot=1 mode=sdon-lab-trx/QPSK-32GBd (K_effective=1)",
+      "utc_timestamp": "2026-12-17T01:15:04Z",
+      "monotonic_timestamp": 6168.232786782,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 47,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "QOT_EVALUATED",
+      "new_state": "RESOURCE_RESERVED",
+      "reason": "reserved slot 1 on ['L-R1-R2', 'L-R2-R4'] (committed before ONOS call)",
+      "utc_timestamp": "2026-12-17T01:15:04Z",
+      "monotonic_timestamp": 6168.237153432,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 48,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "RESOURCE_RESERVED",
+      "new_state": "PROVISIONING",
+      "reason": "submitting to adapter cid=it-ghost-264a0892 slot=1 (serialized single-lightpath lock)",
+      "utc_timestamp": "2026-12-17T01:15:05Z",
+      "monotonic_timestamp": 6168.240053368,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 49,
+      "run_id": "run-20261217011504-d7e4545b",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "PROVISIONING",
+      "new_state": "ACTIVE",
+      "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
+      "utc_timestamp": "2026-12-17T01:15:06Z",
+      "monotonic_timestamp": 6169.271025291,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 50,
+      "run_id": "reconcile-20261217011506-ec3fff00",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "ACTIVE",
+      "new_state": "DEGRADED",
+      "reason": "reconcile: adapter path it-ghost-264a0892 state=CANCELLED (was expected PROVISIONED)",
+      "utc_timestamp": "2026-12-17T01:15:06Z",
+      "monotonic_timestamp": 6169.36307801,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 51,
+      "run_id": "reconcile-20261217011506-ec3fff00",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "DEGRADED",
+      "new_state": "RESTORING",
+      "reason": "reconcile: re-provisioning through the adapter with a new correlation_id",
+      "utc_timestamp": "2026-12-17T01:15:06Z",
+      "monotonic_timestamp": 6169.366157521,
+      "correlation_id": "it-ghost-264a0892"
+    },
+    {
+      "id": 52,
+      "run_id": "reconcile-20261217011506-ec3fff00",
+      "request_id": "it-ghost-264a0892",
+      "previous_state": "RESTORING",
+      "new_state": "RESTORED",
+      "reason": "re-provisioned as it-ghost-264a0892-rst-d872e7a6; emulator verified (emulator verified (signal + rules on ['R1', 'R2', 'R4']))",
+      "utc_timestamp": "2026-12-17T01:15:07Z",
+      "monotonic_timestamp": 6170.397940165,
+      "correlation_id": "it-ghost-264a0892-rst-d872e7a6"
+    }
+  ],
+  "qot_evaluations": [
+    {
+      "id": 43,
+      "request_id": "it-ghost-264a0892",
+      "run_id": "run-20261217011504-d7e4545b",
+      "candidate_path_json": "[\"roadm R1\", \"roadm R2\", \"roadm R4\"]",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "slot": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "feasible": 1,
+      "rejection_reasons_json": "[]",
+      "metrics_json": "{\"osnr_db\": 21.90556317230515, \"gsnr_db\": 21.72431839679117, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.0}",
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "id": 44,
+      "request_id": "it-ghost-264a0892",
+      "run_id": "run-20261217011504-d7e4545b",
+      "candidate_path_json": "[\"roadm R1\", \"roadm R3\", \"roadm R4\"]",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "slot": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "feasible": 1,
+      "rejection_reasons_json": "[]",
+      "metrics_json": "{\"osnr_db\": 20.937226342076617, \"gsnr_db\": 20.7016645324235, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.000000000000004}",
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "id": 45,
+      "request_id": "it-ghost-264a0892",
+      "run_id": "run-20261217011504-d7e4545b",
+      "candidate_path_json": "[\"roadm R1\", \"roadm R2\", \"roadm R3\", \"roadm R4\"]",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "slot": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "feasible": 1,
+      "rejection_reasons_json": "[]",
+      "metrics_json": "{\"osnr_db\": 20.265186815196117, \"gsnr_db\": 20.08969108012206, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.000000000000004}",
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "created_utc": "2026-12-17T01:15:04Z"
+    }
+  ],
+  "manifests": [
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    },
+    {
+      "run_id": "run-20261217011504-d7e4545b",
+      "algorithm_version": "phase7-a5-v1",
+      "config_json": "{\"K\": 3, \"K_semantics\": \"min(K_config, available_provisionable)\", \"algorithm_version\": \"phase7-a5-v1\", \"cost_formula\": \"cost = hop_count + 1.0 * occupancy_fraction + margin_term; occupancy_fraction = max_link(reserved_slots/8); margin_term = 1.0 * (1 - margin_normalized); margin_normalized = clamp(q_margin_db/10.0,0,1) for detailed_rx else clamp(osnr_db/20.0,0,1); if neither metric is present margin_term = 0 (neutral, nulls-semantic); lower cost is better\", \"cost_refs\": {\"osnr_ref_db\": 20.0, \"q_margin_ref_db\": 10.0}, \"cost_weights\": {\"w_occ\": 1.0, \"w_qot\": 1.0}, \"grid\": {\"guard_band_extra_hz\": 0, \"guard_band_policy\": \"contiguous_raster_no_extra_guard_band\", \"slot_count\": 8, \"slot_width_hz\": 50000000000, \"slots_per_lightpath\": 1, \"start_hz\": 191350000000000}, \"mode_allowlist\": [\"QPSK-32GBd\", \"QPSK-32GBd-RX\", \"QPSK-32GBd-RX-HS\", \"QAM16-32GBd\", \"QAM16-32GBd-RX\"], \"mode_detailed_rx\": {\"QAM16-32GBd\": false, \"QAM16-32GBd-RX\": true, \"QPSK-32GBd\": false, \"QPSK-32GBd-RX\": true, \"QPSK-32GBd-RX-HS\": true}, \"policy\": {\"max_pre_fec_ber\": 0.068, \"min_osnr_db\": 11.0, \"min_q_margin_db\": 0.0, \"rx_power_max_dbm\": 5.0, \"rx_power_min_dbm\": -35.0}, \"policy_override\": null, \"routing_policy\": \"qot_aware_k\", \"slot_policy\": \"first_fit\"}",
+      "topology_sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae",
+      "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+      "inventory_sha256": "c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936",
+      "created_utc": "2026-12-17T01:15:04Z"
+    }
+  ]
+}

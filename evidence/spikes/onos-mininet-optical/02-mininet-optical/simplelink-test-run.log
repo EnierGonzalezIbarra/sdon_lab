@@ -1,0 +1,69 @@
+*** Creating network
+*** Adding controller
+*** Adding hosts:
+h1 h2 
+*** Adding switches:
+t1 t2 
+*** Adding links:
+(h1, t1) (h2, t2) (t1, t2) 
+*** Configuring hosts
+h1 h2 
+*** Starting controller
+c0 
+*** Starting 2 switches
+t1 t2 ...
+
+simplelink.py: simple link between two terminals
+
+This is very close to the simplest fully emulated packet-optical
+network that we can create.
+
+To configure the optical network using the REST API, *open another
+window* and use the following commands at the bash prompt (replacing
+localhost with the IP address of this system as needed):
+
+mn=localhost:8080; t1=$mn; t2=$mn
+
+curl "$t1/connect?node=t1&ethPort=1&wdmPort=2&channel=1"
+curl "$t2/connect?node=t2&ethPort=1&wdmPort=2&channel=1"
+curl "$t1/turn_on?node=t1"
+curl "$t2/turn_on?node=t2"
++ set -e
++ mn=localhost:8080
++ t1=localhost:8080
++ t2=localhost:8080
++ echo '* t1 is at localhost:8080'
++ echo '* t2 is at localhost:8080'
++ echo '* Attempting to configure singlelink.py network'
++ curl='curl -s'
++ curl -s 'localhost:8080/connect?node=t1&ethPort=1&wdmPort=2&channel=1'
+* t1 is at localhost:8080
+* t2 is at localhost:8080
+* Attempting to configure singlelink.py network
+OK+ curl -s 'localhost:8080/connect?node=t2&ethPort=1&wdmPort=2&channel=1'
+OK+ curl -s 'localhost:8080/turn_on?node=t1'
+OK+ curl -s 'localhost:8080/turn_on?node=t2'
+OK+ echo '* Monitoring signals at endpoints'
++ curl -s 'localhost:8080/monitor?monitor=t1-monitor'
+* Monitoring signals at endpoints
+{"osnr": {"1": {"freq": 191350000000000.0, "osnr": 48.41765525687031, "gosnr": 29.619253346724005, "power": 0.0009155878059757851, "ase": 1.3180578570002568e-08, "nli": 9.863007037529495e-07}}}+ curl -s 'localhost:8080/monitor?monitor=t2-monitor'
+{"osnr": {"1": {"freq": 191350000000000.0, "osnr": 48.41765525687031, "gosnr": 29.619253346724005, "power": 0.0009155878059757851, "ase": 1.3180578570002568e-08, "nli": 9.863007037529495e-07}}}+ echo '* Done.'
+* Done.
+*** Ping: testing ping reachability
+h1 -> h2 
+h2 -> h1 
+*** Results: 0% dropped (2/2 received)
+*** Stopping 1 controllers
+c0 
+*** Stopping 3 links
+...
+*** Stopping 2 switches
+t1 t2 
+*** Stopping 2 hosts
+h1 h2 *** t1.turn_on <ch1:191.35THz> on port 2
+*** t2 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 29.619253 dB OSNR: 48.417655 dB
+*** t2.turn_on <ch1:191.35THz> on port 2
+*** t1 receiving <ch1:191.35THz> at port 2: Success! gOSNR: 29.619253 dB OSNR: 48.417655 dB
+
+*** Done
+EXIT=0

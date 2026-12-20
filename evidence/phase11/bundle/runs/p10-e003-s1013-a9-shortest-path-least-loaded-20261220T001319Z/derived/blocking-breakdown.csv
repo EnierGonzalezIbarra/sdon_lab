@@ -1,0 +1,2 @@
+run_dir,seed,offered_erlangs,n_measured,accepted,qot,spectrum,no_route,provisioning_failure,invalid,unknown,total_blocking,blocking_probability,carried_load_erlangs,n_warmup_excluded
+p10-e003-s1013-a9-shortest-path-least-loaded-20261220T001319Z,1013,9.0,50,50,0,0,0,0,0,0,0,0.0,9.0,20

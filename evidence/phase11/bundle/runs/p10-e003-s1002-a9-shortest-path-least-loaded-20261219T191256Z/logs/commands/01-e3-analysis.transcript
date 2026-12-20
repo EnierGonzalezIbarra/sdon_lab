@@ -1,0 +1,4 @@
+$ e3_blocking.py evidence/runs/p10-e003-s1002-a9-shortest-path-least-loaded-20261219T191256Z
+[exit 0]
+WROTE 5 derived artifacts into evidence/runs/p10-e003-s1002-a9-shortest-path-least-loaded-20261219T191256Z/derived (+ provenance sidecars)
+RUNS: 1; unknown-category findings: 0

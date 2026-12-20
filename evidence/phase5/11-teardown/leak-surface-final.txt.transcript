@@ -1,0 +1,2 @@
+$ sudo -n ovs-vsctl --no-heading list-br
+[exit 0]

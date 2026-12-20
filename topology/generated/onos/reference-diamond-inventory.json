@@ -1,0 +1,374 @@
+{
+  "schema": "sdon-lab-onos-inventory/1",
+  "source_topology": {
+    "topology_id": "diamond-v1",
+    "schema_version": 1,
+    "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+  },
+  "onos_target": {
+    "onos_version": "2.7.0",
+    "port_model_basis": "OchPortHelper.ochPortDescription + Device.Type.ROADM + DefaultDeviceDescription (verified present in ONOS 2.7.0; evidence/spikes/onos-mininet-optical/COMMANDS.md \u00a73); link annotations inputPort/outputPort per adapters/onos/README.md",
+    "note": "Structural inventory representation (G3). Live ONOS loading is Phase 5/G5."
+  },
+  "spectrum_constraints": {
+    "grid": "fixed",
+    "band": "C",
+    "band_range_hz": [
+      191350000000000,
+      195100000000000
+    ],
+    "slot_width_hz": 50000000000,
+    "channel_spacing_hz": 50000000000,
+    "allowed_center_frequencies_hz": [
+      191350000000000,
+      191400000000000,
+      191450000000000,
+      191500000000000,
+      191550000000000,
+      191600000000000,
+      191650000000000,
+      191700000000000
+    ],
+    "slots_per_lightpath": 1
+  },
+  "devices": [
+    {
+      "device_id": "R1",
+      "onos_device_type": "ROADM",
+      "site_label": "site-r1",
+      "ports": [
+        {
+          "port_number": 1,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R1-R2"
+        },
+        {
+          "port_number": 2,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R1-R3"
+        },
+        {
+          "port_number": 3,
+          "onos_port_type": "OCh",
+          "role": "add_drop",
+          "terminal_id": "T-R1"
+        }
+      ]
+    },
+    {
+      "device_id": "R2",
+      "onos_device_type": "ROADM",
+      "site_label": "site-r2",
+      "ports": [
+        {
+          "port_number": 1,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R1-R2"
+        },
+        {
+          "port_number": 2,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R2-R4"
+        },
+        {
+          "port_number": 3,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R2-R3"
+        },
+        {
+          "port_number": 4,
+          "onos_port_type": "OCh",
+          "role": "add_drop",
+          "terminal_id": "T-R2"
+        }
+      ]
+    },
+    {
+      "device_id": "R3",
+      "onos_device_type": "ROADM",
+      "site_label": "site-r3",
+      "ports": [
+        {
+          "port_number": 1,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R1-R3"
+        },
+        {
+          "port_number": 2,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R3-R4"
+        },
+        {
+          "port_number": 3,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R2-R3"
+        },
+        {
+          "port_number": 4,
+          "onos_port_type": "OCh",
+          "role": "add_drop",
+          "terminal_id": "T-R3"
+        }
+      ]
+    },
+    {
+      "device_id": "R4",
+      "onos_device_type": "ROADM",
+      "site_label": "site-r4",
+      "ports": [
+        {
+          "port_number": 1,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R2-R4"
+        },
+        {
+          "port_number": 2,
+          "onos_port_type": "OCh",
+          "role": "degree",
+          "link_id": "L-R3-R4"
+        },
+        {
+          "port_number": 3,
+          "onos_port_type": "OCh",
+          "role": "add_drop",
+          "terminal_id": "T-R4"
+        }
+      ]
+    },
+    {
+      "device_id": "T-R1",
+      "onos_device_type": "TERMINAL",
+      "roadm_id": "R1",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "transceiver_id": "XPN-R1-1",
+          "equipment_profile": "sdon-lab-trx",
+          "supported_modes": [
+            "QPSK-32GBd",
+            "QPSK-32GBd-RX",
+            "QPSK-32GBd-RX-HS",
+            "QAM16-32GBd"
+          ],
+          "default_mode": "QPSK-32GBd",
+          "tx_power_dbm": 0.0
+        }
+      ]
+    },
+    {
+      "device_id": "T-R2",
+      "onos_device_type": "TERMINAL",
+      "roadm_id": "R2",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "transceiver_id": "XPN-R2-1",
+          "equipment_profile": "sdon-lab-trx",
+          "supported_modes": [
+            "QPSK-32GBd",
+            "QPSK-32GBd-RX",
+            "QPSK-32GBd-RX-HS",
+            "QAM16-32GBd"
+          ],
+          "default_mode": "QPSK-32GBd",
+          "tx_power_dbm": 0.0
+        }
+      ]
+    },
+    {
+      "device_id": "T-R3",
+      "onos_device_type": "TERMINAL",
+      "roadm_id": "R3",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "transceiver_id": "XPN-R3-1",
+          "equipment_profile": "sdon-lab-trx",
+          "supported_modes": [
+            "QPSK-32GBd",
+            "QPSK-32GBd-RX",
+            "QPSK-32GBd-RX-HS",
+            "QAM16-32GBd"
+          ],
+          "default_mode": "QPSK-32GBd",
+          "tx_power_dbm": 0.0
+        }
+      ]
+    },
+    {
+      "device_id": "T-R4",
+      "onos_device_type": "TERMINAL",
+      "roadm_id": "R4",
+      "wdm_port": 2,
+      "transceivers": [
+        {
+          "transceiver_id": "XPN-R4-1",
+          "equipment_profile": "sdon-lab-trx",
+          "supported_modes": [
+            "QPSK-32GBd",
+            "QPSK-32GBd-RX",
+            "QPSK-32GBd-RX-HS",
+            "QAM16-32GBd"
+          ],
+          "default_mode": "QPSK-32GBd",
+          "tx_power_dbm": 0.0
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "link_id": "L-R1-R2",
+      "type": "optical",
+      "directionality": "bidirectional",
+      "source": {
+        "device_id": "R1",
+        "port": 1
+      },
+      "target": {
+        "device_id": "R2",
+        "port": 1
+      },
+      "annotations": {
+        "inputPort": {
+          "deviceId": "R1",
+          "port": 1
+        },
+        "outputPort": {
+          "deviceId": "R2",
+          "port": 1
+        },
+        "fiber_length_km": 80.0,
+        "amplifier_id": "A-R1-R2"
+      },
+      "spectrum_constraints_ref": "top-level spectrum_constraints"
+    },
+    {
+      "link_id": "L-R2-R4",
+      "type": "optical",
+      "directionality": "bidirectional",
+      "source": {
+        "device_id": "R2",
+        "port": 2
+      },
+      "target": {
+        "device_id": "R4",
+        "port": 1
+      },
+      "annotations": {
+        "inputPort": {
+          "deviceId": "R2",
+          "port": 2
+        },
+        "outputPort": {
+          "deviceId": "R4",
+          "port": 1
+        },
+        "fiber_length_km": 80.0,
+        "amplifier_id": "A-R2-R4"
+      },
+      "spectrum_constraints_ref": "top-level spectrum_constraints"
+    },
+    {
+      "link_id": "L-R1-R3",
+      "type": "optical",
+      "directionality": "bidirectional",
+      "source": {
+        "device_id": "R1",
+        "port": 2
+      },
+      "target": {
+        "device_id": "R3",
+        "port": 1
+      },
+      "annotations": {
+        "inputPort": {
+          "deviceId": "R1",
+          "port": 2
+        },
+        "outputPort": {
+          "deviceId": "R3",
+          "port": 1
+        },
+        "fiber_length_km": 100.0,
+        "amplifier_id": "A-R1-R3"
+      },
+      "spectrum_constraints_ref": "top-level spectrum_constraints"
+    },
+    {
+      "link_id": "L-R3-R4",
+      "type": "optical",
+      "directionality": "bidirectional",
+      "source": {
+        "device_id": "R3",
+        "port": 2
+      },
+      "target": {
+        "device_id": "R4",
+        "port": 2
+      },
+      "annotations": {
+        "inputPort": {
+          "deviceId": "R3",
+          "port": 2
+        },
+        "outputPort": {
+          "deviceId": "R4",
+          "port": 2
+        },
+        "fiber_length_km": 100.0,
+        "amplifier_id": "A-R3-R4"
+      },
+      "spectrum_constraints_ref": "top-level spectrum_constraints"
+    },
+    {
+      "link_id": "L-R2-R3",
+      "type": "optical",
+      "directionality": "bidirectional",
+      "source": {
+        "device_id": "R2",
+        "port": 3
+      },
+      "target": {
+        "device_id": "R3",
+        "port": 3
+      },
+      "annotations": {
+        "inputPort": {
+          "deviceId": "R2",
+          "port": 3
+        },
+        "outputPort": {
+          "deviceId": "R3",
+          "port": 3
+        },
+        "fiber_length_km": 40.0,
+        "amplifier_id": "A-R2-R3"
+      },
+      "spectrum_constraints_ref": "top-level spectrum_constraints"
+    }
+  ],
+  "traffic": {
+    "endpoints": [
+      "XPN-R1-1",
+      "XPN-R2-1",
+      "XPN-R3-1",
+      "XPN-R4-1"
+    ],
+    "service_rates_bps": {
+      "QPSK-32GBd": 64000000000,
+      "QPSK-32GBd-RX": 64000000000,
+      "QPSK-32GBd-RX-HS": 64000000000,
+      "QAM16-32GBd": 128000000000
+    }
+  }
+}

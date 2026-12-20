@@ -1,0 +1,16 @@
+{
+  "image": "unknown",
+  "slot_plan": {
+    "channel": 1,
+    "dst_terminal": "T-R4",
+    "route_roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "src_terminal": "T-R1"
+  },
+  "source_sha256": "99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7",
+  "topology_id": "diamond-v1",
+  "ts": "2026-12-16T18:02:16+0000"
+}

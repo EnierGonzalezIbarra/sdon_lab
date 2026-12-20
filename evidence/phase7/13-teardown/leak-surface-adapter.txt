@@ -1,0 +1,8 @@
+
+sdonpf76065 
+0
+sdon-lab-prometheus-1 Up 7 minutes (healthy)
+sdon-lab-gnpy-1 Up 7 minutes (healthy)
+sdon-lab-grafana-1 Up 7 minutes (healthy)
+sdon-lab-optical-emulator-1 Up 7 minutes (healthy)
+sdon-lab-onos-1 Up 7 minutes (healthy)

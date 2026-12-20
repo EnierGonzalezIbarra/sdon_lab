@@ -1,0 +1,635 @@
+{
+ "connections": [
+  {
+   "from_node": "roadm R1",
+   "to_node": "edfa A-R1-R2 (R1->R2)"
+  },
+  {
+   "from_node": "edfa A-R1-R2 (R1->R2)",
+   "to_node": "fiber L-R1-R2 (R1->R2)"
+  },
+  {
+   "from_node": "fiber L-R1-R2 (R1->R2)",
+   "to_node": "roadm R2"
+  },
+  {
+   "from_node": "roadm R2",
+   "to_node": "edfa A-R1-R2 (R2->R1)"
+  },
+  {
+   "from_node": "edfa A-R1-R2 (R2->R1)",
+   "to_node": "fiber L-R1-R2 (R2->R1)"
+  },
+  {
+   "from_node": "fiber L-R1-R2 (R2->R1)",
+   "to_node": "roadm R1"
+  },
+  {
+   "from_node": "roadm R2",
+   "to_node": "edfa A-R2-R4 (R2->R4)"
+  },
+  {
+   "from_node": "edfa A-R2-R4 (R2->R4)",
+   "to_node": "fiber L-R2-R4 (R2->R4)"
+  },
+  {
+   "from_node": "fiber L-R2-R4 (R2->R4)",
+   "to_node": "roadm R4"
+  },
+  {
+   "from_node": "roadm R4",
+   "to_node": "edfa A-R2-R4 (R4->R2)"
+  },
+  {
+   "from_node": "edfa A-R2-R4 (R4->R2)",
+   "to_node": "fiber L-R2-R4 (R4->R2)"
+  },
+  {
+   "from_node": "fiber L-R2-R4 (R4->R2)",
+   "to_node": "roadm R2"
+  },
+  {
+   "from_node": "roadm R1",
+   "to_node": "edfa A-R1-R3 (R1->R3)"
+  },
+  {
+   "from_node": "edfa A-R1-R3 (R1->R3)",
+   "to_node": "fiber L-R1-R3 (R1->R3)"
+  },
+  {
+   "from_node": "fiber L-R1-R3 (R1->R3)",
+   "to_node": "roadm R3"
+  },
+  {
+   "from_node": "roadm R3",
+   "to_node": "edfa A-R1-R3 (R3->R1)"
+  },
+  {
+   "from_node": "edfa A-R1-R3 (R3->R1)",
+   "to_node": "fiber L-R1-R3 (R3->R1)"
+  },
+  {
+   "from_node": "fiber L-R1-R3 (R3->R1)",
+   "to_node": "roadm R1"
+  },
+  {
+   "from_node": "roadm R3",
+   "to_node": "edfa A-R3-R4 (R3->R4)"
+  },
+  {
+   "from_node": "edfa A-R3-R4 (R3->R4)",
+   "to_node": "fiber L-R3-R4 (R3->R4)"
+  },
+  {
+   "from_node": "fiber L-R3-R4 (R3->R4)",
+   "to_node": "roadm R4"
+  },
+  {
+   "from_node": "roadm R4",
+   "to_node": "edfa A-R3-R4 (R4->R3)"
+  },
+  {
+   "from_node": "edfa A-R3-R4 (R4->R3)",
+   "to_node": "fiber L-R3-R4 (R4->R3)"
+  },
+  {
+   "from_node": "fiber L-R3-R4 (R4->R3)",
+   "to_node": "roadm R3"
+  },
+  {
+   "from_node": "roadm R2",
+   "to_node": "edfa A-R2-R3 (R2->R3)"
+  },
+  {
+   "from_node": "edfa A-R2-R3 (R2->R3)",
+   "to_node": "fiber L-R2-R3 (R2->R3)"
+  },
+  {
+   "from_node": "fiber L-R2-R3 (R2->R3)",
+   "to_node": "roadm R3"
+  },
+  {
+   "from_node": "roadm R3",
+   "to_node": "edfa A-R2-R3 (R3->R2)"
+  },
+  {
+   "from_node": "edfa A-R2-R3 (R3->R2)",
+   "to_node": "fiber L-R2-R3 (R3->R2)"
+  },
+  {
+   "from_node": "fiber L-R2-R3 (R3->R2)",
+   "to_node": "roadm R2"
+  },
+  {
+   "from_node": "roadm R1",
+   "to_node": "trx R1"
+  },
+  {
+   "from_node": "trx R1",
+   "to_node": "roadm R1"
+  },
+  {
+   "from_node": "roadm R2",
+   "to_node": "trx R2"
+  },
+  {
+   "from_node": "trx R2",
+   "to_node": "roadm R2"
+  },
+  {
+   "from_node": "roadm R3",
+   "to_node": "trx R3"
+  },
+  {
+   "from_node": "trx R3",
+   "to_node": "roadm R3"
+  },
+  {
+   "from_node": "roadm R4",
+   "to_node": "trx R4"
+  },
+  {
+   "from_node": "trx R4",
+   "to_node": "roadm R4"
+  }
+ ],
+ "elements": [
+  {
+   "metadata": {
+    "location": {
+     "city": "site-r1",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Roadm",
+   "uid": "roadm R1"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "site-r2",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Roadm",
+   "uid": "roadm R2"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "site-r3",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Roadm",
+   "uid": "roadm R3"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "site-r4",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Roadm",
+   "uid": "roadm R4"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R1",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Transceiver",
+   "uid": "trx R1"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R2",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Transceiver",
+   "uid": "trx R2"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R3",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Transceiver",
+   "uid": "trx R3"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R4",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "type": "Transceiver",
+   "uid": "trx R4"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 80.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R1-R2 (R1->R2)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R1-R2 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 16.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R1-R2 (R1->R2)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 80.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R1-R2 (R2->R1)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R2-R1 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 16.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R1-R2 (R2->R1)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 80.0,
+    "length_units": "km",
+    "loss_coef": 0.225,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R2-R4 (R2->R4)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R2-R4 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 16.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R2-R4 (R2->R4)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 80.0,
+    "length_units": "km",
+    "loss_coef": 0.225,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R2-R4 (R4->R2)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R4-R2 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 16.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R2-R4 (R4->R2)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 100.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R1-R3 (R1->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R1-R3 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 20.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R1-R3 (R1->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 100.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R1-R3 (R3->R1)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R3-R1 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 20.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R1-R3 (R3->R1)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 100.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R3-R4 (R3->R4)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R3-R4 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 20.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R3-R4 (R3->R4)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 100.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R3-R4 (R4->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R4-R3 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 20.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_medium_gain",
+   "uid": "edfa A-R3-R4 (R4->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 40.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R2-R3 (R2->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R2-R3 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 8.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_low_gain",
+   "uid": "edfa A-R2-R3 (R2->R3)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "latitude": 0.0,
+     "longitude": 0.0
+    }
+   },
+   "params": {
+    "con_in": 0.0,
+    "con_out": 0.0,
+    "dispersion": 1.67e-05,
+    "effective_area": 8.3e-11,
+    "length": 40.0,
+    "length_units": "km",
+    "loss_coef": 0.2,
+    "pmd_coef": 1.265e-15
+   },
+   "type": "Fiber",
+   "type_variety": "SSMF",
+   "uid": "fiber L-R2-R3 (R3->R2)"
+  },
+  {
+   "metadata": {
+    "location": {
+     "city": "R3-R2 span",
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "region": ""
+    }
+   },
+   "operational": {
+    "gain_target": 8.0,
+    "tilt_target": 0
+   },
+   "type": "Edfa",
+   "type_variety": "std_low_gain",
+   "uid": "edfa A-R2-R3 (R3->R2)"
+  }
+ ],
+ "network_name": "diamond-v1"
+}

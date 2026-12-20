@@ -1,0 +1,15 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/datasets/outcomes-merged.csv",
+   "sha256": "b67e28cda55c9c51ae8f11aaeb97d5db05cc7eb983c575882911e3da9d14de4c"
+  }
+ ],
+ "output": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/datasets/latency-distributions.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase10-a7/experiments/phase11/analysis/p11_analysis.py",
+  "sha256": "cef4797f3dd72b1d08e956ada8c917862cba968c62c2985a09135709c25b5b38"
+ }
+}

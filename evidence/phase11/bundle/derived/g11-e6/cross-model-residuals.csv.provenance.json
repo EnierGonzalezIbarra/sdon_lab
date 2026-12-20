@@ -1,0 +1,19 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/runs/p10-e006-s1-20261219T181958Z/raw/gnpy/evals.json",
+   "sha256": "cb2e5cdba486cc77e821ede0059e136cf2749dfbf79d6d8b38dab1a78a7bd51e"
+  },
+  {
+   "path": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/runs/p10-e006-s1-20261219T181958Z/raw/mnoptical/monitors.json",
+   "sha256": "110bb9f45b4466ce316092a607d2c90a844b9a6e19e6d6bb3ef7633a94737eee"
+  }
+ ],
+ "output": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/g11-e6/cross-model-residuals.csv",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/analysis-scripts/e6_crossmodel.py",
+  "sha256": "062a8e870f53db43605f2bf90e57aff3973b162d3028ba63a78139165a274f2b"
+ }
+}

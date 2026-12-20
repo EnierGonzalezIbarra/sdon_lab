@@ -1,0 +1,15 @@
+{
+  "monitors": [
+    {
+      "direction": "bidirectional",
+      "gosnr_db": null,
+      "mode": "channel-level (monitors are per-channel \u2014 transceiver-mode dimension declared N/A, model-scope difference; matched against the canonical fixed mode QPSK-32GBd-RX)",
+      "osnr_db": null,
+      "path": "via-r2",
+      "scenario": "baseline",
+      "spectral_loading": "baseline"
+    }
+  ],
+  "raw": {},
+  "session": "diamond_runtime primitives in the pinned emulator image (Phase-8 COMMANDS.md \u00a72 pattern)"
+}

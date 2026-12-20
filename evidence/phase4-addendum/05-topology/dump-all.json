@@ -1,0 +1,139 @@
+{
+  "nodes": {
+    "nodes": {
+      "H-R1": "Host",
+      "H-R2": "Host",
+      "H-R3": "Host",
+      "H-R4": "Host",
+      "R1": "ROADM",
+      "R2": "ROADM",
+      "R3": "ROADM",
+      "R4": "ROADM",
+      "T-R1": "Terminal",
+      "T-R2": "Terminal",
+      "T-R3": "Terminal",
+      "T-R4": "Terminal",
+      "T-R1-monitor": "Monitor",
+      "T-R2-monitor": "Monitor",
+      "T-R3-monitor": "Monitor",
+      "T-R4-monitor": "Monitor"
+    }
+  },
+  "links": {
+    "links": [
+      {
+        "H-R1": 0,
+        "T-R1": 1
+      },
+      {
+        "H-R2": 0,
+        "T-R2": 1
+      },
+      {
+        "H-R3": 0,
+        "T-R3": 1
+      },
+      {
+        "H-R4": 0,
+        "T-R4": 1
+      },
+      {
+        "R1": 1,
+        "R2": 1
+      },
+      {
+        "R1": 2,
+        "R3": 1
+      },
+      {
+        "R1": 3,
+        "T-R1": 2
+      },
+      {
+        "R2": 3,
+        "R3": 3
+      },
+      {
+        "R2": 2,
+        "R4": 1
+      },
+      {
+        "R2": 4,
+        "T-R2": 2
+      },
+      {
+        "R3": 2,
+        "R4": 2
+      },
+      {
+        "R3": 4,
+        "T-R3": 2
+      },
+      {
+        "R4": 3,
+        "T-R4": 2
+      }
+    ]
+  },
+  "ports": {
+    "R1": {
+      "0": "lo",
+      "1": "R1-wdm1",
+      "2": "R1-wdm2",
+      "3": "R1-wdm3"
+    },
+    "R2": {
+      "0": "lo",
+      "1": "R2-wdm1",
+      "3": "R2-wdm3",
+      "2": "R2-wdm2",
+      "4": "R2-wdm4"
+    },
+    "R3": {
+      "0": "lo",
+      "1": "R3-wdm1",
+      "3": "R3-wdm3",
+      "2": "R3-wdm2",
+      "4": "R3-wdm4"
+    },
+    "R4": {
+      "0": "lo",
+      "1": "R4-wdm1",
+      "2": "R4-wdm2",
+      "3": "R4-wdm3"
+    },
+    "T-R1": {
+      "0": "lo",
+      "1": "T-R1-eth1",
+      "2": "T-R1-wdm2"
+    },
+    "T-R2": {
+      "0": "lo",
+      "1": "T-R2-eth1",
+      "2": "T-R2-wdm2"
+    },
+    "T-R3": {
+      "0": "lo",
+      "1": "T-R3-eth1",
+      "2": "T-R3-wdm2"
+    },
+    "T-R4": {
+      "0": "lo",
+      "1": "T-R4-eth1",
+      "2": "T-R4-wdm2"
+    }
+  },
+  "monitors": {
+    "monitors": {}
+  },
+  "flows": {
+    "R1": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.539s, table=0, n_packets=14, n_bytes=1188, idle_age=1, ipv6 actions=drop",
+    "R2": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.491s, table=0, n_packets=20, n_bytes=1704, idle_age=1, ipv6 actions=drop",
+    "R3": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.441s, table=0, n_packets=18, n_bytes=1528, idle_age=1, ipv6 actions=drop",
+    "R4": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.401s, table=0, n_packets=14, n_bytes=1192, idle_age=1, ipv6 actions=drop",
+    "T-R1": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.374s, table=0, n_packets=9, n_bytes=762, idle_age=1, ipv6 actions=drop",
+    "T-R2": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.346s, table=0, n_packets=7, n_bytes=586, idle_age=1, ipv6 actions=drop",
+    "T-R3": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.316s, table=0, n_packets=8, n_bytes=676, idle_age=1, ipv6 actions=drop",
+    "T-R4": "NXST_FLOW reply (xid=0x4):\n cookie=0x0, duration=3.286s, table=0, n_packets=9, n_bytes=762, idle_age=1, ipv6 actions=drop"
+  }
+}

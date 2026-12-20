@@ -1,0 +1,82 @@
+{
+  "protocol_version": "1.0",
+  "fault_id": "F-P8-003",
+  "fault_type": "node_unavailable",
+  "service": {
+    "source": "T-R1",
+    "destination": "T-R4",
+    "channel": 1,
+    "route": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "note": "Original route R1,R2,R4 (canonical); restored route None (-). mode=sdon-lab-trx/QPSK-32GBd slot=1."
+  },
+  "correlation": {
+    "correlation_id": "p8-F-P8-003-20261217T031425Z",
+    "request_id": "p8b-rf-20261217T031425Z",
+    "run_id": "run-20261217031538-b4aced47"
+  },
+  "timestamps": {
+    "t_fault_injected": {
+      "mono_ns": 6131762343986,
+      "utc": "2026-12-17T03:15:45Z"
+    },
+    "t_fault_detected": {
+      "mono_ns": 6132264926372,
+      "utc": "2026-12-17T03:15:45Z"
+    },
+    "t_recompute_started": {
+      "mono_ns": 6132318901747,
+      "utc": "2026-12-17T03:15:45Z"
+    },
+    "t_recompute_finished": {
+      "mono_ns": 6132319077816,
+      "utc": "2026-12-17T03:15:45Z"
+    },
+    "t_provision_started": null,
+    "t_service_restored": null,
+    "t_fault_cleared": null
+  },
+  "derived": {
+    "detection_time_ms": 502.582,
+    "computation_time_ms": 0.176,
+    "restoration_provisioning_time_ms": null,
+    "total_restoration_time_ms": null,
+    "service_interruption_duration_ms": null
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "ran": false,
+    "params": null,
+    "measurements": null,
+    "per_probe": null
+  },
+  "observation": {
+    "restore_failed": true,
+    "observed_by": "monitor poll (T-R4-monitor ch1 absent); optical_gone=True",
+    "t_fault_observed": {
+      "mono_ns": 6132264926372,
+      "utc": "2026-12-17T03:15:45Z"
+    },
+    "criteria_results": [
+      {
+        "id": "RF-1",
+        "pass": true,
+        "detail": "outcome=restore_failed: no candidate path remains after excluding ['L-R1-R3', 'L-R2-R4', 'L-R3-R4'] (excluded: [{'roadms': ['R1', 'R2', 'R4'], 'links': ['L-R1-R2', 'L-R2-R4']}, {'roadms': ['R1', 'R3', 'R4'], 'links': ['L-R1-R3', 'L-R3-R4']}, {'roadms': ['R1', 'R2', 'R3', 'R4'], 'links': ['L-R1-R2', 'L-R2-R3', 'L-R3-R4']}])"
+      },
+      {
+        "id": "RF-2",
+        "pass": true,
+        "detail": "live reservations after failure: []"
+      },
+      {
+        "id": "RF-3",
+        "pass": true,
+        "detail": "service state=released"
+      }
+    ]
+  },
+  "notes": "RESTORE_FAILED demo (compound fault, recorded under F-P8-003 node_unavailable): canonical span L-R2-R4 cut (F-P8-001 primitive) AND R3 unavailable (L-R1-R3 + L-R3-R4 marked failed) \u2014 no candidate path remains. t_service_restored=null and restore_failed=true per schema (no fabrication). Clean state: zero live reservations, service released, adapter path cancelled."
+}

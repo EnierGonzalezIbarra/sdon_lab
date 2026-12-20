@@ -1,0 +1,8 @@
+MININET 6eb8973c0bfd13c25c244a3871130c5e36b5fbd7 2023-09-16 18:50:27 -0700 Fix typo in test_switchdpidassignment.py (#1195)
+MNOPTICAL 7ba048f4b91413baf1e0e916fa4d2bc3d963bea7 2023-07-06 23:29:29 -0700 CI workarounds: crypto, ubuntu20/python3.8 (#150)
+2.3.1b4
+python 3.12.3
+mnoptical /opt/mininet-optical/mnoptical/__init__.py
+ovs-vsctl (Open vSwitch) 3.3.9
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"

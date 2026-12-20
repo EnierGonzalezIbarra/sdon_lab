@@ -1,0 +1,11 @@
+# Negative case step 4: reload verification
+# Captured: 2026-12-16T14:43:20Z
+
+## lsmod (expect openvswitch + nsh + nf_conncount loaded):
+openvswitch           217088  0
+nsh                    12288  1 openvswitch
+nf_conncount           24576  1 openvswitch
+
+## ovs-vsctl show (expect working OVSDB):
+LIST_BR_EXIT=0 (empty list + exit 0 = daemon healthy, no lab bridges)
+OVSDB contact: OK

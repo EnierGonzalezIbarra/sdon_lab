@@ -1,0 +1,37 @@
+$ docker compose run --rm -e PYTHONPATH=/app -v /workspaces/sdon_lab-wt/phase9-a6/experiments/campaign:/campaign:ro -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e002-s1-20261217T141422Z/raw:/out -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e002-s1-20261217T141422Z/inputs/model-variants:/variants:ro gnpy python /campaign/e1_sweep_executor.py --requests /out/qot-sweep/requests.json --variants /variants --eqpt /lab/models/gnpy/eqpt_config.json --out /out --mode-set
+[exit 0]
+== variant level-0 ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/mode-evals/level-0.json (10 evaluations)
+== variant level-2 ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/mode-evals/level-2.json (10 evaluations)
+== variant level-4 ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/mode-evals/level-4.json (10 evaluations)
+== variant level-6 ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/mode-evals/level-6.json (10 evaluations)
+== variant level-8 ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/mode-evals/level-8.json (10 evaluations)
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+

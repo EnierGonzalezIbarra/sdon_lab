@@ -1,0 +1,11 @@
+# TASK-A2-001 artifact SHA-256 manifest (2026-12-16T15:10:11Z)
+# branch a2-topology @ 957ee6d
+
+99f43c45e2bc51d3b50d0934f441a376f132e3fe5eeb66a070417c5d65b8c9c7  topology/reference-diamond.yaml
+c07cb46f9c21b96b4504fcdb678bc562b7aa564470c06231bb44bbac2bbb4ee9  topology/SCHEMA.md
+9faf1f6a641f792394bd7f0ca72ca5ca4fc694ab4860c8aa8836e05427ba4483  topology/provenance-baseline.json
+29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278  topology/generated/gnpy/reference-diamond.network.json
+c32fe51845e7c02ae684492d0410147d582376bc18187eac486b0ef0828d52fe  topology/generated/gnpy/reference-diamond.network.provenance.json
+c37e4763410e9f9d4235162b5bc4021a51bce3ffc04824a7f5d81d3a310eb5a4  topology/generated/mininet-optical/reference-diamond-graph.json
+c644aedc48718a655bed8843fe17bdd6baa750946f6051fc69ee7eaf94fb6701  topology/generated/mininet-optical/reference-diamond-mn.py
+900ae81ca6512321515f5e65ad842c61e86a63298c48a8c9902e239b1c60d939  topology/generated/onos/reference-diamond-inventory.json
