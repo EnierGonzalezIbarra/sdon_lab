@@ -181,3 +181,22 @@ open ruling on F-10.3 is unaffected. The orchestrator-side lesson (systematic
 contract violations must HALT, never masquerade as BLOCKED_QOT) became A5's
 hard-guard (TASK-A5-004, merged on a0-orchestration 453d47d); the campaign
 runner's interaction with it is documented in PROTOCOL §9.1 item 15.
+
+### F-10.7 ERRATUM (TASK-A6-007, 2026-12-20) — wording corrections (A7 F-A7-10/11/12)
+
+Three wording-level corrections to the addendum above and to CAMPAIGN-REPORT
+§E3-correction (A7 TASK-A7-003 re-verification, merged 4ce0781; G10
+PASS-with-findings; **no number moves**). Full text with
+original→corrected→source: CAMPAIGN-REPORT §E3-erratum. (1) The 6
+non-feasible gen-2 ledger evals cited in the report's ledger verification
+(and in `analysis/e3-r2/derivation-note.json`) are `feasible=NULL`
+cold-worker HTTP 500 (`raw_snr_tot`) errors on the FIRST request (warmup
+a000) of two freshly restarted sessions (s1009, s1011), self-recovered
+~1 s later — not "genuine candidate rejections (normal k=3 physics)"
+(F-A7-10). (2) The id-convention margin is **19 chars (64−45)**, not 21 —
+21 = chars removed by slug compaction; the addendum above and two code
+comments carry the old figure (git history immutable; comments left as-is
+per TASK-A6-007 read-only scope) (F-A7-11). (3) The re-run spanned **three
+driver sessions** across two mid-campaign machine restarts (~20:57Z killed
+the first s1009 attempt; ~23:06Z killed s1011 mid-cell) — "two power
+windows" undercounted the restarts (F-A7-12).
