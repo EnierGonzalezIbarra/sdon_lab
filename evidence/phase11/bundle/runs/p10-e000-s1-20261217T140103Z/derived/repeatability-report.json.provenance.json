@@ -1,0 +1,23 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e000-s1-20261217T140103Z/raw/e0-submit.json",
+   "sha256": "2ff00a94a0edee462ead5bebedd6f58a26eb868d62e7aee1bdd4d49af8942745"
+  },
+  {
+   "path": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e000-s2-20261217T140105Z/raw/e0-submit.json",
+   "sha256": "f9deb3dc99fa3bf2b761110354a963b53e2f6231f1f5dda30348e1a84e31865b"
+  },
+  {
+   "path": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e000-s3-20261217T140107Z/raw/e0-submit.json",
+   "sha256": "bc42c322bd9c52712b9b031fd99e37e072dc0b6fdbf05af40d4ce1789af980aa"
+  }
+ ],
+ "output": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e000-s1-20261217T140103Z/derived/repeatability-report.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase10-a7/experiments/campaign/analysis/e0_repeatability.py",
+  "sha256": "735d1355775281dbc8b06817abac08444a801bfa0df7907527a775ef07f48a01"
+ }
+}

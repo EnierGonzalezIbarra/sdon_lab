@@ -1,0 +1,4 @@
+$ e4_restoration.py evidence/runs/p10-e004-s3-20261218T033621Z
+[exit 0]
+WROTE restoration-timeline.csv + restoration-distribution.json + restoration-summary.json into evidence/runs/p10-e004-s3-20261218T033621Z/derived
+SUCCESS RATE: 1.0 over 1 runs

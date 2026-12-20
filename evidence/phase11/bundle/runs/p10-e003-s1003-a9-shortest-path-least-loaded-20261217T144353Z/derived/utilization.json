@@ -1,0 +1,6 @@
+{
+ "note": "time-weighted reserved_slots/slots over each run's measured window (declared sampling rule: active->expiry intervals)",
+ "per_run": {
+  "p10-e003-s1003-a9-shortest-path-least-loaded-20261217T144353Z": null
+ }
+}

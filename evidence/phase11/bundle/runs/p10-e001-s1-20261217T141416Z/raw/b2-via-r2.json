@@ -1,0 +1,7 @@
+{
+  "expected": "BLOCKED_QOT",
+  "final_state": "BLOCKED_QOT",
+  "match": true,
+  "reason": "no candidate passed QoT + declared policy",
+  "route": "via-r2"
+}

@@ -1,0 +1,11 @@
+$ docker compose run --rm -v /workspaces/sdon_lab-wt/phase9-a6/experiments/campaign:/campaign:ro -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140109Z/raw:/out -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140109Z/inputs/model-variants:/variants:ro gnpy python /campaign/e1_sweep_executor.py --requests /out/qot-sweep/requests.json --variants /variants --eqpt /lab/models/gnpy/eqpt_config.json --out /out
+[exit 1]
+Traceback (most recent call last):
+  File "/campaign/e1_sweep_executor.py", line 149, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/campaign/e1_sweep_executor.py", line 75, in main
+    from qot.worker_http import build_evaluator  # same constructor as live
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'qot'
+

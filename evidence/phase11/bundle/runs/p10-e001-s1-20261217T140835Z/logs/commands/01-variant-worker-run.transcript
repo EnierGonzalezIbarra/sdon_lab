@@ -1,0 +1,3 @@
+$ docker run ... sdon-lab/gnpy:local (variant)
+[exit 0]
+ad1256408cdb9909d4e7dec14054642ca67c7e2ce5247f2608c08e3b97943b70

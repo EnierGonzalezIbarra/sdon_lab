@@ -1,0 +1,59 @@
+{
+ "bindings": {
+  "intervals": "DATA_DICTIONARY \u00a72.5",
+  "path_stretch": "DATA_DICTIONARY \u00a72.3",
+  "probe_quantization": "0.1 s cadence -> \u00b1100 ms (DD \u00a73.2, A0-ratified)",
+  "success_criteria": "A5 criteria R-1..R-3 (run pass criteria)"
+ },
+ "intervals": {
+  "computation": {
+   "max_ms": 0.121,
+   "mean_ms": 0.121,
+   "median_ms": 0.121,
+   "min_ms": 0.121,
+   "n": 1,
+   "p95_ms": 0.121
+  },
+  "detection": {
+   "max_ms": 500.516,
+   "mean_ms": 500.516,
+   "median_ms": 500.516,
+   "min_ms": 500.516,
+   "n": 1,
+   "p95_ms": 500.516
+  },
+  "interruption_probe": {
+   "max_ms": 612.485,
+   "mean_ms": 612.485,
+   "median_ms": 612.485,
+   "min_ms": 612.485,
+   "n": 1,
+   "p95_ms": 612.485
+  },
+  "provisioning": {
+   "max_ms": 37450.542,
+   "mean_ms": 37450.542,
+   "median_ms": 37450.542,
+   "min_ms": 37450.542,
+   "n": 1,
+   "p95_ms": 37450.542
+  },
+  "total": {
+   "max_ms": 38048.861,
+   "mean_ms": 38048.861,
+   "median_ms": 38048.861,
+   "min_ms": 38048.861,
+   "n": 1,
+   "p95_ms": 38048.861
+  }
+ },
+ "success_rate": 1.0,
+ "total_restoration": {
+  "max_ms": 38048.861,
+  "mean_ms": 38048.861,
+  "median_ms": 38048.861,
+  "min_ms": 38048.861,
+  "n": 1,
+  "p95_ms": 38048.861
+ }
+}

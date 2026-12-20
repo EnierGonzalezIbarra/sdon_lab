@@ -1,0 +1,2 @@
+run_dir,seed_label,success,failure_reason,path_stretch,affected_services,detection_ms,computation_ms,provisioning_ms,total_ms,interruption_probe_ms
+p10-e004-s3-20261218T033621Z,s3,True,,,1,500.431,0.124,37464.332,38064.707,611.078

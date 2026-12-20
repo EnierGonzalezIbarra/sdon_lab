@@ -1,0 +1,7 @@
+{
+  "files_redacted": 0,
+  "files_scanned": 21,
+  "findings": [],
+  "policy": "no credential material in evidence, including the documented-public ONOS default onos/rocks (docs/runbook.md \u00a7Credentials); values are never recorded \u2014 only pattern + file + line",
+  "scanned_utc": "2026-12-18T03:04:40Z"
+}

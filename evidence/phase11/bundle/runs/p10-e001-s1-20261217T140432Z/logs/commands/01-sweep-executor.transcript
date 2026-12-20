@@ -1,0 +1,36 @@
+$ docker compose run --rm -e PYTHONPATH=/app -v /workspaces/sdon_lab-wt/phase9-a6/experiments/campaign:/campaign:ro -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140432Z/raw:/out -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140432Z/inputs/model-variants:/variants:ro gnpy python /campaign/e1_sweep_executor.py --requests /out/qot-sweep/requests.json --variants /variants --eqpt /lab/models/gnpy/eqpt_config.json --out /out
+[exit 139]
+== variant level-0 ==
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+libyang[0]: List instance is missing its key "uid". (path: Data location "/gnpy-network-topology:topology/elements", line number 1.)
+

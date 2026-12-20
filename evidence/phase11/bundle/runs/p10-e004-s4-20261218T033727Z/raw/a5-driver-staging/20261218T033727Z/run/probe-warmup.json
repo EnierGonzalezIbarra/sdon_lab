@@ -1,0 +1,60 @@
+{
+  "definition": "probe-icmp-echo-v1",
+  "params": {
+    "count": 5,
+    "interval_s": 0.3,
+    "timeout_s": 1.0,
+    "loss_threshold": 3,
+    "src_host": "H-R1",
+    "dst_ip": "10.0.0.4"
+  },
+  "measurements": {
+    "service_up_at_start": true,
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "lost_probes": 0,
+    "total_probes": 5,
+    "interruption_duration_ms": null
+  },
+  "per_probe": [
+    {
+      "seq": 0,
+      "t_mono_ns": 3656403310528,
+      "t_utc": "2026-12-18T03:37:40Z",
+      "ok": true,
+      "rtt_ms": 0.078
+    },
+    {
+      "seq": 1,
+      "t_mono_ns": 3656703387241,
+      "t_utc": "2026-12-18T03:37:40Z",
+      "ok": true,
+      "rtt_ms": 0.065
+    },
+    {
+      "seq": 2,
+      "t_mono_ns": 3657003464015,
+      "t_utc": "2026-12-18T03:37:41Z",
+      "ok": true,
+      "rtt_ms": 0.059
+    },
+    {
+      "seq": 3,
+      "t_mono_ns": 3657303547736,
+      "t_utc": "2026-12-18T03:37:41Z",
+      "ok": true,
+      "rtt_ms": 0.062
+    },
+    {
+      "seq": 4,
+      "t_mono_ns": 3657603630434,
+      "t_utc": "2026-12-18T03:37:41Z",
+      "ok": true,
+      "rtt_ms": 0.075
+    }
+  ]
+}

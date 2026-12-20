@@ -1,0 +1,559 @@
+{
+ "evaluations": [
+  {
+   "direction": "bidirectional",
+   "error": "AttributeError: 'Transceiver' object has no attribute 'raw_snr_tot'",
+   "loading": "baseline",
+   "mode": "QPSK-32GBd",
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "route": "via-r2"
+  },
+  {
+   "direction": "bidirectional",
+   "error": "AttributeError: 'Transceiver' object has no attribute 'raw_snr_tot'",
+   "loading": "1-active",
+   "mode": "QPSK-32GBd",
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "route": "via-r2"
+  },
+  {
+   "direction": "bidirectional",
+   "error": "AttributeError: 'Transceiver' object has no attribute 'raw_snr_tot'",
+   "loading": "3-active",
+   "mode": "QPSK-32GBd",
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "route": "via-r2"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.72431839679117,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 21.90556317230515,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010004065133007996,
+   "q_margin_db": 3.86422521907568,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.651275239840633,
+   "loading": "1-active",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 21.905383796846504,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010013934035177216,
+   "q_margin_db": 3.862843567881718,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.592492308304895,
+   "loading": "3-active",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 21.905237244032346,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 0.01002200222248699,
+   "q_margin_db": 3.8617147372276714,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.72431839679117,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 21.90556317230515,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 9.818790855582804e-06,
+   "q_margin_db": 9.137767811780067,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.651275239840633,
+   "loading": "1-active",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 21.905383796846504,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 9.989232488785763e-06,
+   "q_margin_db": 9.129949627979453,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.592492308304895,
+   "loading": "3-active",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 21.905237244032346,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 1.012972968772119e-05,
+   "q_margin_db": 9.123594749324223,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.72431839679117,
+   "loading": "baseline",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 21.90556317230515,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.651275239840633,
+   "loading": "1-active",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 21.905383796846504,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.592492308304895,
+   "loading": "3-active",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 21.905237244032346,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.72431839679117,
+   "loading": "baseline",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 21.90556317230515,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 6.565567698922028e-05,
+   "q_margin_db": 8.181627417451889,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.651275239840633,
+   "loading": "1-active",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 21.905383796846504,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 6.615696451649019e-05,
+   "q_margin_db": 8.17736810354591,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.592492308304895,
+   "loading": "3-active",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 21.905237244032346,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 6.656817549873526e-05,
+   "q_margin_db": 8.173895246019292,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.607405419970924,
+   "loading": "1-active",
+   "mode": "QPSK-32GBd",
+   "osnr_db": 20.93685680018012,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.53187177261371,
+   "loading": "3-active",
+   "mode": "QPSK-32GBd",
+   "osnr_db": 20.936554863720694,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010159260384087872,
+   "q_margin_db": 3.8426090260298778,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.607405419970924,
+   "loading": "1-active",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 20.93685680018012,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010175577955126186,
+   "q_margin_db": 3.8403499193770103,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.53187177261371,
+   "loading": "3-active",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 20.936554863720694,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 0.01018892422108608,
+   "q_margin_db": 3.8385040909012376,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 1.2679573035706973e-05,
+   "q_margin_db": 9.020201178367728,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.607405419970924,
+   "loading": "1-active",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 20.93685680018012,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 1.3002819393407665e-05,
+   "q_margin_db": 9.008460232047451,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.53187177261371,
+   "loading": "3-active",
+   "mode": "QPSK-32GBd-RX-HS",
+   "osnr_db": 20.936554863720694,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 1.327039097951761e-05,
+   "q_margin_db": 8.998937989599222,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.607405419970924,
+   "loading": "1-active",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 20.93685680018012,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.53187177261371,
+   "loading": "3-active",
+   "mode": "QAM16-32GBd",
+   "osnr_db": 20.936554863720694,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": null,
+   "q_margin_db": null,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 7.375484600093742e-05,
+   "q_margin_db": 8.116051740499966,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.607405419970924,
+   "loading": "1-active",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 20.93685680018012,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 7.463313891163639e-05,
+   "q_margin_db": 8.109325350040763,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.53187177261371,
+   "loading": "3-active",
+   "mode": "QAM16-32GBd-RX",
+   "osnr_db": 20.936554863720694,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 7.535526857544814e-05,
+   "q_margin_db": 8.103846680721414,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  }
+ ],
+ "level_db": null,
+ "variant": {
+  "dir": "/variants/baseline",
+  "name": "baseline",
+  "sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+ }
+}

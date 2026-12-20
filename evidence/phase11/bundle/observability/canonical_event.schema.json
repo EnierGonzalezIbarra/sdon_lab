@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sdon-lab/canonical-event/1.0",
+  "title": "SDON lab canonical event (plan §9.3, Phase 9 / gate G9)",
+  "description": "One JSON object per line in the canonical event stream (raw/canonical-events.jsonl and the per-source normalized streams). Minimum fields per plan §9.3. Every row is produced by a normalizer in observability/normalize.py from a SOURCE store (orchestrator events table, adapter events.jsonl, measurement records, probe results) — emitters are never modified (TASK-A6-002). TIMESTAMP SEMANTICS (plan §9.3 + the Phase 8 dual-timestamp convention): timestamp_utc = RFC3339 UTC wall clock (cross-component correlation); monotonic_ns = time.monotonic_ns() integer (intervals). Either may be null WHEN THE SOURCE STORE DOES NOT CARRY IT (honest nulls — e.g. adapter events.jsonl rows carry ts_utc only, no monotonic clock); never fabricate. monotonically orderable rows: sort by (monotonic_ns if present else timestamp_utc). trace_id (A6-defined, TASK-A6-002): the end-to-end trace of ONE service request across components — join chain documented in observability/DATA_DICTIONARY.md 'trace_id semantics': orchestrator rows trace_id = request_id; adapter rows trace_id = correlation_id EXCEPT rows with correlation_id '-' (adapter emits FAULT_SET/FAULT_CLEARED without a cid) which carry trace_id = null and join via ts_utc proximity inside the fault window (the Phase 8 join rule, kept); probe/measurement rows trace_id = the request_id of the service under test. topology_sha256 = the run's loaded topology artifact hash (orchestrator qot identity: config.EXPECTED_TOPOLOGY_SHA256 = sha256 of the generated gnpy network JSON); run-level constant, null only if unknown. NO credentials/tokens/secrets in any field (plan §9.3; sanitize.py enforces).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "timestamp_utc",
+    "monotonic_ns",
+    "run_id",
+    "request_id",
+    "trace_id",
+    "component",
+    "event",
+    "state",
+    "topology_sha256",
+    "details"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Canonical event schema version. Always 1 at schema 1.0."
+    },
+    "timestamp_utc": {
+      "type": ["string", "null"],
+      "description": "RFC3339 UTC wall clock of the event (source store's field, losslessly mapped). Null only when the source carries no UTC stamp."
+    },
+    "monotonic_ns": {
+      "type": ["integer", "null"],
+      "description": "time.monotonic_ns() integer at event time. Orchestrator rows: monotonic_timestamp (REAL seconds) x 1e9 — same clock source. Adapter rows: null (the adapter does not record a monotonic clock). Measurement/probe rows: native dual pairs."
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Orchestrator run id (run-YYYYMMDDHHMMSS-<8hex>) for orchestrator-sourced rows; for adapter/probe rows the orchestrator run id of the run the event belongs to (normalizer parameter — the adapter has no run_id concept)."
+    },
+    "request_id": {
+      "type": ["string", "null"],
+      "description": "Service request the event belongs to. Null for events not bound to a request (e.g. adapter fault rows with no cid)."
+    },
+    "trace_id": {
+      "type": ["string", "null"],
+      "description": "Per-request trace grouping (see $description join chain). Null when no trace binding exists (honest null; join via correlation_id / ts_utc proximity instead)."
+    },
+    "component": {
+      "type": "string",
+      "enum": [
+        "orchestrator",
+        "adapter",
+        "probe",
+        "measurement",
+        "pilot",
+        "emulator"
+      ],
+      "description": "Emitting component. 'emulator' is reserved for emulator-side observations captured directly (monitor snapshots); normalizers currently emit orchestrator/adapter/probe/measurement/pilot."
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Event name. Orchestrator rows: the state-machine new_state. Adapter rows: the adapter event name (PATH_PROVISIONED, FAULT_SET, ...). Measurement rows: measurement.<t_* key> or measurement_record. Probe rows: probe_window_completed."
+    },
+    "state": {
+      "type": ["string", "null"],
+      "description": "State after the event (orchestrator new_state / adapter state field). Null where the source has no state notion."
+    },
+    "topology_sha256": {
+      "type": ["string", "null"],
+      "description": "Run-level topology artifact hash (see $description). Null when unknown."
+    },
+    "details": {
+      "type": "object",
+      "description": "Lossless carrier for every source field not mapped to a top-level field (previous_state, reason, correlation_id, source row id, ...) + normalizer provenance (source: the source store/file). NEVER credentials."
+    }
+  }
+}

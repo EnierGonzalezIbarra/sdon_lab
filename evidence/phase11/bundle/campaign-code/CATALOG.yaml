@@ -1,0 +1,333 @@
+# CATALOG.yaml — Phase 10 experimental campaign catalog
+# REVISION 2 (TASK-A6-004): Option B scope — A0/USER approved campaign-1
+# protocol Option B; A5 is building BD-1 (least_loaded) + BD-2 (route
+# threading through admission) in parallel (contract TASK-A5-003, branch
+# a5-build-deltas). E1 gains the full live policy comparison; E3 runs the
+# full routing x spectrum grid. Option A text is KEPT as a documented
+# fallback (PROTOCOL.md §3.4 / this file's per-entry fallback notes).
+#
+# Companion to PROTOCOL.md (the catalog is authoritative for IDs, levels,
+# seeds, run counts; PROTOCOL.md explains). Stdlib-parseable:
+# observability/yamlmini.py subset. Every metric binds to a
+# DATA_DICTIONARY definition.
+#
+# Status: BUILD COMPLETE (protocol-owned scripts + tests, TASK-A6-004).
+# NO EXECUTION under this task: execution is a separate dispatch; the
+# runner PRE-FLIGHTS the BD-1/BD-2 surfaces and fails hard if absent.
+# Plan: sdon_ai_agent_handoff_plan.md §Phase 10 (E0-E7, §10.1, §10.2, gate G10).
+
+schema: "campaign-catalog-v1"
+catalog_version: 2
+owner: "A6 (TASK-A6-004; design TASK-A6-003)"
+branch: "a6-campaign-build"
+status: "OPTION-B SCOPE — BUILD COMPLETE — NO EXECUTION UNDER TASK-A6-004"
+
+# --------------------------------------------------------------------------- #
+# Global declarations (G10: single catalog ID + seed starts any approved run)  #
+# --------------------------------------------------------------------------- #
+
+single_command: "python3 experiments/campaign/run_campaign.py --catalog <ID> --seed <s>"
+run_id_convention: "p10-e<nn>-s<seed>[-a<level>][-<routing>][-<spectrum>]-<UTC stamp %Y%m%dT%H%M%SZ> (run-store charset; unique; corrected re-runs get NEW ids)"
+evidence_lifecycle: "RunStore create -> collect -> derived analysis (pre-seal) -> build_manifest (+ workload facts) -> finalize (sanitize + SHA256SUMS + seal); FAILED runs preserved with failure_reason"
+catalog_binding: "every run manifest records catalog_id + CATALOG.yaml sha256 + seed + analysis-script paths/hashes (DATA_DICTIONARY §3.7/§3.8)"
+prometheus_policy: "honest-empty (config + run-window export recorded; no invented series; BD-4 NOT funded — declared)"
+tests_must_stay_green: "experiments/tests.sh (incl. campaign step) + observability/tests.sh (stdlib-only)"
+
+# --------------------------------------------------------------------------- #
+# Workload model (fills the manifest's null traffic.* fields — PROTOCOL §5)    #
+# REVISION 2: E[hold] 60 s -> 15 s (measured justification, workload.py        #
+# docstring): pilot-ledger admission ≈1.1 s wall (RECEIVED->ACTIVE ≈1104 ms,   #
+# adapter leg ≈1031 ms serialized). At 60 s the {6,9}-Erlang cells need        #
+# λ={0.10,0.15}/s -> 30-seed cells cost ~21/14 h PER ARM (infeasible); at      #
+# 15 s λ={0.4,0.6}/s -> inter-arrival 2.5/1.67 s > 1.1 s = clean Poisson       #
+# pacing. Erlang invariance: blocking depends on A = λ·E[h]; the E[h] split    #
+# is a lab-feasibility choice. 60 s remains the Option-A fallback value.       #
+# --------------------------------------------------------------------------- #
+
+workload_model:
+  generation_model: "campaign-p10-v1 (experiments/campaign/workload.py; stdlib random.Random(seed); no new deps)"
+  arrival_process: "Poisson: inter-arrival ~ Exp(1/lambda); lambda = offered_load / mean_holding_s; sequential arrival pacing (dispatch constraint 4: the driver does NOT assume concurrent provisioning — admission overlaps are paced sequentially and the delays RECORDED per-request, never hidden)"
+  holding_time_distribution: "Exponential, mean 15 s (REVISION 2, measured-justified above; Option-A fallback: 60 s), lower-truncated at MIN_HOLD_TIME_S = 1, integer-second granularity (CLI --hold-time semantics); expiry DRIVER-ENFORCED (lab has NO auto-teardown — PROTOCOL W5/C12)"
+  demand_size_distribution: "single class: T-R1<->T-R4 bidirectional, 1 slot/lightpath, mode first-feasible; ceiling 8 concurrent services (via-r2 only provisionable pre-BD-2)"
+  offered_load_unit: "Erlangs = lambda x E[holding] (DATA_DICTIONARY §2.1; model supports Erlangs — no alternative unit)"
+  warm_up_policy: "first 20 arrivals excluded from measurement (occupancy still builds); phase column in raw/outcomes.csv; length recorded in manifest"
+  measured_interval: "fixed 50 measured requests per seed per cell (declared before any full run; REVISION 2 — 250-request window re-measured per arm is infeasible at 15 s holds x 5 arms x 30 seeds)"
+  seed_policy: "same seed = same underlying exponential draws across cells (common random numbers: arrival schedule scales as 1/lambda between levels, holdings level-independent); E3 pilot 1001-1003, full 1001-1030 (30-seed floor, plan §10.1)"
+
+# --------------------------------------------------------------------------- #
+# Statistics rules (plan §10.1 — binding for stochastic cells)                 #
+# --------------------------------------------------------------------------- #
+
+statistics:
+  pilot_first: "E3 pilot 3 seeds x 5 arms -> variance review -> A0/user approves full cell count"
+  seed_floor: "30 independent seeds for stochastic experiments (E3); increase only with declared power/CI reason"
+  paired_seeds: "required across compared algorithms (same underlying exponential draws; schedule scales as 1/lambda, holdings level-independent)"
+  independent_unit: "each RUN is the independent experimental unit (requests within a run never inflated)"
+  intervals: "Wilson for run-level proportions (labeled pooled where request-level counts are pooled); run-level mean/sd across replications"
+  percentiles: "median/p95/p99 for latency distributions; means/sd only where appropriate"
+  exclusions: "predeclared: (i) run-dir integrity failure, (ii) driver crash mid-window; excluded runs KEPT with reasons"
+
+# --------------------------------------------------------------------------- #
+# A7-reproduction story (named run)                                            #
+# --------------------------------------------------------------------------- #
+
+a7_reproduction:
+  catalog_id: "EXP-P10-000"
+  seed: 1
+  command: "python3 experiments/campaign/run_campaign.py --catalog EXP-P10-000 --seed 1"
+  verification: "run dir seals + checksums verify; derived repeatability report reproduces byte-identically from the sealed dir alone (no clock values in derived artifacts; provenance sidecars record script + input sha256); QoT metrics + route/mode/slot match the catalog run EXACTLY (deterministic system — exact equality is the expected reproduction result)"
+  deep_alternative: "EXP-P10-004 seed 1 (richer evidence: fault timeline + probe + 3 event stores; distributional, not byte-exact, by design)"
+
+# --------------------------------------------------------------------------- #
+# Build deltas (REVISION 2 status — PROTOCOL §4)                               #
+# --------------------------------------------------------------------------- #
+
+build_deltas:
+  BD-1:
+    what: "least_loaded slot policy: config.SLOT_POLICIES allowlist + selection rule (maximize minimum free-slot count over path links; tie-break fixture link order, then slot frequency)"
+    status: "A5 BUILDING (contract TASK-A5-003, branch a5-build-deltas) — runner preflights config.SLOT_POLICIES and fails hard on least_loaded cells if absent"
+    needed_for: "E3 Option B grid (spectrum-policy factor)"
+  BD-2:
+    what: "route preference threaded through normal admission: ServiceRequest.route (via-r2|via-r3|null); qot_aware_k + route=null evaluates BOTH declared candidate routes and returns a ranked feasible list (K_effective becomes real)"
+    status: "A5 BUILDING (contract TASK-A5-003) — runner preflights the ServiceRequest.route field and fails hard on route cells if absent"
+    needed_for: "E1 live policy comparison (layers b2/d) + E3 Option B grid (routing-policy factor)"
+  BD-3:
+    what: "multi-service restoration driver generalization (N services, multiple cut links, load variation)"
+    status: "campaign 2 — not this campaign"
+    needed_for: "E4 expansion"
+  BD-4:
+    what: "Prometheus scrape-target wiring + metric-set declaration"
+    status: "NOT FUNDED — honest-empty stands (declared, accepted)"
+    needed_for: "optional upgrade only"
+
+protocol_owned_tasks: "A6, inside experiments/campaign/, no A0 build ruling needed: run_campaign.py, make_variant_model.py, e1_sweep_executor.py, workload.py, analysis/*.py, validate_catalog.py (tests.sh battery)"
+
+# --------------------------------------------------------------------------- #
+# Experiment catalog (IDs map 1:1 to plan E0-E7)                               #
+# --------------------------------------------------------------------------- #
+
+experiments:
+
+  EXP-P10-000:
+    plan_experiment: "E0"
+    status: "IN"
+    question: "Does the integrated lab reproduce a stable, known service setup and a consistent QoT calculation?"
+    decision_justification: "Cheapest repeatability proof; doubles as the G10/A7-reproduction vehicle; every step exists. E0 steps 4-5 (cross-model comparison) delegated to EXP-P10-006, declared."
+    topology_id: "diamond-v1"
+    algorithms:
+      routing: "qot_aware_k (declared default; K_config=3, K_effective=1 documented pre-BD-2)"
+      spectrum: "first_fit"
+      mode_selection: "fixed (QPSK-32GBd-RX)"
+    inputs:
+      source: "T-R1"
+      destination: "T-R4"
+      directionality: "bidirectional"
+      mode: "QPSK-32GBd-RX"
+      slot: 1
+      k: 3
+      hold_time_s: 3600
+    sweep_parameters: "none (fixed inputs; repetition of the identical run)"
+    replication:
+      seeds: "1, 2, 3 (run-identity labels; system deterministic — repetition tests lab-state repeatability, not RNG)"
+      random_seed_manifest: "null + note (no RNG consumed)"
+      runs: 3
+    metrics:
+      osnr_db: "DATA_DICTIONARY §1.1"
+      gsnr_db: "DATA_DICTIONARY §1.2"
+      pre_fec_ber: "DATA_DICTIONARY §1.3"
+      q_margin_db: "DATA_DICTIONARY §1.4"
+      received_power_dbm: "evidence/phase6/MODES.md rx window"
+      setup_latency: "DATA_DICTIONARY §2.4 (RECEIVED -> ACTIVE from the authoritative event log, monotonic seconds)"
+      repeatability: "exact-equality report across seeds (route, mode, slot, QoT metrics)"
+    pass_criteria: "run integrity PASS/FAILED; scientific criterion: all 3 seeds identical (mismatch = recorded FINDING, run not relabeled)"
+    analysis: "experiments/campaign/analysis/e0_repeatability.py -> derived/repeatability-report.json"
+    build_deltas: "none"
+    footprint: "~10 min total (3 x ~3 min)"
+
+  EXP-P10-001:
+    plan_experiment: "E1"
+    status: "IN (Option B — full live policy comparison)"
+    question: "Does QoT-aware routing avoid paths that fail the physical-layer constraints, and do the declared routing policies diverge where physics allows?"
+    decision_justification: "REVISION 2: BD-2 (A5 building) makes the policy comparison non-degenerate — via-r3 is provisionable in normal admission and qot_aware_k evaluates both routes (ranked list). Layers: (a) offline QoT sweep (real pinned worker over variant artifacts, in-container executor), (b1) live BLOCKED_QOT via the DECLARED per-request policy override (real pipeline, zero identity deviation), (b2) variant-worker live check (impaired via-r2 -> BLOCKED_QOT; via-r3 -> ACTIVE), (d) live routing-policy comparison under BD-2. Old layer (c) (restoration-side RESTORE_FAILED) RETIRED — E4 + the A5 run-restore-failed primitive cover that context. Option-A fallback (layers a+b only) remains documented in PROTOCOL.md §3.2."
+    topology_id: "diamond-v1"
+    algorithms:
+      routing: "offline: both shortest_path + qot_aware_k scored against the DECLARED cost function (hop_count + w_occ*occupancy + margin_term; constants from the run manifest's algorithm_config — sealed-dir-alone); live: declared default + per-layer policy patches (recorded)"
+      spectrum: "first_fit"
+      mode_selection: "first-feasible (MODE_ORDER); sweep baseline mode QPSK-32GBd-RX (richest metric set)"
+    sweep_parameters:
+      impairment_target: "span L-R2-R4 (the via-r2 carrier span; BOTH direction fibers mutated — cut semantics, make_variant_model.py)"
+      impairment_field: "fiber_loss_coef_db delta"
+      levels_db: "0.0, 2.0, 4.0, 6.0, 8.0 (declared increments; A4 spike precedent: +0.1 dB/km, EDFA NF +2 dB — evidence/spikes/gnpy-v3/sensitivity/)"
+      routes_evaluated: "via-r2 (R1-R2-R4) AND via-r3 (R1-R3-R4) — production-shaped requests via QoTClient.build_request + CandidatePath.qot_candidate_path() uids"
+      edfa_nf_knob: "REJECTED on the diamond fixture (no nf1/nf2 fields — declared limitation; fiber-loss + receiver-SNR refs only)"
+      model_variant_mechanism: "make_variant_model.py -> variant network.json + delta-record.json; offline sweeps evaluate through the SAME build_evaluator constructor as the live worker, inside the pinned gnpy image (docker compose run + bind mounts) — recorded deviation from the design's worker_http phrasing (same code path, same image)"
+    layers:
+      a: "offline QoT feasibility sweep (route-choice table, feasibility boundary q_margin<0 crossing, policy-choice prediction + divergence levels)"
+      b1: "live BLOCKED_QOT via --policy-json-style per-request tightening (min_q_margin_db=99): real pipeline, zero identity deviation; ONOS intents absence check (plan E1 step 6)"
+      b2: "variant-worker live check (BD-2 gate): impaired-via-r2 model on a scratch-port worker (identity sha-verified) -> route=via-r2 expects BLOCKED_QOT, route=via-r3 expects ACTIVE; in-process QoTClient instance swap + EXPECTED_TOPOLOGY_SHA256 patch = DECLARED deviation recorded per manifest"
+      d: "live routing-policy comparison (BD-2 gate): route=null under qot_aware_k (dual-route ranked list) vs shortest_path (QoT-blind structural choice) -> selection divergence observation"
+    replication:
+      seeds: "1 (deterministic parameter sweep; no RNG)"
+      runs: "offline: 2 routes x 5 levels x 1 mode; live: 1 BLOCKED_QOT + 2 variant-worker + 2 policy-comparison submissions"
+    metrics:
+      feasibility_per_route_level: "DATA_DICTIONARY §1.4 (q_margin sign, worker physics verdict) + §1.1 (osnr floor 11.0 dB)"
+      q_margin_db: "DATA_DICTIONARY §1.4"
+      osnr_db: "DATA_DICTIONARY §1.1"
+      route_choice_table: "cost-function components (run-manifest algorithm_config constants)"
+      qot_blocking_rate: "DATA_DICTIONARY §2.2 (counting rule: terminal state, mutually exclusive)"
+      path_stretch: "DATA_DICTIONARY §2.3 (any cross-route outcome)"
+      setup_latency: "DATA_DICTIONARY §2.4 (live subset)"
+    pass_criteria: "run integrity PASS/FAILED; prediction-vs-pipeline mismatches recorded as findings (honest, never relabeled)"
+    analysis: "experiments/campaign/analysis/e1_sweep.py -> derived/route-choice-table.csv + derived/feasibility-boundary.json + derived/qot-blocking-prediction.json"
+    build_deltas: "layers a+b1: none; layers b2+d: BD-2 (A5 building — runner preflights, fails hard if absent)"
+    footprint: "~40 min"
+
+  EXP-P10-002:
+    plan_experiment: "E2"
+    status: "IN"
+    question: "How does adaptive transceiver-mode selection affect reach and spectral efficiency?"
+    decision_justification: "5 declared modes + first-feasible adaptive semantics exist; feasibility boundary reuses E1's variant seam (no new deltas). The 'blocking' leg of E2's question needs contention -> E3 scope, declared out here. via-r3 evaluated offline only pre-BD-2 (declared)."
+    topology_id: "diamond-v1"
+    algorithms:
+      routing: "qot_aware_k (declared default)"
+      spectrum: "first_fit"
+      mode_selection: "fixed-mode runs (each of 5) + adaptive first-feasible runs (mode=None, MODE_ORDER)"
+    sweep_parameters:
+      modes: "QPSK-32GBd, QPSK-32GBd-RX, QPSK-32GBd-RX-HS, QAM16-32GBd, QAM16-32GBd-RX (config.MODE_ALLOWLIST)"
+      paths: "via-r2 live (baseline + E1 degraded levels); via-r3 offline evaluation"
+      impairment_levels: "reuse E1 levels (0/2/4/6/8 dB on L-R2-R4)"
+      policy_thresholds: "config.POLICY (min_q_margin 0.0 dB, max_pre_fec_ber 0.068, min_osnr 11.0 dB, rx window -35..+5 dBm)"
+      executor_seam: "in-container e1_sweep_executor.py (--mode-set) — same build_evaluator constructor as the live worker (recorded deviation from worker_http phrasing)"
+    replication:
+      seeds: "1 (deterministic)"
+      runs: "5 modes x 2 paths x 5 levels offline + 6 live runs (5 fixed + 1 adaptive)"
+    metrics:
+      mode_feasibility_table: "reach-vs-mode (DATA_DICTIONARY §1.4 boundary crossing)"
+      spectral_efficiency: "bit rate per slot: 64 Gb/s QPSK / 128 Gb/s QAM16 per 50 GHz slot (MODES.md arithmetic; resource consumption = 1 slot/service always)"
+      q_margin_db: "DATA_DICTIONARY §1.4"
+      osnr_db: "DATA_DICTIONARY §1.1"
+      pre_fec_ber: "DATA_DICTIONARY §1.3"
+      setup_latency: "DATA_DICTIONARY §2.4 (live subset)"
+    pass_criteria: "run integrity; adaptive selection MUST equal first-feasible prediction (mismatch = finding)"
+    analysis: "experiments/campaign/analysis/e2_modes.py -> derived/mode-feasibility-table.csv + derived/adaptive-check.json"
+    build_deltas: "none (shares E1 seam)"
+    footprint: "~40 min"
+
+  EXP-P10-003:
+    plan_experiment: "E3"
+    status: "IN (Option B — full routing x spectrum grid)"
+    question: "How does blocking scale with offered traffic, and how do the declared routing and spectrum policies interact at and beyond capacity?"
+    decision_justification: "REVISION 2 (Option B): BD-1 (least_loaded) + BD-2 (route threading) make the full grid real — the old equivalence-control cell (shortest_path ~= qot_aware_k under K_effective=1) is RETIRED: BD-2 makes the policies non-degenerate, so the control would measure nothing. Levels {6, 9} Erlangs straddle the 8-slot capacity ceiling. A=6 arm = the declared default cell only (qot_aware_k x first_fit, 30 seeds — the scaling reference); A=9 = the FULL 4-cell grid (2 routing x 2 spectrum, 30 seeds, paired seeds). Dispatch recommendation: {6, 9} + control ≈ 6 h (A0 brief); measured-admission arithmetic in PROTOCOL.md §8 gives ~6.5-7.5 h. E[h]=15 s revision measured-justified (workload_model block above; 60 s infeasible per arm). Option-A fallback (defaults-only sweep at E[h]=60 s) remains documented in PROTOCOL.md §3.4."
+    topology_id: "diamond-v1"
+    algorithms:
+      routing: "qot_aware_k (declared default) + shortest_path — per-cell variation patches config.DEFAULT_ROUTING_POLICY in-driver (admission.py reads it at call time); manifest algorithm_config collected AFTER the patch = recorded config IS used config (declared deviation on every non-reference cell)"
+      spectrum: "first_fit (reference) + least_loaded (BD-1; A5 building — runner preflights config.SLOT_POLICIES, fails hard if absent)"
+      mode_selection: "first-feasible (baseline impairment; QoT blocking expected ~0 — any QoT block is a finding)"
+    sweep_parameters:
+      offered_load_erlangs: "6, 9 (REVISION 2; straddle the 8-slot capacity ceiling; lambda = A/15 -> 0.4 / 0.6 req/s; Option-A fallback: 3/6/9/12 at E[h]=60 s)"
+      demand_distribution: "OUT (declared): adapter route table allows only T-R1<->T-R4 (PROTOCOL W2)"
+      holding_time: "exponential mean 15 s (workload model, REVISION 2)"
+      warm_up_requests: 20
+      measured_requests_per_seed: 50
+    cells:
+      reference_arm: "A=6 Erlangs x (qot_aware_k, first_fit) — the declared default; scaling reference across levels"
+      full_grid_A9: "A=9 Erlangs x {(qot_aware_k, first_fit), (qot_aware_k, least_loaded), (shortest_path, first_fit), (shortest_path, least_loaded)} — 4 cells, paired seeds"
+      arm_count: 5
+    replication:
+      seeds: "1001-1030 full (30-seed floor, plan §10.1); pilot subset 1001-1003 x 5 arms"
+      runs: 150
+      pilot_seeds: "1001, 1002, 1003 x 5 arms (15 pilot runs; variance review -> A0/user approves full cell count)"
+      full_seeds: "1001-1030 (30-seed floor, plan §10.1) per cell; 150 full runs total (5 arms x 30)"
+      paired_seeds: "same seed = same underlying exponential draws across cells: the arrival schedule scales as 1/lambda between levels and holding samples are level-independent (common random numbers; unit-tested in tests/test_campaign.py)"
+      reset_between_replications: "yes (release-all + clear failed-resource marks; DB append-only, never wiped — no reset subcommand exists; A5 cmd_reset semantics reimplemented runner-side)"
+      random_seed_manifest: "declared arrival seed (real RNG: random.Random(seed)); recorded via manifest random_seed + note"
+    blocking_counting_rule: "FIXED (refines DATA_DICTIONARY §2.2): pipeline gives each request exactly ONE terminal state -> categories mutually exclusive by construction; category = terminal state (BLOCKED_QOT / BLOCKED_SPECTRUM / BLOCKED_NO_ROUTE / BLOCKED_INVALID / PROVISION_FAILED); sum of categories = total blocking; warmup rows EXCLUDED from measured statistics but KEPT in the rollup (honest recording)"
+    metrics:
+      total_blocking_probability: "DATA_DICTIONARY §2.2"
+      qot_blocking_probability: "DATA_DICTIONARY §2.2"
+      spectrum_blocking_probability: "DATA_DICTIONARY §2.2"
+      no_route_blocking_probability: "DATA_DICTIONARY §2.2"
+      provisioning_failure_rate: "DATA_DICTIONARY §2.2 (terminal PROVISION_FAILED)"
+      setup_latency_percentiles: "DATA_DICTIONARY §2.4 + §10.1 (median/p95/p99; includes serialization queueing — declared, W4)"
+      link_slot_utilization: "time-weighted reserved_slots/8 over the measured window (declared sampling rule: active->expiry intervals)"
+      carried_load_erlangs: "DATA_DICTIONARY §2.1 (admitted_fraction x offered Erlangs)"
+      pacing_delays: "scheduled vs actual submit per request (raw/outcomes.csv) — W4 honesty"
+    pass_criteria: "run integrity + warm-up recorded + run-end leak check clean (zero live reservations — A5 step-07 precedent)"
+    analysis: "experiments/campaign/analysis/e3_blocking.py -> derived/request-results-rollup.csv + derived/blocking-breakdown.csv + derived/blocking-curves.json + derived/latency-percentiles.json + derived/utilization.json"
+    evidence_raw: "workload.json (seeded, replayable), outcomes.csv (terminal state + reason + pacing per request), release-log.csv, cell.json, reset-state.json, leak-check.json, ledger rows"
+    build_deltas: "BD-1 + BD-2 (A5 building, contract TASK-A5-003 — runner preflights both, fails hard)"
+    footprint: "pilot ~45 min (15 runs); full ~6.5-7.5 h (150 runs) — A0-gated cell count"
+
+  EXP-P10-004:
+    plan_experiment: "E4"
+    status: "IN"
+    question: "How quickly and reliably can active services be restored after a fiber cut?"
+    decision_justification: "Single cut link (L-R2-R4, F-P8-001 — the proven primitive) + single affected service + 5 independent physical runs = ZERO build deltas (A5 driver + phase8b stack + Phase 9 pilot precedent, all proven). Multi-service / multi-link / load variation = BD-3, campaign 2."
+    topology_id: "diamond-v1"
+    algorithms:
+      restoration: "A5 pipeline (detect 0.5 s x 2 confirm; QoT-evaluated via-r3 alternate; transactional reservation; probe-verified recovery edge; no-preemption)"
+    sweep_parameters:
+      cut_link: "L-R2-R4 (F-P8-001; WSS cross-connect removal — optical-level cut, monitors respond)"
+      affected_services: 1
+      service_config: "A5 driver baseline case (driver-declared config; read-only reuse)"
+      driver_sequence: "reset -> baseline -> run (pilot-verified case sequence; the driver CREATES the baseline service; EVIDENCE_ROOT redirected to the run dir staging; driver code NEVER edited)"
+      no_restoration_baseline: "baseline case outputs (plan E4 step 6 control — zero-cost)"
+    replication:
+      seeds: "s1-s5 (run-identity labels; NO RNG consumed — 5 independent physical runs, fresh stack each; manifest random_seed null + note, pilot precedent)"
+      runs: 5
+    metrics:
+      detection_time_ms: "DATA_DICTIONARY §2.5 (t_fault_detected - t_fault_injected, mono_ns-only)"
+      computation_time_ms: "DATA_DICTIONARY §2.5"
+      restoration_provisioning_time_ms: "DATA_DICTIONARY §2.5 (window-gating caveat §3.3)"
+      total_restoration_time_ms: "DATA_DICTIONARY §2.5"
+      service_interruption_duration_ms: "DATA_DICTIONARY §2.5 (PROBE-based; 0.1 s cadence quantization declared)"
+      restoration_success_rate: "A5 criteria R-1..R-3 (run pass criteria)"
+      affected_service_count: "1 (declared)"
+      path_stretch: "DATA_DICTIONARY §2.3 (canonical 4/3 reference case)"
+    pass_criteria: "A5 criteria R-1..R-3 per run; failed restoration preserved as FAILED evidence with reason (never hidden)"
+    analysis: "experiments/campaign/analysis/e4_restoration.py -> derived/restoration-timeline.csv + derived/restoration-distribution.json (5 runs -> distribution)"
+    build_deltas: "none for core set; BD-3 for expansion"
+    footprint: "~25 min (5 x ~5 min incl. stack swaps)"
+
+  EXP-P10-005:
+    plan_experiment: "E5"
+    status: "OUT"
+    question: "Can the QoT workflow reject or reroute paths after an amplifier becomes degraded/unavailable?"
+    decision_justification: "The impairment surface does not exist end-to-end: type-2 setgain lives only in the harness-owned mn net (adapter DOWN — two nets cannot coexist, OVS bridge namespaces); the QoT model is a static artifact; the adapter exposes NO gain HTTP surface (A3: REST /setgain dead code, HTTP 500). A 'degraded amplifier -> live QoT recalc -> live reroute' loop is unimplementable without new production code. E1's sweep answers the QoT-side question cheaper; F-P8-002 injection evidence already exists (Phase 8). Revisit if a setgain HTTP surface or model-refresh mechanism lands."
+    revisit_condition: "setgain HTTP surface OR runtime model-refresh mechanism exists"
+
+  EXP-P10-006:
+    plan_experiment: "E6"
+    status: "IN"
+    question: "How closely do GNPy and Mininet-Optical agree under matched settings, and how sensitive are results to physical assumptions?"
+    decision_justification: "Offline-capable and cheap; both models derive from the SAME canonical fixture via the converters (declared provenance); A4 spike priors exist (sensitivity + dynamic-state raw evidence). It is also the honest home for the cross-model comparison E0 steps 4-5 hand off. Single-span intra-diamond paths are NOT adapter-realizable — declared limitation; the path set is the two canonical routes. REVISION 2 scope note: the mnoptical side runs a minimal proven session (auto-established artifact lightpath, baseline loading, T-R4 monitor ch1 via diamond_runtime primitives); via-r3 + multi-channel mn reads are a recorded follow-up (unmatched keys reported honestly, never silently dropped)."
+    topology_id: "diamond-v1"
+    algorithms:
+      models: "GNPy pinned 3.0.1 (worker, identity-verified) vs mnoptical@7ba048f (harness mn net monitors)"
+    sweep_parameters:
+      paths: "via-r2 + via-r3, both directions (GNPy side); mn session scope declared above"
+      modes: "all 5 declared (GNPy side)"
+      spectral_loading: "baseline, 1 active, 3 active channels (A4 dynamic-state spike precedent; candidate keeps slot 1)"
+      sensitivity_one_at_a_time: "fiber loss +0.1 dB/km on L-R2-R4 (+8 dB over the 80 km span; spike-precedent rate); EDFA NF knob REJECTED on the diamond fixture (no nf1/nf2 — declared); receiver SNR refs (-HS synthetic family, MODES.md)"
+      matched_parameters: "span lengths, attenuation, amplifier assumptions, launch power, spectral loading — matched as far as both tools permit (plan E6 step 2); provenance: topology/converters/{to_gnpy,to_mnoptical}.py from one fixture"
+      reference_definitions: "GNPy OSNR 0.1 nm reference bandwidth (DATA_DICTIONARY §1.1) vs mnoptical gOSNR definition — scope differences EXPLAINED (plan E6 step 5)"
+    replication:
+      seeds: "1 (deterministic comparison)"
+      runs: "offline GNPy set + one harness mn-net session (adapter DOWN sequencing declared; canonical stack restored after)"
+    metrics:
+      osnr_cross_model_residuals: "DATA_DICTIONARY §1.1 (residual table; matched-pair keys scenario/path/direction/mode/spectral_loading)"
+      gsnr_cross_model_residuals: "DATA_DICTIONARY §1.2"
+      sensitivity_deltas: "DATA_DICTIONARY §1.3/§1.4 (BER/Q-margin deltas under sweeps)"
+      unmatched_keys: "reported honestly (unmatched-keys.json) — never silently dropped"
+      limitations_paragraph: "mandatory output (plan E6; doubles as campaign limitations source — PROTOCOL §9)"
+    pass_criteria: "run integrity; NO pass criterion on agreement (the question IS the measurement — large residuals are results, not failures)"
+    analysis: "experiments/campaign/analysis/e6_crossmodel.py -> derived/cross-model-residuals.csv + derived/sensitivity-deltas.json + derived/unmatched-keys.json"
+    build_deltas: "none (protocol tasks only)"
+    footprint: "~1.5 h incl. one harness session with stack swap"
+
+  EXP-P10-007:
+    plan_experiment: "E7"
+    status: "OUT"
+    question: "Scale-out: topology size / request rate in controlled increments (controller CPU/RAM, GNPy latency, throughput, event volume)."
+    decision_justification: "Topology is the fixed diamond-v1 fixture behind an identity-hash chain (topology sha -> worker identity -> orchestrator expectations). Scale-out = new fixture + full re-derivation (A2 topology work), not a campaign run. Plan itself: 'optional after core results'."
+    revisit_condition: "new topology fixture approved + identity chain re-derived (A2-owned)"
