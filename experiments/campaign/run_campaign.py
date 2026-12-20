@@ -244,7 +244,7 @@ def e3_request_id(run_id: str, routing: str, spectrum: str, i: int) -> str:
     fixed E3_ARM_SLUG mapping (qot_aware_k->qk, shortest_path->sp,
     first_fit->ff, least_loaded->ll); keep the full timestamp so re-run
     generations of one cell never collide in the append-only ledger. Longest
-    arm lands at 45 chars (target <=56; 21-char margin to the hard cap).
+    arm lands at 45 chars (target <=56; 19-char margin to the hard cap — erratum F-A7-11: was misstated as 21, which is the chars removed by compaction).
     The run-dir name keeps the FULL slug — only the wire id is compact.
     """
     slug = E3_ARM_SLUG.get((routing, spectrum))
