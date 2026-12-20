@@ -1,0 +1,10 @@
+{
+  "injected": {
+    "mono_ns": 3725780238492,
+    "utc": "2026-12-18T03:38:49Z"
+  },
+  "sequence": [
+    "http://127.0.0.1:8080/connect?node=R2&port1=1&port2=2&channels=1&action=remove",
+    "http://127.0.0.1:8080/turn_on?node=T-R1"
+  ]
+}

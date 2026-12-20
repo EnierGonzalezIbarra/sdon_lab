@@ -1,0 +1,17 @@
+request_id,arrival_index,phase,scheduled_s,actual_submit_s,pacing_delay_s,terminal_state,category,reason,route,slot,mode,q_margin_db,osnr_db,hold_s_enforced,active_s,expiry_s,duration_s
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a000,0,warmup,0.1993,0.1994,0.0001,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,2,1.5582,3.5582,1.3588
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a001,1,warmup,1.2329,1.728,0.4951,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,9,3.08,12.08,1.352
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a002,2,warmup,2.0994,3.2528,1.1533,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,8,4.6039,12.6039,1.3511
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a003,3,warmup,2.4295,4.7733,2.3438,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,3,6.1099,9.1099,1.3366
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a004,4,warmup,4.9559,6.2836,1.3276,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,23,7.6359,30.6359,1.3523
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a005,5,warmup,6.4885,7.8056,1.3171,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,14,9.1512,23.1512,1.3456
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a006,6,warmup,7.2443,9.3188,2.0745,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,7,10.6878,17.6878,1.3691
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a007,7,warmup,8.4712,10.8602,2.389,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,11,12.2245,23.2245,1.3643
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a008,8,warmup,9.0089,12.3917,3.3828,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,5,13.7392,18.7392,1.3476
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a009,9,warmup,9.6202,13.9088,4.2887,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,6,15.2622,21.2622,1.3534
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a010,10,warmup,10.4981,15.434,4.9358,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,8,16.7799,24.7799,1.3459
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a011,11,warmup,11.4905,16.9467,5.4562,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,9,18.2893,27.2893,1.3425
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a012,12,warmup,11.5677,18.4856,6.9179,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,1,19.8554,20.8554,1.3698
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a013,13,warmup,13.842,20.0188,6.1768,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,20,21.3365,41.3365,1.3177
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a014,14,warmup,14.1813,21.5017,7.3204,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,3,22.8468,25.8468,1.3452
+p10-e003-s1020-a9-qot-aware-k-first-fit-20261217T223502Z-a015,15,warmup,15.6515,23.014,7.3625,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,13,24.3446,37.3446,1.3306

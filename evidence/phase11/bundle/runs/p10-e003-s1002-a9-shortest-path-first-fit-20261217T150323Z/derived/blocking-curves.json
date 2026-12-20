@@ -1,0 +1,35 @@
+{
+ "A9|shortest_path|first_fit": {
+  "blocking_probability": {
+   "binding": "DATA_DICTIONARY \u00a72.2",
+   "pooled_blocked": 0,
+   "pooled_requests": 50,
+   "run_level_mean": 0.0,
+   "run_level_sd": 0.0,
+   "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+   "wilson_pooled": [
+    0.0,
+    0.07134759913335872
+   ]
+  },
+  "carried_load_erlangs_mean": 9.0,
+  "latency_percentiles_pooled_s": {
+   "mean": 1.20952,
+   "mean_note": "mean over runs of per-run mean",
+   "p50": 1.2067999999999999,
+   "p50_note": "mean over runs of per-run p50",
+   "p95": 1.22382,
+   "p95_note": "mean over runs of per-run p95",
+   "p99": 1.256622,
+   "p99_note": "mean over runs of per-run p99"
+  },
+  "n_runs": 1,
+  "offered_load_erlangs": 9.0,
+  "routing_policy": "shortest_path",
+  "run_ids": [
+   "p10-e003-s1002-a9-shortest-path-first-fit-20261217T150323Z"
+  ],
+  "spectrum_policy": "first_fit",
+  "utilization_mean": 0.7577480409747095
+ }
+}

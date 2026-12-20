@@ -1,0 +1,226 @@
+{
+ "fiber_loss_plus_0.1dB_per_km": {
+  "binding": [
+   "DATA_DICTIONARY \u00a71.1",
+   "DATA_DICTIONARY \u00a71.2"
+  ],
+  "deltas_vs_baseline": [
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.24722,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": -1.268898,
+    "path": "via-r2",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.248979,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": -1.269053,
+    "path": "via-r2",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.250798,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": -1.269181,
+    "path": "via-r2",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.24722,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": -1.268898,
+    "path": "via-r2",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.248979,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": -1.269053,
+    "path": "via-r2",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.250798,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": -1.269181,
+    "path": "via-r2",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.24722,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": -1.268898,
+    "path": "via-r2",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.248979,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": -1.269053,
+    "path": "via-r2",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.250798,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": -1.269181,
+    "path": "via-r2",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.24722,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": -1.268898,
+    "path": "via-r2",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.248979,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": -1.269053,
+    "path": "via-r2",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": -1.250798,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": -1.269181,
+    "path": "via-r2",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QPSK-32GBd-RX-HS",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "3-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "baseline"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "1-active"
+   },
+   {
+    "direction": "bidirectional",
+    "gsnr_delta_db": 0.0,
+    "mode": "QAM16-32GBd-RX",
+    "osnr_delta_db": 0.0,
+    "path": "via-r3",
+    "spectral_loading": "3-active"
+   }
+  ]
+ }
+}

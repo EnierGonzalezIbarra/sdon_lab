@@ -1,0 +1,13 @@
+$ e6_mn_session.py (docker run, emulator image)
+[exit 1]
+Traceback (most recent call last):
+  File "/lab/experiments/campaign/e6_mn_session.py", line 38, in <module>
+    dr.lightpath_create(net)
+  File "/lab/emulation/diamond_runtime.py", line 351, in lightpath_create
+    net["T-R1"].connect(ethPort=1, wdmPort=2, channel=ch, power=0.0)
+  File "/usr/local/lib/python3.12/dist-packages/mnoptical/dataplane.py", line 391, in connect
+    self.configTx( txNum=tx, channel=channel, power=power )
+  File "/usr/local/lib/python3.12/dist-packages/mnoptical/dataplane.py", line 340, in configTx
+    self.txChannel[ txNum ] = channel
+    ^^^^^^^^^^^^^^
+AttributeError: 'Terminal' object has no attribute 'txChannel'

@@ -1,0 +1,12 @@
+{
+ "note": "time-weighted reserved_slots/slots over each run's measured window (declared sampling rule: active->expiry intervals)",
+ "per_run": {
+  "p10-e003-s1012-a9-qot-aware-k-first-fit-20261217T210210Z": {
+   "mean_utilization": 0.7823311437729663,
+   "peak_slots": 16,
+   "peak_utilization": 2.0,
+   "slots": 8,
+   "window_s": 155.14530000000002
+  }
+ }
+}

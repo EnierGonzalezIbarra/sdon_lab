@@ -1,0 +1,10 @@
+{
+ "arm_mean_utilization": {
+  "a6-qot-aware-k-first-fit": 0.5696934826160684,
+  "a9-qot-aware-k-first-fit": 0.7340719848056467,
+  "a9-qot-aware-k-least-loaded": 0.6761872736795077,
+  "a9-shortest-path-first-fit": 0.7339873515759698,
+  "a9-shortest-path-least-loaded": 0.564792894053205
+ },
+ "note": "time-weighted reserved_slots/slots over each run's measured window (declared sampling rule: active->expiry intervals)"
+}

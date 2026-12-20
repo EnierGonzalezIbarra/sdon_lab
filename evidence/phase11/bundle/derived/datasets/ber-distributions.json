@@ -1,0 +1,34 @@
+{
+ "coverage_note": "pre-FEC BER is modelled by GNPy only where a QoT evaluation ran: E0 (3 submits) + E6 sweep scenarios. E3 request rows carry no BER field in outcomes.csv (declared absence).",
+ "e0_pre_fec_ber": [
+  {
+   "pre_fec_ber": 0.010004065133007996,
+   "run_dir": "p10-e000-s1-20261217T140103Z"
+  },
+  {
+   "pre_fec_ber": 0.010004065133007996,
+   "run_dir": "p10-e000-s2-20261217T140105Z"
+  },
+  {
+   "pre_fec_ber": 0.010004065133007996,
+   "run_dir": "p10-e000-s3-20261217T140107Z"
+  }
+ ],
+ "e6_sweep": {
+  "baseline.json": {
+   "max": 0.01018892422108608,
+   "min": 9.818790855582804e-06,
+   "n_ber_values": 18
+  },
+  "requests.json": {
+   "max": null,
+   "min": null,
+   "n_ber_values": 0
+  },
+  "sensitivity-fiber-loss.json": {
+   "max": 0.010223625164102077,
+   "min": 1.2679573035706973e-05,
+   "n_ber_values": 18
+  }
+ }
+}

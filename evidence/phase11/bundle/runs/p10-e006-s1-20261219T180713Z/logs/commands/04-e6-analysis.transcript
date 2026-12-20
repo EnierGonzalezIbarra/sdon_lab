@@ -1,0 +1,4 @@
+$ e6_crossmodel.py evidence/runs/p10-e006-s1-20261219T180713Z
+[exit 0]
+WROTE cross-model-residuals.csv + sensitivity-deltas.json + unmatched-keys.json into evidence/runs/p10-e006-s1-20261219T180713Z/derived
+MATCHED PAIRS: 1; unmatched: 12

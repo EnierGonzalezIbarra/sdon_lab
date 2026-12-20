@@ -1,0 +1,6 @@
+{
+  "final_state": "BLOCKED_QOT",
+  "reason": "no candidate passed QoT + declared policy",
+  "routing_policy": "shortest_path",
+  "selected_route": null
+}

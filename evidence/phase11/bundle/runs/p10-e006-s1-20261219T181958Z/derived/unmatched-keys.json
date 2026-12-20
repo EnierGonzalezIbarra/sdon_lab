@@ -1,0 +1,106 @@
+[
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r2",
+   "scenario": "baseline",
+   "spectral_loading": "1-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r2",
+   "scenario": "baseline",
+   "spectral_loading": "3-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "baseline",
+   "spectral_loading": "1-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "baseline",
+   "spectral_loading": "3-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "baseline",
+   "spectral_loading": "baseline"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r2",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "1-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r2",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "3-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r2",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "baseline"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "1-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "3-active"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "key": {
+   "direction": "bidirectional",
+   "path": "via-r3",
+   "scenario": "fiber_loss_plus_0.1dB_per_km",
+   "spectral_loading": "baseline"
+  },
+  "side": "gnpy-only"
+ },
+ {
+  "count": 48,
+  "reason": "non-canonical mode or errored eval \u2014 full set preserved in raw/gnpy/evals.json",
+  "side": "gnpy-excluded"
+ }
+]

@@ -1,0 +1,4 @@
+$ e2_modes.py evidence/runs/p10-e002-s1-20261217T141422Z
+[exit 0]
+WROTE mode-feasibility-table.csv + adaptive-check.json into evidence/runs/p10-e002-s1-20261217T141422Z/derived
+ADAPTIVE FINDINGS: 0

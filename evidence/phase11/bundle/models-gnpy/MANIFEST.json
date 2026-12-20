@@ -1,0 +1,142 @@
+{
+  "caveats": [
+    "rx-ref-channel-power-dbm is documented-but-unconsumed in GNPy 3.0.1 (ADR-002 5.1); carried for schema completeness only.",
+    "BER-threshold 0.068 is the pinned release test fixture value (assumed test threshold per plan 3.3), not a vendor FEC code."
+  ],
+  "cited_upstream_not_vendored": {
+    "artifact": "tests/data/trx/eqpt_config_with_detailed_rx.json",
+    "not_vendored": true,
+    "role": "verbatim source of the detailed_rx constants in QPSK-32GBd-RX (k1, k2, BER-threshold, snr refs, rx-ref-channel-power-dbm); see models/gnpy/README.md",
+    "source": "GNPy v3.0.1 release test fixture (tag v3.0.1, commit fd32bf544310ac76172224bf2c2054a7d4e6d87a)"
+  },
+  "files": [
+    {
+      "origin": "project-owned",
+      "path": "models/gnpy/README.md",
+      "role": "model-set documentation incl. mode provenance declarations",
+      "sha256": "0ca7a524b1d0f032c2e43b9b8cdc24b134a11b99847c59ef7722230107bec4fa"
+    },
+    {
+      "origin": "generated: make_eqpt.py (pinned GNPy 3.0.1 baseline verbatim + labelled project transceiver)",
+      "path": "models/gnpy/eqpt_config.json",
+      "role": "production equipment model (sdon-lab-trx mode set)",
+      "sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217"
+    },
+    {
+      "origin": "TASK-A4-001; do not modify",
+      "path": "models/gnpy/eqpt_config_spike.json",
+      "role": "HISTORICAL spike eqpt (cited by topology fixture provenance)",
+      "sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4"
+    },
+    {
+      "origin": "project-owned (TASK-A4-002)",
+      "path": "models/gnpy/make_eqpt.py",
+      "role": "deterministic eqpt generator",
+      "sha256": "0edb40dee5ced7c302709435655eb7588ba0a7019e7d2470e3f524e0503145b8"
+    },
+    {
+      "origin": "TASK-A4-001; do not modify",
+      "path": "models/gnpy/make_eqpt_spike.py",
+      "role": "HISTORICAL spike generator",
+      "sha256": "82326fdb59795dc1d3bef8e2a2e651bff31b1ffb80702c84cec0da1c272a3534"
+    },
+    {
+      "origin": "project-owned (TASK-A4-002)",
+      "path": "models/gnpy/make_manifest.py",
+      "role": "this generator",
+      "sha256": "024e180ef0ba964d93f1f7053e9cc5e0d43b48e780e200274ab1ded73462ea15"
+    },
+    {
+      "origin": "TASK-A4-001; do not modify",
+      "path": "models/gnpy/service_spike.json",
+      "role": "HISTORICAL spike GNPy service sheet (CLI cross-check)",
+      "sha256": "4ec2133c05a875738567e642b89d762958a7c781357486d74f48076e1a3cb6c3"
+    },
+    {
+      "origin": "project-owned; cites fixture + generated-artifact hashes",
+      "path": "models/gnpy/service_templates.json",
+      "role": "R1->R4 primary + alternative-route request templates (plan 6.3 format)",
+      "sha256": "62aab1decdeef1458c9654c655481ac481c035ffa885d2f10a860f8060b385c7"
+    },
+    {
+      "origin": "project-owned (TASK-A4-002)",
+      "path": "models/gnpy/simulation_parameters.md",
+      "role": "simulation parameter default-vs-override table (plan 6.1)",
+      "sha256": "64cbb42e186373f5ecc1feb357d9adb48fb7454deb6ac393736e81202ec8a677"
+    },
+    {
+      "origin": "project-owned reference; fixture is source of truth",
+      "path": "models/gnpy/spectrum_definitions.json",
+      "role": "fixed-grid spectrum definitions (cites the fixture)",
+      "sha256": "1ec9ebe7fd0a9e0f4ea9f97ef40a1e11ca48488e0d432c1089d80636e203171a"
+    }
+  ],
+  "gnpy": {
+    "commit": "fd32bf544310ac76172224bf2c2054a7d4e6d87a",
+    "git_tag": "v3.0.1",
+    "source": "docs/decisions/ADR-002-gnpy-integration.md section 2; qot/requirements.lock.txt",
+    "version": "3.0.1",
+    "wheel_sha256": "c091907db2cd44787684c1ddcf6d9dcd53e25fb1b4cdba51041cf2a1f9345b49"
+  },
+  "manifest_version": 1,
+  "model_set": "SDON-lab production GNPy QoT model set (plan 6.1, TASK-A4-002)",
+  "references": [
+    {
+      "path": "topology/reference-diamond.yaml",
+      "role": "canonical topology fixture (source of truth for spectrum grid + structure)",
+      "sha256": "f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae"
+    },
+    {
+      "path": "topology/generated/gnpy/reference-diamond.network.json",
+      "role": "GNPy topology artifact the worker loads (referenced, never duplicated)",
+      "sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+    },
+    {
+      "path": "topology/generated/gnpy/reference-diamond.network.provenance.json",
+      "role": "provenance sidecar of the generated artifact",
+      "sha256": "ff28be2cc2f3340fed6186c4e3dd567f19af1d0c5080393389cb08b73c0038a0"
+    },
+    {
+      "path": "models/gnpy/eqpt_config_spike.json",
+      "role": "historical spike eqpt (hash cited by the fixture provenance records)",
+      "sha256": "df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4"
+    },
+    {
+      "path": "<gnpy install>/example-data/eqpt_config.json",
+      "role": "pinned GNPy 3.0.1 bundled example eqpt (baseline of eqpt_config.json; also in evidence/spikes/gnpy-v3/inputs/SHA256SUMS.txt as fba37c8c...)",
+      "sha256": "fba37c8cf1f70347934d6404767fadeba6ee8bff4fe4bf15b60f52c3c76e5734"
+    }
+  ],
+  "transceiver_modes": [
+    {
+      "detailed_rx": null,
+      "mode": "QPSK-32GBd",
+      "provenance": "OSNR-only; OSNR requirement SYNTHETIC",
+      "trx_type": "sdon-lab-trx"
+    },
+    {
+      "detailed_rx": "cited",
+      "mode": "QPSK-32GBd-RX",
+      "provenance": "detailed_rx verbatim pinned v3.0.1 release test fixture (see cited_upstream_not_vendored)",
+      "trx_type": "sdon-lab-trx"
+    },
+    {
+      "detailed_rx": "synthetic",
+      "mode": "QPSK-32GBd-RX-HS",
+      "provenance": "cited k1/k2/threshold + SYNTHETIC raised snr refs (sensitivity study)",
+      "trx_type": "sdon-lab-trx"
+    },
+    {
+      "detailed_rx": null,
+      "mode": "QAM16-32GBd",
+      "provenance": "OSNR-only; OSNR requirement SYNTHETIC",
+      "trx_type": "sdon-lab-trx"
+    },
+    {
+      "detailed_rx": "synthetic",
+      "mode": "QAM16-32GBd-RX",
+      "provenance": "SYNTHETIC higher-order profile (no cited 16-QAM profile in pinned baseline; plan 3.3/6.2 labelling)",
+      "trx_type": "sdon-lab-trx"
+    }
+  ]
+}

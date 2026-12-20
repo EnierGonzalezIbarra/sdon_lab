@@ -1,0 +1,40 @@
+{
+ "e0_repeatability.py": {
+  "n_args": 5,
+  "rc": 1,
+  "stderr_tail": [],
+  "stdout_tail": [
+   "WROTE /workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/g11-e0/repeatability-report.json",
+   "ALL IDENTICAL: False (3 seeds, mismatches: 1)"
+  ]
+ },
+ "e3_blocking.py": {
+  "n_args": 152,
+  "rc": 0,
+  "stdout_tail": [
+   "WROTE 5 derived artifacts into /workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/g11-e3 (+ provenance sidecars)",
+   "RUNS: 150; unknown-category findings: 0"
+  ]
+ },
+ "e4_restoration.py": {
+  "n_args": 7,
+  "rc": 0,
+  "stdout_tail": [
+   "WROTE restoration-timeline.csv + restoration-distribution.json + restoration-summary.json into /workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/g11-e4",
+   "SUCCESS RATE: 1.0 over 5 runs"
+  ]
+ },
+ "e6_canonical": "p10-e006-s1-20261219T181958Z",
+ "e6_crossmodel.py": {
+  "n_args": 3,
+  "rc": 0,
+  "stdout_tail": [
+   "WROTE cross-model-residuals.csv + sensitivity-deltas.json + unmatched-keys.json into /workspaces/sdon_lab-wt/phase10-a7/evidence/phase11/bundle/derived/g11-e6",
+   "MATCHED PAIRS: 1; unmatched: 12"
+  ]
+ },
+ "e6_passed": [
+  "p10-e006-s1-20261219T180713Z",
+  "p10-e006-s1-20261219T181958Z"
+ ]
+}

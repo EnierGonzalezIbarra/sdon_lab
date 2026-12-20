@@ -1,0 +1,501 @@
+{
+ "gate": "G11",
+ "host_variation_note": "All gate computations are offline and deterministic (same scripts + same input bytes -> same outputs; common.py declares no-clock-value derivation). No host-dependent computation is involved, so no hardware/runtime variation is expected or observed. Re-running the LAB (out of scope here) would introduce host variation; the bundle's pins (version-locks/) bound it.",
+ "n_checks": 32,
+ "n_match": 32,
+ "n_mismatch": 0,
+ "rows": [
+  {
+   "expected": false,
+   "expected_source": "analysis/e0/repeatability-report.json (bundle)",
+   "match": true,
+   "metric": "all_identical (report: false \u2014 setup_latency only)",
+   "recomputed_from_bundle": false,
+   "section": "E0"
+  },
+  {
+   "expected": 3,
+   "expected_source": "CAMPAIGN-REPORT E0 section",
+   "match": true,
+   "metric": "n_seeds",
+   "recomputed_from_bundle": 3,
+   "section": "E0"
+  },
+  {
+   "expected": [
+    "setup_latency_s"
+   ],
+   "expected_source": "CAMPAIGN-REPORT E0 section (F-10.1)",
+   "match": true,
+   "metric": "mismatch fields (expect only wall-clock setup_latency_s)",
+   "recomputed_from_bundle": [
+    "setup_latency_s"
+   ],
+   "section": "E0"
+  },
+  {
+   "expected": true,
+   "expected_source": "CAMPAIGN-REPORT E0 section",
+   "match": true,
+   "metric": "physics fields identical across seeds (all but setup_latency)",
+   "recomputed_from_bundle": true,
+   "section": "E0"
+  },
+  {
+   "expected": 21.90556317230515,
+   "expected_source": "CAMPAIGN-REPORT E0 section",
+   "match": true,
+   "metric": "OSNR dB (single value across seeds)",
+   "recomputed_from_bundle": 21.90556317230515,
+   "section": "E0"
+  },
+  {
+   "expected": 21.72431839679117,
+   "expected_source": "CAMPAIGN-REPORT E0 section",
+   "match": true,
+   "metric": "gSNR dB (single value across seeds)",
+   "recomputed_from_bundle": 21.72431839679117,
+   "section": "E0"
+  },
+  {
+   "expected": true,
+   "expected_source": "analysis/e3-r2/blocking-curves.json run_ids (bundle)",
+   "match": true,
+   "metric": "selection set-equal to e3-r2 run_ids (150)",
+   "recomputed_from_bundle": true,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A6|qot_aware_k|first_fit: blocking_probability block",
+   "recomputed_from_bundle": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "section": "E3"
+  },
+  {
+   "expected": 6.0,
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A6|qot_aware_k|first_fit: carried_load_erlangs_mean",
+   "recomputed_from_bundle": 6.0,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "mean": 1.2016524,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.199435,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2170961666666669,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2368936,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A6|qot_aware_k|first_fit: latency_percentiles_pooled_s",
+   "recomputed_from_bundle": {
+    "mean": 1.2016524,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.199435,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2170961666666669,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2368936,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|first_fit: blocking_probability block",
+   "recomputed_from_bundle": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "section": "E3"
+  },
+  {
+   "expected": 9.0,
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|first_fit: carried_load_erlangs_mean",
+   "recomputed_from_bundle": 9.0,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "mean": 1.1942106666666668,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.1921433333333333,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2079696666666666,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2349738666666668,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|first_fit: latency_percentiles_pooled_s",
+   "recomputed_from_bundle": {
+    "mean": 1.1942106666666668,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.1921433333333333,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2079696666666666,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2349738666666668,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|least_loaded: blocking_probability block",
+   "recomputed_from_bundle": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "section": "E3"
+  },
+  {
+   "expected": 9.0,
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|least_loaded: carried_load_erlangs_mean",
+   "recomputed_from_bundle": 9.0,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "mean": 1.7013544666666667,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.6982316666666668,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.7264891666666666,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.7418352,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|qot_aware_k|least_loaded: latency_percentiles_pooled_s",
+   "recomputed_from_bundle": {
+    "mean": 1.7013544666666667,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.6982316666666668,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.7264891666666666,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.7418352,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|first_fit: blocking_probability block",
+   "recomputed_from_bundle": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "section": "E3"
+  },
+  {
+   "expected": 9.0,
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|first_fit: carried_load_erlangs_mean",
+   "recomputed_from_bundle": 9.0,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "mean": 1.2028113333333332,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.2000866666666667,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2154308333333332,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2541977333333334,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|first_fit: latency_percentiles_pooled_s",
+   "recomputed_from_bundle": {
+    "mean": 1.2028113333333332,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 1.2000866666666667,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 1.2154308333333332,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 1.2541977333333334,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|least_loaded: blocking_probability block",
+   "recomputed_from_bundle": {
+    "binding": "DATA_DICTIONARY \u00a72.2",
+    "pooled_blocked": 0,
+    "pooled_requests": 1500,
+    "run_level_mean": 0.0,
+    "run_level_sd": 0.0,
+    "unit_note": "each RUN is the independent experimental unit (plan \u00a710.1); Wilson on pooled counts is labeled pooled",
+    "wilson_pooled": [
+     0.0,
+     0.002554430720181488
+    ]
+   },
+   "section": "E3"
+  },
+  {
+   "expected": 9.0,
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|least_loaded: carried_load_erlangs_mean",
+   "recomputed_from_bundle": 9.0,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "mean": 2.440169066666667,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 2.4342449999999998,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 2.4889213333333333,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 2.5174695,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "expected_source": "analysis/e3-r2/blocking-curves.json (bundle)",
+   "match": true,
+   "metric": "A9|shortest_path|least_loaded: latency_percentiles_pooled_s",
+   "recomputed_from_bundle": {
+    "mean": 2.440169066666667,
+    "mean_note": "mean over runs of per-run mean",
+    "p50": 2.4342449999999998,
+    "p50_note": "mean over runs of per-run p50",
+    "p95": 2.4889213333333333,
+    "p95_note": "mean over runs of per-run p95",
+    "p99": 2.5174695,
+    "p99_note": "mean over runs of per-run p99"
+   },
+   "section": "E3"
+  },
+  {
+   "expected": true,
+   "expected_source": "CAMPAIGN-REPORT L9: 'all five arms block 0% at the declared load envelope'",
+   "match": true,
+   "metric": "report headline: all five arms 0%",
+   "recomputed_from_bundle": true,
+   "section": "E3"
+  },
+  {
+   "expected": [
+    9.0,
+    9.0
+   ],
+   "expected_source": "CAMPAIGN-REPORT L180 (rounded '9.00/9.00')",
+   "match": true,
+   "metric": "sp\u00d7ll carried 9.00/9.00 Erlangs",
+   "recomputed_from_bundle": [
+    9.0,
+    9.0
+   ],
+   "section": "E3"
+  },
+  {
+   "expected": 2.43,
+   "expected_source": "CAMPAIGN-REPORT (rounded 'p50 2.43 s')",
+   "match": true,
+   "metric": "sp\u00d7ll latency p50 ~2.43 s",
+   "recomputed_from_bundle": 2.43,
+   "section": "E3"
+  },
+  {
+   "expected": {
+    "max_ms": 38064.707,
+    "mean_ms": 38053.9186,
+    "median_ms": 38050.989,
+    "min_ms": 38048.861,
+    "n": 5,
+    "p95_ms": 38064.707
+   },
+   "expected_source": "analysis/e4/restoration-distribution.json (bundle)",
+   "match": true,
+   "metric": "total_restoration block == A6 analysis",
+   "recomputed_from_bundle": {
+    "max_ms": 38064.707,
+    "mean_ms": 38053.9186,
+    "median_ms": 38050.989,
+    "min_ms": 38048.861,
+    "n": 5,
+    "p95_ms": 38064.707
+   },
+   "section": "E4"
+  },
+  {
+   "expected": 38051,
+   "expected_source": "CAMPAIGN-REPORT E4 section (report rounds to 38 051 ms)",
+   "match": true,
+   "metric": "report: median 38 051 ms (\u00b1100 ms probe quantization)",
+   "recomputed_from_bundle": 38050.989,
+   "section": "E4"
+  },
+  {
+   "expected": [
+    1.0,
+    5
+   ],
+   "expected_source": "CAMPAIGN-REPORT E4 section",
+   "match": true,
+   "metric": "success_rate / n",
+   "recomputed_from_bundle": [
+    1.0,
+    5
+   ],
+   "section": "E4"
+  },
+  {
+   "expected": true,
+   "expected_source": "A7-003 finding F-A7-7 (distributional reference only)",
+   "match": true,
+   "metric": "p95 == max (n=5 \u2014 declared, F-A7-7)",
+   "recomputed_from_bundle": true,
+   "section": "E4"
+  },
+  {
+   "expected": -5.62,
+   "expected_source": "CAMPAIGN-REPORT L303",
+   "match": true,
+   "metric": "OSNR residual dB",
+   "recomputed_from_bundle": -5.620437,
+   "section": "E6"
+  },
+  {
+   "expected": -5.075,
+   "expected_source": "CAMPAIGN-REPORT L304",
+   "match": true,
+   "metric": "gSNR residual dB",
+   "recomputed_from_bundle": -5.074682,
+   "section": "E6"
+  },
+  {
+   "expected": [
+    "-5.620437",
+    "-5.074682"
+   ],
+   "expected_source": "run dir derived/ (A6, pre-seal)",
+   "match": true,
+   "metric": "residuals == A6 canonical derived CSV (pre-seal)",
+   "recomputed_from_bundle": [
+    "-5.620437",
+    "-5.074682"
+   ],
+   "section": "E6"
+  }
+ ]
+}

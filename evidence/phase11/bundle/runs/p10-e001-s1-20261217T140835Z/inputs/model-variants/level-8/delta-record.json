@@ -1,0 +1,31 @@
+{
+ "canonical": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/topology/generated/gnpy/reference-diamond.network.json",
+  "sha256": "29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278"
+ },
+ "changes": [
+  {
+   "after": 0.3,
+   "before": 0.2,
+   "declared_total_db": 8.0,
+   "element": "fiber L-R2-R4 (R2->R4)",
+   "field": "loss_coef",
+   "units": "dB/km"
+  },
+  {
+   "after": 0.3,
+   "before": 0.2,
+   "declared_total_db": 8.0,
+   "element": "fiber L-R2-R4 (R4->R2)",
+   "field": "loss_coef",
+   "units": "dB/km"
+  }
+ ],
+ "determinism": "json.dumps(indent=1), canonical key order (sort_keys segfaults gnpy's loader) \u2014 same inputs, same bytes",
+ "schema": "campaign-variant-v1",
+ "span_fragment": "L-R2-R4",
+ "variant": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140835Z/inputs/model-variants/level-8/network.json",
+  "sha256": "1409ce2e4b0cacbb6a2257f86ab591e7cf6cfeee7f4786dc56164c2cda0aa765"
+ }
+}

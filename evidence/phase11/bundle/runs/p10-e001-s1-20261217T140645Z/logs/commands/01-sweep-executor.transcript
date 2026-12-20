@@ -1,0 +1,32 @@
+$ docker compose run --rm -e PYTHONPATH=/app -v /workspaces/sdon_lab-wt/phase9-a6/experiments/campaign:/campaign:ro -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140645Z/raw:/out -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e001-s1-20261217T140645Z/inputs/model-variants:/variants:ro gnpy python /campaign/e1_sweep_executor.py --requests /out/qot-sweep/requests.json --variants /variants --eqpt /lab/models/gnpy/eqpt_config.json --out /out
+[exit 0]
+== variant level-0 ==
+  wrote /out/qot-sweep/level-0.json (2 evaluations)
+== variant level-2 ==
+  wrote /out/qot-sweep/level-2.json (2 evaluations)
+== variant level-4 ==
+  wrote /out/qot-sweep/level-4.json (2 evaluations)
+== variant level-6 ==
+  wrote /out/qot-sweep/level-6.json (2 evaluations)
+== variant level-8 ==
+  wrote /out/qot-sweep/level-8.json (2 evaluations)
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
