@@ -1046,7 +1046,7 @@ class TestRequestIdContract(unittest.TestCase):
                     self.assertLessEqual(len(rid), rc.E3_ID_TARGET_LEN)
                     self.assertTrue(re.match(REQUEST_ID_PATTERN, rid), rid)
         # documented worst case: longest arm at seed 1030 -> 45 chars
-        # (target <=56; 21-char margin to the hard 64 cap)
+        # (target <=56; 19-char margin to the hard 64 cap — erratum F-A7-11)
         run_id = rc.run_id_for("EXP-P10-003", 1030, 9, "shortest_path", "least_loaded")
         rid = rc.e3_request_id(run_id, "shortest_path", "least_loaded", 69)
         self.assertEqual(len(rid), 45)
