@@ -3,6 +3,13 @@
 **Status: COMPLETE.** All catalog-IN experiments executed per PROTOCOL.md
 rev 2 / CATALOG v2; every cell sealed through the run-store lifecycle.
 
+> **Correction (TASK-A6-006, 2026-12-20):** the E3 headline below was
+> corrected after A7's G10 review — the "100% QoT-blocked" arm was a harness
+> artifact (66-char request ids violated the 64-char QoT contract; F-10.7
+> addendum). **Corrected E3 result: all five arms block 0% at the declared
+> load envelope.** See §E3-correction. This report is otherwise exactly as
+> written at handoff (addendum style; nothing deleted).
+
 | | |
 |---|---|
 | Branch | `a6-campaign-exec` (worktree `/workspaces/sdon_lab-wt/phase9-a6`) |
@@ -86,6 +93,11 @@ rows, never relabeled).
 
 ## E3 — EXP-P10-003, 150 cells: blocking grid (Option B)
 
+> **Superseded-in-part (TASK-A6-006):** the headline and the sp×ll table row
+> below were invalidated by A7's G10 review (harness artifact, F-10.7
+> addendum). Gen-1 text is preserved unmodified; corrected numbers +
+> provenance: §E3-correction below and `analysis/e3-r2/`.
+
 **Headline: four arms block 0%; one arm blocks 100% on QoT (F-10.7).**
 
 | arm | blocked/requests | run-mean | run-sd | Wilson (pooled) |
@@ -122,6 +134,81 @@ arms at both levels; A9 qot_aware_k×least_loaded mean ≈ 1.70 s.
   `blocking-curves.json`, `blocking-breakdown.csv`,
   `request-results-rollup.csv`, `latency-percentiles.json`,
   `utilization.json` (+ sidecars). `RUNS: 150; unknown-category findings: 0`.
+
+### E3-correction (TASK-A6-006, 2026-12-20 — A7 G10 review, A0-ruled)
+
+**What happened.** A7's read-only ledger refutation (F-A7-1): every one of
+the arm's 35,139 QoT evals failed the 64-char request-id contract (ids were
+66 chars; feasible recorded NULL — zero physics evaluated) and admission
+reclassified the errors as BLOCKED_QOT. A0 independently verified and ruled:
+harness artifact; the arm has no valid measurement. Full narrative:
+FINDINGS.md F-10.7 addendum.
+
+**Remediation.** (1) Id convention: compact arm slug + full stamp — longest
+arm 45 chars (target ≤56; 21-char margin to the hard cap); run-dir names
+keep the full slug. (2) Preflight: every generated request id is validated
+against `qot/contract.py` REQUEST_ID_PATTERN before anything is sent, at all
+8 id-construction sites; the unit suite proves the 66-char case now fails
+pre-flight (48/48 OK). (3) The 33 invalidated gen-1 dirs stay sealed and
+untouched; `console/invalidated-cells.txt` + `sealed_cells.py --exclude-dir`
+exclude them from resume (RESUME.md §Invalidated-generation). (4) 30 cells
+re-ran across two power windows (a 23:06Z machine restart killed one
+mid-cell; manifest-authoritative resume re-ran it; all rc=0, no HALT).
+(5) Re-derivation → `analysis/e3-r2/` (earliest VALID dir per cell identity;
+exclusion + reasons in `derivation-note.json`; the other four arms' 120 dirs
+are a byte-identical selection to `analysis/e3/`; `analysis/e3/` untouched).
+
+**Corrected table (analysis/e3-r2/, 150 runs = 5 arms × 30 seeds):**
+
+| arm | blocked/requests | run-mean | run-sd | Wilson (pooled) |
+|---|---|---|---|---|
+| A6 \| qot_aware_k \| first_fit (reference) | 0/1500 | 0.0000 | 0.0000 | [0.0, 0.0026] |
+| A9 \| qot_aware_k \| first_fit | 0/1500 | 0.0000 | 0.0000 | [0.0, 0.0026] |
+| A9 \| qot_aware_k \| least_loaded | 0/1500 | 0.0000 | 0.0000 | [0.0, 0.0026] |
+| A9 \| shortest_path \| first_fit | 0/1500 | 0.0000 | 0.0000 | [0.0, 0.0026] |
+| A9 \| shortest_path \| least_loaded | **0/1500** | 0.0000 | 0.0000 | [0.0, 0.0026] |
+
+**Corrected headline: all five arms block 0% at the declared load envelope.**
+The E3 grid did not reach a blocking regime at the declared levels (A=6
+reference, A=9 full grid) — E3's declared "at and beyond capacity" question
+is answered as a measured null within the declared envelope; the earlier
+"one arm blocks 100%" was the artifact, not a capacity result. The corrected
+arm's profile: carried 9.00/9.00 erlangs, utilization mean 0.565, setup
+latency p50 2.43 s / p95 2.49 s / p99 2.52 s (~2× the qot_aware_k arms'
+p50 ≈ 1.19-1.20 s — newly measurable; gen-1's sp×ll admitted nothing, so it
+had no latency data). The gen-1 BD-2 candidate-set-divergence reading is
+withdrawn (it was inferred from comments; the ledger evidence wins).
+
+**Ledger verification (gen-2, read-only):** 7,068 sp×ll evals — 0 over-cap
+ids, 0 regex-invalid (max id length 45), 7,062 feasible, 6 genuine candidate
+rejections (normal k=3 physics); zero contract violations; zero blocked
+requests. Gen-1 contrast: 35,139 evals, 35,139 over-cap, feasible NULL
+throughout.
+
+**SystematicQoTError interaction (A0 integration note).** `Driver.submit`
+calls `AdmissionPipeline.run` in-process, so A5's hard-guard
+(SystematicQoTError, a0-orchestration 453d47d) would land in
+`e3_traffic_run`'s generic catch-all → clean FAILED seal with the full
+diagnostic as reason + rc=1 → driver HALT: the A0-preferred handling, with
+zero new runner code and identical behaviour with or without the guard
+merged. a0-orchestration was NOT merged into this branch (orchestrator/
+untouched per the brief's out-of-scope; PROTOCOL §9.1 item 15 records the
+decision).
+
+**Run-window deviations (honest record).** The 23:06Z machine restart killed
+the first remediation window mid-cell (seed 1011; unsealed dir preserved);
+A0 relaunched the driver and the resume protocol re-ran the remaining 20
+cells (all rc=0). Two cosmetic deviations: (a) the relaunch wrote each log
+event twice (stdout redirect + the script's own append; resume is
+manifest-driven, so cell counts are unaffected — independently verified:
+20 cells, 161 identities sealed); (b) the 20 dirs from the relaunch carry
+`operator_agent: "A6 (TASK-A6-004)"` (the default — the relaunch did not
+inherit `CAMPAIGN_OPERATOR_AGENT`); the 13 dirs from the first remediation
+window carry "A6 (TASK-A6-006)". Sealed manifests are immutable → not
+edited; the git block + run identity disambiguate (the F-A7-6 scenario
+exactly). Inventory delta: +33 sealed gen-2 sp×ll dirs (3 pilot dups + 30
+full) + 2 unsealed kill-debris dirs; 161/161 identities still sealed, 33
+invalidated gen-1 sp×ll dirs untouched.
 
 ## E4 — EXP-P10-004, seeds 1-5: fiber cut & restoration
 
@@ -183,8 +270,10 @@ preserved in `raw/gnpy/evals.json`).
 4. F-10.4 — environment-level kills beyond window boundaries.
 5. F-10.5 — cold-FS inventory scans need marker counting.
 6. F-10.6 — E6 hollow seal once; canonical re-run lineage (fixes committed).
-7. F-10.7 — E3 sp×least_loaded 100% QoT block (mechanism recorded; A0 ruling
-   requested).
+7. F-10.7 — E3 sp×least_loaded 100% QoT block: A7 G10 review refuted it
+   (harness artifact — 66-char request ids vs the 64-char QoT contract);
+   A0 ruled; TASK-A6-006 remediated (re-measured: 0% blocked; corrected
+   headline: all five arms 0%). FINDINGS F-10.7 addendum + §E3-correction.
 8. QPSK-32GBd `raw_snr_tot` deviation (E2 + E6 sweep) — recorded, preserved,
    excluded from feasibility/matching, never relabeled.
 
