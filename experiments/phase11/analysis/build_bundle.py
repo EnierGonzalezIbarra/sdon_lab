@@ -9,7 +9,7 @@ SIZE DECISION (measured with du -sh / find before writing this, 2026-12-20):
     run_manifests ~20.5 MB + requests ~5.1 MB + services ~4.2 MB per dir —
     the same ledger state, re-dumped per dir). The actual evidence payload
     (raw/ derived/ logs/ inputs/ environment/ snapshots/ plots/ README
-    SHA256SUMS sanitize-report.json) is 14 MB / 5,568 files total.
+    SHA256SUMS sanitize-report.json .sealed) is 14 MB / 5,568 files total.
   - Decision: FULL dirs (with manifest.yaml) for the small experiments
     (e000/e001/e002 — ≤356 KB each, ~2 MB total, so the sealed-manifest
     format is represented end-to-end); PAYLOAD-ONLY dirs for e003/e004/e006
@@ -41,7 +41,7 @@ PAYLOAD_SUBDIRS = (
     "snapshots",
     "plots",
 )
-PAYLOAD_FILES = ("README.md", "SHA256SUMS", "sanitize-report.json")
+PAYLOAD_FILES = ("README.md", "SHA256SUMS", "sanitize-report.json", ".sealed")
 
 CAMPAIGN_CODE_FILES = (
     "run_campaign.py",
