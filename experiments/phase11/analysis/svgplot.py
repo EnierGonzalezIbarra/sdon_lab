@@ -48,6 +48,33 @@ def document(
     return "\n".join(head) + "\n" + "\n".join(foot) + "\n</svg>\n"
 
 
+def assemble(
+    width: int,
+    height: int,
+    title: str,
+    source_note: str,
+    body: str,
+    extra_notes: list[str] | None = None,
+) -> str:
+    """Complete SVG document: title header + body fragments + source footer."""
+    notes = list(extra_notes or [])
+    foot_y = height - 34
+    note_lines = [source_note] + notes
+    head = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" font-family="DejaVu Sans, Arial, sans-serif">',
+        f'<rect width="{width}" height="{height}" fill="white"/>',
+        f'<text x="{width / 2}" y="24" text-anchor="middle" font-size="16" '
+        f'font-weight="bold">{_esc(title)}</text>',
+    ]
+    foot = [
+        f'<text x="12" y="{foot_y + i * 13}" font-size="10" fill="#333333">'
+        f"{_esc(n)}</text>"
+        for i, n in enumerate(note_lines)
+    ]
+    return "\n".join(head) + "\n" + body + "\n" + "\n".join(foot) + "\n</svg>\n"
+
+
 def _frame(l: int, r: int, t: int, b: int) -> str:
     return (
         f'<line x1="{l}" y1="{t}" x2="{l}" y2="{b}" stroke="#333"/>'
