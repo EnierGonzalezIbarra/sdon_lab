@@ -1,0 +1,29 @@
+{
+  "artifact": "analysis/e3-r2 — E3 aggregate re-derivation (TASK-A6-006, F-10.7 remediation, A0-ruled)",
+  "date_utc": "2026-12-20",
+  "rule": "earliest VALID dir per cell identity (seed, offered_load_erlangs, routing_policy, spectrum_policy); VALID = .sealed present AND manifest status PASSED AND NOT listed in evidence/phase10/console/invalidated-cells.txt",
+  "selector": "evidence/phase10/console/e3-r2-select.py (committed; deterministic; refuses to run unless exactly 150 identities are found and every selected dir is PASSED)",
+  "commands": [
+    "python3 evidence/phase10/console/e3-r2-select.py > dirs.txt",
+    "python3 experiments/campaign/analysis/e3_blocking.py $(cat dirs.txt) --derive-to evidence/phase10/analysis/e3-r2"
+  ],
+  "exclusion": {
+    "what": "33 generation-1 dirs of arm A9|shortest_path|least_loaded (30 seeds + 3 pilot dups, stamps 2026-12-17/18)",
+    "list": "evidence/phase10/console/invalidated-cells.txt",
+    "reason": "request ids were built {run_id}-a{i:03d} = 66 chars (run id 61 + suffix 5), over the QoT contract's 64-char cap (qot/contract.py REQUEST_ID_PATTERN). All 35,139 ledger evals for the arm died pre-physics (feasible recorded NULL, zero physics evaluated) and admission reclassified them BLOCKED_QOT — a legitimate-looking 100% blocked arm (F-10.7; A7 G10 review F-A7-1, ledger-verified: 35139/35139 contract violations, 0 feasible; sibling arms 0 violations). A0 ruling: harness artifact — the arm had no valid measurement. Sealed dirs untouched (immutable history, never deleted or edited).",
+    "ledger_contrast_gen2": "gen-2 sp*ll (the 30 dirs in this derivation): 7,068 ledger evals, 0 over-cap ids, 0 regex-invalid ids (max id length 45), 7,062 feasible=1, 6 genuine candidate rejections (normal k=3 physics); zero contract violations"
+  },
+  "selection": {
+    "n_dirs": 150,
+    "n_identities": 150,
+    "dup_identities_resolved": 15,
+    "dup_note": "seeds 1001-1003 x 5 arms ran twice (pre-amendment driver pilot+full loop structure — the resume gate and this selector bind to the same sealed-and-not-excluded set, verified: 13 gen-2 sp*ll dirs -> 10 identities at window start). Earliest kept per identity. The 3 gen-2 sp*ll dup pairs (1001-1003) were verified category-identical (ACTIVE x 50 measured, both copies), so the earliest-dir choice moves no number.",
+    "sp_ll_generation": "gen-2 only (stamps 2026-12-19T19:xx Z from the first remediation window + 2026-12-20T00:xx-01:xx Z from the second); the other four arms keep their gen-1 dirs — selection verified byte-identical to analysis/e3 provenance (120/120 dirs)"
+  },
+  "result_vs_gen1": {
+    "unchanged_arms": "A6|qot_aware_k|first_fit, A9|qot_aware_k|first_fit, A9|qot_aware_k|least_loaded, A9|shortest_path|first_fit — statistics identical to analysis/e3 (0/1500 blocked each, run-level mean/sd 0.0000, Wilson [0.0, 0.002554])",
+    "corrected_arm": "A9|shortest_path|least_loaded: 1500/1500 blocked (100% QoT, harness artifact) -> 0/1500 blocked (0% blocking, carried 9.00/9.00 erlangs, run-level sd 0.0000, Wilson [0.0, 0.002554], latency p50 2.43s / p95 2.49s / p99 2.52s, utilization mean 0.565). The corrected arm's profile is now statistically indistinguishable from its same-route sibling sp*first_fit on blocking; setup latency is ~2x the qot_aware_k arms (newly measurable — gen-1's sp*ll admitted nothing, so it had no latency data).",
+    "corrected_headline": "all five arms block 0% at the declared load envelope (A=6 reference and A=9 grid); the E3 grid did not reach a blocking regime at the declared levels"
+  },
+  "gen1_analysis_untouched": "analysis/e3/ left exactly as sealed-at-the-time (superseded-in-part for the sp*ll curve only; CAMPAIGN-REPORT.md addendum carries the correction)"
+}
