@@ -1,0 +1,2 @@
+request_id,arrival_index,phase,scheduled_s,actual_submit_s,pacing_delay_s,terminal_state,category,reason,route,slot,mode,q_margin_db,osnr_db,hold_s_enforced,active_s,expiry_s,duration_s
+p10-e003-s1010-a6-qot-aware-k-first-fit-20261217T193448Z-a000,0,warmup,2.7793,2.7794,0.0001,ACTIVE,accepted,active,R1-R2-R4,1,sdon-lab-trx/QPSK-32GBd,,21.90556317230515,17,3.9643,20.9643,1.1849

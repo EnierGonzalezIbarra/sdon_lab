@@ -1,0 +1,4 @@
+$ e3_blocking.py evidence/runs/p10-e003-s1024-a6-qot-aware-k-first-fit-20261218T011247Z
+[exit 0]
+WROTE 5 derived artifacts into evidence/runs/p10-e003-s1024-a6-qot-aware-k-first-fit-20261218T011247Z/derived (+ provenance sidecars)
+RUNS: 1; unknown-category findings: 0

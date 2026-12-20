@@ -1,0 +1,9 @@
+$ run_restoration.py --runstamp 20261218T033727Z run --request-id p10-e004-s4-20261218T033727Z-svc
+[exit 0]
+RUN: service p10-e004-s4-20261218T033727Z-svc cid=p10-e004-s4-20261218T033727Z-svc slot=1 mode=sdon-lab-trx/QPSK-32GBd
+RUN: fault injected at 2026-12-18T03:37:43Z
+RUN: fault detected at 2026-12-18T03:37:44Z
+RUN: restore outcome=awaiting_probe: alternate ['R1', 'R3', 'R4'] (via-r3) provisioned + emulator verified; awaiting probe recovery edge
+RUN: validator PASS
+RUN: no-preemption PASS: service=active request=RESTORED adapter cid=p10-e004-s4-20261218T033727Z-svc-rst-fd87f3c1 state=PROVISIONED variant='via-r3'
+RUN PASS: outcome=restored detection=500.233 ms interruption=713.726 ms total=38049.975 ms

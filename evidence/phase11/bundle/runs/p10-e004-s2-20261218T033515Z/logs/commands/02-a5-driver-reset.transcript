@@ -1,0 +1,3 @@
+$ run_restoration.py --runstamp 20261218T033515Z reset
+[exit 0]
+RESET: cleared 0 failed-resource mark(s); live reservations: 0

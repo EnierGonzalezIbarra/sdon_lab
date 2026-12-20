@@ -1,0 +1,37 @@
+{
+  "final_state": "ACTIVE",
+  "gsnr_db": 21.72431839679117,
+  "hold_time_s": 3600,
+  "mode": "sdon-lab-trx/QPSK-32GBd-RX",
+  "osnr_db": 21.90556317230515,
+  "pre_fec_ber": 0.010004065133007996,
+  "q_margin_db": 3.86422521907568,
+  "qot_result_raw": {
+    "candidate_path": [
+      "roadm R1",
+      "roadm R2",
+      "roadm R4"
+    ],
+    "feasible": true,
+    "gnpy_version": "3.0.1",
+    "gsnr_db": 21.72431839679117,
+    "mode": "sdon-lab-trx/QPSK-32GBd-RX",
+    "model_sha256": "7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217",
+    "osnr_db": 21.90556317230515,
+    "pre_fec_ber": 0.010004065133007996,
+    "q_margin_db": 3.86422521907568,
+    "raw_result_file": null,
+    "received_power_dbm": -20.0,
+    "rejection_reasons": [],
+    "request_id": "p10-e000-s1-20261217T140103Z-svc",
+    "schema_version": 1
+  },
+  "reason": "active",
+  "received_power_dbm": -20.0,
+  "released_rc": 0,
+  "request_id": "p10-e000-s1-20261217T140103Z-svc",
+  "route": "R1-R2-R4",
+  "seed": 1,
+  "setup_latency_s": 1.1116300000000001,
+  "slot": 1
+}

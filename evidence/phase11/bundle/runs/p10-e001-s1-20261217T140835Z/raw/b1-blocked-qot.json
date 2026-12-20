@@ -1,0 +1,14 @@
+{
+  "expected": "BLOCKED_QOT",
+  "final_state": "ACTIVE",
+  "match": false,
+  "policy_override": {
+    "max_pre_fec_ber": 0.068,
+    "min_osnr_db": 11.0,
+    "min_q_margin_db": 99.0,
+    "rx_power_max_dbm": 5.0,
+    "rx_power_min_dbm": -35.0
+  },
+  "reason": "active",
+  "request_id": "p10-e001-s1-20261217T140835Z-b1"
+}

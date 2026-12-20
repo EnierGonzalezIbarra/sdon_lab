@@ -1,0 +1,2 @@
+scenario,path,direction,spectral_loading,mode,gnpy_osnr_db,mn_osnr_db,osnr_residual_db,gnpy_gsnr_db,mn_gosnr_db,gsnr_residual_db,gnpy_topology_sha256
+baseline,via-r2,bidirectional,baseline,QPSK-32GBd-RX,21.90556317230515,,,21.72431839679117,,,b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82

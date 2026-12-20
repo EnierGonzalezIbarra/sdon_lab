@@ -1,0 +1,48 @@
+{
+ "evaluations": [
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 21.72431839679117,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 21.90556317230515,
+   "path": [
+    "R1",
+    "R2",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010004065133007996,
+   "q_margin_db": 3.86422521907568,
+   "received_power_dbm": -20.0,
+   "rejection_reasons": [],
+   "route": "via-r2",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  },
+  {
+   "direction": "bidirectional",
+   "feasible": true,
+   "gsnr_db": 20.7016645324235,
+   "loading": "baseline",
+   "mode": "QPSK-32GBd-RX",
+   "osnr_db": 20.937226342076617,
+   "path": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "pre_fec_ber": 0.010159260384087872,
+   "q_margin_db": 3.8426090260298778,
+   "received_power_dbm": -20.000000000000004,
+   "rejection_reasons": [],
+   "route": "via-r3",
+   "topology_sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+  }
+ ],
+ "level_db": 0.0,
+ "variant": {
+  "dir": "/variants/level-0",
+  "name": "level-0",
+  "sha256": "b74febc801c90f1c19f07f5cf0418d45f22fe150041e9cc1f1512e29cc651f82"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "monitors": [
+    {
+      "direction": "bidirectional",
+      "gosnr_db": 26.799,
+      "mode": "channel-level (monitors are per-channel \u2014 transceiver-mode dimension declared N/A, model-scope difference; matched against the canonical fixed mode QPSK-32GBd-RX)",
+      "osnr_db": 27.526,
+      "path": "via-r2",
+      "scenario": "baseline",
+      "spectral_loading": "baseline"
+    }
+  ],
+  "raw": {
+    "ch1": {
+      "freq_hz": 191350000000000.0,
+      "gosnr_db": 26.799,
+      "osnr_db": 27.526,
+      "power_db": -32.451
+    }
+  },
+  "session": "diamond_runtime primitives in the pinned emulator image (Phase-8 COMMANDS.md \u00a72 pattern)"
+}

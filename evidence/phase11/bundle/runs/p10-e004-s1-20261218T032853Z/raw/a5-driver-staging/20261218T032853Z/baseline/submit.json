@@ -1,0 +1,20 @@
+{
+  "request_id": "p10-e004-s1-20261218T032853Z-svc",
+  "run_id": "run-20261218032901-190ab8a0",
+  "final_state": "ACTIVE",
+  "reason": "active",
+  "selected": {
+    "roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "mode": "sdon-lab-trx/QPSK-32GBd"
+  }
+}

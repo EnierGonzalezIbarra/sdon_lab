@@ -1,0 +1,112 @@
+[
+  {
+    "id": 93064,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": null,
+    "new_state": "RECEIVED",
+    "reason": "request received",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.113813856,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93065,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "RECEIVED",
+    "new_state": "VALIDATED",
+    "reason": "validation passed (endpoints, modes, directionality, hold time, grid)",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.118805036,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93066,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "VALIDATED",
+    "new_state": "CANDIDATES_COMPUTED",
+    "reason": "K_config=3 loop_free=4 provisionable=2 K_effective=2",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.127993313,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93067,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "CANDIDATES_COMPUTED",
+    "new_state": "QOT_EVALUATED",
+    "reason": "selected ['R1', 'R2', 'R4'] slot=1 mode=sdon-lab-trx/QPSK-32GBd (K_effective=2; ranked=['R1-R2-R4', 'R1-R3-R4'])",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.190031245,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93068,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "QOT_EVALUATED",
+    "new_state": "RESOURCE_RESERVED",
+    "reason": "reserved slot 1 on ['L-R1-R2', 'L-R2-R4'] (committed before ONOS call)",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.20245281,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93069,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "RESOURCE_RESERVED",
+    "new_state": "PROVISIONING",
+    "reason": "submitting to adapter cid=p10-e004-s5-20261218T033833Z-svc slot=1 (serialized single-lightpath lock)",
+    "utc_timestamp": "2026-12-18T03:38:40Z",
+    "monotonic_timestamp": 3716.20640004,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93070,
+    "run_id": "run-20261218033840-e4a1e165",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "PROVISIONING",
+    "new_state": "ACTIVE",
+    "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
+    "utc_timestamp": "2026-12-18T03:38:41Z",
+    "monotonic_timestamp": 3717.235845161,
+    "correlation_id": "p10-e004-s5-20261218T033833Z-svc"
+  },
+  {
+    "id": 93071,
+    "run_id": "restore-20261218T033850Z-3964fa",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "ACTIVE",
+    "new_state": "DEGRADED",
+    "reason": "fault F-P8-001: L-R2-R4 failed (detection: span_cut)",
+    "utc_timestamp": "2026-12-18T03:38:50Z",
+    "monotonic_timestamp": 3726.284781352,
+    "correlation_id": "p8-F-P8-001-20261218T033833Z"
+  },
+  {
+    "id": 93072,
+    "run_id": "restore-20261218T033850Z-3964fa",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "DEGRADED",
+    "new_state": "RESTORING",
+    "reason": "restoration: re-routing T-R1->T-R4 slot 1 via via-r3",
+    "utc_timestamp": "2026-12-18T03:38:50Z",
+    "monotonic_timestamp": 3726.288874215,
+    "correlation_id": "p8-F-P8-001-20261218T033833Z"
+  },
+  {
+    "id": 93073,
+    "run_id": "restore-20261218T033850Z-3964fa",
+    "request_id": "p10-e004-s5-20261218T033833Z-svc",
+    "previous_state": "RESTORING",
+    "new_state": "RESTORED",
+    "reason": "restored via ['R1', 'R3', 'R4'] (via-r3); probe recovery confirmed; failed-path reservations released",
+    "utc_timestamp": "2026-12-18T03:39:27Z",
+    "monotonic_timestamp": 3763.821376907,
+    "correlation_id": "p8-F-P8-001-20261218T033833Z"
+  }
+]

@@ -1,0 +1,25 @@
+{
+ "binding": "DATA_DICTIONARY \u00a72.4",
+ "curve_groups": {
+  "A9|shortest_path|least_loaded": {
+   "mean": 2.2426779999999997,
+   "mean_note": "mean over runs of per-run mean",
+   "p50": 2.2394499999999997,
+   "p50_note": "mean over runs of per-run p50",
+   "p95": 2.2717099999999997,
+   "p95_note": "mean over runs of per-run p95",
+   "p99": 2.2763400000000003,
+   "p99_note": "mean over runs of per-run p99"
+  }
+ },
+ "note": "submit->active per accepted request (\u00a72.4); includes serialization queueing (lab property, PROTOCOL W4); warmup excluded; percentiles pooled per run then run-level mean (declared aggregation)",
+ "per_run": {
+  "p10-e003-s1001-a9-shortest-path-least-loaded-20261219T191001Z": {
+   "mean": 2.2426779999999997,
+   "n": 50,
+   "p50": 2.2394499999999997,
+   "p95": 2.2717099999999997,
+   "p99": 2.2763400000000003
+  }
+ }
+}

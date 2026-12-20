@@ -1,0 +1,20 @@
+$ docker compose run --rm -e PYTHONPATH=/app -v /workspaces/sdon_lab-wt/phase9-a6/experiments/campaign:/campaign:ro -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e006-s1-20261219T180713Z/raw:/out -v /workspaces/sdon_lab-wt/phase9-a6/evidence/runs/p10-e006-s1-20261219T180713Z/inputs/model-variants:/variants:ro gnpy python /campaign/e1_sweep_executor.py --requests /out/qot-sweep/requests.json --variants /variants --eqpt /lab/models/gnpy/eqpt_config.json --out /out
+[exit 0]
+== variant baseline ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  ERROR via-r2/QPSK-32GBd/1-active: 'Transceiver' object has no attribute 'raw_snr_tot'
+  ERROR via-r2/QPSK-32GBd/3-active: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/qot-sweep/baseline.json (30 evaluations)
+== variant sensitivity-fiber-loss ==
+  ERROR via-r2/QPSK-32GBd/baseline: 'Transceiver' object has no attribute 'raw_snr_tot'
+  ERROR via-r2/QPSK-32GBd/1-active: 'Transceiver' object has no attribute 'raw_snr_tot'
+  ERROR via-r2/QPSK-32GBd/3-active: 'Transceiver' object has no attribute 'raw_snr_tot'
+  wrote /out/qot-sweep/sensitivity-fiber-loss.json (30 evaluations)
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+
+
+	WARNING missing type_variety attribute in eqpt_config.json[Roadm]
+	default value is type_variety = default
+

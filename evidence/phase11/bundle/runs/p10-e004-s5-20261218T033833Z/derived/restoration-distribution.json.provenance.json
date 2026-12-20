@@ -1,0 +1,15 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e004-s5-20261218T033833Z/raw/e4-timeline.json",
+   "sha256": "111446fca52b63622a7e1d13b90f3501b8aeb75adb8e26acf19f73701a74ee15"
+  }
+ ],
+ "output": "evidence/runs/p10-e004-s5-20261218T033833Z/derived/restoration-distribution.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab-wt/phase9-a6/experiments/campaign/analysis/e4_restoration.py",
+  "sha256": "a5501419b586c5281937d2e4aed1d9540bc612777b44be45a8606f93c8a031c6"
+ }
+}

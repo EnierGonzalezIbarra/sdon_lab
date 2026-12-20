@@ -1,0 +1,25 @@
+{
+ "binding": "DATA_DICTIONARY \u00a72.4",
+ "curve_groups": {
+  "A9|qot_aware_k|first_fit": {
+   "mean": 1.2519339999999999,
+   "mean_note": "mean over runs of per-run mean",
+   "p50": 1.2497,
+   "p50_note": "mean over runs of per-run p50",
+   "p95": 1.263985,
+   "p95_note": "mean over runs of per-run p95",
+   "p99": 1.285906,
+   "p99_note": "mean over runs of per-run p99"
+  }
+ },
+ "note": "submit->active per accepted request (\u00a72.4); includes serialization queueing (lab property, PROTOCOL W4); warmup excluded; percentiles pooled per run then run-level mean (declared aggregation)",
+ "per_run": {
+  "p10-e003-s1025-a9-qot-aware-k-first-fit-20261218T013141Z": {
+   "mean": 1.2519339999999999,
+   "n": 50,
+   "p50": 1.2497,
+   "p95": 1.263985,
+   "p99": 1.285906
+  }
+ }
+}

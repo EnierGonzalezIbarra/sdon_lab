@@ -1,0 +1,36 @@
+$ labctl up
+[exit 0]
+[2026-12-18T03:29:50Z] == ensuring OVS kernel-module state (idempotent; reuses scripts/host/) ==
+[2026-12-18T03:29:50Z] openvswitch already loaded; nothing to do
+[2026-12-18T03:29:50Z] == docker compose up -d --wait ==
+[2026-12-18T03:29:51Z] == idempotent OAR ensure (recreation loses installed OARs — A3 semantics) ==
+[2026-12-18T03:29:51Z] OAR ensure: org.onosproject.drivers.opticalemulator.roadm already ACTIVE (skip)
+[2026-12-18T03:29:51Z] OAR ensure: org.onosproject.emulatorConfig.app already ACTIVE (skip)
+[2026-12-18T03:29:51Z] == service inventory (digest-verified) ==
+SERVICE            CONTAINER                    IMAGE                                  IMAGE_ID             HEALTH     STATE   
+onos               sdon-lab-onos-1              onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 bc844aaafd64         healthy    running 
+optical-emulator   sdon-lab-optical-emulator-1  sdon-lab/optical-emulator:local        98a09763fdf1         healthy    running 
+gnpy               sdon-lab-gnpy-1              sdon-lab/gnpy:local                    0fd483473bbd         healthy    running 
+prometheus         sdon-lab-prometheus-1        prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c a6f2ddb4d32d         healthy    running 
+grafana            sdon-lab-grafana-1           grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 0dcf4655bb13         healthy    running 
+[2026-12-18T03:29:52Z] == image identities ==
+onos               onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+optical-emulator   sdon-lab/optical-emulator:local sha256:98a09763fdf1c4e12fc078dd7f80039cde75399dad062c604130c73ed7d50ccc
+gnpy               sdon-lab/gnpy:local sha256:0fd483473bbd1a9471e2917ff3777a4c2a7275693cb201daba6baf6fa745350c
+prometheus         prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+grafana            grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+ Container sdon-lab-optical-emulator-1  Running
+ Container sdon-lab-gnpy-1  Running
+ Container sdon-lab-prometheus-1  Running
+ Container sdon-lab-grafana-1  Running
+ Container sdon-lab-onos-1  Running
+ Container sdon-lab-prometheus-1  Waiting
+ Container sdon-lab-grafana-1  Waiting
+ Container sdon-lab-onos-1  Waiting
+ Container sdon-lab-optical-emulator-1  Waiting
+ Container sdon-lab-gnpy-1  Waiting
+ Container sdon-lab-grafana-1  Healthy
+ Container sdon-lab-onos-1  Healthy
+ Container sdon-lab-optical-emulator-1  Healthy
+ Container sdon-lab-gnpy-1  Healthy
+ Container sdon-lab-prometheus-1  Healthy

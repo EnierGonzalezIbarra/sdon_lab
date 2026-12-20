@@ -1,0 +1,4 @@
+$ e1_sweep.py evidence/runs/p10-e001-s1-20261217T141416Z
+[exit 0]
+WROTE route-choice-table.csv + feasibility-boundary.json + qot-blocking-prediction.json into evidence/runs/p10-e001-s1-20261217T141416Z/derived
+POLICY DIVERGENCE at 1/5 levels: [8.0]

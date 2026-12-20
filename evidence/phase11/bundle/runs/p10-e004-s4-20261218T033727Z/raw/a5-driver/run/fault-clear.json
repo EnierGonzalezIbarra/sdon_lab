@@ -1,0 +1,10 @@
+{
+  "cleared": {
+    "mono_ns": 3697984304908,
+    "utc": "2026-12-18T03:38:22Z"
+  },
+  "sequence": [
+    "http://127.0.0.1:8080/connect?node=R2&port1=1&port2=2&channels=1",
+    "http://127.0.0.1:8080/turn_on?node=T-R1"
+  ]
+}

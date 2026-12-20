@@ -1,0 +1,66 @@
+{
+ "via-r2": {
+  "binding": "DATA_DICTIONARY \u00a71.4",
+  "crossing_level_db": null,
+  "method": "linear interpolation between last feasible and first infeasible level (declared)",
+  "samples": [
+   {
+    "feasible": true,
+    "level_db": 0.0,
+    "q_margin_db": 3.86422521907568
+   },
+   {
+    "feasible": true,
+    "level_db": 2.0,
+    "q_margin_db": 3.858043386855306
+   },
+   {
+    "feasible": true,
+    "level_db": 4.0,
+    "q_margin_db": 3.854241304229291
+   },
+   {
+    "feasible": true,
+    "level_db": 6.0,
+    "q_margin_db": 3.8475515621825127
+   },
+   {
+    "feasible": true,
+    "level_db": 8.0,
+    "q_margin_db": 3.83714548741692
+   }
+  ]
+ },
+ "via-r3": {
+  "binding": "DATA_DICTIONARY \u00a71.4",
+  "crossing_level_db": null,
+  "method": "linear interpolation between last feasible and first infeasible level (declared)",
+  "samples": [
+   {
+    "feasible": true,
+    "level_db": 0.0,
+    "q_margin_db": 3.8426090260298778
+   },
+   {
+    "feasible": true,
+    "level_db": 2.0,
+    "q_margin_db": 3.8426090260298778
+   },
+   {
+    "feasible": true,
+    "level_db": 4.0,
+    "q_margin_db": 3.8426090260298778
+   },
+   {
+    "feasible": true,
+    "level_db": 6.0,
+    "q_margin_db": 3.8426090260298778
+   },
+   {
+    "feasible": true,
+    "level_db": 8.0,
+    "q_margin_db": 3.8426090260298778
+   }
+  ]
+ }
+}
