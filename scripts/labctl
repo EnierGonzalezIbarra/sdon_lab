@@ -623,6 +623,25 @@ cmd_topology() {
   esac
 }
 
+# ------------------------------------------------------------- linkcalc ----
+# TASK-LE-005 (Phase 5 / G5): additive group — analytical optical link
+# engineering via engineering/optical_engineering/cli.py. No Docker, no
+# stack, no .env: stdlib + PyYAML only. Exit codes (CONTRACTS §8): 2 invalid
+# input (scenario/schema/route/unit/profile); 0 engineering outcomes
+# (feasible/infeasible/indeterminate — status is in the output); 1 unexpected
+# internal error.
+cmd_linkcalc() {
+  local sub="${1:-}"
+  [[ -n "$sub" ]] || die "usage: labctl linkcalc <validate|budget|dispersion|pmd|reach|compensate|repeaters|all> <scenario.yaml> [--format json|md] [--catalog <root>] [--output <path>]"
+  shift || true
+  case "$sub" in
+    validate|budget|dispersion|pmd|reach|compensate|repeaters|all)
+      exec python3 "$REPO_ROOT/engineering/optical_engineering/cli.py" "$sub" "$@" ;;
+    *)
+      die "unknown linkcalc subcommand: $sub (expected validate|budget|dispersion|pmd|reach|compensate|repeaters|all)" ;;
+  esac
+}
+
 # ------------------------------------------------------------- emulation ----
 # TASK-A2-002 (Phase 4 / G4): additive group — runs the reference-diamond
 # emulation stack (emulation/diamond_runtime.py) in an ad-hoc privileged
@@ -1056,6 +1075,33 @@ Usage: scripts/labctl <command> [--quick]
                    [--source <file>] [--out-dir <dir>]
                    generate a target representation from the canonical
                    topology (validates first; refuses invalid sources)
+  linkcalc validate <scenario.yaml>
+                   validate an optical-engineering scenario (TASK-LE-005;
+                   schema/route/profile-reference checks ONLY — no
+                   computation; exit 2 on any invalid input)
+  linkcalc budget <scenario.yaml>
+                   power budget (ambiguous FEC -> BOTH interpretations)
+  linkcalc dispersion <scenario.yaml>
+                   chromatic dispersion + reach + inverse bit rate
+  linkcalc pmd <scenario.yaml>
+                   PMD delay + feasibility status (never pass without a
+                   stated threshold)
+  linkcalc reach <scenario.yaml>
+                   all constraints + limiting impairment
+  linkcalc compensate <scenario.yaml>
+                   SMF/DCF compensation solve (algebraic vs rounded design
+                   kept distinct)
+  linkcalc repeaters <scenario.yaml>
+                   gain-budget plan + shortfall (declared course claims
+                   flagged, never marked sufficient)
+  linkcalc all <scenario.yaml>
+                   every calculation above in one ordered report
+                   (one envelope)
+                   common options for linkcalc: [--format json|md]
+                   [--catalog <root>] [--output <path>]; exit codes:
+                   2 invalid input, 0 engineering outcomes (status in
+                   output), 1 unexpected internal error; no Docker/stack
+                   needed for analytical commands
   emulation up     start the reference-diamond emulation stack (ad-hoc
                    privileged container 'sdon-lab-emulation' running
                    emulation/diamond_runtime.py serve; REST stays
@@ -1133,6 +1179,7 @@ main() {
     logs)     cmd_logs ;;
     validate) cmd_validate ;;
     topology) cmd_topology "$@" ;;
+    linkcalc) cmd_linkcalc "$@" ;;
     emulation) cmd_emulation "$@" ;;
     adapter) cmd_adapter "$@" ;;
     orchestrate) cmd_orchestrate "$@" ;;

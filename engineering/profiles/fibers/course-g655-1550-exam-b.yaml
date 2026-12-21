@@ -1,0 +1,40 @@
+fiber_profile_schema_version: 1
+profile_id: course-g655-1550-exam-b
+display_name: "Course G.655 @ 1550 nm (Exam B exercise values)"
+standard:
+  organization: ITU-T
+  recommendation: G.655
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1530.0, 1570.0]
+spectral_properties:
+  interpolation: null  # points only
+  attenuation_db_per_km:
+    - {wavelength_nm: 1550.0, value: 0.3, basis: course_input, source: prov-exam-b-p2}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1550.0, value: 5.0, basis: course_input, source: prov-exam-b-p2}
+pmd_coefficient:
+  value: 0.1
+  unit: ps/sqrt-km
+  basis: course_input
+  source: prov-exam-b-p2
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "course exercise values (exam B, 30 Nov 2026, 10 Gbps G.652B vs G.655 comparison), not normative ITU-T limits"
+provenance:
+  - id: prov-exam-b-p2
+    source_type: course_material
+    title: "Exam B Problem 2, 30 Nov 2026, 10 Gbps G.652B vs G.655 comparison"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 Exam B Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "0.3 dB/km is the Exam B exercise value; T2.3 P4 states 0.35 dB/km for the same family/wavelength — separate profile per amendment A0-11"
+  - "PMD acceptance threshold not provided by any source; PMD feasibility cannot be evaluated"
+  - "values are exam exercise values, not normative ITU-T limits"
+extensions: {}

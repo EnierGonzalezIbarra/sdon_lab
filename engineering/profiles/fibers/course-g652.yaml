@@ -1,0 +1,45 @@
+fiber_profile_schema_version: 1
+profile_id: course-g652
+display_name: "Course G.652 (T2.3 P1 + exam PON) — 1300/1550 nm windows (course exercise values)"
+standard:
+  organization: ITU-T
+  recommendation: G.652
+  variant: null  # family-level course profile; variant unknown — do NOT infer G.652B/D
+fiber_class: single-mode
+wavelength_coverage_nm: [1280.0, 1580.0]
+spectral_properties:
+  interpolation: linear
+  attenuation_db_per_km:
+    - {wavelength_nm: 1300.0, value: 0.4, basis: course_input, source: prov-exam-pon}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1300.0, value: 3.0, basis: course_input, source: prov-t23-p1}
+    - {wavelength_nm: 1550.0, value: 20.0, basis: course_input, source: prov-t23-p1}
+pmd_coefficient: null
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "course exercise values (T2.3 Problem 1 and exam B/V Problem 1), not normative ITU-T limits"
+provenance:
+  - id: prov-t23-p1
+    source_type: course_material
+    title: "T2.3 Calculo Enlace ejercicio 1"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 1"
+    access_date: "2026-12-21"
+    sha256: null
+  - id: prov-exam-pon
+    source_type: course_material
+    title: "Exam B/V Problem 1 (6 km PON)"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 Exam B/V Problem 1"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "attenuation 0.4 dB/km @1300 nm comes from the exam PON statement; T2.3 P1 supplies no attenuation; values are course exercise inputs, not normative ITU-T limits; no PMD data"
+extensions: {}

@@ -1,0 +1,24 @@
+fiber_profile_schema_version: 1
+profile_id: fixture-valid-fiber
+display_name: "Fixture valid minimal fiber (synthetic)"
+standard:
+  organization: null
+  recommendation: null
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1280.0, 1580.0]
+spectral_properties:
+  interpolation: linear
+  attenuation_db_per_km:
+    - {wavelength_nm: 1300.0, value: 0.5, basis: course_input}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1300.0, value: 3.0, basis: course_input}
+    - {wavelength_nm: 1550.0, value: 17.0, basis: course_input}
+provenance:
+  - id: prov-fixture
+    source_type: synthetic
+    title: "Fixture synthetic fiber for schema/resolution tests"
+    extraction_note: "invented study values for tests; not a real fiber"
+    access_date: "2026-12-21"
+limitations:
+  - "fixture; synthetic values; not normative"

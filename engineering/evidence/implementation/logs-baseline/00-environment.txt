@@ -1,0 +1,17 @@
+# Baseline environment snapshot — 2026-12-21T14:13:54Z
+repo: /workspaces/sdon_lab
+branch: task-le-optical-link-engineering
+HEAD: 416e0a4e316a7ad323a135a24d51f506f57196a0
+status: 2 modified entries (pre-baseline)
+os: Ubuntu 24.04.5 LTS / kernel 6.8.0-1073-azure
+python: Python 3.12.3
+pytest: 7.4.4
+yaml: 6.0.1
+jsonschema: ModuleNotFoundError: No module named 'jsonschema'
+pip: /usr/bin/python3: No module named pip
+gnpy host import: ModuleNotFoundError: No module named 'gnpy'
+mnoptical host import: ModuleNotFoundError: No module named 'mnoptical'
+docker: Docker version 29.10.2-1, build 57d3ebd50e85d419aea23dcbab0d012e0863e930
+compose: 2.40.3
+stack running: 0 containers
+images: 2 sdon-lab images present

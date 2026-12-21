@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engineering/schemas/fiber-profile.schema.json",
+  "title": "Fiber profile (engineering link-engineering subsystem)",
+  "description": "Documentation-grade JSON Schema for engineering/profiles/fibers/*.yaml. ENFORCEMENT is the hand-rolled stdlib+PyYAML validator in optical_engineering/profile.py (parse_fiber_profile) — jsonschema is not available on the host and pip does not exist (ADR-003 ruling); this file documents the same contract, including the rule-class error prefixes the validator emits (missing_field, invalid_type, impossible_range, duplicate_point, non_monotonic_samples, unsupported_schema_version, bad_units, unresolvable_source, and the provenance classes). Schema versions are independent from topology/SCHEMA.md (CONTRACTS.md §2). Course/exam numeric inputs MUST use basis 'course_input' with source_type 'course_material' provenance — an ITU-T identifier never upgrades a course value to normative status (plan §12.2).",
+  "type": "object",
+  "required": [
+    "fiber_profile_schema_version",
+    "profile_id",
+    "display_name",
+    "standard",
+    "fiber_class",
+    "wavelength_coverage_nm",
+    "spectral_properties",
+    "provenance",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "fiber_profile_schema_version": {
+      "const": 1,
+      "description": "Validator supports 1 only; anything else -> unsupported_schema_version."
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Unique across the whole catalogue (fibers/ + components/); duplicate ids across files are rejected by catalog.load_catalog."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name; course profiles must say '(course exercise values)'."
+    },
+    "standard": {
+      "$ref": "#/$defs/standard"
+    },
+    "fiber_class": {
+      "enum": ["single-mode", "multimode-step", "multimode-graded", "specialty"]
+    },
+    "wavelength_coverage_nm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number", "exclusiveMinimum": 0},
+      "description": "Inclusive [min, max]; min > max -> impossible_range. Resolution FAILS outside this range (never extrapolates)."
+    },
+    "spectral_properties": {
+      "type": "object",
+      "required": ["interpolation"],
+      "additionalProperties": false,
+      "properties": {
+        "interpolation": {
+          "enum": ["linear", null],
+          "description": "v1: 'linear' or null only. Linear interpolation applies ONLY when declared here AND the request is bracketed by declared points (plan §4.2, amendment A0-2)."
+        },
+        "attenuation_db_per_km": {
+          "type": ["array", "null"],
+          "items": {"$ref": "#/$defs/spectralPoint"},
+          "description": "Wavelength-indexed, strictly ascending; duplicate wavelengths -> duplicate_point; descending -> non_monotonic_samples; values must be >= 0 (negative attenuation is a schema error). () / null = property absent -> resolves method 'absent' (amendment A0-2)."
+        },
+        "chromatic_dispersion_ps_nm_km": {
+          "type": ["array", "null"],
+          "items": {"$ref": "#/$defs/spectralPoint"},
+          "description": "SIGNED values in ps/(nm·km); same ordering rules as attenuation. SMF (+) and DCF (-) must be able to cancel (plan §5.4)."
+        }
+      }
+    },
+    "pmd_coefficient": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["value", "unit", "basis"],
+          "additionalProperties": false,
+          "properties": {
+            "value": {"type": "number", "minimum": 0},
+            "unit": {"const": "ps/sqrt-km", "description": "Any other unit string -> bad_units."},
+            "basis": {"$ref": "#/$defs/basis"},
+            "source": {"type": ["string", "null"], "description": "Provenance record id; must resolve within this file (amendment A0-4)."}
+          }
+        }
+      ],
+      "description": "Optional scalar PMD coefficient (no wavelength dependence in v1)."
+    },
+    "effective_area_m2": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "nonlinear_parameters": {
+      "type": "object",
+      "description": "Optional namespaced nonlinear model inputs with units and provenance; default {}."
+    },
+    "validity_conditions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Stated measurement/design conditions; optional, default ()."
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/provenanceRecord"},
+      "description": ">= 1 record per profile; every spectral-point/pmd 'source' id must resolve to a record id in this file. 'source' is REQUIRED on points when the profile merges values from more than one source document (amendment A0-4); single-source profiles may omit it."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Explicit missing/assumed/unverified statements; course profiles state what is NOT given (e.g. 'PMD acceptance threshold not provided by any source')."
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced future metadata; keys must contain ':' or '/' (e.g. 'vendor:property'); default {}."
+    }
+  },
+  "$defs": {
+    "standard": {
+      "type": "object",
+      "required": ["organization"],
+      "additionalProperties": false,
+      "properties": {
+        "organization": {"type": ["string", "null"], "description": "e.g. ITU-T, IEC, manufacturer, or null for generic course profiles."},
+        "recommendation": {"type": ["string", "null"], "description": "e.g. G.652; nullable for non-standard product profiles."},
+        "variant": {"type": ["string", "null"], "description": "e.g. G.652B; EXPLICIT only — never inferred from the family name (plan §3.3)."}
+      }
+    },
+    "basis": {
+      "enum": ["typical", "maximum", "minimum", "range", "measured", "course_input"],
+      "description": "Frozen value-basis enum. Course/exam numeric inputs MUST use 'course_input' (plan §4.3, §12.2)."
+    },
+    "spectralPoint": {
+      "type": "object",
+      "required": ["wavelength_nm", "value", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "wavelength_nm": {"type": "number", "exclusiveMinimum": 0, "description": "Must lie inside wavelength_coverage_nm."},
+        "value": {"type": "number", "description": "Property value in the field-name unit (attenuation dB/km >= 0; dispersion ps/(nm·km) signed)."},
+        "basis": {"$ref": "#/$defs/basis"},
+        "source": {"type": ["string", "null"], "description": "Provenance record id (amendment A0-4); unresolvable id -> ProfileSchemaError."}
+      }
+    },
+    "provenanceRecord": {
+      "type": "object",
+      "required": ["id", "source_type", "title", "extraction_note", "access_date"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Unique within the file; convention prov-<case>."},
+        "source_type": {"enum": ["standard", "datasheet", "paper", "course_material", "synthetic", "measurement"]},
+        "title": {"type": "string", "minLength": 1},
+        "document_id": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"], "description": "REQUIRED for standard/datasheet/paper (else missing_revision)."},
+        "page_or_table": {"type": ["string", "null"]},
+        "url": {"type": ["string", "null"], "description": "REQUIRED for standard/datasheet/paper (else missing_url)."},
+        "extraction_note": {"type": "string", "minLength": 1, "description": "REQUIRED for every record; synthetic records must say the values are invented study values (else synthetic_without_note)."},
+        "access_date": {"type": "string", "minLength": 1},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the source artifact where applicable."}
+      }
+    }
+  }
+}

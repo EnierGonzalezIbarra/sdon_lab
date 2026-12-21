@@ -1,0 +1,70 @@
+scenario_schema_version: 1
+scenario_id: t23-p5-smf-dcf
+purpose: "T2.3 P5: SMF+DCF dispersion compensation"
+description: >-
+  Signed-dispersion compensation study: SMF span (+17 ps/(nm·km)) followed by
+  a DCF span (−80 ps/(nm·km)) at 1550 nm, 10 Gbps (source citation: plan §8
+  Phase 4 T2.3 Problem 5). Golden (A5): bit period 100 ps; permitted
+  broadening 25 ps; L_smf ≈17.28 km; L_dcf ≈3.67 km; signed accumulation
+  cancels (zero residual dispersion). Neither profile provides attenuation —
+  power-budget outputs referencing it are indeterminate.
+provenance:
+  - id: prov-sc-t23-p5
+    source_type: course_material
+    title: "T2.3 Problem 5, SMF+DCF dispersion compensation"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 5"
+    access_date: "2026-12-21"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: null
+  wavelength_nm: 1550.0
+  spectral_width_nm: 0.2
+  bit_rate_gbps: 10.0
+  receiver_sensitivity_dbm: null
+  required_ber: null
+route:
+  source: TX
+  destination: RX
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: J, kind: junction}
+    - {id: RX, kind: terminal}
+  edges:
+    - {id: span-smf, from: TX, to: J, fiber_profile_id: course-smf-1550, length_km: null}
+    - {id: span-dcf, from: J, to: RX, fiber_profile_id: course-dcf-1550, length_km: null}
+components:
+  connectors:
+    count: 0
+    loss_db_each: 0.0
+    component_profile_id: null
+    assumed: false
+  splices:
+    policy: explicit_count
+    count: 0
+    loss_db_each: 0.0
+    reel_length_km: null
+  splitters: []
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.0
+  equipment_aging_db: 0.0
+  isi_penalty_db: 0.0
+  safety_margin_db: 0.0
+fec: null
+calculation_policy: course_compatible
+dispersion_budget:
+  max_pulse_broadening_ps: 25.0
+  max_residual_dispersion_ps_nm: null
+compensation:
+  mode: solve_smf_then_dcf_zero_residual
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters: []
+assumptions:
+  - "maximum permitted broadening = 1/4 bit period = 25 ps at 10 Gbps (bit period 100 ps)"
+  - "algebraic result SMF ≈17.3 km vs slide's rounded design suggestion 20 km — both must stay visible (plan §8 Phase 4)"

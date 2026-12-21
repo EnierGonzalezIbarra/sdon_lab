@@ -1,0 +1,22 @@
+component_profile_schema_version: 1
+component_id: edfa-course-example
+kind: edfa
+operating_band: C
+gain_range_db: [5.0, 30.0]
+target_gain_db: 25.0
+noise_figure_db: null
+max_output_power_dbm: null
+provenance:
+  - id: prov-edfa-synthetic
+    source_type: synthetic
+    title: "Example EDFA spanning the T2.3 P4 proposed gains"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "example amplifier spanning the T2.3 P4 slide's proposed 30 dB and 25 dB units (plan §8 Phase 4); NOT a vendor-calibrated EDFA"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "noise figure and output power not given by any source → those constraint checks are not_evaluated; gain-budget planning use only (evidence_class gain_budget_estimate)"
+  - "NOT a vendor-calibrated EDFA; never a validated QoT result"

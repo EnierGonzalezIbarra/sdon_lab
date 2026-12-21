@@ -1,0 +1,9 @@
+== CMD: ./scripts/labctl topology validate topology/reference-diamond.yaml ==
+canonical topology validation: topology/reference-diamond.yaml
+  sha256: f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae
+  schema_version: 1  topology_id: diamond-v1
+  rule classes checked: duplicate_id, dangling_endpoint, invalid_port_map,
+    asymmetric_directional_link, unsupported_spectrum, amplifier_placement,
+    invalid_units_ranges, missing_provenance, unrepresentable_target_name
+VALIDATE RESULT: PASS (0 errors)
+EXIT=0
