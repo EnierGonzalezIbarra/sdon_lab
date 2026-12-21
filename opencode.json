@@ -9,12 +9,12 @@
     {
       "action": "edit",
       "resource": "*",
-      "effect": "ask"
+      "effect": "allow"
     },
     {
       "action": "shell",
       "resource": "*",
-      "effect": "ask"
+      "effect": "allow"
     },
     {
       "action": "shell",
@@ -93,17 +93,7 @@
     },
     {
       "action": "shell",
-      "resource": "docker system prune *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
       "resource": "docker compose down -v*",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "**/.env",
       "effect": "deny"
     }
   ]
