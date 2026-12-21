@@ -1,0 +1,39 @@
+fiber_profile_schema_version: 1
+profile_id: course-g652b-1310
+display_name: "Course G.652B @ 1310 nm (exam exercise values)"
+standard:
+  organization: ITU-T
+  recommendation: G.652
+  variant: G.652B  # explicit exam statement; never inferred from the family name
+fiber_class: single-mode
+wavelength_coverage_nm: [1280.0, 1340.0]
+spectral_properties:
+  interpolation: null  # points only; no scenario requests an intermediate wavelength
+  attenuation_db_per_km:
+    - {wavelength_nm: 1310.0, value: 0.4, basis: course_input, source: prov-exam-b-p2}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1310.0, value: 2.0, basis: course_input, source: prov-exam-b-p2}
+pmd_coefficient:
+  value: 0.2
+  unit: ps/sqrt-km
+  basis: course_input
+  source: prov-exam-b-p2
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "course exercise values (exam B, 30 Nov 2026), not normative ITU-T limits"
+provenance:
+  - id: prov-exam-b-p2
+    source_type: course_material
+    title: "Exam B Problem 2, 30 Nov 2026"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 Exam B Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "PMD acceptance threshold not provided by any source; PMD feasibility cannot be evaluated"
+  - "values are exam exercise values, not normative ITU-T limits"
+extensions: {}

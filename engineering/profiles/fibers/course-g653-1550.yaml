@@ -1,0 +1,35 @@
+fiber_profile_schema_version: 1
+profile_id: course-g653-1550
+display_name: "Course G.653 @ 1550 nm (T2.3 P2 exercise values)"
+standard:
+  organization: ITU-T
+  recommendation: G.653
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1530.0, 1570.0]
+spectral_properties:
+  interpolation: null  # points only
+  attenuation_db_per_km:
+    - {wavelength_nm: 1550.0, value: 0.35, basis: course_input, source: prov-t23-p2}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1550.0, value: 3.0, basis: course_input, source: prov-t23-p2}
+pmd_coefficient: null
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "course exercise values (T2.3 Problem 2, STM-4 link), not normative ITU-T limits"
+provenance:
+  - id: prov-t23-p2
+    source_type: course_material
+    title: "T2.3 Problem 2, STM-4 link"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "values are course exercise inputs, not normative ITU-T limits"
+  - "no PMD data provided by the source; PMD feasibility cannot be evaluated"
+extensions: {}

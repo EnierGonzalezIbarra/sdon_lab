@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engineering/schemas/link-scenario.schema.json",
+  "title": "Engineering scenario (linkcalc input; v1 schema)",
+  "description": "Documentation-grade JSON Schema for engineering/scenarios/**/*.yaml. ENFORCEMENT is the hand-rolled stdlib+PyYAML validator in optical_engineering/scenario.py (validate_scenario/load_scenario); this file documents the same contract. One scenario per exercise part × wavelength window (amendment A0-1) — never a combined file with hidden parameter overrides. Nullable inputs stay null, never 0: null = 'source provides no value' (power-budget outputs referencing them become not_evaluated, never invented). Edge length_km may be null (amendment A0-5): length-requiring calculations report not_evaluated; length-free outputs still compute. The destination may be a splitter node only when components.splitters[].selected_outputs declares its tapped outputs (A0-5 destination rule). fec.treatment 'ambiguous' is allowed and forces dual-interpretation results in A2's budget (never a load-time warning).",
+  "type": "object",
+  "required": [
+    "scenario_schema_version",
+    "scenario_id",
+    "purpose",
+    "description",
+    "provenance",
+    "operating_point",
+    "route",
+    "components",
+    "reserves",
+    "calculation_policy",
+    "assumptions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scenario_schema_version": {
+      "const": 1,
+      "description": "Validator supports 1 only; anything else -> unsupported_schema_version."
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Must match the file-name stem (load_scenario enforces)."
+    },
+    "purpose": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "fiber-profile.schema.json#/$defs/provenanceRecord"},
+      "description": "Record-id convention prov-sc-<case>; scenario inputs are course_material with extraction_note 'transcribed from plan §8 Phase 4 <case>'."
+    },
+    "operating_point": {
+      "type": "object",
+      "required": [
+        "transmitter_power_dbm",
+        "wavelength_nm",
+        "spectral_width_nm",
+        "bit_rate_gbps",
+        "receiver_sensitivity_dbm",
+        "required_ber"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "transmitter_power_dbm": {"type": ["number", "null"], "description": "null = source provides no power value (dispersion-only studies)."},
+        "wavelength_nm": {"type": "number", "exclusiveMinimum": 0, "description": "A scenario operates at ONE declared wavelength; every referenced fiber profile must cover it (WavelengthRangeError otherwise) and edges are resolved at it at LOAD time."},
+        "spectral_width_nm": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "null -> dispersion broadening not_evaluated (no invented width)."},
+        "bit_rate_gbps": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "Converted to bit_rate_bps ONCE at load (added to the normalised operating_point)."},
+        "receiver_sensitivity_dbm": {"type": ["number", "null"]},
+        "required_ber": {"type": ["number", "null"], "minimum": 0, "description": "Informational in v1; never synthesised."}
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["source", "destination", "nodes", "edges"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {"type": "string", "description": "Endpoint id; must exist in nodes (else RouteError endpoint_mismatch)."},
+        "destination": {"type": "string"},
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["terminal", "junction", "splitter"]}
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "to", "fiber_profile_id", "length_km"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "description": "Unique (duplicate -> RouteError duplicate_edge)."},
+              "from": {"type": "string", "description": "Must be a declared node (else RouteError dangling_node)."},
+              "to": {"type": "string"},
+              "fiber_profile_id": {"type": "string", "description": "v1: every edge is a fiber edge; unknown id -> UnknownProfileReferenceError unknown_fiber_profile."},
+              "length_km": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "null per amendment A0-5 ('length not specified by the source'); negative -> impossible_range."}
+            }
+          },
+          "description": "Directed. graph.py validates: exactly one simple source->destination path (v1), no cycles, dangling endpoints, endpoint mismatch."
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": ["connectors", "splices"],
+      "additionalProperties": false,
+      "properties": {
+        "connectors": {
+          "type": "object",
+          "required": ["count", "loss_db_each", "component_profile_id", "assumed"],
+          "additionalProperties": false,
+          "properties": {
+            "count": {"type": "integer", "minimum": 0},
+            "loss_db_each": {"type": "number", "minimum": 0},
+            "component_profile_id": {"type": ["string", "null"], "description": "Optional reference; EXPLICIT scenario values win over profile references (exam PON states 0.6 dB while connector-course is 0.7). Unknown id -> UnknownProfileReferenceError unknown_component_profile."},
+            "assumed": {"type": "boolean", "description": "true -> load-time warning 'assumed_connector_count' (e.g. the exam's unstated connector count)."}
+          }
+        },
+        "splices": {
+          "type": "object",
+          "required": ["policy", "count", "loss_db_each", "reel_length_km"],
+          "additionalProperties": false,
+          "properties": {
+            "policy": {"enum": ["explicit_count", "course_reel_rate", "discrete_reel_count"], "description": "Frozen policies (CONTRACTS §5.3). Field consistency is enforced: course_reel_rate/discrete_reel_count REQUIRE reel_length_km and forbid an explicit count (mismatch -> invalid_policy)."},
+            "count": {"type": ["integer", "null"], "minimum": 0, "description": "explicit_count only."},
+            "loss_db_each": {"type": "number", "minimum": 0},
+            "reel_length_km": {"type": ["number", "null"], "exclusiveMinimum": 0}
+          }
+        },
+        "splitters": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["node", "component_profile_id", "selected_outputs"],
+            "additionalProperties": false,
+            "properties": {
+              "node": {"type": "string", "description": "Must be a declared splitter-kind node."},
+              "component_profile_id": {"type": "string", "description": "Must reference a kind=splitter component; selected outputs' explicit insertion losses enter physical_loss_db (budget-side, A2)."},
+              "selected_outputs": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}, "description": "Output port numbers whose loss enters the path; bounded by the profile's split_ratio."}
+            }
+          }
+        },
+        "other_passive": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["name", "loss_db"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "loss_db": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "reserves": {
+      "type": "object",
+      "required": ["fiber_aging_db_per_km", "equipment_aging_db", "isi_penalty_db", "safety_margin_db"],
+      "additionalProperties": false,
+      "properties": {
+        "fiber_aging_db_per_km": {"type": "number", "minimum": 0, "description": "Modelled extra coefficient OR course reserve (policy-dependent, A2)."},
+        "equipment_aging_db": {"type": "number", "minimum": 0, "description": "System reserve, NOT fiber attenuation."},
+        "isi_penalty_db": {"type": "number", "minimum": 0},
+        "safety_margin_db": {"type": "number", "minimum": 0}
+      },
+      "description": "Reserve quantities stay distinct and separately reported; never summed into 'physical loss' (CONTRACTS §5.2, amendment A0-9: fiber_aging_db IS subtracted before margins in received_power_dbm)."
+    },
+    "fec": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["value_db", "treatment"],
+          "additionalProperties": false,
+          "properties": {
+            "value_db": {"type": ["number", "null"], "minimum": 0},
+            "treatment": {"enum": ["coding_gain", "penalty", "ambiguous", null], "description": "'ambiguous' -> engine computes BOTH interpretations, overall status indeterminate (never picked silently). A value without any treatment -> load warning fec_source_unspecified."}
+          }
+        }
+      ]
+    },
+    "calculation_policy": {
+      "enum": ["course_compatible", "discrete_component"],
+      "description": "The engine never switches policy on its own."
+    },
+    "dispersion_budget": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_pulse_broadening_ps": {"type": ["number", "null"], "minimum": 0},
+            "max_residual_dispersion_ps_nm": {"type": ["number", "null"], "minimum": 0}
+          },
+          "description": "Absent/null fields -> feasibility not_evaluated, never invented (plan §5.4)."
+        }
+      ]
+    },
+    "pmd": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "combination_rule": {"enum": ["uniform", "rss_independent", null], "description": "Required only for mixed-coefficient spans; arithmetic sum of coefficients is forbidden."},
+        "allowable_delay_ps": {"type": ["number", "null"], "minimum": 0, "description": "Absent -> PMD feasibility not_evaluated, never pass (plan §5.5, §12.4)."}
+      },
+      "description": "Optional block; absent -> {combination_rule: null, allowable_delay_ps: null}."
+    },
+    "repeaters": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["kind", "component_profile_id"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {"enum": ["edfa", "regenerator-3r"]},
+          "node": {"type": ["string", "null"]},
+          "component_profile_id": {"type": "string", "description": "Must reference a component whose kind matches."},
+          "proposed_gain_db": {"type": ["array", "null"], "items": {"type": "number", "exclusiveMinimum": 0}, "description": "The slide's proposed amplifier set (A0-7 dual reporting)."},
+          "course_required_gain_db": {"type": ["number", "null"], "description": "The course's own computed requirement, declared with provenance; the engine never silently replaces it."},
+          "course_required_gain_provenance": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Declared assumptions carried verbatim; A1 keeps, A3 reports. Any default the engine applies must appear here (plan §9.8)."
+    },
+    "compensation": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["mode"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {"enum": ["solve_dcf_length", "solve_smf_length", "residual_target", "solve_smf_then_dcf_zero_residual"], "description": "Top-level scenario field per amendment A0-8; solve_smf_then_dcf_zero_residual is T2.3 P5's exact mode."}
+          }
+        }
+      ]
+    }
+  }
+}

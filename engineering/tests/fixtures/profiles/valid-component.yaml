@@ -1,0 +1,12 @@
+component_profile_schema_version: 1
+component_id: fixture-valid-connector
+kind: connector
+insertion_loss_db: 0.5
+provenance:
+  - id: prov-fixture-comp
+    source_type: synthetic
+    title: "Fixture synthetic connector"
+    extraction_note: "invented study value for schema tests"
+    access_date: "2026-12-21"
+limitations:
+  - "fixture; synthetic value"

@@ -1,0 +1,45 @@
+== CMD: recompute SHA-256 of protected artifacts and compare to baseline-hashes.txt ==
+topology/reference-diamond.yaml: OK
+topology/SCHEMA.md: OK
+topology/provenance-baseline.json: OK
+topology/validate_gnpy_load.py: OK
+models/gnpy/MANIFEST.json: OK
+models/gnpy/eqpt_config.json: OK
+models/gnpy/eqpt_config_spike.json: OK
+models/gnpy/service_templates.json: OK
+models/gnpy/spectrum_definitions.json: OK
+models/gnpy/make_eqpt.py: OK
+models/gnpy/make_manifest.py: OK
+topology/generated/gnpy/reference-diamond.network.json: OK
+topology/generated/gnpy/reference-diamond.network.provenance.json: OK
+topology/generated/mininet-optical/reference-diamond-graph.json: OK
+topology/generated/mininet-optical/reference-diamond-mn.py: OK
+topology/generated/onos/reference-diamond-inventory.json: OK
+qot/worker.py: OK
+qot/contract.py: OK
+qot/qot_result_schema.json: OK
+scripts/labctl: OK
+sha256sum: WARNING: 1 line is improperly formatted
+EXIT=0
+
+== recomputed hashes (for the record) ==
+f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae  topology/reference-diamond.yaml
+c88652bc2b0b48a6cf1d8867b24a1c4b5fb26bc80d9c677824d3989c6d9837d1  topology/SCHEMA.md
+9faf1f6a641f792394bd7f0ca72ca5ca4fc694ab4860c8aa8836e05427ba4483  topology/provenance-baseline.json
+06d882f7580fd2791b619b81da4c9690798c74f25a80c295727242421e94ae06  topology/validate_gnpy_load.py
+a87cadede0ae6ad4a6af86a7731ad1535792b451d092144079ced619db45af63  models/gnpy/MANIFEST.json
+7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217  models/gnpy/eqpt_config.json
+df18f400bc4b8d0d1faf2de097d274208df5118b78a2ca7dbcfaa3d6ae7f4eb4  models/gnpy/eqpt_config_spike.json
+62aab1decdeef1458c9654c655481ac481c035ffa885d2f10a860f8060b385c7  models/gnpy/service_templates.json
+1ec9ebe7fd0a9e0f4ea9f97ef40a1e11ca48488e0d432c1089d80636e203171a  models/gnpy/spectrum_definitions.json
+0edb40dee5ced7c302709435655eb7588ba0a7019e7d2470e3f524e0503145b8  models/gnpy/make_eqpt.py
+024e180ef0ba964d93f1f7053e9cc5e0d43b48e780e200274ab1ded73462ea15  models/gnpy/make_manifest.py
+29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278  topology/generated/gnpy/reference-diamond.network.json
+ff28be2cc2f3340fed6186c4e3dd567f19af1d0c5080393389cb08b73c0038a0  topology/generated/gnpy/reference-diamond.network.provenance.json
+15c8572a9eb74cda43832b947b100ea37d1e8c5c54d0320a1dbe7d7ce42a228b  topology/generated/mininet-optical/reference-diamond-graph.json
+abcd7f399bac9a4e0690cc139f5b3f11e4a004b1470494634f6305b7d0904810  topology/generated/mininet-optical/reference-diamond-mn.py
+c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936  topology/generated/onos/reference-diamond-inventory.json
+fb99effa75fcfe7d766283ff6cdc25afd2aec1b12d98c1323a6071f3b21a26a9  qot/worker.py
+c2046d3fc05c9290d2afb54a84653548181381f0f157d24bd8849dd396b9d820  qot/contract.py
+d6ccacca174df7700a79b66ae2c56e3e94e01e21ac7603b15e674ec8fb3e59a7  qot/qot_result_schema.json
+ebd5954d30052616fae91562b850dd77c2c101d56a3fd77963aefe9c384d1350  scripts/labctl

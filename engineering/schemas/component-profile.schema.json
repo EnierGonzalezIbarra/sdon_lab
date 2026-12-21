@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engineering/schemas/component-profile.schema.json",
+  "title": "Component profile (engineering link-engineering subsystem)",
+  "description": "Documentation-grade JSON Schema for engineering/profiles/components/*.yaml. ENFORCEMENT is the hand-rolled stdlib+PyYAML validator in optical_engineering/profile.py (parse_component_profile); this file documents the same contract. Kind-specific required fields are documented per 'kind' below (the validator enforces them per kind, not via oneOf, because each kind has a distinct required set). Splitter rule: an explicit measured/datasheet insertion_loss_db_per_output is USED AS-IS; the ideal theoretical 10*log10(N) split loss is NEVER added on top (plan §4.4, CONTRACTS §4.4/§5.2) — the loader exposes both facts and never merges them; the budget-side rule is A2's.",
+  "type": "object",
+  "required": [
+    "component_profile_schema_version",
+    "component_id",
+    "kind",
+    "provenance",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "component_profile_schema_version": {
+      "const": 1,
+      "description": "Validator supports 1 only; anything else -> unsupported_schema_version."
+    },
+    "component_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Unique across the whole catalogue (fibers/ + components/)."
+    },
+    "kind": {
+      "enum": ["connector", "splice", "splitter", "edfa", "regenerator-3r", "attenuator", "filter"]
+    },
+    "insertion_loss_db": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Per mated connection / per splice (REQUIRED for kind connector, splice, attenuator, filter)."
+    },
+    "split_ratio": {
+      "type": ["integer", "null"],
+      "minimum": 2,
+      "description": "1:N splitter ratio (REQUIRED for kind splitter; integer >= 2)."
+    },
+    "insertion_loss_db_per_output": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Explicit measured/datasheet loss per output port (REQUIRED for kind splitter). Used AS-IS; ideal split loss is never added on top."
+    },
+    "operating_band": {
+      "type": ["string", "null"],
+      "description": "REQUIRED for kind edfa: 'C' | 'L' | ... (band-only check lives in the adapters)."
+    },
+    "gain_range_db": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"},
+      "description": "[min, max] with min <= max (REQUIRED for kind edfa)."
+    },
+    "target_gain_db": {"type": ["number", "null"]},
+    "noise_figure_db": {"type": ["number", "null"], "description": "null = source provides none -> constraint checks not_evaluated, never invented."},
+    "max_output_power_dbm": {"type": ["number", "null"]},
+    "resets_impairments": {
+      "type": ["array", "null"],
+      "items": {"enum": ["chromatic_dispersion", "pmd", "attenuation"]},
+      "description": "REQUIRED for kind regenerator-3r: explicit list; NOTHING else is reset (v1: [chromatic_dispersion])."
+    },
+    "idealized": {
+      "type": ["boolean", "null"],
+      "const": true,
+      "description": "Must be true in v1 for kind regenerator-3r (mandatory planning label, plan §6.4)."
+    },
+    "supported_rates_gbps": {
+      "type": ["array", "null"],
+      "items": {"type": "number", "exclusiveMinimum": 0},
+      "description": "REQUIRED for kind regenerator-3r."
+    },
+    "supported_bands": {
+      "type": ["array", "null"],
+      "items": {"type": "string"},
+      "description": "REQUIRED for kind regenerator-3r."
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "fiber-profile.schema.json#/$defs/provenanceRecord"},
+      "description": ">= 1 record; same frozen record shape and rules as fiber profiles (CONTRACTS §4.4). Record-id convention prov-<case>."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Explicit missing/assumed/unverified statements (e.g. EDFA 'noise figure and output power not given by any source')."
+    }
+  }
+}

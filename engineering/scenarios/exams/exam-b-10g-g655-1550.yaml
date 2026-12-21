@@ -1,0 +1,69 @@
+scenario_schema_version: 1
+scenario_id: exam-b-10g-g655-1550
+purpose: "Exam B Problem 2 (G.655 arm): 10 Gbps reach comparison"
+description: >-
+  10 Gbps reach comparison, G.655 arm at 1550 nm (source citation: plan §8
+  Phase 4 Exam B Problem 2). Uses the dedicated profile course-g655-1550-exam-b
+  (0.3 dB/km, D 5, PMD 0.1) — amendment A0-11: the Exam B exercise states
+  0.3 dB/km for G.655@1550, NOT the 0.35 backbone value of course-g655-1550;
+  conflicting course sources stay separate, never merged. Golden (A5/A0-9/
+  A0-10/A0-11): total coefficient 0.37 dB/km (0.3 + 0.05 aging + 0.02
+  splice); available_power_budget_db 22.0 (A0-10, PT−sens) with A0-6 reach
+  budget available_db 17.0 after reserves; attenuation reach ≈42.2 km;
+  dispersion reach 88 km; limiting = attenuation; PMD delay at reach
+  reported, feasibility not_evaluated (no threshold). Edge length null —
+  resolution is length-independent (amendment A0-5).
+provenance:
+  - id: prov-sc-exam-b-10g
+    source_type: course_material
+    title: "Exam B Problem 2, 30 Nov 2026, 10 Gbps G.652B vs G.655 comparison"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 Exam B Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: -3.0
+  wavelength_nm: 1550.0
+  spectral_width_nm: 0.1
+  bit_rate_gbps: 10.0
+  receiver_sensitivity_dbm: -25.0
+  required_ber: null
+route:
+  source: TX
+  destination: RX
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: RX, kind: terminal}
+  edges:
+    # A0-11: dedicated Exam B profile (0.3 dB/km), NOT the 0.35 backbone profile
+    - {id: span-1, from: TX, to: RX, fiber_profile_id: course-g655-1550-exam-b, length_km: null}
+components:
+  connectors:
+    count: 2
+    loss_db_each: 0.7
+    component_profile_id: connector-course
+    assumed: true  # exam does not state the connector count — load-time warning assumed_connector_count
+  splices:
+    policy: course_reel_rate
+    count: null
+    loss_db_each: 0.1
+    reel_length_km: 5.0
+  splitters: []
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.05
+  equipment_aging_db: 3.0
+  isi_penalty_db: 1.0
+  safety_margin_db: 1.0
+fec: null
+calculation_policy: course_compatible
+dispersion_budget: null
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters: []
+assumptions:
+  - "connector count 2 ASSUMED (exam does not state it) — mirrors course two-terminal examples; sensitivity at 0 and 4 connectors required by plan §8 Phase 4"

@@ -1,0 +1,19 @@
+component_profile_schema_version: 1
+component_id: splitter-1x8-course
+kind: splitter
+split_ratio: 8
+insertion_loss_db_per_output: 9.0
+provenance:
+  - id: prov-exam-b-p1
+    source_type: course_material
+    title: "Exam B Problem 1: exam states 9 dB per output port"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "exam states 9 dB per output port (transcribed from plan §8 Phase 4 Exam B Problem 1)"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "explicit stated loss is used AS-IS; the ideal theoretical 10*log10(8)=9.03 dB split loss is NEVER added on top (CONTRACTS §4.4/§5.2)"
+  - "course/exam exercise value, not a vendor datasheet figure"

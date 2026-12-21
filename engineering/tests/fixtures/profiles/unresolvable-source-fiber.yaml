@@ -1,0 +1,21 @@
+fiber_profile_schema_version: 1
+profile_id: fixture-unresolvable-source
+display_name: "Fixture spectral point source that does not resolve"
+standard:
+  organization: null
+  recommendation: null
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1280.0, 1580.0]
+spectral_properties:
+  interpolation: null
+  attenuation_db_per_km:
+    - {wavelength_nm: 1300.0, value: 0.5, basis: course_input, source: prov-does-not-exist}
+provenance:
+  - id: prov-fixture
+    source_type: synthetic
+    title: "Fixture"
+    extraction_note: "invented study value for tests"
+    access_date: "2026-12-21"
+limitations:
+  - "fixture"

@@ -1,0 +1,18 @@
+component_profile_schema_version: 1
+component_id: connector-course
+kind: connector
+insertion_loss_db: 0.7
+provenance:
+  - id: prov-comp-two-terminal
+    source_type: course_material
+    title: "Course two-terminal convention (T2.3 P2/P4, Exam B P2)"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 course component conventions (T2.3 P2/P4, Exam B P2)"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "exam PON uses 0.6 dB per connector — PON scenarios carry the explicit 0.6 value in the scenario itself (explicit scenario values win over profile references)"
+  - "course exercise value, not a vendor datasheet figure"

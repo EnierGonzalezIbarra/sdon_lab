@@ -1,0 +1,20 @@
+component_profile_schema_version: 1
+component_id: regenerator-3r-idealized
+kind: regenerator-3r
+resets_impairments: [chromatic_dispersion]
+idealized: true
+supported_rates_gbps: [2.5, 10.0]
+supported_bands: [C]
+provenance:
+  - id: prov-3r-synthetic
+    source_type: synthetic
+    title: "Idealized 3R regenerator planning abstraction"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "idealized 3R planning abstraction per plan §6.4; invented study value, not a vendor product"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "NOT a vendor-calibrated regenerator and NOT bit-accurate; resets ONLY declared impairments (accumulated chromatic dispersion); re-transmits at declared power"

@@ -1,0 +1,35 @@
+fiber_profile_schema_version: 1
+profile_id: course-g655-1550
+display_name: "Course G.655 @ 1550 nm (T2.3 P4 / Exam V P2 exercise values)"
+standard:
+  organization: ITU-T
+  recommendation: G.655
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1530.0, 1570.0]
+spectral_properties:
+  interpolation: null  # points only
+  attenuation_db_per_km:
+    - {wavelength_nm: 1550.0, value: 0.35, basis: course_input, source: prov-t23-p4}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1550.0, value: 5.0, basis: course_input, source: prov-t23-p4}
+pmd_coefficient: null  # T2.3 P4 states none; the exam PMD value lives in course-g655-1550-exam-b (A0-11)
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "course exercise values (T2.3 Problem 4 / Exam V Problem 2, 700 km backbone), not normative ITU-T limits"
+provenance:
+  - id: prov-t23-p4
+    source_type: course_material
+    title: "T2.3 Problem 4 / Exam V Problem 2, 700 km backbone"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 4 / Exam V Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+limitations:
+  - "0.35 dB/km is the T2.3 P4/Exam V P2 exercise value; Exam B P2 states 0.3 dB/km for G.655@1550 — a DIFFERENT profile (course-g655-1550-exam-b), never merge (amendment A0-11)"
+  - "values are course exercise inputs, not normative ITU-T limits; no PMD data in this source"
+extensions: {}

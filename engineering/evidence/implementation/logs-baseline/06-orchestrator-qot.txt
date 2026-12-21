@@ -1,0 +1,41 @@
+== CMD: python3 -m pytest orchestrator/tests -q ==
+[Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+<urlopen error [Errno 111] Connection refused>
+
+During handling of the above exception, another exception occurred:
+integration precondition FAILED: adapter not reachable at http://127.0.0.1:8090/api/v1 (<urlopen error [Errno 111] Connection refused>). Run './scripts/labctl up' + './scripts/labctl adapter up' first.
+________________ ERROR at setup of test_reconcile_coherent_noop ________________
+[Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+<urlopen error [Errno 111] Connection refused>
+
+During handling of the above exception, another exception occurred:
+integration precondition FAILED: adapter not reachable at http://127.0.0.1:8090/api/v1 (<urlopen error [Errno 111] Connection refused>). Run './scripts/labctl up' + './scripts/labctl adapter up' first.
+=========================== short test summary info ============================
+ERROR orchestrator/tests/test_integration.py::test_grid_enforcement_offgrid
+ERROR orchestrator/tests/test_integration.py::test_qot_infeasible_declared_policy
+ERROR orchestrator/tests/test_integration.py::test_happy_path_active_and_cleared
+ERROR orchestrator/tests/test_integration.py::test_contention_single_winner
+ERROR orchestrator/tests/test_integration.py::test_rollback_mid_fail - Failed...
+ERROR orchestrator/tests/test_integration.py::test_reconcile_ghost_restore - ...
+ERROR orchestrator/tests/test_integration.py::test_reconcile_orphan - Failed:...
+ERROR orchestrator/tests/test_integration.py::test_reconcile_coherent_noop - ...
+44 passed, 8 errors in 0.98s
+EXIT=1
+
+== CMD: python3 -m pytest qot/tests -q ==
+/usr/lib/python3/dist-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.
+Plugin: helpconfig, Hook: pytest_cmdline_parse
+ConftestImportFailure: ModuleNotFoundError: No module named 'gnpy' (from /workspaces/sdon_lab/qot/tests/conftest.py)
+For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning
+  config = pluginmanager.hook.pytest_cmdline_parse(
+ImportError while loading conftest '/workspaces/sdon_lab/qot/tests/conftest.py'.
+qot/tests/conftest.py:24: in <module>
+    from qot.worker import sha256_file  # noqa: E402
+qot/worker.py:54: in <module>
+    from gnpy.core import elements
+E   ModuleNotFoundError: No module named 'gnpy'
+EXIT=4

@@ -1,0 +1,194 @@
+{
+  "fixture_name": "TASK-LE-004 golden expected values (wave 1: independent derivation)",
+  "author": "A5 (independent verification; values derived from plan/CONTRACTS sources ONLY, never from implementation output)",
+  "date": "2026-12-21",
+  "derivation_document": "DERIVATION.md (same directory)",
+  "verification_script": "derive_golden.py (same directory; stdlib only; exit 0 = fixture agrees with independent re-derivation)",
+  "tolerance_policy": {
+    "pure_arithmetic": {"type": "rel", "value": 1e-9, "rationale": "CONTRACTS §11 default; float noise only; rounding happens in presentation only (plan Phase 3)"},
+    "exact_integer_counts": {"type": "abs", "value": 0.0, "rationale": "counts are exact integers"},
+    "plan_rounded_values": "fixture stores FULL-PRECISION derived values; the plan's rounded figures are recorded per-value in plan_stated with rounding-mode notes; no fixture tolerance is widened to match a rounded slide figure"
+  },
+  "formula_conventions": {
+    "course_dispersion_reach_km": "440 / (bit_rate_gbps * delta_lambda_nm * abs(D_ps_nm_km)) — plan §5.4, CONTRACTS §5.4; 440 is a course convention constant, NOT universal (plan §12.3)",
+    "max_bit_rate_gbps": "440 / (length_km * delta_lambda_nm * abs(D)) — CONTRACTS §5.4 Amendment A0-3",
+    "sigma_ps": "abs(D_total_ps_nm) * delta_lambda_nm / 2.35 — plan §5.4",
+    "signed_dispersion": "D_total = sum(D_i * L_i) BEFORE abs — CONTRACTS §5.4",
+    "pmd_delay_ps": "coeff_ps_sqrt_km * sqrt(length_km) — CONTRACTS §5.5",
+    "attenuation_reach_km": "(PT_dbm - sensitivity_dbm - connector_db - reserve_db) / total_coefficient_db_per_km; total = alpha + fiber_aging + splice_equivalent — plan §8 Phase 4 worked convention",
+    "pmd_feasibility_without_threshold": "not_evaluated, never pass — CONTRACTS §5.5/§9",
+    "fec_ambiguous": "both interpretations computed; overall status indeterminate + warning fec_treatment_ambiguous — CONTRACTS §5.2"
+  },
+  "scenarios": {
+    "t23-p1a-1300": {
+      "purpose": "T2.3-P1a dispersion reach, 1300 nm window (A0-1: one scenario per exercise part x wavelength window)",
+      "source_ref": "plan §8 Phase 4 T2.3 P1; DERIVATION.md §1a",
+      "inputs": {"fiber": "course G.652 (dispersion only; no attenuation data — A0-2)", "wavelength_nm": 1300.0, "dispersion_ps_nm_km": 3.0, "delta_lambda_nm": 3.0, "bit_rate_gbps": 0.155, "link_length_km_statement": 60.0},
+      "values": {
+        "dispersion_reach_km": {"expected": 315.4121863799283, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(0.155*3*3)", "source_note": "plan states ≈315 km; derived 315.412; MATCH under integer rounding", "plan_stated": 315.0, "status_vs_plan": "MATCH"}
+      },
+      "warnings": ["power-budget outputs not_evaluated: source provides no transmitter/sensitivity values (CONTRACTS A0-1)"]
+    },
+    "t23-p1a-1550": {
+      "purpose": "T2.3-P1a dispersion reach, 1550 nm window",
+      "source_ref": "plan §8 Phase 4 T2.3 P1; DERIVATION.md §1a'",
+      "inputs": {"fiber": "course G.652 (dispersion only)", "wavelength_nm": 1550.0, "dispersion_ps_nm_km": 20.0, "delta_lambda_nm": 3.0, "bit_rate_gbps": 0.155, "link_length_km_statement": 60.0},
+      "values": {
+        "dispersion_reach_km": {"expected": 47.311827956989255, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(0.155*3*20)", "source_note": "plan states ≈47 km; derived 47.312; MATCH under integer rounding", "plan_stated": 47.0, "status_vs_plan": "MATCH"}
+      },
+      "warnings": ["power-budget outputs not_evaluated: no power values in source (CONTRACTS A0-1)"]
+    },
+    "t23-p1b-50km": {
+      "purpose": "T2.3-P1b max bit rate at the worked-solution length 50 km, 1300 nm",
+      "source_ref": "plan §8 Phase 4 T2.3 P1; CONTRACTS §5.4 A0-3; DERIVATION.md §1b",
+      "inputs": {"length_km": 50.0, "delta_lambda_nm": 3.0, "dispersion_ps_nm_km": 3.0},
+      "values": {
+        "max_bit_rate_gbps": {"expected": 0.9777777777777777, "unit": "Gbps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(50*3*3)", "source_note": "plan states 0.977 Gbps (truncation to 3 decimals; standard rounding = 0.978); MATCH — derived value stored", "plan_stated": 0.977, "status_vs_plan": "MATCH"}
+      },
+      "warnings": ["SOURCE DISCREPANCY: statement says 60 km, worked solution uses 50 km — preserve both, flag in scenario assumptions, never silently correct (plan §8 P1, §12.4)"]
+    },
+    "t23-p1b-60km-variant": {
+      "purpose": "T2.3-P1b discrepancy variant: max bit rate at the statement's 60 km",
+      "source_ref": "plan §8 Phase 4 T2.3 P1; DERIVATION.md §1b-variant",
+      "inputs": {"length_km": 60.0, "delta_lambda_nm": 3.0, "dispersion_ps_nm_km": 3.0},
+      "values": {
+        "max_bit_rate_gbps": {"expected": 0.8148148148148148, "unit": "Gbps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(60*3*3)", "source_note": "plan states ≈0.815 Gbps; 3-decimal rounding of 0.81481; MATCH", "plan_stated": 0.815, "status_vs_plan": "MATCH"}
+      },
+      "warnings": ["variant of the 60/50 km source discrepancy — kept separate from t23-p1b-50km"]
+    },
+    "t23-p2": {
+      "purpose": "T2.3-P2 power budget + dispersion reach, 50 km G.653, STM-4 622 Mbps",
+      "source_ref": "plan §8 Phase 4 T2.3 P2; DERIVATION.md §2",
+      "inputs": {"transmitter_power_dbm": -3.0, "receiver_sensitivity_dbm": -38.0, "attenuation_db_per_km": 0.35, "fiber_aging_db_per_km": 0.05, "length_km": 50.0, "dispersion_ps_nm_km": 3.0, "delta_lambda_nm": 2.0, "bit_rate_gbps": 0.622, "reel_length_km": 2.0, "splice_loss_db_each": 0.1, "connector_count": 2, "connector_loss_db_each": 0.7, "equipment_aging_db": 3.0, "isi_penalty_db": 1.0, "safety_margin_db": 1.0, "splice_policy": "discrete_reel_count"},
+      "values": {
+        "splice_count": {"expected": 24, "unit": "count", "tolerance": {"type": "abs", "value": 0.0}, "derivation": "50/2 - 1 (course convention)", "source_note": "plan states 24; MATCH exact", "plan_stated": 24, "status_vs_plan": "MATCH"},
+        "fiber_loss_db": {"expected": 20.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "(0.35+0.05)*50", "source_note": "plan states 20.0 dB; CONFIRMED as (alpha+aging)*L; course bundles fiber aging into the fiber term", "plan_stated": 20.0, "status_vs_plan": "MATCH"},
+        "fiber_loss_without_aging_db": {"expected": 17.5, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.35*50", "source_note": "alternative decomposition; 17.5 + 2.5 aging = 20.0 bundled", "plan_stated": null, "status_vs_plan": "n/a (decomposition record)"},
+        "fiber_aging_db": {"expected": 2.5, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.05*50", "source_note": "decomposition companion", "plan_stated": null, "status_vs_plan": "n/a (decomposition record)"},
+        "splice_loss_db": {"expected": 2.4, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "24*0.1", "source_note": "plan states 2.4 dB; MATCH; reproducible ONLY under discrete/explicit policy (continuous rate would give 2.5 dB — finding F-A5-3)", "plan_stated": 2.4, "status_vs_plan": "MATCH"},
+        "connector_loss_db": {"expected": 1.4, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "2*0.7", "source_note": "plan states 1.4 dB; MATCH", "plan_stated": 1.4, "status_vs_plan": "MATCH"},
+        "total_allocated_db": {"expected": 28.8, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "20.0 + 2.4 + 1.4 + (3+1+1)", "source_note": "plan states 28.8 dB; MATCH exact; reserves included, fiber aging inside 20.0, no double count", "plan_stated": 28.8, "status_vs_plan": "MATCH"},
+        "excess_margin_db": {"expected": 6.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "( -3 - (-38) ) - 28.8 = 35 - 28.8", "source_note": "plan states 6.2 dB; MATCH", "plan_stated": 6.2, "status_vs_plan": "MATCH"},
+        "dispersion_reach_km": {"expected": 117.89924973204715, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(0.622*2*3)", "source_note": "plan states ≈117.9 km; MATCH (1-decimal rounding)", "plan_stated": 117.9, "status_vs_plan": "MATCH"},
+        "continuous_rate_splice_loss_db_contrast": {"expected": 2.5, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "(0.1/2)*50 — course_reel_rate policy at 50 km", "source_note": "policy-discrimination anchor: 2.5 != 2.4; the course golden 28.8/6.2 is only reproducible with the discrete policy", "plan_stated": null, "status_vs_plan": "n/a (policy contrast)"}
+      },
+      "warnings": ["splice policy MUST be pinned to discrete_reel_count (or explicit_count 24) for this scenario; engine must not switch policy silently (CONTRACTS §5.3)"]
+    },
+    "t23-p3": {
+      "purpose": "T2.3-P3 dispersion feasibility of the P2 link at 2.5 Gbps + narrower-laser recalculation",
+      "source_ref": "plan §8 Phase 4 T2.3 P3; DERIVATION.md §3",
+      "inputs": {"bit_rate_gbps": 2.5, "delta_lambda_nm": 2.0, "dispersion_ps_nm_km": 3.0, "segment_length_km": 50.0},
+      "values": {
+        "dispersion_reach_km": {"expected": 29.333333333333332, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(2.5*2*3)", "source_note": "plan states ≈29.3 km; MATCH", "plan_stated": 29.3, "status_vs_plan": "MATCH"},
+        "feasible_50km_on_dispersion": {"expected": false, "unit": "boolean", "tolerance": null, "derivation": "29.333 < 50", "source_note": "plan states 50 km segment not feasible on dispersion; MATCH", "plan_stated": false, "status_vs_plan": "MATCH"},
+        "delta_lambda_max_for_50km_nm": {"expected": 1.1733333333333333, "unit": "nm", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(50*2.5*3)", "source_note": "recalculation required by plan §8 P3 before asserting the narrower-laser alternative", "plan_stated": null, "status_vs_plan": "n/a (independent recalculation)"},
+        "dispersion_reach_at_1nm_km": {"expected": 58.66666666666667, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(2.5*1*3)", "source_note": "at Δλ=1 nm reach 58.67 km >= 50 km: slides' '<1 nm' recommendation IS sufficient (conservative; anything <=1.173 nm works) — recorded so the tool never asserts it from slide text alone", "plan_stated": null, "status_vs_plan": "n/a (claim recalculation)"}
+      },
+      "warnings": ["alternatives per course: intermediate 3R regenerator OR narrower laser; sufficiency of the laser option only with the recalculation above (finding F-A5-6)"]
+    },
+    "t23-p4-exam-v-p2": {
+      "purpose": "T2.3-P4 / Exam-V-P2: 700 km G.655 backbone coefficients, reaches, limiting impairment, amplifier-gain reconciliation",
+      "source_ref": "plan §8 Phase 4 T2.3 P4 (identical to Exam V P2); DERIVATION.md §4/§4a/§4b",
+      "inputs": {"transmitter_power_dbm": 0.0, "receiver_sensitivity_dbm": -35.0, "attenuation_db_per_km": 0.35, "fiber_aging_db_per_km": 0.05, "bit_rate_gbps": 2.5, "delta_lambda_nm": 0.1, "dispersion_ps_nm_km": 5.0, "reel_length_km": 2.0, "splice_loss_db_each": 0.1, "connector_count": 2, "connector_loss_db_each": 0.7, "equipment_aging_db": 3.0, "isi_penalty_db": 1.0, "safety_margin_db": 1.0, "route_length_km": 700.0, "half_route_length_km": 350.0, "proposed_amplifiers_db": [30.0, 30.0, 25.0, 25.0, 25.0]},
+      "values": {
+        "splice_equivalent_attenuation_db_per_km": {"expected": 0.05, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.1/2", "source_note": "plan states 0.05 dB/km; MATCH exact", "plan_stated": 0.05, "status_vs_plan": "MATCH"},
+        "total_attenuation_coefficient_db_per_km": {"expected": 0.45, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.35+0.05+0.05", "source_note": "plan states 0.45 dB/km; MATCH", "plan_stated": 0.45, "status_vs_plan": "MATCH"},
+        "available_budget_db": {"expected": 35.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0 - (-35)", "source_note": "available power budget", "plan_stated": null, "status_vs_plan": "n/a (intermediate)"},
+        "usable_for_fiber_db": {"expected": 28.6, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "35 - 1.4 - (3+1+1)", "source_note": "task-specified convention: subtract connectors + all reserves", "plan_stated": null, "status_vs_plan": "n/a (intermediate)"},
+        "attenuation_reach_km": {"expected": 63.55555555555556, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "28.6/0.45", "source_note": "plan states ≈63.5 km; caveat: standard rounding gives 63.6, 63.5 is truncation (finding F-A5-5); MATCH within rounding, derived value stored", "plan_stated": 63.5, "status_vs_plan": "MATCH (with rounding-mode caveat)"},
+        "dispersion_reach_km": {"expected": 352.0, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(2.5*0.1*5)", "source_note": "plan states 352 km; MATCH exact", "plan_stated": 352.0, "status_vs_plan": "MATCH"},
+        "limiting_impairment": {"expected": "attenuation", "unit": "enum", "tolerance": null, "derivation": "min(63.556, 352) = attenuation reach", "source_note": "plan states attenuation; MATCH", "plan_stated": "attenuation", "status_vs_plan": "MATCH"},
+        "half_route_gain_requirement_db_course_claim": {"expected": 135.9, "unit": "dB", "tolerance": null, "derivation": "NOT DERIVABLE — course-stated claim only", "source_note": "UNRECONCILABLE under every plausible convention from stated inputs (DERIVATION.md §4a). Plan's own stated convention (continuous 0.45, 2 conn, reserves 5) gives 151.1 dB; discrete-splice gives 116.2 dB; exact 135.9 hits require double-counted splices or 3/6 connectors. 135.9/0.45 = 302.0 km exactly suggests an undocumented slide intermediate. Record as flagged course CLAIM, never as derived result. HIGH severity, A0 ruling required (F-A5-1).", "plan_stated": 135.9, "status_vs_plan": "UNRECONCILABLE"},
+        "gain_candidate_continuous_db": {"expected": 151.1, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "350*0.45 - 1.4 - 5", "source_note": "candidate under plan's own stated convention", "plan_stated": null, "status_vs_plan": "n/a (candidate)"},
+        "gain_candidate_discrete_db": {"expected": 116.19999999999999, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "350*0.40 - 174*0.1 - 1.4 - 5 (174 = ceil(350/2)-1)", "source_note": "candidate under discrete_reel_count", "plan_stated": null, "status_vs_plan": "n/a (candidate)"},
+        "proposed_amplifier_total_db": {"expected": 135.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "2*30 + 3*25", "source_note": "slide-proposed set", "plan_stated": 135.0, "status_vs_plan": "MATCH"},
+        "shortfall_vs_course_claim_db": {"expected": 0.9, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "135.9 - 135.0", "source_note": "plan states 0.9 dB short; MATCH vs the course-claimed requirement ONLY. Under the discrete candidate the proposal EXCEEDS the requirement by 18.8 dB — shortfall direction is convention-dependent (finding F-A5-2). Tool must flag the shortfall vs the stated 135.9 and warn that 135.9 is unreconciled; must never mark the set sufficient.", "plan_stated": 0.9, "status_vs_plan": "MATCH (convention caveated)"},
+        "shortfall_vs_continuous_candidate_db": {"expected": 16.1, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "151.1 - 135.0", "source_note": "still short under the plan's own convention", "plan_stated": null, "status_vs_plan": "n/a (candidate)"},
+        "pmd_feasibility": {"expected": "not_evaluated", "unit": "status", "tolerance": null, "derivation": "no allowable-PMD threshold supplied", "source_note": "CONTRACTS §5.5/§9", "plan_stated": null, "status_vs_plan": "n/a (semantics)"}
+      },
+      "warnings": ["HIGH: course-stated 135.9 dB gain requirement is UNRECONCILABLE (F-A5-1) — report as flagged course claim with candidate list", "MEDIUM: amplifier shortfall flag is valid only against the course-stated 135.9 dB (F-A5-2)", "P4 uses the CONTINUOUS splice-rate coefficient 0.45 while P2 goldens require the DISCRETE policy — the course is internally policy-inconsistent (F-A5-3)"]
+    },
+    "t23-p5": {
+      "purpose": "T2.3-P5 SMF+DCF signed dispersion compensation, 10 Gbps, budget = T_b/4",
+      "source_ref": "plan §8 Phase 4 T2.3 P5; CONTRACTS §5.7; DERIVATION.md §5",
+      "inputs": {"bit_rate_gbps": 10.0, "delta_lambda_nm": 0.2, "d_smf_ps_nm_km": 17.0, "d_dcf_ps_nm_km": -80.0, "broadening_budget_fraction_of_bit_period": 0.25},
+      "values": {
+        "bit_period_ps": {"expected": 100.0, "unit": "ps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "1000/10", "source_note": "plan states 100 ps; MATCH exact", "plan_stated": 100.0, "status_vs_plan": "MATCH"},
+        "permitted_broadening_ps": {"expected": 25.0, "unit": "ps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "100/4", "source_note": "plan states 25 ps; MATCH exact", "plan_stated": 25.0, "status_vs_plan": "MATCH"},
+        "smf_length_km_algebraic": {"expected": 17.27941176470588, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "25*2.35/(17*0.2) from sigma = |D|*L*dl/2.35 = 25", "source_note": "plan states ≈17.3 km; MATCH (1-decimal rounding)", "plan_stated": 17.3, "status_vs_plan": "MATCH"},
+        "dcf_length_km_zero_residual": {"expected": 3.671875, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "-17*17.27941176470588/(-80) = 17*L_smf/80", "source_note": "plan states ≈3.7 km; MATCH", "plan_stated": 3.7, "status_vs_plan": "MATCH"},
+        "residual_signed_dispersion_ps_nm": {"expected": 0.0, "unit": "ps*nm/km", "tolerance": {"type": "abs", "value": 1e-9}, "derivation": "17*17.27941176470588 + (-80)*3.671875 = 293.75 - 293.75", "source_note": "plan states signed accumulation cancels; MATCH exact; per-segment-abs implementation would give 587.5 — detects the forbidden convention", "plan_stated": 0.0, "status_vs_plan": "MATCH"},
+        "smf_length_slide_rounded_design_km": {"expected": 20.0, "unit": "km", "tolerance": {"type": "abs", "value": 0.0}, "derivation": "slide design rounding suggestion", "source_note": "plan states slide rounds design to 20 km; must stay distinct from the algebraic 17.3 km (CONTRACTS §5.7). Note: uncompensated 20 km SMF broadens to 28.94 ps > 25 ps budget; with DCF 4.25 km it cancels.", "plan_stated": 20.0, "status_vs_plan": "MATCH (design suggestion, not algebraic)"},
+        "dcf_length_at_20km_smf_km": {"expected": 4.25, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "17*20/80", "source_note": "companion to the rounded design", "plan_stated": null, "status_vs_plan": "n/a (companion)"},
+        "uncompensated_20km_broadening_ps": {"expected": 28.936170212765955, "unit": "ps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "17*20*0.2/2.35", "source_note": "shows the rounded design exceeds budget without compensation", "plan_stated": null, "status_vs_plan": "n/a (context)"}
+      },
+      "warnings": []
+    },
+    "exam-b-v-p1-pon-6km": {
+      "purpose": "Exam B / Exam V Problem 1: 6 km PON access power budget with ambiguous FEC",
+      "source_ref": "plan §8 Phase 4 Exam B/V P1; DERIVATION.md §6",
+      "inputs": {"fiber": "G.652 @1300 nm, alpha 0.4 dB/km", "length_km": 6.0, "transmitter_power_dbm": 0.0, "receiver_sensitivity_dbm": -30.0, "connector_count": 7, "connector_loss_db_each": 0.6, "splice_count": 6, "splice_loss_db_each": 0.2, "splitter_outputs": [{"node": "S1", "selected_outputs": [1, 2], "insertion_loss_db_each": 9.0, "explicit_loss": true}], "system_margin_db": 2.0, "fec_value_db": 2.0, "fec_treatment": "ambiguous"},
+      "values": {
+        "fiber_loss_db": {"expected": 2.4, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "6*0.4", "source_note": "plan states 2.4; MATCH", "plan_stated": 2.4, "status_vs_plan": "MATCH"},
+        "connector_loss_db": {"expected": 4.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "7*0.6", "source_note": "plan states 4.2; MATCH", "plan_stated": 4.2, "status_vs_plan": "MATCH"},
+        "splice_loss_db": {"expected": 1.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "6*0.2", "source_note": "plan states 1.2; MATCH", "plan_stated": 1.2, "status_vs_plan": "MATCH"},
+        "splitter_loss_db": {"expected": 18.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "2*9.0 explicit insertion loss per output", "source_note": "plan states 18.0; MATCH; explicit loss used AS-IS, ideal split loss NEVER added (plan §4.4)", "plan_stated": 18.0, "status_vs_plan": "MATCH"},
+        "physical_loss_total_db": {"expected": 25.8, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "2.4+4.2+1.2+18.0", "source_note": "plan states 25.8; MATCH", "plan_stated": 25.8, "status_vs_plan": "MATCH"},
+        "received_power_dbm": {"expected": -25.8, "unit": "dBm", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0 - 25.8", "source_note": "plan states -25.8 dBm; MATCH", "plan_stated": -25.8, "status_vs_plan": "MATCH"},
+        "raw_power_budget_available_db": {"expected": 30.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "PT - sensitivity = 0 - (-30)", "source_note": "plan's 'raw power budget = 30 dB' is the AVAILABLE budget (tx-rx), NOT the margin (finding F-A5-4)", "plan_stated": 30.0, "status_vs_plan": "MATCH"},
+        "raw_receiver_margin_db": {"expected": 4.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "received - sensitivity = -25.8 - (-30)", "source_note": "recorded distinctly from the available budget, as required", "plan_stated": null, "status_vs_plan": "n/a (distinct quantity)"},
+        "residual_margin_fec_as_penalty_db": {"expected": 0.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "30 - 25.8 - 2 (system margin) - 2 (FEC penalty)", "source_note": "plan states 0.2 dB; MATCH", "plan_stated": 0.2, "status_vs_plan": "MATCH"},
+        "residual_margin_fec_as_coding_gain_db": {"expected": 4.2, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "30 - 25.8 - 2 (system margin) + 2 (FEC gain)", "source_note": "plan states 4.2 dB; MATCH", "plan_stated": 4.2, "status_vs_plan": "MATCH"},
+        "overall_status": {"expected": "indeterminate", "unit": "status", "tolerance": null, "derivation": "fec.treatment = ambiguous forces dual interpretation (CONTRACTS §5.2)", "source_note": "exam does not clarify FEC convention; engine must compute BOTH and never pick one silently", "plan_stated": null, "status_vs_plan": "n/a (semantics)"}
+      },
+      "warnings": ["fec_treatment_ambiguous: exam text does not define whether 2 dB FEC is coding gain or penalty (plan §12.4)"]
+    },
+    "exam-b-p2-g652b-1310": {
+      "purpose": "Exam B Problem 2, G.652B @1310 nm leg (one scenario per fiber — A0-1)",
+      "source_ref": "plan §8 Phase 4 Exam B P2; DERIVATION.md §7",
+      "inputs": {"transmitter_power_dbm": -3.0, "receiver_sensitivity_dbm": -25.0, "bit_rate_gbps": 10.0, "delta_lambda_nm": 0.1, "attenuation_db_per_km": 0.4, "fiber_aging_db_per_km": 0.05, "dispersion_ps_nm_km": 2.0, "pmd_coefficient_ps_sqrt_km": 0.2, "reel_length_km": 5.0, "splice_loss_db_each": 0.1, "connector_count": 2, "connector_loss_db_each": 0.7, "connector_assumed": true, "equipment_aging_db": 3.0, "isi_penalty_db": 1.0, "safety_margin_db": 1.0, "splice_policy": "course_reel_rate"},
+      "values": {
+        "splice_equivalent_attenuation_db_per_km": {"expected": 0.02, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.1/5", "source_note": "plan table states 0.02; MATCH exact", "plan_stated": 0.02, "status_vs_plan": "MATCH"},
+        "total_attenuation_coefficient_db_per_km": {"expected": 0.47, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.4+0.05+0.02", "source_note": "plan table states 0.47; MATCH", "plan_stated": 0.47, "status_vs_plan": "MATCH"},
+        "available_budget_db": {"expected": 22.0, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "-3 - (-25)", "source_note": "available power budget", "plan_stated": null, "status_vs_plan": "n/a (intermediate)"},
+        "usable_for_fiber_db": {"expected": 15.6, "unit": "dB", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "22 - 1.4 - 5", "source_note": "task-specified convention: minus connectors (1.4) minus reserves (5)", "plan_stated": null, "status_vs_plan": "n/a (intermediate)"},
+        "attenuation_reach_km": {"expected": 33.191489361702125, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "15.6/0.47", "source_note": "plan table states ≈33.2 km; MATCH (1-decimal rounding)", "plan_stated": 33.2, "status_vs_plan": "MATCH"},
+        "dispersion_reach_km": {"expected": 220.0, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(10*0.1*2)", "source_note": "plan table states 220 km; MATCH exact", "plan_stated": 220.0, "status_vs_plan": "MATCH"},
+        "limiting_impairment": {"expected": "attenuation", "unit": "enum", "tolerance": null, "derivation": "min(33.19, 220)", "source_note": "plan table states Attenuation; MATCH", "plan_stated": "Attenuation", "status_vs_plan": "MATCH"},
+        "pmd_delay_at_attenuation_reach_ps": {"expected": 1.1522411095200888, "unit": "ps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.2*sqrt(33.191489361702125)", "source_note": "informational estimate at the attenuation reach, as the task requires", "plan_stated": null, "status_vs_plan": "n/a (informational)"},
+        "pmd_feasibility": {"expected": "not_evaluated", "unit": "status", "tolerance": null, "derivation": "exam gives PMD coefficients but no allowable-delay threshold", "source_note": "PASS-FORM impossible without threshold; never 'pass' (CONTRACTS §5.5, plan §12.4)", "plan_stated": null, "status_vs_plan": "n/a (semantics)"},
+        "attenuation_reach_at_0_connectors_km": {"expected": 36.170212765957444, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "(22 - 0 - 5)/0.47 = 17.0/0.47", "source_note": "sensitivity sweep required by plan §8 P2 (connector count unspecified in exam)", "plan_stated": null, "status_vs_plan": "n/a (sensitivity)"},
+        "attenuation_reach_at_4_connectors_km": {"expected": 30.212765957446805, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "(22 - 4*0.7 - 5)/0.47 = 14.2/0.47", "source_note": "sensitivity sweep; reach decreases monotonically with connector count (property anchor)", "plan_stated": null, "status_vs_plan": "n/a (sensitivity)"}
+      },
+      "warnings": ["assumed_connector_count: 2 — the exam does not specify the connector count; explicit, changeable assumption mirroring course two-terminal examples (plan §12.4); scenario must carry assumed:true + warning"]
+    },
+    "exam-b-p2-g655-1550": {
+      "purpose": "Exam B Problem 2, G.655 @1550 nm leg",
+      "source_ref": "plan §8 Phase 4 Exam B P2; DERIVATION.md §7",
+      "inputs": {"transmitter_power_dbm": -3.0, "receiver_sensitivity_dbm": -25.0, "bit_rate_gbps": 10.0, "delta_lambda_nm": 0.1, "attenuation_db_per_km": 0.3, "fiber_aging_db_per_km": 0.05, "dispersion_ps_nm_km": 5.0, "pmd_coefficient_ps_sqrt_km": 0.1, "reel_length_km": 5.0, "splice_loss_db_each": 0.1, "connector_count": 2, "connector_loss_db_each": 0.7, "connector_assumed": true, "equipment_aging_db": 3.0, "isi_penalty_db": 1.0, "safety_margin_db": 1.0, "splice_policy": "course_reel_rate"},
+      "values": {
+        "splice_equivalent_attenuation_db_per_km": {"expected": 0.02, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.1/5", "source_note": "plan table states 0.02; MATCH exact", "plan_stated": 0.02, "status_vs_plan": "MATCH"},
+        "total_attenuation_coefficient_db_per_km": {"expected": 0.37, "unit": "dB/km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.3+0.05+0.02", "source_note": "plan table states 0.37; MATCH", "plan_stated": 0.37, "status_vs_plan": "MATCH"},
+        "attenuation_reach_km": {"expected": 42.16216216216216, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "15.6/0.37", "source_note": "plan table states ≈42.2 km; MATCH (1-decimal rounding)", "plan_stated": 42.2, "status_vs_plan": "MATCH"},
+        "dispersion_reach_km": {"expected": 88.0, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "440/(10*0.1*5)", "source_note": "plan table states 88 km; MATCH exact", "plan_stated": 88.0, "status_vs_plan": "MATCH"},
+        "limiting_impairment": {"expected": "attenuation", "unit": "enum", "tolerance": null, "derivation": "min(42.16, 88)", "source_note": "plan table states Attenuation; MATCH", "plan_stated": "Attenuation", "status_vs_plan": "MATCH"},
+        "pmd_delay_at_attenuation_reach_ps": {"expected": 0.6493239727760108, "unit": "ps", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "0.1*sqrt(42.16216216216216)", "source_note": "informational", "plan_stated": null, "status_vs_plan": "n/a (informational)"},
+        "pmd_feasibility": {"expected": "not_evaluated", "unit": "status", "tolerance": null, "derivation": "no allowable-PMD threshold in exam", "source_note": "CONTRACTS §5.5", "plan_stated": null, "status_vs_plan": "n/a (semantics)"},
+        "attenuation_reach_at_0_connectors_km": {"expected": 45.945945945945944, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "17.0/0.37", "source_note": "sensitivity sweep", "plan_stated": null, "status_vs_plan": "n/a (sensitivity)"},
+        "attenuation_reach_at_4_connectors_km": {"expected": 38.37837837837838, "unit": "km", "tolerance": {"type": "rel", "value": 1e-9}, "derivation": "14.2/0.37", "source_note": "sensitivity sweep", "plan_stated": null, "status_vs_plan": "n/a (sensitivity)"}
+      },
+      "warnings": ["assumed_connector_count: 2 — same declared assumption as the G.652B leg"]
+    }
+  },
+  "cross_scenario_property_anchors": {
+    "source_ref": "DERIVATION.md §8",
+    "anchors": [
+      "higher loss cannot increase power-limited reach: 0.47 coefficient -> 33.19 km vs 0.37 -> 42.16 km at identical budget",
+      "bit rate increase cannot improve chromatic reach: 0.622->2.5 Gbps dropped reach 117.90 -> 29.33 km (same dl, D)",
+      "dispersion increase cannot improve chromatic reach: |D| 2->5 dropped reach 220 -> 88 km at 10 Gbps, dl 0.1",
+      "signed DCF cancels: P5 residual exactly 0.0; per-segment abs would give 587.5",
+      "connector sweep 0/2/4 monotone decreasing reach, limiting impairment unchanged (attenuation)",
+      "splice policy discrimination at 50 km/2 km reels: discrete 2.4 dB vs continuous 2.5 dB"
+    ]
+  }
+}

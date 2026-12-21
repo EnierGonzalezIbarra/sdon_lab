@@ -1,0 +1,4 @@
+== CMD: python3 -m pytest topology-tests/ -q ==
+...........................................                              [100%]
+43 passed in 0.32s
+EXIT=0

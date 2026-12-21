@@ -1,0 +1,69 @@
+scenario_schema_version: 1
+scenario_id: t23-p4-g655-700km
+purpose: "T2.3 P4 / Exam V P2: 700 km G.655 2.5 Gbps backbone"
+description: >-
+  Long-haul backbone study: 700 km G.655 at 1550 nm, 2.5 Gbps, EDFA chain
+  (source citation: plan §8 Phase 4 T2.3 Problem 4 / Exam V Problem 2).
+  Golden (A5): equivalent splice attenuation 0.05 dB/km; total coefficient
+  0.45 dB/km; attenuation reach ≈63.5 km; dispersion reach 352 km; limiting
+  factor = attenuation; slide proposes 2×30 + 3×25 = 135 dB vs 135.9 dB
+  computed requirement — 0.9 dB short; preserved and flagged, never marked
+  sufficient.
+provenance:
+  - id: prov-sc-t23-p4
+    source_type: course_material
+    title: "T2.3 Problem 4 / Exam V Problem 2, 700 km backbone"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 4 / Exam V Problem 2"
+    access_date: "2026-12-21"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: 0.0
+  wavelength_nm: 1550.0
+  spectral_width_nm: 0.1
+  bit_rate_gbps: 2.5
+  receiver_sensitivity_dbm: -35.0
+  required_ber: null
+route:
+  source: TX
+  destination: RX
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: RX, kind: terminal}
+  edges:
+    - {id: span-1, from: TX, to: RX, fiber_profile_id: course-g655-1550, length_km: 700.0}
+components:
+  connectors:
+    count: 2
+    loss_db_each: 0.7
+    component_profile_id: connector-course
+    assumed: false
+  splices:
+    policy: course_reel_rate
+    count: null
+    loss_db_each: 0.1
+    reel_length_km: 2.0
+  splitters: []
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.05
+  equipment_aging_db: 3.0
+  isi_penalty_db: 1.0
+  safety_margin_db: 1.0
+fec: null
+calculation_policy: course_compatible
+dispersion_budget: null
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters:
+  - kind: edfa
+    component_profile_id: edfa-course-example
+    proposed_gain_db: [30.0, 30.0, 25.0, 25.0, 25.0]
+    course_required_gain_db: 135.9
+    course_required_gain_provenance: "slide arithmetic per plan §8 Phase 4: 2×30 + 3×25 = 135 dB proposed vs 135.9 dB computed requirement — 0.9 dB short; preserved and flagged, never marked sufficient"
+assumptions:
+  - "connector count 2 per course two-terminal convention (exam does not restate it)"

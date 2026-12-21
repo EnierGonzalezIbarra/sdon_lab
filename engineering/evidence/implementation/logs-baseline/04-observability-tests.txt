@@ -1,0 +1,107 @@
+== CMD: ./observability/tests.sh ==
+== 1/5 Phase 8 backward-compat: experiments/tests.sh (validator pos+neg, harness, probe)
+== 1/5 validator: positive suite (all protocol instances + measurement samples)
+[PASS] experiments/instances/F-P8-001.json
+[PASS] experiments/instances/F-P8-002.json
+[PASS] experiments/instances/F-P8-003.json
+[PASS] experiments/instances/F-P8-004.json
+[PASS] experiments/instances/F-P8-005.json
+[PASS] experiments/samples/F-P8-001.measurement.json (measurement schema)
+[PASS] experiments/samples/F-P8-001.measurement.p9.json (measurement schema)
+[PASS] experiments/samples/canonical/p9-adapter-fault-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-measurement-timestamp-event.json (canonical event schema)
+[PASS] experiments/samples/canonical/p9-orchestrator-event.json (canonical event schema)
+VALIDATOR RESULT: PASS (all valid)
+
+== 2/5 validator: negative case (invalid instance MUST be rejected)
+[PASS-NEGATIVE] invalid protocol instance correctly REJECTED (7 violations):
+       invalid protocol instance: missing required field 'hold_duration_s'
+       invalid protocol instance.fault_id: 'NOT-A-VALID-ID' does not match pattern '^F-P8-[0-9]{3}$'
+       invalid protocol instance.fault_type: 'fiber_cut_whatever' not in enum ['span_cut', 'edfa_impairment', 'node_unavailable', 'control_channel_interruption']
+       invalid protocol instance.target_resource.id: expected type string, got int
+       invalid protocol instance.trigger: kind=scheduled requires scheduled_utc
+       invalid protocol instance.restoration_enabled: expected type boolean, got str
+       invalid protocol instance.announcement_mode: 'sometimes' not in enum ['hidden_from_routing', 'announced_immediately']
+[PASS-NEGATIVE] invalid measurement record correctly REJECTED (2 violations):
+       invalid measurement record.timestamps.t_fault_injected.mono_ns: expected type integer, got str
+       invalid measurement record.timestamps.t_fault_injected.utc: '2026-12-17 02:00' does not match pattern '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+[PASS-NEGATIVE] invalid canonical event correctly REJECTED (6 violations):
+       invalid canonical event: missing required field 'trace_id'
+       invalid canonical event: missing required field 'details'
+       invalid canonical event.schema_version: 2 != const 1
+       invalid canonical event.timestamp_utc: expected type string|null, got int
+       invalid canonical event.monotonic_ns: expected type integer|null, got str
+       invalid canonical event.component: 'wizard' not in enum ['orchestrator', 'adapter', 'probe', 'measurement', 'pilot', 'emulator']
+
+== 3/5 harness self-check (no lab: instances, schemas, measurement shape)
+[PASS] instance F-P8-001
+[PASS] instance F-P8-002
+[PASS] instance F-P8-003
+[PASS] instance F-P8-004
+[PASS] instance F-P8-005
+[PASS] harness measurement shape
+PROBE SELFCHECK: PASS (5 synthetic cases)
+HARNESS SELFCHECK: PASS
+
+== 4/5 interruption probe self-check (pure logic, synthetic probe data)
+PROBE SELFCHECK: PASS (5 synthetic cases)
+
+== 5/5 Phase 10 campaign unit tests (stdlib; tmpdir fixtures; no lab)
+    (workload determinism + sampler counts, variant artifacts, analysis
+    on synthetic fixtures + byte-identical reanalysis, catalog schema,
+    runner pure helpers — TASK-A6-004)
+................................sealed_cells: exclusion file not found: /tmp/tmpdfdu8zcf/nope.txt
+................
+----------------------------------------------------------------------
+Ran 48 tests in 0.116s
+
+OK
+WROTE /tmp/tmp16mp5qdj/s1/derived/repeatability-report.json
+ALL IDENTICAL: False (2 seeds, mismatches: 1)
+WROTE mode-feasibility-table.csv + adaptive-check.json into /tmp/tmpsmcuk0jm/run/derived
+ADAPTIVE FINDINGS: 0
+WROTE 5 derived artifacts into /tmp/tmpo0m7vwxf/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+WROTE 5 derived artifacts into /tmp/tmpo0m7vwxf/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+WROTE 5 derived artifacts into /tmp/tmppc9bd9x7/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+OK: CATALOG.yaml valid — catalog_version 2, 8 experiments (6 IN, 2 OUT), A7 target EXP-P10-000 seed 1
+EXP-P10-000  [IN]  Does the integrated lab reproduce a stable, known service setup and a consistent QoT calculation?
+EXP-P10-001  [IN (Option B — full live policy comparison)]  Does QoT-aware routing avoid paths that fail the physical-layer constraints, and do the declared routing policies diverge where physics allows?
+EXP-P10-002  [IN]  How does adaptive transceiver-mode selection affect reach and spectral efficiency?
+EXP-P10-003  [IN (Option B — full routing x spectrum grid)]  How does blocking scale with offered traffic, and how do the declared routing and spectrum policies interact at and beyond capacity?
+EXP-P10-004  [IN]  How quickly and reliably can active services be restored after a fiber cut?
+EXP-P10-005  [OUT]  Can the QoT workflow reject or reroute paths after an amplifier becomes degraded/unavailable?
+EXP-P10-006  [IN]  How closely do GNPy and Mininet-Optical agree under matched settings, and how sensitive are results to physical assumptions?
+EXP-P10-007  [OUT]  Scale-out: topology size / request rate in controlled increments (controller CPU/RAM, GNPy latency, throughput, event volume).
+
+TESTS: PASS
+
+== 2/5 run-store self-check (lifecycle, immutability, FAILED recording, yamlmini, sanitize-in-finalize)
+ok   selfcheck: finalize produces sanitize report
+ok   selfcheck: SHA256SUMS verifies
+ok   selfcheck: manifest.yaml exists
+ok   selfcheck: open() on sealed FAILS
+ok   selfcheck: write on read-only handle FAILS
+ok   selfcheck: duplicate create FAILS
+ok   selfcheck: tamper detected by verify
+ok   selfcheck: FAILED status recorded
+ok   selfcheck: failed run verifies
+ok   selfcheck: yamlmini round-trip
+ok   selfcheck: sanitize redacts synthetic secrets
+ok   selfcheck: sanitize findings recorded
+ok   selfcheck: sanitize report carries NO secret values
+RUN_STORE SELFCHECK: PASS
+
+== 3/5 sanitization CLI battery (synthetic secrets MUST be caught + redacted)
+ok   sanitize CLI: synthetic secrets caught, redacted, report clean; clean dirs untouched
+
+== 4/5 normalizers: lossless mapping + canonical-schema validation (synthetic sources)
+ok   normalizers: lossless (all 3 sources + probe), canonical-valid, deterministic merge
+
+== 5/5 reanalysis smoke: synthetic run dir -> verify + derive (run-dir-alone contract)
+ok   reanalysis: verify+derive sealed; tamper refused; pre-seal derives; provenance complete
+
+PHASE9 TESTS: PASS
+EXIT=0

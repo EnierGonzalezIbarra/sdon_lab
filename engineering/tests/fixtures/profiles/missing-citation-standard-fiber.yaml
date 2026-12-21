@@ -1,0 +1,24 @@
+fiber_profile_schema_version: 1
+profile_id: fixture-standard-no-citation
+display_name: "Fixture standard source without revision/url"
+standard:
+  organization: ITU-T
+  recommendation: G.652
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1280.0, 1580.0]
+spectral_properties:
+  interpolation: null
+  attenuation_db_per_km:
+    - {wavelength_nm: 1300.0, value: 0.5, basis: course_input}
+provenance:
+  - id: prov-fixture
+    source_type: standard
+    title: "Fixture standard record missing citation"
+    document_id: "ITU-T G.652"
+    revision: null
+    url: null
+    extraction_note: "invented study value for tests"
+    access_date: "2026-12-21"
+limitations:
+  - "fixture"

@@ -1,0 +1,62 @@
+scenario_schema_version: 1
+scenario_id: t23-p1a-1550nm
+purpose: "T2.3 P1a: G.652 dispersion reach at 1550 nm"
+description: >-
+  Dispersion-reach study for the T2.3 Problem 1 G.652 link at the 1550 nm
+  window (source citation: plan §8 Phase 4 T2.3 Problem 1; course D(1550 nm)
+  = 20 ps/(nm·km), laser spectral width 3 nm, bit rate 155 Mbps). Golden
+  (A5): dispersion reach ≈ 47 km.
+provenance:
+  - id: prov-sc-t23-p1a
+    source_type: course_material
+    title: "T2.3 Calculo Enlace ejercicio 1 (part a, 1550 nm window)"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 T2.3 Problem 1"
+    access_date: "2026-12-21"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: null
+  wavelength_nm: 1550.0
+  spectral_width_nm: 3.0
+  bit_rate_gbps: 0.155
+  receiver_sensitivity_dbm: null
+  required_ber: null
+route:
+  source: TX
+  destination: RX
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: RX, kind: terminal}
+  edges:
+    - {id: span-1, from: TX, to: RX, fiber_profile_id: course-g652, length_km: null}
+components:
+  connectors:
+    count: 0
+    loss_db_each: 0.0
+    component_profile_id: null
+    assumed: false
+  splices:
+    policy: explicit_count
+    count: 0
+    loss_db_each: 0.0
+    reel_length_km: null
+  splitters: []
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.0
+  equipment_aging_db: 0.0
+  isi_penalty_db: 0.0
+  safety_margin_db: 0.0
+fec: null
+calculation_policy: course_compatible
+dispersion_budget: null
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters: []
+assumptions:
+  - "dispersion-only study: T2.3 P1 supplies no transmitter/receiver power values"
+  - "edge length null: the exercise asks for dispersion reach, not a fixed span (amendment A0-5)"

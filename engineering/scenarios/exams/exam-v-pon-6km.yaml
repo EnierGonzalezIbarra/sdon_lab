@@ -1,0 +1,70 @@
+scenario_schema_version: 1
+scenario_id: exam-v-pon-6km
+purpose: "Exam V Problem 1: 6 km PON access power budget (4 Nov 2026)"
+description: >-
+  Mirror of exam-b-pon-6km for Exam V (same exercise values per plan §8
+  Phase 4 grouping; source citation: plan §8 Phase 4 Exam V Problem 1).
+  Golden (A5): identical to the Exam B PON golden set — fiber 2.4;
+  connectors 4.2; splices 1.2; splitters 18.0; physical_loss_db 25.8;
+  received_power_dbm -25.8; available_power_budget_db 30.0 (A0-10);
+  raw_margin_db 4.2; fec.treatment ambiguous → both interpretations,
+  indeterminate overall.
+provenance:
+  - id: prov-sc-exam-v-pon
+    source_type: course_material
+    title: "Exam V Problem 1, 4 Nov 2026, 6 km PON"
+    document_id: null
+    revision: null
+    page_or_table: null
+    url: null
+    extraction_note: "transcribed from plan §8 Phase 4 Exam V Problem 1"
+    access_date: "2026-12-21"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: 0.0
+  wavelength_nm: 1300.0
+  spectral_width_nm: null
+  bit_rate_gbps: null
+  receiver_sensitivity_dbm: -30.0
+  required_ber: null
+route:
+  source: TX
+  destination: S1
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: S1, kind: splitter}
+  edges:
+    - {id: span-1, from: TX, to: S1, fiber_profile_id: course-g652, length_km: 6.0}
+components:
+  connectors:
+    count: 7
+    loss_db_each: 0.6
+    component_profile_id: null  # exam states 0.6 explicitly; connector-course profile is 0.7 — explicit scenario value wins
+    assumed: false
+  splices:
+    policy: explicit_count
+    count: 6
+    loss_db_each: 0.2
+    reel_length_km: null
+  splitters:
+    - node: S1
+      component_profile_id: splitter-1x8-course
+      selected_outputs: [1, 2]
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.0
+  equipment_aging_db: 0.0
+  isi_penalty_db: 0.0
+  safety_margin_db: 2.0
+fec:
+  value_db: 2.0
+  treatment: ambiguous
+calculation_policy: course_compatible
+dispersion_budget: null
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters: []
+assumptions:
+  - "FEC = 2 dB: the exam does NOT state whether it is coding gain or penalty — engine MUST compute both interpretations and stay indeterminate (plan §5.2, §12.4)"
+  - "receiver attaches to the two selected splitter outputs (18.0 dB total)"
